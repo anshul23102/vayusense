@@ -20,7 +20,7 @@ log = logging.getLogger("vayusense.cpcb_feed")
 URL = "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
 NAMES = {"PM2.5": "pm25", "PM10": "pm10", "NO2": "no2", "OZONE": "o3", "CO": "co", "SO2": "so2"}
 IST = timezone(timedelta(hours=5, minutes=30))
-TTL_SECONDS, RETRY_SECONDS, MAX_AGE_HOURS = 1800, 300, 6
+TTL_SECONDS, RETRY_SECONDS, MAX_AGE_HOURS = 600, 300, 6
 _lock = threading.Lock()
 _rows: list[dict] = []
 _next_try = 0.0
@@ -39,6 +39,25 @@ def _download(key: str) -> list[dict]:
     return r.json()["records"]
 
 
+def _at(row: dict) -> datetime | None:
+    try:
+        return datetime.strptime(row["last_update"], "%d-%m-%Y %H:%M:%S").replace(tzinfo=IST)
+    except (KeyError, ValueError):
+        return None
+
+
+def _merge(old: list[dict], new: list[dict]) -> list[dict]:
+    """A new hour is published in pieces, so keep each station's last value for a
+    pollutant until a newer one arrives or it passes the age limit."""
+    cutoff = datetime.now(IST) - timedelta(hours=MAX_AGE_HOURS)
+    kept = {}
+    for row in old + new:
+        at = _at(row)
+        if at and at >= cutoff and row.get("avg_value") not in (None, "", "NA"):
+            kept[(row.get("city"), row.get("station"), row.get("pollutant_id"))] = row
+    return list(kept.values())
+
+
 def _load(allow_fetch: bool) -> list[dict]:
     global _rows, _next_try
     key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
@@ -48,7 +67,7 @@ def _load(allow_fetch: bool) -> list[dict]:
         with _lock:
             if time.time() >= _next_try:
                 try:
-                    _rows = _download(key)
+                    _rows = _merge(_rows, _download(key))
                     _next_try = time.time() + TTL_SECONDS
                 except Exception as e:  # the message can carry the URL, and so the key
                     log.warning("government feed unavailable (%s)", type(e).__name__)
@@ -64,12 +83,14 @@ def _stations(city: str, records: list[dict]) -> dict[str, tuple[datetime, dict[
             continue
         try:
             value = float(row["avg_value"])
-            at = datetime.strptime(row["last_update"], "%d-%m-%Y %H:%M:%S").replace(tzinfo=IST)
         except (KeyError, ValueError):
             continue  # "NA" means the station sent nothing for this pollutant
-        if at < cutoff or not 0 <= value <= 500:
+        at = _at(row)
+        if at is None or at < cutoff or not 0 <= value <= 500:
             continue
-        found.setdefault(row["station"], (at, {}))[1][NAMES[row["pollutant_id"]]] = value
+        first, subs = found.get(row["station"], (at, {}))
+        subs[NAMES[row["pollutant_id"]]] = value
+        found[row["station"]] = (min(first, at), subs)
     return {s: v for s, v in found.items()
             if len(v[1]) >= MIN_POLLUTANTS and {"pm25", "pm10"} & set(v[1])}
 
