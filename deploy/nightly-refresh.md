@@ -13,9 +13,22 @@ or many sensors changing scale at once) stops the build before anything is writt
 After a rebuild:
 
 ```bash
-python -m ml.train_transformer   # retrain the forecaster
+python -m ml.train_transformer   # retrain the Transformer
+python -m vayucast.weather        # past and upcoming weather forecasts, CAMS (into data/external/)
 python -m ml.bench               # regenerate the forecasts and their scores
 python -m ml.freshness           # exits 1 if anything is stale
+```
+
+`vayucast.weather` uses Open-Meteo's free tier, which limits calls per day; the first run takes
+hours, later runs only refetch the current half year. Without its files `ml.bench` still runs and
+leaves the weather-aware model out.
+
+To check the weather-aware model over a whole year again:
+
+```bash
+python -m vayucast.fires
+python -m vayucast.run select
+python -m vayucast.run test
 ```
 
 To search for new stations first: `python -m vayudata.stations`.

@@ -203,7 +203,7 @@ flowchart TD
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
     D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
-    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer\n(BigQuery ML ARIMA_PLUS when a current run exists)"] --> F
+    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting (BigQuery ML ARIMA_PLUS when a current run exists)"] --> F
     F["FastAPI application (app/main.py)\nlanding + dashboard + city pages + REST API + chat SSE"] --> G
     G["Docker container\ndeployed on Google Cloud Run"]
 ```
@@ -249,15 +249,33 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 
 | # | Method | How it works | Series won |
 |---|---|---|---|
-| 1 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | **86** |
-| 2 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 55 |
-| 3 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 49 |
-| 4 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features | 23 |
-| - | **BigQuery ML ARIMA_PLUS** | SQL-trained time-series models. Scored only when a BigQuery run covers the same period as the backtest; the last run (data to July 2026) is too old to compare with a December backtest, so it is currently excluded | not scored |
+| 1 | **Weather-aware gradient boosting** | One model for all cities and pollutants. Predicts the change from today from recent history, the season and the weather forecast for the target day, with a calibrated 80% range | **79** |
+| 2 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | 57 |
+| 3 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 37 |
+| 4 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 27 |
+| 5 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 13 |
+| - | **BigQuery ML ARIMA_PLUS** | SQL-trained time-series models. Scored only when a BigQuery run covers the same period as the backtest; the last run (data to July 2026) is currently too old | not scored |
 
-The four local methods are scored with an identical rolling-origin backtest (8 held-out 3-day windows over the archive's latest 24 days). The app **serves the best-scoring method that has stored forecasts** for each series and cites it everywhere: the scoreboard (`/api/forecast_bench`), the trend chart's dotted projection legend, and the chat agent's own phrasing ("projected by [method]; historical error ±X µg/m³").
+The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the best-scoring method that has stored forecasts** for each series and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the weather-aware model has a mean error of 7.28, against 8.27 for naive persistence.
 
-The honest result is the point: daily air-quality data is genuinely hard to forecast, and the scoreboard says so instead of pretending otherwise. Naive persistence wins the most series (86 of 213) and has the lowest mean error (7.77, against 8.66 for the damped trend, 8.72 for gradient boosting and 8.85 for the Transformer). The backtest window is the archive's last 24 days, 27 November to 20 December 2026, the smog season (Delhi's PM2.5 daily mean ranged from about 55 to 240), so errors are not comparable with scores from other windows. The forecasters learn from 2025 onwards only, because the public archive has almost nothing for 2023 and 2024. The Transformer was retrained on this data (training cutoff 2026-11-05). `python -m ml.freshness` reports when the model or the forecast cache has fallen behind. All training and backtesting runs offline (`ml/bench.py`, `ml/bq_arima.py`); the live app only reads precomputed files.
+### A full year, not 24 days
+
+24 days is a small sample, so the weather-aware model was also walked forward over December 2025 to December 2026: refit every month, and each forecast used only what was known that day, including the weather forecast as it stood then. The model version was chosen on June to November 2025, before this year was looked at.
+
+| Pollutant | Error removed compared with "no change" | Actual value inside the 80% range |
+|---|---|---|
+| PM10 | 19% | 80% |
+| PM2.5 | 17% | 80% |
+| Ozone | 13% | 82% |
+| SO2 | 12% | 80% |
+| CO | 12% | 77% |
+| NO2 | 11% | 80% |
+
+It helps more the further ahead it looks: 7% one day ahead, 21% seven days ahead. It also had a lower error than the CAMS global model for every pollutant, even after scaling CAMS by its last 30 days of local error. CAMS is a much coarser model than a city's own stations, so that is a modest bar. Details are in `benchmark/weather_forecast.json`.
+
+Three limits. The backtest assumes the data for a day is available that day, while the public archive runs a few days late. Satellite fire counts (NASA FIRMS, 2018 to 2025) were tried and added nothing measurable. A trial that trained only on 2025 onwards did clearly worse (5% mean error removed against 13%), so this model also learns from older years.
+
+The other forecasters learn from 2025 onwards, because the public archive has almost nothing for 2023 and 2024. The Transformer's training cutoff is 2026-11-05. `python -m ml.freshness` reports when the model or the forecast cache has fallen behind. Weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use). All training and backtesting runs offline; the live app only reads precomputed files.
 
 ## 🚬 Human impact methodology
 
@@ -374,7 +392,7 @@ data/             Processed datasets (parquet)
 deploy/           Dockerfile and deployment configuration
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            309 tests, pytest (run in CI by .github/workflows/tests.yml)
+tests/            341 tests, pytest (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint, written but never used for the live deployment
 ```
 
@@ -410,7 +428,7 @@ vayusense/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 309 tests
+├── tests/                  # 341 tests
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -456,7 +474,7 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/api/forecast?city=&parameter=&days=` | GET | Short-term projection from the bench-winning method, with cited error |
-| `/api/forecast_bench?city=&parameter=` | GET | Full backtest scoreboard across all four methods |
+| `/api/forecast_bench?city=&parameter=` | GET | Full backtest scoreboard across all methods |
 | `/api/benchmark` | GET | Recorded GPU-vs-CPU benchmark results (live-served, never hardcoded) |
 
 </details>
@@ -487,11 +505,11 @@ vayusense/
 
 ## ✅ Testing
 
-**309 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
+**341 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
 pytest -q
-# 309 passed
+# 341 passed
 ```
 
 ## 🚀 Running locally
@@ -523,8 +541,8 @@ Stated up front because they are the first things worth asking about.
 
 - **AQI is computed from daily averages**, using the US EPA method, not from the 1-hour and 8-hour windows EPA specifies. It is labelled "EPA-method AQI from daily averages" everywhere it appears, and it is a decision-support number, not a regulatory one.
 - **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). The archive lags real time by several days.
-- **The forecasts are short-horizon statistical projections** (up to 7 days), not weather-model forecasts, and none of the methods use weather inputs. Naive persistence is a strong baseline for daily air quality, and it wins the most series: the bench reports that plainly.
-- **The bench has two honest limits.** Picking the best of four methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.
+- **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model uses weather, and it is only as good as the weather forecast it is given.
+- **The bench has two honest limits.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
 - **Hosting.** See Deployment: the free-trial credit that paid for the Cloud Run deployment has ended.
 
@@ -533,7 +551,6 @@ Stated up front because they are the first things worth asking about.
 - [ ] Push-notification early warnings (email/SMS) when a saved city crosses a category boundary
 - [ ] Wider live-sensor coverage as more OpenAQ stations come online per city
 - [ ] A public API key tier for third-party integrations
-- [ ] Add weather covariates (wind, temperature, humidity) to the forecasters; none of the five use them today
 - [ ] Localized guidance copy (Hindi and regional languages)
 
 ## 🙏 Credits

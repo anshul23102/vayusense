@@ -327,11 +327,10 @@ def get_forecast_for_chart(city: str, parameter: str, days: int = 3) -> str:
 
 def get_forecast(city: str, parameter: str, days: int = 3) -> str:
     """Project the next few days of a pollutant's daily mean. Serves the best-scoring of
-    five benchmarked methods (naive persistence, damped trend, gradient boosting,
-    global Transformer; BigQuery ML ARIMA_PLUS is scored but its forecasts are not
+    six benchmarked methods (naive persistence, damped trend, gradient boosting,
+    global Transformer, a weather-aware gradient boosting model; BigQuery ML ARIMA_PLUS is scored but its forecasts are not
     stored) that has stored forecasts for this city+pollutant, and cites that method's
-    measured historical error. A short-term statistical projection, NOT a meteorological
-    forecast; accuracy degrades beyond 3-5 days.
+    measured historical error. A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
 
     Rows are counted from TODAY: days=1 is tomorrow. Every row has days_from_today.
     If forecast_is_stale is true the projection starts from old data and CANNOT answer a
