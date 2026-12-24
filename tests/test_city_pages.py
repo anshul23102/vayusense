@@ -35,7 +35,7 @@ def test_dashboard_route_serves_summary_not_full_depth():
     chat) only exists on a specific /city/<slug> page."""
     r = client.get("/dashboard")
     assert r.status_code == 200
-    assert 'id="cities"' in r.text
+    assert 'id="cityBoard"' in r.text
     assert 'id="pollutants"' not in r.text
     assert 'id="health"' not in r.text
     assert 'id="ask"' not in r.text

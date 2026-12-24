@@ -8,7 +8,9 @@ def test_snapshot_overlays_live_concentration(monkeypatch):
     same city -- the same live/archive self-consistency bug fixed earlier
     for the ranking table also existed here, undetected until this audit."""
     monkeypatch.setattr(live, "get_live_city",
-                        lambda c: {"concs": {"pm25": {"value": 11.0, "unit": "µg/m³"}},
+                        lambda c: {"concs": {"pm25": {"value": 11.0, "unit": "µg/m³"},
+                                             "no2": {"value": 20.0, "unit": "µg/m³"},
+                                             "o3": {"value": 30.0, "unit": "µg/m³"}},
                                    "last_updated": "2026-07-21T14:15:00+00:00",
                                    "stations": 2})
     out = snapshot(city="Delhi")
@@ -17,7 +19,7 @@ def test_snapshot_overlays_live_concentration(monkeypatch):
     assert pm25["daily_mean"] == 11.0
     assert pm25["times_who_limit"] == round(11.0 / 15.0, 1)
     # A pollutant with no live reading falls back to archive, honestly labeled.
-    other = next(v for k, v in out["pollutants"].items() if k != "pm25")
+    other = next(v for k, v in out["pollutants"].items() if k not in ("pm25", "no2", "o3"))
     assert other["source"] == "archive"
     # The overall AQI must be recomputed from these same (overlaid)
     # concentrations, never left over from a stale, all-archive computation.

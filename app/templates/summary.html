@@ -186,41 +186,6 @@
   .liveRegion{transition:opacity .25s ease}
   .liveRegion.loading{opacity:.45}
 
-  /* Story rail: chapter markers tracking scroll position through the page's
-     long-scroll sections. Purely a motion-tracking affordance -- hidden
-     under reduced motion and on narrow viewports where it has no room and
-     would duplicate the nav. Same implementation as index.html's rail. */
-  /* width/left explicitly reset: the bare `nav{...}` rule above (for the
-     main top navbar) also matches this <nav>, and its width:min(1320px,94vw)
-     + left:50% would otherwise leak through and stretch this into a giant
-     box, since #storyRail itself never set those properties to override it. */
-  #storyRail{position:fixed;right:26px;left:auto;top:50%;transform:translateY(-50%);z-index:9;
-    width:auto;display:flex;flex-direction:column;align-items:center;gap:0}
-  #storyRail .railTrack{position:relative;width:2px;background:var(--line);border-radius:2px}
-  #storyRail .railFill{position:absolute;top:0;left:0;width:100%;background:var(--blueSolid,#7fb0ff);
-    border-radius:2px;height:0;transition:height .25s cubic-bezier(.2,.8,.2,1),background .25s}
-  .railDot{position:relative;width:26px;height:26px;margin:0;border:none;background:transparent;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;flex:none}
-  .railDot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dim);
-    transition:background .25s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-  .railDot:hover::before{transform:scale(1.3)}
-  .railDot.on::before{background:var(--railColor,var(--blueSolid,#7fb0ff));transform:scale(1.5);
-    box-shadow:0 0 10px 1px var(--railColor,var(--blueSolid,#7fb0ff))}
-  .railLabel{position:absolute;right:24px;top:50%;transform:translateY(-50%) translateX(4px);
-    font-size:11.5px;font-weight:600;color:var(--dim);background:rgba(15,21,40,.85);padding:5px 10px;
-    border-radius:8px;border:1px solid var(--line);white-space:nowrap;opacity:0;pointer-events:none;
-    transition:opacity .18s,transform .18s}
-  .railDot:hover .railLabel,.railDot.on .railLabel{opacity:1;transform:translateY(-50%) translateX(0)}
-  @media(max-width:900px){#storyRail{display:none}}
-  /* Mobile chapter awareness: the rail can't fit below 900px, so this pill
-     (complementary breakpoint, not an independent one) carries the same
-     "where am I" information the rail's always-visible active-label
-     already gives desktop visitors. */
-  #mobileChapter{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;
-    font-size:11px;font-weight:600;color:var(--dim);background:rgba(15,21,40,.85);
-    padding:4px 12px;border-radius:99px;border:1px solid var(--line);
-    opacity:0;transition:opacity .25s,color .25s;pointer-events:none}
-  @media(min-width:900px){#mobileChapter{display:none}}
   .worstBadge{color:var(--bad,#ff7a94);border-color:var(--bad,#ff7a94);background:rgba(255,122,148,.12)}
 
   @media (prefers-reduced-motion: reduce){
@@ -234,9 +199,21 @@
     .aqiPointer{transition:none}
     .cardIn{animation:none !important;opacity:1 !important;transform:none !important}
     html{scroll-behavior:auto}
-    #storyRail{display:none}
   }
   .ic-i{width:15px;height:15px;vertical-align:-2.5px;flex:none}
+  .boardRow{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+  .boardRow:first-child{border-top:none}
+  .boardLabel{flex:0 0 190px;font-size:13px;font-weight:650;padding-top:7px}
+  .boardLabel small{display:block;color:var(--dim);font-weight:500;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+  .chip{display:inline-flex;align-items:baseline;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--txt);font-size:13px;text-decoration:none;transition:background .15s,border-color .15s}
+  .chip:hover{background:rgba(255,255,255,.08);border-color:rgba(157,193,255,.55)}
+  .chip b{font-variant-numeric:tabular-nums}
+  .chip span{color:var(--dim);font-size:11.5px}
+  .more{margin-top:12px}
+  .more summary{cursor:pointer;color:var(--blueSolid);font-size:13px;margin-bottom:12px}
+  @media(max-width:700px){.boardRow{flex-direction:column;gap:8px}.boardLabel{flex:none;padding-top:0}}
 </style>
 </head>
 <body>
@@ -250,7 +227,6 @@
   </div>
 </div>
 <div id="scrollProgress" aria-hidden="true" style="position:fixed;top:0;left:0;height:2px;width:0;background:var(--blueSolid);opacity:.85;z-index:1000;transition:width .1s linear"></div>
-<div id="mobileChapter" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ic-lungs" viewBox="0 0 24 24"><path d="M12 3v7M12 10c-1 -3 -4 -3 -5 -1c-2 3 -2 9 0 11c2 1.5 4 -0.5 5 -3M12 10c1 -3 4 -3 5 -1c2 3 2 9 0 11c-2 1.5 -4 -0.5 -5 -3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-delhi" viewBox="0 0 24 24"><path d="M12 2v1.6M9.4 3.6h5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 21V12a7 7 0 0 1 14 0v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.2 21v-8a3.8 3.8 0 0 1 7.6 0v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 21h19M5 21v-3.5M19 21v-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -274,7 +250,6 @@
 <div id="vignette"></div>
 <canvas id="haze"></canvas>
 <div class="grain"></div>
-<nav id="storyRail"></nav>
 
 <div class="shell">
 <nav>
@@ -292,7 +267,7 @@
 </nav>
 
 <div class="sectionHead reveal">
-  <div class="kicker">Right now</div>
+  <div class="kicker">Latest data</div>
   <h1>Where is the air worst, and how sure can we be?</h1>
   <p>A quick read across all 36 tracked cities. Tap any city for the full instrument panel: pollutants, health guidance, calendar, and forecasts.</p>
 </div>
@@ -300,7 +275,7 @@
 <section class="section reveal" id="overview" style="border-top:none;padding-top:0">
 <div class="grid">
   <div class="s12">
-      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag worstBadge">Worst right now</span><span class="tag" id="aqiSource">…</span><span class="tag" id="aqiRank" style="display:none"></span></div>
+      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag worstBadge">Worst of all cities</span><span class="tag" id="aqiSource">…</span></div>
       <div class="scoreWrap">
         <div class="ring" id="scoreRing">
           <svg width="150" height="150" viewBox="0 0 150 150">
@@ -329,17 +304,16 @@
 </div>
 </section>
 
-<section class="section reveal" id="alerts">
-  <div class="sectionHead"><div class="kicker">Early warning</div><h2>Active alerts</h2>
-    <p class="scoreTxt" style="max-width:520px">AQI category breaches, WHO 24-hour guideline exceedances, and statistically
-      detected pollutant spikes across all 36 tracked cities, worst-first.</p></div>
-  <div id="alertsList"><p class="scoreTxt">Loading…</p></div>
+<section class="section reveal" id="cityBoard">
+  <div class="sectionHead"><div class="kicker">Early warning</div><h2>Every city at a glance</h2>
+    <p id="citiesBasis" class="scoreTxt" style="max-width:640px"></p></div>
+  <div id="board"><p class="scoreTxt">Loading…</p></div>
 </section>
 
-<section class="section reveal" id="cities">
-  <div class="sectionHead"><div class="kicker">Compare</div><h2>India's cities, ranked</h2>
-    <p id="citiesBasis" class="scoreTxt"></p></div>
-  <div id="citiesTable"></div>
+<section class="section reveal" id="jumps">
+  <div class="sectionHead"><div class="kicker">Out of the ordinary</div><h2>Sudden jumps</h2>
+    <p class="scoreTxt" style="max-width:640px">Pollutants well above that city's own recent level on its latest day. The number says how far above, in standard deviations.</p></div>
+  <div id="jumpsList"><p class="scoreTxt">Loading…</p></div>
 </section>
 
 <section class="section reveal" id="yoyRanking">
@@ -348,7 +322,7 @@
   <div class="yoyRankGrid" id="yoyRankGrid"></div>
 </section>
 
-<p class="foot">Want the full instrument panel: pollutants, health guidance, calendar, forecasts, and how far to trust each number? <a href="#cities">Tap any city above ↑</a></p>
+<p class="foot">Pollutants, health guidance, calendar, forecasts and how far to trust each number are on each city's own page. <a href="#cityBoard">Pick a city above ↑</a></p>
 </div>
 
 <script>
@@ -446,85 +420,12 @@ let CURRENT_CATEGORY_KEY='satisfactory';
 // factor blended into the atmosphere glow's opacity. Same implementation
 // as index.html's, adapted to this page's five sections (no Health/Trends/
 // Ask here). Fully skipped under reduceMotion; hidden under 900px via CSS.
-const CHAPTERS=[
-  {id:'overview',label:'Overview'},
-  {id:'alerts',label:'Alerts'},
-  {id:'cities',label:'Compare'},
-  {id:'yoyRanking',label:'Year/Year'},
-];
 let SCROLL_DEPTH=0;
 function applyScrollAtmosphere(){
   const el=$('atmosphere');
   if(!el||reduceMotion)return;
   el.style.opacity=(ATMOSPHERE_BASE_OPACITY*(0.7+0.3*SCROLL_DEPTH)).toFixed(3);
 }
-if(!reduceMotion){
-  const rail=$('storyRail');
-  const track=document.createElement('div');
-  track.className='railTrack';
-  const fill=document.createElement('div');
-  fill.className='railFill';
-  fill.id='railFill';
-  track.appendChild(fill);
-  const dotEls=CHAPTERS.map(ch=>{
-    const btn=document.createElement('button');
-    btn.type='button'; btn.className='railDot'; btn.dataset.chapter=ch.id;
-    btn.setAttribute('aria-label',ch.label);
-    btn.innerHTML=`<span class="railLabel">${ch.label}</span>`;
-    btn.onclick=()=>{ const sec=document.getElementById(ch.id); if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'}); };
-    rail.appendChild(btn);
-    return btn;
-  });
-  rail.insertBefore(track,rail.firstChild);
-  let railTicking=false;
-  function updateStory(){
-    railTicking=false;
-    const chapterSections=CHAPTERS.map(ch=>({...ch, el:document.getElementById(ch.id)})).filter(c=>c.el);
-    let activeIdx=0;
-    chapterSections.forEach((c,i)=>{ if(c.el.getBoundingClientRect().top<=140) activeIdx=i; });
-    // The last chapter's own header can sit well short of the 140px
-    // threshold if its section is shorter than the viewport -- without
-    // this, the rail gets stuck on the second-to-last chapter forever,
-    // even at the literal bottom of the page.
-    // 300px tolerance, not a tight equality check: browsers don't always
-    // let scrollY reach exactly scrollHeight-innerHeight (rounding, fixed
-    // decorative layers, etc. can leave the true max scroll position tens
-    // to hundreds of pixels short of that arithmetic value), so a strict
-    // "at the bottom" check would sometimes never fire at all.
-    if(scrollY+innerHeight>=document.documentElement.scrollHeight-300) activeIdx=chapterSections.length-1;
-    const color=RAMP[CURRENT_CATEGORY_KEY]||'var(--blueSolid)';
-    dotEls.forEach((btn,i)=>{
-      const on=i===activeIdx;
-      btn.classList.toggle('on',on);
-      btn.style.setProperty('--railColor',color);
-    });
-    fill.style.background=color;
-    fill.style.height=((activeIdx/(dotEls.length-1))*100)+'%';
-    // Mobile chapter awareness: the rail is hidden below 900px (CSS), so
-    // this pill carries the same "where am I" information for viewports
-    // where the rail itself has no room -- same activeIdx/color computed
-    // above, no separate tracking logic.
-    const mobileLabel=$('mobileChapter');
-    if(mobileLabel){
-      mobileLabel.textContent=chapterSections[activeIdx]?.label||'';
-      mobileLabel.style.color=color;
-      mobileLabel.style.opacity=chapterSections.length?'1':'0';
-    }
-    const doc=document.documentElement;
-    const scrollable=Math.max(1,doc.scrollHeight-innerHeight);
-    SCROLL_DEPTH=Math.min(1,(scrollY/scrollable)/0.6);
-    applyScrollAtmosphere();
-    document.querySelectorAll('.sectionHead h1,.sectionHead h2').forEach(h2=>{
-      const rect=h2.getBoundingClientRect();
-      if(rect.bottom<-200||rect.top>innerHeight+200)return;
-      const lag=Math.max(-8,Math.min(8,(rect.top-innerHeight*.5)*-.02));
-      h2.style.transform=`translateY(${lag}px)`;
-    });
-  }
-  addEventListener('scroll',()=>{ if(!railTicking){ railTicking=true; requestAnimationFrame(updateStory); } },{passive:true});
-  updateStory();
-}
-
 function countUp(el, target, {decimals=0, duration=900}={}){
   const from=parseFloat(el.dataset.raw||0);
   if(reduceMotion || !isFinite(target)){ el.textContent=target.toFixed(decimals); el.dataset.raw=target; return; }
@@ -713,59 +614,46 @@ async function loadOverview(){
     const v=$('verdict');
     v.innerHTML='<span class="vdot"></span>'+a.category.label;
     v.style.color=textSafeColor(a.category.key,a.category.color);v.style.borderColor=a.category.color;
-    $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)} · <a href="#cities" style="color:inherit;text-decoration:underline">see full ranking ↓</a>`;
+    $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)}`;
     $('aqiMeta').textContent=`${a.basis} · ${a.source==='live'?'oldest reading used':'data from'} ${String(a.last_updated).includes('T')?new Date(a.last_updated).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):a.last_updated}`;
     $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
-        if(a.rank && a.of){ $('aqiRank').style.display=''; $('aqiRank').textContent=`#${a.rank} of ${a.of}`; } else { $('aqiRank').style.display='none'; }
     $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
     CURRENT_CATEGORY_KEY=a.category.key; renderWeather(a.city);
-    $('citiesBasis').textContent=`Ranked on ${a.ranking_basis||'the latest archive day, all cities'}`;
-    $('citiesTable').innerHTML=a.ranking.map((r,i)=>{
-      const catKey=r.key;
-      const color=RAMP[catKey]||a.category.color;
-      return `<div class="cityRow cardIn" style="animation-delay:${i*30}ms" onclick="goToCity('${r.city}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')goToCity('${r.city}')">
-        <div class="cityIconBadge" style="background:${color}22"><svg style="color:${color}"><use href="#${cityIcon(r.city)}"/></svg></div>
-        <div class="cityName">${r.city}</div>
-        <div class="cityAqi num">${r.aqi}</div>
-        <div class="cityCat" style="color:${textSafeColor(catKey,color)}">● ${r.category}</div>
-        <div class="cityDom">${pollutantLabel(r.dominant)}</div>
-        <div class="cityGo">→</div>
-      </div>`;
-    }).join('');
+    $('citiesBasis').textContent=`Each city with its latest index, worst first. Based on ${a.ranking_basis||'the latest archive day'}.`;
+    renderBoard(a.ranking);
   }
   renderYoyRanking();
-  renderAlerts();
+  renderJumps();
 }
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-const ALERT_TYPE_LABEL={category_breach:a=>a.severity.replace('_',' ').toUpperCase(),
-  who_breach:a=>`WHO ${a.times_who}x`, anomaly:a=>`ANOMALY ${a.zscore}σ`};
-function alertBadgeColor(a){
-  if(a.type==='category_breach')return RAMP[a.severity]||RAMP.severe;
-  if(a.type==='who_breach')return 'var(--blueSolid)';
-  return 'var(--violet)';
+
+// Worst category first; every city is one chip, so all of them fit on a screen.
+const BOARD_ORDER=['severe','very_poor','poor','moderate','satisfactory','good'];
+function renderBoard(ranking){
+  $('board').innerHTML=BOARD_ORDER.map(key=>{
+    const rows=ranking.filter(r=>r.key===key);
+    if(!rows.length)return '';
+    return `<div class="boardRow">
+      <div class="boardLabel" style="color:${textSafeColor(key,RAMP[key])}">● ${rows[0].category}<small>${rows.length} ${rows.length===1?'city':'cities'}</small></div>
+      <div class="chips">${rows.map(r=>`<a class="chip" style="border-color:${RAMP[key]}55" href="/city/${encodeURIComponent(r.city.toLowerCase())}">${esc(r.city)} <b>${r.aqi}</b></a>`).join('')}</div>
+    </div>`;
+  }).join('');
 }
-async function renderAlerts(){
-  const list=$('alertsList');
+const SHOWN_JUMPS=12;
+async function renderJumps(){
+  const box=$('jumpsList');
   try{
     const r=await (await fetch('/api/alerts')).json();
-    if(!r.alerts||!r.alerts.length){
-      list.innerHTML='<div class="alertEmpty">No active alerts right now: every tracked city is within normal bounds.</div>';
-      return;
-    }
-    list.innerHTML=r.alerts.map((a,i)=>{
-      const color=alertBadgeColor(a);
-      return `<div class="alertRow" style="border-left-color:${color}">
-        <div class="alertTop">
-          <a class="alertCityLink" href="/city/${a.city_slug}">${esc(a.city)}</a>
-          <span class="alertBadge" style="background:${color}22;color:${textSafeColor(a.severity,color)}">${ALERT_TYPE_LABEL[a.type](a)}</span>
-        </div>
-        <div class="alertMsg">${esc(a.message)}</div>
-      </div>`;
-    }).join('');
-  }catch(e){
-    list.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>';
-  }
+    const byCity={};
+    (r.alerts||[]).filter(a=>a.type==='anomaly').forEach(a=>(byCity[a.city]=byCity[a.city]||[]).push(a));
+    const cities=Object.values(byCity).sort((x,y)=>Math.max(...y.map(a=>a.zscore))-Math.max(...x.map(a=>a.zscore)));
+    if(!cities.length){ box.innerHTML='<div class="alertEmpty">No city has an unusual jump on its latest day.</div>'; return; }
+    const chip=list=>`<a class="chip" href="/city/${list[0].city_slug}">${esc(list[0].city)} <span>${list.map(a=>`${pollutantLabel(a.pollutant)} ${a.zscore}σ`).join(' · ')}</span></a>`;
+    const rest=cities.slice(SHOWN_JUMPS);
+    box.innerHTML=`<div class="chips">${cities.slice(0,SHOWN_JUMPS).map(chip).join('')}</div>`
+      +(rest.length?`<details class="more"><summary>${rest.length} more ${rest.length===1?'city':'cities'}</summary><div class="chips">${rest.map(chip).join('')}</div></details>`:'');
+  }catch(e){ box.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>'; }
 }
 
 async function renderYoyRanking(){

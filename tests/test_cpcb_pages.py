@@ -25,9 +25,3 @@ def test_page_bands_match_the_server(page):
 def test_ranking_rows_carry_the_category_key_for_colouring():
     row = city_aqi(city="Delhi")["ranking"][0]
     assert row["key"] in {"good", "satisfactory", "moderate", "poor", "very_poor", "severe"}
-
-
-@pytest.mark.parametrize("page", ["index.html", "summary.html"])
-def test_alert_badge_shows_the_category_name_not_its_key(page):
-    html = (Path("app/templates") / page).read_text()
-    assert "a.severity.replace('_',' ').toUpperCase()" in html

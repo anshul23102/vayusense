@@ -274,10 +274,10 @@
 
 <section id="cities-grid">
   <div class="kicker reveal">Pick a city</div>
-  <h2 class="reveal d1">Where it's worst right now.</h2>
+  <h2 class="reveal d1">Where the air was worst.</h2>
   <div class="showcase" id="cityGrid"></div>
   <div class="cityGridFooter reveal">
-    <p>+ <span id="moreCitiesCount"></span> more cities tracked live</p>
+    <p>+ <span id="moreCitiesCount"></span> more cities tracked</p>
     <div class="cityGridActions">
       <button type="button" onclick="document.getElementById('citySearch').focus();document.getElementById('citySearch').scrollIntoView({behavior:'smooth',block:'center'})">Search a city</button>
       <a href="/dashboard">Open Live Dashboard →</a>
@@ -518,9 +518,9 @@ function renderShowcase(){
     CPCB index. Real measured history you can actually scan for patterns, not just a today-snapshot.</p></div>`);
   if(top){
     tiles.push(`<div class="showTile reveal d2"><div class="ic"><svg><use href="#${cityIcon(top.city)}"/></svg></div>
-      <h3>${top.city} leads today</h3><p>Ranked #1 of ${LANDING_DATA.cities.length} tracked cities right now at
+      <h3>${top.city} ranks worst</h3><p>Ranked #1 of ${LANDING_DATA.cities.length} tracked cities in the latest data, at
       <b style="color:var(--txt)">${top.aqi} AQI (${top.category})</b>, on the same honest basis for every city.
-      See the full ranking on the dashboard.</p></div>`);
+      Every city is on the dashboard.</p></div>`);
   }
   tiles.push(`<div class="showTile reveal d3"><div class="ic"><svg><use href="#ic-heart"/></svg></div>
     <h3>Guidance by condition</h3><p>Instant, rule-based advice for six groups: children, elderly, asthma,
