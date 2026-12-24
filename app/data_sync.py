@@ -28,7 +28,7 @@ from pathlib import Path
 log = logging.getLogger("vayusense.data_sync")
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
-FILES = ["daily_city.parquet", "station_league.parquet", "forecasts.parquet", "hourly_recent.parquet"]
+FILES = ["daily_city.parquet", "station_league.parquet", "forecasts.parquet"]
 TTL_SECONDS = 3 * 3600  # re-check every 3 hours; cheap even as a no-op
 
 REQUIRED_COLUMNS = {
@@ -36,7 +36,6 @@ REQUIRED_COLUMNS = {
                            "roll7", "mu", "sigma", "zscore", "anomaly"},
     "station_league.parquet": {"city", "location", "value"},
     "forecasts.parquet": {"city", "parameter", "method", "date", "value", "low", "high"},
-    "hourly_recent.parquet": {"city", "parameter", "hour", "value"},
 }
 # The archive only ever grows, so a download far smaller than what is already
 # serving is a truncated or wrong upload, not a legitimate update.

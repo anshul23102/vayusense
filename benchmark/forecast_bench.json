@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T21:52:31.533127+00:00",
+ "generated_at": "2026-12-23T23:43:14.910757+00:00",
  "fold_scheme": {
   "n_folds": 8,
   "horizon_days": 3,
@@ -20,12 +20,12 @@
   {
    "city": "Agartala",
    "parameter": "co",
-   "winner": "gbt",
+   "winner": "damped_trend",
    "mae": {
     "naive": 0.11,
-    "damped_trend": 0.09,
-    "gbt": 0.09,
-    "transformer": 0.18
+    "damped_trend": 0.06,
+    "gbt": 0.08,
+    "transformer": 0.2
    }
   },
   {
@@ -33,21 +33,21 @@
    "parameter": "no2",
    "winner": "naive",
    "mae": {
-    "naive": 0.31,
-    "damped_trend": 0.38,
-    "gbt": 0.56,
-    "transformer": 0.35
+    "naive": 0.05,
+    "damped_trend": 0.27,
+    "gbt": 0.58,
+    "transformer": 0.15
    }
   },
   {
    "city": "Agartala",
    "parameter": "o3",
-   "winner": "damped_trend",
+   "winner": "gbt",
    "mae": {
-    "naive": 1.84,
-    "damped_trend": 1.22,
-    "gbt": 2.6,
-    "transformer": 1.76
+    "naive": 1.79,
+    "damped_trend": 1.52,
+    "gbt": 1.51,
+    "transformer": 1.91
    }
   },
   {
@@ -55,43 +55,43 @@
    "parameter": "pm10",
    "winner": "naive",
    "mae": {
-    "naive": 55.1,
-    "damped_trend": 68.47,
-    "gbt": 56.27,
-    "transformer": 61.75
+    "naive": 30.36,
+    "damped_trend": 34.18,
+    "gbt": 35.61,
+    "transformer": 60.43
    }
   },
   {
    "city": "Agartala",
    "parameter": "pm25",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 26.39,
-    "damped_trend": 29.93,
-    "gbt": 28.18,
-    "transformer": 31.16
+    "naive": 16.39,
+    "damped_trend": 19.17,
+    "gbt": 19.57,
+    "transformer": 16.13
    }
   },
   {
    "city": "Agartala",
    "parameter": "so2",
-   "winner": "naive",
+   "winner": "damped_trend",
    "mae": {
-    "naive": 0.54,
-    "damped_trend": 0.66,
-    "gbt": 1.17,
-    "transformer": 0.74
+    "naive": 0.5,
+    "damped_trend": 0.33,
+    "gbt": 0.65,
+    "transformer": 0.39
    }
   },
   {
    "city": "Ahmedabad",
    "parameter": "co",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 0.12,
-    "damped_trend": 0.14,
-    "gbt": 0.14,
-    "transformer": 0.15
+    "naive": 0.16,
+    "damped_trend": 0.12,
+    "gbt": 0.12,
+    "transformer": 0.1
    }
   },
   {
@@ -99,43 +99,43 @@
    "parameter": "no2",
    "winner": "gbt",
    "mae": {
-    "naive": 4.21,
-    "damped_trend": 6.53,
-    "gbt": 3.4,
-    "transformer": 4.76
+    "naive": 10.53,
+    "damped_trend": 8.72,
+    "gbt": 7.07,
+    "transformer": 7.63
    }
   },
   {
    "city": "Ahmedabad",
    "parameter": "o3",
-   "winner": "damped_trend",
+   "winner": "naive",
    "mae": {
-    "naive": 5.09,
-    "damped_trend": 4.9,
-    "gbt": 5.46,
-    "transformer": 5.52
+    "naive": 3.17,
+    "damped_trend": 4.6,
+    "gbt": 4.13,
+    "transformer": 3.58
    }
   },
   {
    "city": "Ahmedabad",
    "parameter": "pm10",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 24.23,
-    "damped_trend": 38.82,
-    "gbt": 27.48,
-    "transformer": 30.06
+    "naive": 19.45,
+    "damped_trend": 15.85,
+    "gbt": 20.74,
+    "transformer": 15.11
    }
   },
   {
    "city": "Ahmedabad",
    "parameter": "pm25",
-   "winner": "naive",
+   "winner": "damped_trend",
    "mae": {
-    "naive": 11.69,
-    "damped_trend": 19.91,
-    "gbt": 12.29,
-    "transformer": 13.12
+    "naive": 10.61,
+    "damped_trend": 7.99,
+    "gbt": 10.14,
+    "transformer": 8.34
    }
   },
   {
@@ -143,10 +143,10 @@
    "parameter": "so2",
    "winner": "naive",
    "mae": {
-    "naive": 4.21,
-    "damped_trend": 4.79,
-    "gbt": 4.8,
-    "transformer": 5.35
+    "naive": 2.93,
+    "damped_trend": 4.34,
+    "gbt": 3.98,
+    "transformer": 4.53
    }
   },
   {
@@ -165,1000 +165,967 @@
    "parameter": "no2",
    "winner": "naive",
    "mae": {
-    "naive": 0.05,
+    "naive": 0.09,
     "damped_trend": 0.18,
     "gbt": 0.11,
-    "transformer": 0.11
+    "transformer": 0.31
    }
   },
   {
    "city": "Aizawl",
    "parameter": "o3",
-   "winner": "gbt",
+   "winner": "naive",
    "mae": {
-    "naive": 0.72,
-    "damped_trend": 0.76,
-    "gbt": 0.65,
-    "transformer": 0.68
+    "naive": 1.31,
+    "damped_trend": 2.62,
+    "gbt": 2.24,
+    "transformer": 2.32
    }
   },
   {
    "city": "Aizawl",
    "parameter": "pm10",
-   "winner": "transformer",
+   "winner": "naive",
    "mae": {
-    "naive": 12.72,
-    "damped_trend": 15.12,
-    "gbt": 12.75,
-    "transformer": 10.42
+    "naive": 19.11,
+    "damped_trend": 30.3,
+    "gbt": 21.5,
+    "transformer": 25.42
    }
   },
   {
    "city": "Aizawl",
    "parameter": "pm25",
-   "winner": "transformer",
+   "winner": "naive",
    "mae": {
-    "naive": 2.11,
-    "damped_trend": 2.8,
-    "gbt": 3.13,
-    "transformer": 1.65
+    "naive": 4.58,
+    "damped_trend": 4.77,
+    "gbt": 4.71,
+    "transformer": 5.56
    }
   },
   {
    "city": "Aizawl",
    "parameter": "so2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.1,
-    "damped_trend": 0.08,
-    "gbt": 0.21,
-    "transformer": 0.25
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "co",
    "winner": "damped_trend",
    "mae": {
     "naive": 0.09,
-    "damped_trend": 0.08,
-    "gbt": 0.1,
-    "transformer": 0.13
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "no2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 4.04,
-    "damped_trend": 3.74,
-    "gbt": 4.78,
-    "transformer": 5.93
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "o3",
-   "winner": "transformer",
-   "mae": {
-    "naive": 10.09,
-    "damped_trend": 7.68,
-    "gbt": 7.54,
-    "transformer": 6.51
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "pm10",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 18.05,
-    "damped_trend": 17.94,
-    "gbt": 18.81,
-    "transformer": 18.0
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 11.87,
-    "damped_trend": 14.76,
-    "gbt": 17.83,
-    "transformer": 15.04
-   }
-  },
-  {
-   "city": "Baddi",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 2.34,
-    "damped_trend": 2.46,
-    "gbt": 2.8,
-    "transformer": 3.66
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.11,
-    "damped_trend": 0.12,
+    "damped_trend": 0.07,
     "gbt": 0.12,
-    "transformer": 0.11
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.98,
-    "damped_trend": 2.56,
-    "gbt": 2.14,
-    "transformer": 3.31
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "o3",
-   "winner": "gbt",
-   "mae": {
-    "naive": 4.38,
-    "damped_trend": 4.66,
-    "gbt": 3.94,
-    "transformer": 6.56
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "pm10",
-   "winner": "gbt",
-   "mae": {
-    "naive": 28.74,
-    "damped_trend": 30.34,
-    "gbt": 25.58,
-    "transformer": 26.53
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 16.62,
-    "damped_trend": 14.34,
-    "gbt": 17.53,
-    "transformer": 11.18
-   }
-  },
-  {
-   "city": "Bengaluru",
-   "parameter": "so2",
-   "winner": "gbt",
-   "mae": {
-    "naive": 1.22,
-    "damped_trend": 1.46,
-    "gbt": 1.19,
-    "transformer": 2.06
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.15,
-    "damped_trend": 0.19,
-    "gbt": 0.19,
-    "transformer": 0.17
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 7.24,
-    "damped_trend": 9.57,
-    "gbt": 9.7,
-    "transformer": 7.0
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "o3",
-   "winner": "gbt",
-   "mae": {
-    "naive": 7.15,
-    "damped_trend": 9.76,
-    "gbt": 7.06,
-    "transformer": 14.78
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 31.87,
-    "damped_trend": 42.62,
-    "gbt": 36.81,
-    "transformer": 33.93
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 23.16,
-    "damped_trend": 31.08,
-    "gbt": 30.16,
-    "transformer": 20.38
-   }
-  },
-  {
-   "city": "Bhopal",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 3.36,
-    "damped_trend": 5.65,
-    "gbt": 7.0,
-    "transformer": 5.21
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.24,
-    "damped_trend": 0.26,
-    "gbt": 0.31,
-    "transformer": 0.22
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 5.72,
-    "damped_trend": 7.13,
-    "gbt": 8.21,
-    "transformer": 5.38
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 17.79,
-    "damped_trend": 17.92,
-    "gbt": 19.21,
-    "transformer": 17.86
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 30.81,
-    "damped_trend": 32.33,
-    "gbt": 47.88,
-    "transformer": 47.06
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 19.0,
-    "damped_trend": 23.81,
-    "gbt": 27.83,
-    "transformer": 26.08
-   }
-  },
-  {
-   "city": "Bhubaneswar",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 5.12,
-    "damped_trend": 6.93,
-    "gbt": 7.44,
-    "transformer": 8.19
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "co",
-   "winner": "gbt",
-   "mae": {
-    "naive": 0.08,
-    "damped_trend": 0.11,
-    "gbt": 0.07,
-    "transformer": 0.17
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.95,
-    "damped_trend": 1.28,
-    "gbt": 1.33,
-    "transformer": 1.69
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 5.78,
-    "damped_trend": 6.21,
-    "gbt": 6.5,
-    "transformer": 10.51
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 33.16,
-    "damped_trend": 42.33,
-    "gbt": 40.97,
-    "transformer": 35.02
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 17.64,
-    "damped_trend": 21.83,
-    "gbt": 18.41,
-    "transformer": 23.69
-   }
-  },
-  {
-   "city": "Chennai",
-   "parameter": "so2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 1.08,
-    "damped_trend": 0.95,
-    "gbt": 1.04,
-    "transformer": 1.04
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.1,
-    "damped_trend": 0.12,
-    "gbt": 0.14,
-    "transformer": 0.1
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.33,
-    "damped_trend": 0.49,
-    "gbt": 1.76,
-    "transformer": 2.65
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.12,
-    "damped_trend": 0.21,
-    "gbt": 1.54,
-    "transformer": 0.79
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 11.39,
-    "damped_trend": 14.75,
-    "gbt": 23.64,
-    "transformer": 22.52
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 9.87,
-    "damped_trend": 12.48,
-    "gbt": 18.49,
-    "transformer": 9.55
-   }
-  },
-  {
-   "city": "Coimbatore",
-   "parameter": "so2",
-   "winner": "gbt",
-   "mae": {
-    "naive": 1.19,
-    "damped_trend": 1.74,
-    "gbt": 1.18,
-    "transformer": 2.5
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.07,
-    "damped_trend": 0.17,
-    "gbt": 0.11,
-    "transformer": 0.1
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 3.53,
-    "damped_trend": 3.55,
-    "gbt": 3.91,
-    "transformer": 7.76
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 3.53,
-    "damped_trend": 4.27,
-    "gbt": 4.5,
-    "transformer": 6.32
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "pm10",
-   "winner": "gbt",
-   "mae": {
-    "naive": 21.73,
-    "damped_trend": 27.21,
-    "gbt": 21.48,
-    "transformer": 27.48
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 14.74,
-    "damped_trend": 20.29,
-    "gbt": 14.95,
-    "transformer": 18.44
-   }
-  },
-  {
-   "city": "Dehradun",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.63,
-    "damped_trend": 0.7,
-    "gbt": 0.63,
-    "transformer": 0.81
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.56,
-    "damped_trend": 0.39,
-    "gbt": 0.42,
-    "transformer": 0.58
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "no2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 8.24,
-    "damped_trend": 7.05,
-    "gbt": 7.08,
-    "transformer": 8.8
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 3.0,
-    "damped_trend": 3.36,
-    "gbt": 3.42,
-    "transformer": 6.24
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 75.9,
-    "damped_trend": 98.48,
-    "gbt": 82.59,
-    "transformer": 77.85
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 46.73,
-    "damped_trend": 63.03,
-    "gbt": 59.25,
-    "transformer": 53.25
-   }
-  },
-  {
-   "city": "Delhi",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 2.34,
-    "damped_trend": 3.18,
-    "gbt": 2.69,
-    "transformer": 2.76
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.07,
-    "damped_trend": 0.12,
-    "gbt": 0.13,
-    "transformer": 0.28
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 5.86,
-    "damped_trend": 10.64,
-    "gbt": 8.43,
-    "transformer": 7.13
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "o3",
-   "winner": "transformer",
-   "mae": {
-    "naive": 4.1,
-    "damped_trend": 4.48,
-    "gbt": 4.39,
-    "transformer": 3.65
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "pm10",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 20.0,
-    "damped_trend": 18.54,
-    "gbt": 19.97,
-    "transformer": 24.86
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 8.08,
-    "damped_trend": 9.56,
-    "gbt": 10.67,
-    "transformer": 6.2
-   }
-  },
-  {
-   "city": "Dhanbad",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.0,
-    "damped_trend": 0.03,
-    "gbt": 1.71,
-    "transformer": 0.5
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.39,
-    "damped_trend": 0.27,
-    "gbt": 0.29,
-    "transformer": 0.25
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 6.86,
-    "damped_trend": 6.99,
-    "gbt": 7.99,
-    "transformer": 6.19
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 4.47,
-    "damped_trend": 5.82,
-    "gbt": 5.46,
-    "transformer": 4.92
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 51.63,
-    "damped_trend": 77.16,
-    "gbt": 60.14,
-    "transformer": 59.92
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 31.26,
-    "damped_trend": 48.63,
-    "gbt": 42.25,
-    "transformer": 39.24
-   }
-  },
-  {
-   "city": "Faridabad",
-   "parameter": "so2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 1.54,
-    "damped_trend": 2.23,
-    "gbt": 1.72,
-    "transformer": 1.44
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.06,
-    "damped_trend": 0.05,
-    "gbt": 0.06,
-    "transformer": 0.06
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "no2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.04,
-    "damped_trend": 0.04,
-    "gbt": 0.05,
-    "transformer": 0.37
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.26,
-    "damped_trend": 0.26,
-    "gbt": 0.91,
-    "transformer": 0.77
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "pm10",
-   "winner": "transformer",
-   "mae": {
-    "naive": 11.98,
-    "damped_trend": 12.13,
-    "gbt": 13.97,
-    "transformer": 11.44
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 8.71,
-    "damped_trend": 8.25,
-    "gbt": 10.05,
-    "transformer": 6.62
-   }
-  },
-  {
-   "city": "Gangtok",
-   "parameter": "so2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.02,
-    "damped_trend": 0.02,
-    "gbt": 0.02,
-    "transformer": 0.1
-   }
-  },
-  {
-   "city": "Guwahati",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.06,
-    "damped_trend": 0.05,
-    "gbt": 0.05,
-    "transformer": 0.1
-   }
-  },
-  {
-   "city": "Guwahati",
-   "parameter": "no2",
-   "winner": "gbt",
-   "mae": {
-    "naive": 0.33,
-    "damped_trend": 0.32,
-    "gbt": 0.31,
     "transformer": 0.33
    }
   },
   {
-   "city": "Guwahati",
+   "city": "Baddi",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.15,
+    "damped_trend": 0.12,
+    "gbt": 0.18,
+    "transformer": 0.14
+   }
+  },
+  {
+   "city": "Baddi",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 6.34,
+    "damped_trend": 5.48,
+    "gbt": 6.12,
+    "transformer": 5.89
+   }
+  },
+  {
+   "city": "Baddi",
    "parameter": "o3",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 1.02,
-    "damped_trend": 0.89,
-    "gbt": 1.57,
-    "transformer": 1.13
-   }
-  },
-  {
-   "city": "Guwahati",
-   "parameter": "pm10",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 12.38,
-    "damped_trend": 8.69,
-    "gbt": 12.97,
-    "transformer": 11.22
-   }
-  },
-  {
-   "city": "Guwahati",
-   "parameter": "pm25",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 7.73,
-    "damped_trend": 5.81,
-    "gbt": 6.74,
-    "transformer": 7.01
-   }
-  },
-  {
-   "city": "Guwahati",
-   "parameter": "so2",
    "winner": "transformer",
    "mae": {
-    "naive": 1.16,
-    "damped_trend": 1.19,
-    "gbt": 1.38,
-    "transformer": 1.06
+    "naive": 7.16,
+    "damped_trend": 8.14,
+    "gbt": 9.28,
+    "transformer": 6.49
    }
   },
   {
-   "city": "Hyderabad",
+   "city": "Baddi",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 27.17,
+    "damped_trend": 43.48,
+    "gbt": 35.87,
+    "transformer": 27.4
+   }
+  },
+  {
+   "city": "Baddi",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 15.59,
+    "damped_trend": 23.15,
+    "gbt": 16.01,
+    "transformer": 16.82
+   }
+  },
+  {
+   "city": "Baddi",
+   "parameter": "so2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 1.76,
+    "damped_trend": 1.42,
+    "gbt": 2.53,
+    "transformer": 1.94
+   }
+  },
+  {
+   "city": "Bengaluru",
    "parameter": "co",
    "winner": "naive",
    "mae": {
-    "naive": 0.06,
-    "damped_trend": 0.1,
+    "naive": 0.07,
+    "damped_trend": 0.12,
+    "gbt": 0.09,
+    "transformer": 0.08
+   }
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "no2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 1.93,
+    "damped_trend": 2.55,
+    "gbt": 1.9,
+    "transformer": 2.52
+   }
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "o3",
+   "winner": "gbt",
+   "mae": {
+    "naive": 3.55,
+    "damped_trend": 3.98,
+    "gbt": 2.32,
+    "transformer": 3.25
+   }
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "pm10",
+   "winner": "gbt",
+   "mae": {
+    "naive": 16.93,
+    "damped_trend": 20.78,
+    "gbt": 12.58,
+    "transformer": 13.61
+   }
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "pm25",
+   "winner": "gbt",
+   "mae": {
+    "naive": 7.4,
+    "damped_trend": 11.05,
+    "gbt": 6.47,
+    "transformer": 8.23
+   }
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.66,
+    "damped_trend": 2.39,
+    "gbt": 1.91,
+    "transformer": 2.09
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.17,
+    "damped_trend": 0.18,
+    "gbt": 0.18,
+    "transformer": 0.23
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "no2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 8.04,
+    "damped_trend": 8.51,
+    "gbt": 8.51,
+    "transformer": 7.42
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 8.79,
+    "damped_trend": 11.71,
+    "gbt": 9.78,
+    "transformer": 10.71
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 23.2,
+    "damped_trend": 30.94,
+    "gbt": 35.77,
+    "transformer": 33.16
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 13.58,
+    "damped_trend": 17.96,
+    "gbt": 16.98,
+    "transformer": 20.56
+   }
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "so2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 4.89,
+    "damped_trend": 4.41,
+    "gbt": 4.98,
+    "transformer": 4.92
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.12,
+    "damped_trend": 0.16,
+    "gbt": 0.21,
+    "transformer": 0.3
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 5.37,
+    "damped_trend": 6.86,
+    "gbt": 10.01,
+    "transformer": 7.88
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "o3",
+   "winner": "transformer",
+   "mae": {
+    "naive": 10.17,
+    "damped_trend": 10.26,
+    "gbt": 9.66,
+    "transformer": 9.42
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 19.21,
+    "damped_trend": 27.49,
+    "gbt": 26.17,
+    "transformer": 27.67
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 13.33,
+    "damped_trend": 21.13,
+    "gbt": 15.03,
+    "transformer": 19.22
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "so2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 4.03,
+    "damped_trend": 4.1,
+    "gbt": 3.44,
+    "transformer": 4.33
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.08,
+    "damped_trend": 0.05,
+    "gbt": 0.09,
+    "transformer": 0.07
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.04,
+    "damped_trend": 0.15,
+    "gbt": 0.51,
+    "transformer": 0.14
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 4.29,
+    "damped_trend": 4.76,
+    "gbt": 5.05,
+    "transformer": 4.55
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "pm10",
+   "winner": "gbt",
+   "mae": {
+    "naive": 28.86,
+    "damped_trend": 38.71,
+    "gbt": 19.85,
+    "transformer": 23.27
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 17.04,
+    "damped_trend": 21.31,
+    "gbt": 17.41,
+    "transformer": 14.44
+   }
+  },
+  {
+   "city": "Chennai",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.82,
+    "damped_trend": 0.95,
+    "gbt": 0.73,
+    "transformer": 0.6
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "co",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.19,
+    "damped_trend": 0.18,
+    "gbt": 0.22,
+    "transformer": 0.17
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.05,
+    "damped_trend": 0.07,
+    "gbt": 1.39,
+    "transformer": 2.0
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.04,
+    "damped_trend": 0.06,
+    "gbt": 1.56,
+    "transformer": 0.76
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "pm10",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 8.89,
+    "damped_trend": 8.56,
+    "gbt": 8.82,
+    "transformer": 8.65
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 6.72,
+    "damped_trend": 5.44,
+    "gbt": 8.05,
+    "transformer": 7.54
+   }
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.88,
+    "damped_trend": 1.61,
+    "gbt": 1.3,
+    "transformer": 1.07
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.08,
+    "damped_trend": 0.09,
+    "gbt": 0.14,
+    "transformer": 0.13
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 2.76,
+    "damped_trend": 3.48,
+    "gbt": 3.35,
+    "transformer": 9.25
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 3.49,
+    "damped_trend": 4.49,
+    "gbt": 4.27,
+    "transformer": 3.74
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 18.79,
+    "damped_trend": 23.08,
+    "gbt": 16.23,
+    "transformer": 16.08
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 15.93,
+    "damped_trend": 17.11,
+    "gbt": 19.46,
+    "transformer": 14.17
+   }
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "so2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 0.46,
+    "damped_trend": 0.58,
+    "gbt": 0.43,
+    "transformer": 0.68
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "co",
+   "winner": "gbt",
+   "mae": {
+    "naive": 0.47,
+    "damped_trend": 0.43,
+    "gbt": 0.3,
+    "transformer": 0.45
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 9.58,
+    "damped_trend": 6.04,
+    "gbt": 7.75,
+    "transformer": 6.29
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 2.07,
+    "damped_trend": 2.17,
+    "gbt": 2.31,
+    "transformer": 3.27
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "pm10",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 51.5,
+    "damped_trend": 48.84,
+    "gbt": 58.85,
+    "transformer": 54.09
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 45.64,
+    "damped_trend": 38.86,
+    "gbt": 51.48,
+    "transformer": 31.32
+   }
+  },
+  {
+   "city": "Delhi",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 1.99,
+    "damped_trend": 1.46,
+    "gbt": 1.45,
+    "transformer": 1.25
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.02,
+    "damped_trend": 0.03,
+    "gbt": 0.21,
+    "transformer": 0.03
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 4.82,
+    "damped_trend": 12.37,
+    "gbt": 9.82,
+    "transformer": 10.83
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "o3",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 5.76,
+    "damped_trend": 4.13,
+    "gbt": 5.51,
+    "transformer": 10.14
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 29.54,
+    "damped_trend": 26.61,
+    "gbt": 27.22,
+    "transformer": 22.54
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 16.67,
+    "damped_trend": 14.95,
+    "gbt": 16.59,
+    "transformer": 11.31
+   }
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 26.49,
+    "damped_trend": 42.63,
+    "gbt": 41.67,
+    "transformer": 46.65
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.26,
+    "damped_trend": 0.21,
+    "gbt": 0.26,
+    "transformer": 0.27
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 2.94,
+    "damped_trend": 2.43,
+    "gbt": 2.44,
+    "transformer": 3.37
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "o3",
+   "winner": "transformer",
+   "mae": {
+    "naive": 1.8,
+    "damped_trend": 1.47,
+    "gbt": 1.94,
+    "transformer": 1.37
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 24.36,
+    "damped_trend": 24.62,
+    "gbt": 39.52,
+    "transformer": 44.35
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 18.89,
+    "damped_trend": 19.89,
+    "gbt": 25.36,
+    "transformer": 21.33
+   }
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "so2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 0.79,
+    "damped_trend": 0.6,
+    "gbt": 0.5,
+    "transformer": 0.58
+   }
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.1,
+    "damped_trend": 0.13,
+    "gbt": 0.13,
+    "transformer": 0.13
+   }
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.05,
+    "damped_trend": 0.05,
     "gbt": 0.06,
-    "transformer": 0.06
-   }
-  },
-  {
-   "city": "Hyderabad",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.75,
-    "damped_trend": 1.51,
-    "gbt": 1.1,
-    "transformer": 1.53
-   }
-  },
-  {
-   "city": "Hyderabad",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.12,
-    "damped_trend": 1.77,
-    "gbt": 1.14,
-    "transformer": 1.35
-   }
-  },
-  {
-   "city": "Hyderabad",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 7.56,
-    "damped_trend": 13.29,
-    "gbt": 10.76,
-    "transformer": 13.32
-   }
-  },
-  {
-   "city": "Hyderabad",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 5.57,
-    "damped_trend": 7.47,
-    "gbt": 7.38,
-    "transformer": 4.81
-   }
-  },
-  {
-   "city": "Hyderabad",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.26,
-    "damped_trend": 2.35,
-    "gbt": 1.73,
-    "transformer": 1.36
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.03,
-    "damped_trend": 0.02,
-    "gbt": 0.02,
-    "transformer": 0.02
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 1.05,
-    "damped_trend": 0.77,
-    "gbt": 0.76,
-    "transformer": 0.66
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "o3",
-   "winner": "transformer",
-   "mae": {
-    "naive": 1.1,
-    "damped_trend": 0.96,
-    "gbt": 0.96,
-    "transformer": 0.9
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "pm10",
-   "winner": "transformer",
-   "mae": {
-    "naive": 17.97,
-    "damped_trend": 13.01,
-    "gbt": 13.77,
-    "transformer": 11.69
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "pm25",
-   "winner": "gbt",
-   "mae": {
-    "naive": 1.02,
-    "damped_trend": 0.89,
-    "gbt": 0.8,
-    "transformer": 0.88
-   }
-  },
-  {
-   "city": "Imphal",
-   "parameter": "so2",
-   "winner": "gbt",
-   "mae": {
-    "naive": 19.15,
-    "damped_trend": 12.39,
-    "gbt": 10.63,
-    "transformer": 14.62
-   }
-  },
-  {
-   "city": "Indore",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.18,
-    "damped_trend": 0.19,
-    "gbt": 0.39,
     "transformer": 0.22
    }
   },
   {
-   "city": "Indore",
+   "city": "Gangtok",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.17,
+    "damped_trend": 0.18,
+    "gbt": 2.34,
+    "transformer": 3.26
+   }
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 13.33,
+    "damped_trend": 21.57,
+    "gbt": 21.63,
+    "transformer": 17.4
+   }
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 8.71,
+    "damped_trend": 13.64,
+    "gbt": 13.56,
+    "transformer": 11.01
+   }
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.01,
+    "damped_trend": 0.01,
+    "gbt": 0.01,
+    "transformer": 0.05
+   }
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.14,
+    "damped_trend": 0.13,
+    "gbt": 0.13,
+    "transformer": 0.13
+   }
+  },
+  {
+   "city": "Guwahati",
    "parameter": "no2",
    "winner": "damped_trend",
    "mae": {
-    "naive": 2.27,
-    "damped_trend": 1.85,
-    "gbt": 2.62,
-    "transformer": 2.3
+    "naive": 0.97,
+    "damped_trend": 0.82,
+    "gbt": 0.94,
+    "transformer": 0.93
+   }
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "o3",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.8,
+    "damped_trend": 0.7,
+    "gbt": 0.84,
+    "transformer": 1.44
+   }
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 30.85,
+    "damped_trend": 34.6,
+    "gbt": 34.14,
+    "transformer": 33.71
+   }
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 22.06,
+    "damped_trend": 20.79,
+    "gbt": 21.24,
+    "transformer": 15.99
+   }
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 5.31,
+    "damped_trend": 5.47,
+    "gbt": 5.11,
+    "transformer": 3.88
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "co",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.07,
+    "damped_trend": 0.06,
+    "gbt": 0.06,
+    "transformer": 0.05
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.79,
+    "damped_trend": 0.71,
+    "gbt": 0.84,
+    "transformer": 0.75
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.91,
+    "damped_trend": 1.31,
+    "gbt": 1.1,
+    "transformer": 1.36
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "pm10",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 4.81,
+    "damped_trend": 4.47,
+    "gbt": 5.16,
+    "transformer": 9.1
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 3.29,
+    "damped_trend": 2.91,
+    "gbt": 4.86,
+    "transformer": 5.48
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.8,
+    "damped_trend": 1.0,
+    "gbt": 0.93,
+    "transformer": 0.75
+   }
+  },
+  {
+   "city": "Imphal",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.03,
+    "damped_trend": 0.02,
+    "gbt": 0.02,
+    "transformer": 0.03
+   }
+  },
+  {
+   "city": "Imphal",
+   "parameter": "no2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.49,
+    "damped_trend": 0.38,
+    "gbt": 0.43,
+    "transformer": 0.37
+   }
+  },
+  {
+   "city": "Imphal",
+   "parameter": "so2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 6.71,
+    "damped_trend": 6.61,
+    "gbt": 6.99,
+    "transformer": 9.64
+   }
+  },
+  {
+   "city": "Indore",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.17,
+    "damped_trend": 0.15,
+    "gbt": 0.18,
+    "transformer": 0.31
+   }
+  },
+  {
+   "city": "Indore",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.59,
+    "damped_trend": 2.06,
+    "gbt": 2.36,
+    "transformer": 1.99
    }
   },
   {
@@ -1166,51 +1133,51 @@
    "parameter": "o3",
    "winner": "transformer",
    "mae": {
-    "naive": 3.5,
-    "damped_trend": 4.39,
-    "gbt": 4.21,
-    "transformer": 3.33
+    "naive": 1.57,
+    "damped_trend": 1.6,
+    "gbt": 2.14,
+    "transformer": 1.57
    }
   },
   {
    "city": "Indore",
    "parameter": "pm10",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 27.39,
-    "damped_trend": 40.48,
-    "gbt": 32.04,
-    "transformer": 38.45
+    "naive": 20.68,
+    "damped_trend": 17.15,
+    "gbt": 21.75,
+    "transformer": 13.65
    }
   },
   {
    "city": "Indore",
    "parameter": "pm25",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 16.92,
-    "damped_trend": 28.82,
-    "gbt": 19.74,
-    "transformer": 27.45
+    "naive": 13.55,
+    "damped_trend": 12.48,
+    "gbt": 11.48,
+    "transformer": 8.51
    }
   },
   {
    "city": "Indore",
    "parameter": "so2",
-   "winner": "transformer",
+   "winner": "damped_trend",
    "mae": {
-    "naive": 2.23,
-    "damped_trend": 2.37,
-    "gbt": 2.58,
-    "transformer": 2.02
+    "naive": 1.96,
+    "damped_trend": 1.28,
+    "gbt": 1.82,
+    "transformer": 1.54
    }
   },
   {
    "city": "Itanagar",
    "parameter": "co",
-   "winner": "gbt",
+   "winner": "naive",
    "mae": {
-    "naive": 0.06,
+    "naive": 0.04,
     "damped_trend": 0.05,
     "gbt": 0.05,
     "transformer": 0.05
@@ -1219,12 +1186,12 @@
   {
    "city": "Itanagar",
    "parameter": "no2",
-   "winner": "naive",
+   "winner": "damped_trend",
    "mae": {
-    "naive": 0.12,
-    "damped_trend": 0.14,
-    "gbt": 0.19,
-    "transformer": 0.48
+    "naive": 0.33,
+    "damped_trend": 0.29,
+    "gbt": 0.31,
+    "transformer": 0.64
    }
   },
   {
@@ -1232,351 +1199,351 @@
    "parameter": "o3",
    "winner": "naive",
    "mae": {
-    "naive": 0.12,
-    "damped_trend": 0.13,
-    "gbt": 0.18,
-    "transformer": 0.5
-   }
-  },
-  {
-   "city": "Itanagar",
-   "parameter": "pm10",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 13.14,
-    "damped_trend": 12.41,
-    "gbt": 16.97,
-    "transformer": 13.15
-   }
-  },
-  {
-   "city": "Itanagar",
-   "parameter": "pm25",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 6.31,
-    "damped_trend": 5.85,
-    "gbt": 9.15,
-    "transformer": 7.06
-   }
-  },
-  {
-   "city": "Itanagar",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.16,
-    "damped_trend": 0.18,
-    "gbt": 0.25,
-    "transformer": 0.62
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.32,
-    "damped_trend": 0.26,
-    "gbt": 0.3,
-    "transformer": 0.28
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 11.85,
-    "damped_trend": 10.87,
-    "gbt": 11.41,
-    "transformer": 9.79
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "o3",
-   "winner": "gbt",
-   "mae": {
-    "naive": 15.78,
-    "damped_trend": 18.96,
-    "gbt": 10.15,
-    "transformer": 12.88
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 24.49,
-    "damped_trend": 40.24,
-    "gbt": 28.1,
-    "transformer": 33.07
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 13.06,
-    "damped_trend": 21.52,
-    "gbt": 16.34,
-    "transformer": 16.18
-   }
-  },
-  {
-   "city": "Jaipur",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.88,
-    "damped_trend": 2.12,
-    "gbt": 2.92,
-    "transformer": 3.08
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.06,
-    "damped_trend": 0.13,
-    "gbt": 0.09,
-    "transformer": 0.09
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.55,
-    "damped_trend": 0.74,
-    "gbt": 0.81,
-    "transformer": 1.85
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.91,
-    "damped_trend": 1.1,
-    "gbt": 1.25,
-    "transformer": 1.05
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 37.84,
-    "damped_trend": 69.41,
-    "gbt": 41.55,
-    "transformer": 61.08
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "pm25",
-   "winner": "gbt",
-   "mae": {
-    "naive": 23.93,
-    "damped_trend": 41.0,
-    "gbt": 18.72,
-    "transformer": 32.26
-   }
-  },
-  {
-   "city": "Kanpur",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.81,
-    "damped_trend": 2.26,
-    "gbt": 2.94,
-    "transformer": 3.11
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.01,
-    "damped_trend": 0.17,
-    "gbt": 0.33,
-    "transformer": 0.1
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.1,
-    "damped_trend": 0.13,
-    "gbt": 0.14,
-    "transformer": 0.13
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.06,
-    "damped_trend": 1.62,
-    "gbt": 1.25,
-    "transformer": 7.63
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 6.37,
-    "damped_trend": 9.2,
-    "gbt": 9.07,
-    "transformer": 9.04
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 3.71,
-    "damped_trend": 5.49,
-    "gbt": 4.36,
-    "transformer": 4.62
-   }
-  },
-  {
-   "city": "Kochi",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.24,
-    "damped_trend": 0.31,
-    "gbt": 0.33,
-    "transformer": 0.5
-   }
-  },
-  {
-   "city": "Kohima",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.03,
-    "damped_trend": 0.02,
-    "gbt": 0.03,
-    "transformer": 0.02
-   }
-  },
-  {
-   "city": "Kohima",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.4,
-    "damped_trend": 0.33,
-    "gbt": 0.37,
-    "transformer": 0.33
-   }
-  },
-  {
-   "city": "Kohima",
-   "parameter": "o3",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.77,
-    "damped_trend": 0.57,
-    "gbt": 1.77,
+    "naive": 0.53,
+    "damped_trend": 0.53,
+    "gbt": 0.54,
     "transformer": 0.9
    }
   },
   {
-   "city": "Kohima",
+   "city": "Itanagar",
    "parameter": "pm10",
    "winner": "damped_trend",
    "mae": {
-    "naive": 7.94,
-    "damped_trend": 7.51,
-    "gbt": 9.41,
-    "transformer": 9.49
+    "naive": 15.12,
+    "damped_trend": 14.86,
+    "gbt": 26.53,
+    "transformer": 18.58
    }
   },
   {
-   "city": "Kohima",
+   "city": "Itanagar",
    "parameter": "pm25",
    "winner": "damped_trend",
    "mae": {
-    "naive": 5.15,
-    "damped_trend": 4.77,
-    "gbt": 6.21,
-    "transformer": 5.81
+    "naive": 8.35,
+    "damped_trend": 7.88,
+    "gbt": 14.65,
+    "transformer": 10.21
    }
   },
   {
-   "city": "Kohima",
+   "city": "Itanagar",
    "parameter": "so2",
    "winner": "naive",
    "mae": {
-    "naive": 1.51,
-    "damped_trend": 2.02,
-    "gbt": 2.25,
-    "transformer": 4.37
+    "naive": 0.7,
+    "damped_trend": 0.71,
+    "gbt": 0.75,
+    "transformer": 1.21
    }
   },
   {
-   "city": "Kolkata",
+   "city": "Jaipur",
    "parameter": "co",
-   "winner": "transformer",
+   "winner": "naive",
    "mae": {
-    "naive": 0.14,
-    "damped_trend": 0.14,
-    "gbt": 0.2,
+    "naive": 0.26,
+    "damped_trend": 0.37,
+    "gbt": 0.3,
+    "transformer": 0.29
+   }
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 9.03,
+    "damped_trend": 12.04,
+    "gbt": 12.61,
+    "transformer": 10.77
+   }
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "o3",
+   "winner": "gbt",
+   "mae": {
+    "naive": 12.64,
+    "damped_trend": 14.07,
+    "gbt": 9.07,
+    "transformer": 10.78
+   }
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "pm10",
+   "winner": "gbt",
+   "mae": {
+    "naive": 19.77,
+    "damped_trend": 23.97,
+    "gbt": 18.24,
+    "transformer": 28.07
+   }
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 10.37,
+    "damped_trend": 8.7,
+    "gbt": 16.34,
+    "transformer": 9.61
+   }
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 2.26,
+    "damped_trend": 2.96,
+    "gbt": 2.38,
+    "transformer": 2.39
+   }
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.11,
+    "damped_trend": 0.12,
+    "gbt": 0.14,
     "transformer": 0.11
    }
   },
   {
-   "city": "Kolkata",
+   "city": "Kanpur",
    "parameter": "no2",
    "winner": "transformer",
    "mae": {
-    "naive": 6.49,
-    "damped_trend": 6.0,
-    "gbt": 5.69,
-    "transformer": 4.53
+    "naive": 4.75,
+    "damped_trend": 3.94,
+    "gbt": 3.99,
+    "transformer": 3.67
+   }
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "o3",
+   "winner": "gbt",
+   "mae": {
+    "naive": 2.41,
+    "damped_trend": 2.96,
+    "gbt": 2.32,
+    "transformer": 3.0
+   }
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 28.38,
+    "damped_trend": 37.53,
+    "gbt": 29.79,
+    "transformer": 34.07
+   }
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "pm25",
+   "winner": "gbt",
+   "mae": {
+    "naive": 14.31,
+    "damped_trend": 19.16,
+    "gbt": 13.89,
+    "transformer": 14.52
+   }
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "so2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 4.45,
+    "damped_trend": 3.36,
+    "gbt": 3.02,
+    "transformer": 3.09
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.05,
+    "damped_trend": 0.08,
+    "gbt": 0.13,
+    "transformer": 0.12
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.32,
+    "damped_trend": 0.68,
+    "gbt": 0.47,
+    "transformer": 0.5
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.83,
+    "damped_trend": 2.41,
+    "gbt": 0.86,
+    "transformer": 1.43
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 6.32,
+    "damped_trend": 12.89,
+    "gbt": 9.23,
+    "transformer": 14.73
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 2.39,
+    "damped_trend": 4.53,
+    "gbt": 3.49,
+    "transformer": 4.8
+   }
+  },
+  {
+   "city": "Kochi",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.41,
+    "damped_trend": 0.83,
+    "gbt": 0.61,
+    "transformer": 1.71
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.03,
+    "damped_trend": 0.04,
+    "gbt": 0.04,
+    "transformer": 0.03
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "no2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.06,
+    "damped_trend": 0.04,
+    "gbt": 0.05,
+    "transformer": 0.04
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "o3",
+   "winner": "transformer",
+   "mae": {
+    "naive": 2.17,
+    "damped_trend": 1.85,
+    "gbt": 2.01,
+    "transformer": 1.8
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 13.28,
+    "damped_trend": 14.64,
+    "gbt": 11.78,
+    "transformer": 11.12
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 6.76,
+    "damped_trend": 14.37,
+    "gbt": 10.28,
+    "transformer": 8.82
+   }
+  },
+  {
+   "city": "Kohima",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.2,
+    "damped_trend": 1.71,
+    "gbt": 1.28,
+    "transformer": 2.62
+   }
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "co",
+   "winner": "gbt",
+   "mae": {
+    "naive": 0.29,
+    "damped_trend": 0.28,
+    "gbt": 0.18,
+    "transformer": 0.31
+   }
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 8.86,
+    "damped_trend": 5.75,
+    "gbt": 6.09,
+    "transformer": 8.66
    }
   },
   {
    "city": "Kolkata",
    "parameter": "o3",
-   "winner": "transformer",
+   "winner": "naive",
    "mae": {
-    "naive": 6.87,
-    "damped_trend": 6.83,
-    "gbt": 7.0,
-    "transformer": 5.27
+    "naive": 3.4,
+    "damped_trend": 4.57,
+    "gbt": 4.93,
+    "transformer": 4.26
    }
   },
   {
    "city": "Kolkata",
    "parameter": "pm10",
-   "winner": "transformer",
+   "winner": "gbt",
    "mae": {
-    "naive": 33.31,
-    "damped_trend": 38.05,
-    "gbt": 36.03,
-    "transformer": 29.92
+    "naive": 26.15,
+    "damped_trend": 29.73,
+    "gbt": 22.75,
+    "transformer": 31.32
    }
   },
   {
@@ -1584,32 +1551,32 @@
    "parameter": "pm25",
    "winner": "naive",
    "mae": {
-    "naive": 18.57,
-    "damped_trend": 21.41,
-    "gbt": 21.99,
-    "transformer": 22.31
+    "naive": 13.37,
+    "damped_trend": 15.99,
+    "gbt": 13.85,
+    "transformer": 14.25
    }
   },
   {
    "city": "Kolkata",
    "parameter": "so2",
-   "winner": "damped_trend",
+   "winner": "naive",
    "mae": {
-    "naive": 2.22,
-    "damped_trend": 1.48,
-    "gbt": 1.78,
-    "transformer": 1.64
+    "naive": 1.65,
+    "damped_trend": 1.9,
+    "gbt": 2.08,
+    "transformer": 1.81
    }
   },
   {
    "city": "Lucknow",
    "parameter": "co",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 0.05,
-    "damped_trend": 0.06,
-    "gbt": 0.06,
-    "transformer": 0.06
+    "naive": 0.1,
+    "damped_trend": 0.11,
+    "gbt": 0.11,
+    "transformer": 0.1
    }
   },
   {
@@ -1617,43 +1584,43 @@
    "parameter": "no2",
    "winner": "naive",
    "mae": {
-    "naive": 0.96,
-    "damped_trend": 1.2,
-    "gbt": 1.07,
-    "transformer": 1.45
+    "naive": 2.3,
+    "damped_trend": 4.98,
+    "gbt": 3.54,
+    "transformer": 8.41
    }
   },
   {
    "city": "Lucknow",
    "parameter": "o3",
-   "winner": "gbt",
+   "winner": "transformer",
    "mae": {
-    "naive": 3.41,
-    "damped_trend": 4.15,
-    "gbt": 2.94,
-    "transformer": 3.51
+    "naive": 3.52,
+    "damped_trend": 3.73,
+    "gbt": 3.66,
+    "transformer": 3.02
    }
   },
   {
    "city": "Lucknow",
    "parameter": "pm10",
-   "winner": "gbt",
+   "winner": "transformer",
    "mae": {
-    "naive": 34.43,
-    "damped_trend": 49.76,
-    "gbt": 29.33,
-    "transformer": 38.91
+    "naive": 28.08,
+    "damped_trend": 35.24,
+    "gbt": 29.28,
+    "transformer": 25.52
    }
   },
   {
    "city": "Lucknow",
    "parameter": "pm25",
-   "winner": "naive",
+   "winner": "gbt",
    "mae": {
-    "naive": 21.47,
-    "damped_trend": 31.36,
-    "gbt": 23.08,
-    "transformer": 24.6
+    "naive": 18.44,
+    "damped_trend": 19.95,
+    "gbt": 14.02,
+    "transformer": 17.19
    }
   },
   {
@@ -1661,10 +1628,10 @@
    "parameter": "so2",
    "winner": "damped_trend",
    "mae": {
-    "naive": 0.93,
-    "damped_trend": 0.72,
-    "gbt": 1.18,
-    "transformer": 0.92
+    "naive": 2.44,
+    "damped_trend": 1.85,
+    "gbt": 1.98,
+    "transformer": 2.46
    }
   },
   {
@@ -1673,9 +1640,9 @@
    "winner": "naive",
    "mae": {
     "naive": 0.09,
-    "damped_trend": 0.14,
-    "gbt": 0.18,
-    "transformer": 0.13
+    "damped_trend": 0.17,
+    "gbt": 0.11,
+    "transformer": 0.1
    }
   },
   {
@@ -1683,21 +1650,21 @@
    "parameter": "no2",
    "winner": "naive",
    "mae": {
-    "naive": 1.34,
-    "damped_trend": 1.6,
-    "gbt": 2.54,
-    "transformer": 6.53
+    "naive": 2.08,
+    "damped_trend": 2.74,
+    "gbt": 2.35,
+    "transformer": 2.41
    }
   },
   {
    "city": "Ludhiana",
    "parameter": "o3",
-   "winner": "damped_trend",
+   "winner": "transformer",
    "mae": {
-    "naive": 3.42,
-    "damped_trend": 3.19,
-    "gbt": 4.08,
-    "transformer": 3.69
+    "naive": 4.92,
+    "damped_trend": 3.99,
+    "gbt": 4.92,
+    "transformer": 3.8
    }
   },
   {
@@ -1705,10 +1672,10 @@
    "parameter": "pm10",
    "winner": "naive",
    "mae": {
-    "naive": 27.41,
-    "damped_trend": 42.46,
-    "gbt": 35.09,
-    "transformer": 45.56
+    "naive": 21.24,
+    "damped_trend": 26.21,
+    "gbt": 25.64,
+    "transformer": 29.2
    }
   },
   {
@@ -1716,10 +1683,10 @@
    "parameter": "pm25",
    "winner": "naive",
    "mae": {
-    "naive": 15.52,
-    "damped_trend": 26.56,
-    "gbt": 25.34,
-    "transformer": 33.96
+    "naive": 13.11,
+    "damped_trend": 16.5,
+    "gbt": 14.82,
+    "transformer": 20.38
    }
   },
   {
@@ -1727,197 +1694,197 @@
    "parameter": "so2",
    "winner": "transformer",
    "mae": {
-    "naive": 2.39,
-    "damped_trend": 2.77,
-    "gbt": 3.4,
-    "transformer": 2.34
+    "naive": 2.48,
+    "damped_trend": 2.61,
+    "gbt": 2.79,
+    "transformer": 1.93
    }
   },
   {
    "city": "Mumbai",
-   "parameter": "co",
-   "winner": "transformer",
-   "mae": {
-    "naive": 0.04,
-    "damped_trend": 0.05,
-    "gbt": 0.07,
-    "transformer": 0.04
-   }
-  },
-  {
-   "city": "Mumbai",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.68,
-    "damped_trend": 1.96,
-    "gbt": 2.46,
-    "transformer": 3.52
-   }
-  },
-  {
-   "city": "Mumbai",
-   "parameter": "o3",
-   "winner": "transformer",
-   "mae": {
-    "naive": 3.82,
-    "damped_trend": 3.8,
-    "gbt": 5.32,
-    "transformer": 3.61
-   }
-  },
-  {
-   "city": "Mumbai",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 10.43,
-    "damped_trend": 21.47,
-    "gbt": 16.12,
-    "transformer": 11.11
-   }
-  },
-  {
-   "city": "Mumbai",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 6.81,
-    "damped_trend": 11.56,
-    "gbt": 9.03,
-    "transformer": 7.44
-   }
-  },
-  {
-   "city": "Mumbai",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.28,
-    "damped_trend": 1.8,
-    "gbt": 1.6,
-    "transformer": 1.37
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "co",
-   "winner": "gbt",
-   "mae": {
-    "naive": 0.21,
-    "damped_trend": 0.2,
-    "gbt": 0.16,
-    "transformer": 0.18
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 3.7,
-    "damped_trend": 4.48,
-    "gbt": 3.43,
-    "transformer": 3.05
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 4.74,
-    "damped_trend": 6.32,
-    "gbt": 5.14,
-    "transformer": 5.09
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "pm10",
-   "winner": "gbt",
-   "mae": {
-    "naive": 22.08,
-    "damped_trend": 44.91,
-    "gbt": 21.36,
-    "transformer": 31.7
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 15.56,
-    "damped_trend": 30.09,
-    "gbt": 16.4,
-    "transformer": 25.48
-   }
-  },
-  {
-   "city": "Nagpur",
-   "parameter": "so2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 7.16,
-    "damped_trend": 6.74,
-    "gbt": 6.83,
-    "transformer": 5.67
-   }
-  },
-  {
-   "city": "Nashik",
    "parameter": "co",
    "winner": "damped_trend",
    "mae": {
     "naive": 0.13,
-    "damped_trend": 0.09,
-    "gbt": 0.12,
+    "damped_trend": 0.1,
+    "gbt": 0.11,
+    "transformer": 0.12
+   }
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 4.57,
+    "damped_trend": 2.87,
+    "gbt": 3.34,
+    "transformer": 5.27
+   }
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "o3",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 3.57,
+    "damped_trend": 3.24,
+    "gbt": 4.34,
+    "transformer": 3.31
+   }
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "pm10",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 17.27,
+    "damped_trend": 13.54,
+    "gbt": 19.05,
+    "transformer": 15.7
+   }
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 10.25,
+    "damped_trend": 10.15,
+    "gbt": 14.21,
+    "transformer": 9.11
+   }
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "so2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 1.27,
+    "damped_trend": 1.16,
+    "gbt": 1.42,
+    "transformer": 1.75
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "co",
+   "winner": "gbt",
+   "mae": {
+    "naive": 0.27,
+    "damped_trend": 0.21,
+    "gbt": 0.2,
     "transformer": 0.27
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "no2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 6.56,
+    "damped_trend": 5.61,
+    "gbt": 6.44,
+    "transformer": 6.15
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 4.43,
+    "damped_trend": 5.78,
+    "gbt": 5.11,
+    "transformer": 5.6
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 27.29,
+    "damped_trend": 29.82,
+    "gbt": 45.78,
+    "transformer": 43.16
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 19.97,
+    "damped_trend": 18.92,
+    "gbt": 22.84,
+    "transformer": 28.64
+   }
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 7.97,
+    "damped_trend": 7.09,
+    "gbt": 8.98,
+    "transformer": 5.56
+   }
+  },
+  {
+   "city": "Nashik",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.11,
+    "damped_trend": 0.13,
+    "gbt": 0.12,
+    "transformer": 0.21
    }
   },
   {
    "city": "Nashik",
    "parameter": "no2",
-   "winner": "gbt",
+   "winner": "transformer",
    "mae": {
-    "naive": 1.97,
-    "damped_trend": 1.94,
-    "gbt": 1.81,
-    "transformer": 5.36
+    "naive": 2.96,
+    "damped_trend": 2.72,
+    "gbt": 4.6,
+    "transformer": 2.2
    }
   },
   {
    "city": "Nashik",
    "parameter": "o3",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 5.07,
-    "damped_trend": 8.38,
-    "gbt": 5.98,
-    "transformer": 6.96
+    "naive": 6.76,
+    "damped_trend": 6.81,
+    "gbt": 7.36,
+    "transformer": 5.83
    }
   },
   {
    "city": "Nashik",
    "parameter": "pm10",
-   "winner": "naive",
+   "winner": "gbt",
    "mae": {
-    "naive": 19.05,
-    "damped_trend": 26.43,
-    "gbt": 23.04,
-    "transformer": 44.07
+    "naive": 18.06,
+    "damped_trend": 19.51,
+    "gbt": 14.94,
+    "transformer": 16.87
    }
   },
   {
    "city": "Nashik",
    "parameter": "pm25",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 11.86,
-    "damped_trend": 18.71,
-    "gbt": 12.22,
-    "transformer": 20.53
+    "naive": 10.7,
+    "damped_trend": 8.56,
+    "gbt": 9.67,
+    "transformer": 8.18
    }
   },
   {
@@ -1926,31 +1893,31 @@
    "winner": "naive",
    "mae": {
     "naive": 2.15,
-    "damped_trend": 2.57,
-    "gbt": 2.56,
-    "transformer": 2.96
+    "damped_trend": 2.43,
+    "gbt": 2.72,
+    "transformer": 2.68
    }
   },
   {
    "city": "Patna",
    "parameter": "co",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 0.11,
-    "damped_trend": 0.16,
+    "naive": 0.12,
+    "damped_trend": 0.11,
     "gbt": 0.13,
-    "transformer": 0.13
+    "transformer": 0.11
    }
   },
   {
    "city": "Patna",
    "parameter": "no2",
-   "winner": "naive",
+   "winner": "transformer",
    "mae": {
-    "naive": 2.4,
-    "damped_trend": 3.51,
-    "gbt": 3.68,
-    "transformer": 2.93
+    "naive": 8.47,
+    "damped_trend": 5.41,
+    "gbt": 6.82,
+    "transformer": 5.38
    }
   },
   {
@@ -1958,10 +1925,10 @@
    "parameter": "o3",
    "winner": "transformer",
    "mae": {
-    "naive": 4.84,
-    "damped_trend": 8.07,
-    "gbt": 5.88,
-    "transformer": 4.36
+    "naive": 5.97,
+    "damped_trend": 5.29,
+    "gbt": 5.44,
+    "transformer": 4.99
    }
   },
   {
@@ -1969,417 +1936,417 @@
    "parameter": "pm10",
    "winner": "transformer",
    "mae": {
-    "naive": 24.27,
-    "damped_trend": 36.57,
-    "gbt": 25.13,
-    "transformer": 24.15
+    "naive": 29.9,
+    "damped_trend": 25.11,
+    "gbt": 22.61,
+    "transformer": 21.74
    }
   },
   {
    "city": "Patna",
    "parameter": "pm25",
-   "winner": "gbt",
+   "winner": "transformer",
    "mae": {
-    "naive": 17.36,
-    "damped_trend": 28.82,
-    "gbt": 16.93,
-    "transformer": 21.4
+    "naive": 9.43,
+    "damped_trend": 9.16,
+    "gbt": 10.21,
+    "transformer": 9.1
    }
   },
   {
    "city": "Patna",
    "parameter": "so2",
-   "winner": "naive",
+   "winner": "damped_trend",
    "mae": {
-    "naive": 1.13,
-    "damped_trend": 2.16,
-    "gbt": 2.23,
-    "transformer": 1.41
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.15,
-    "damped_trend": 0.16,
-    "gbt": 0.16,
-    "transformer": 0.18
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 5.33,
-    "damped_trend": 6.96,
-    "gbt": 6.16,
-    "transformer": 15.95
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 5.48,
-    "damped_trend": 6.33,
-    "gbt": 6.57,
-    "transformer": 6.38
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 25.59,
-    "damped_trend": 45.51,
-    "gbt": 27.78,
-    "transformer": 39.28
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "pm25",
-   "winner": "naive",
-   "mae": {
-    "naive": 17.54,
-    "damped_trend": 30.1,
-    "gbt": 18.11,
-    "transformer": 19.25
-   }
-  },
-  {
-   "city": "Pune",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.02,
-    "damped_trend": 1.49,
-    "gbt": 1.55,
+    "naive": 0.96,
+    "damped_trend": 0.7,
+    "gbt": 0.95,
     "transformer": 1.78
    }
   },
   {
-   "city": "Raipur",
+   "city": "Pune",
    "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.22,
+    "damped_trend": 0.18,
+    "gbt": 0.19,
+    "transformer": 0.22
+   }
+  },
+  {
+   "city": "Pune",
+   "parameter": "no2",
    "winner": "naive",
    "mae": {
-    "naive": 0.07,
-    "damped_trend": 0.07,
+    "naive": 7.01,
+    "damped_trend": 7.56,
+    "gbt": 8.16,
+    "transformer": 25.98
+   }
+  },
+  {
+   "city": "Pune",
+   "parameter": "o3",
+   "winner": "transformer",
+   "mae": {
+    "naive": 5.05,
+    "damped_trend": 6.15,
+    "gbt": 5.31,
+    "transformer": 4.64
+   }
+  },
+  {
+   "city": "Pune",
+   "parameter": "pm10",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 28.47,
+    "damped_trend": 21.55,
+    "gbt": 22.91,
+    "transformer": 45.02
+   }
+  },
+  {
+   "city": "Pune",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 13.82,
+    "damped_trend": 10.97,
+    "gbt": 13.0,
+    "transformer": 17.13
+   }
+  },
+  {
+   "city": "Pune",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.76,
+    "damped_trend": 0.68,
+    "gbt": 1.13,
+    "transformer": 0.63
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.24,
+    "damped_trend": 0.18,
+    "gbt": 0.19,
+    "transformer": 0.18
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "no2",
+   "winner": "naive",
+   "mae": {
+    "naive": 3.36,
+    "damped_trend": 4.01,
+    "gbt": 3.56,
+    "transformer": 3.6
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.18,
+    "damped_trend": 1.46,
+    "gbt": 1.63,
+    "transformer": 1.46
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 18.17,
+    "damped_trend": 16.8,
+    "gbt": 16.64,
+    "transformer": 14.32
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "pm25",
+   "winner": "transformer",
+   "mae": {
+    "naive": 6.71,
+    "damped_trend": 7.19,
+    "gbt": 6.68,
+    "transformer": 5.91
+   }
+  },
+  {
+   "city": "Raipur",
+   "parameter": "so2",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.66,
+    "damped_trend": 0.65,
+    "gbt": 1.06,
+    "transformer": 0.73
+   }
+  },
+  {
+   "city": "Shillong",
+   "parameter": "co",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 0.14,
+    "damped_trend": 0.12,
     "gbt": 0.13,
-    "transformer": 0.08
-   }
-  },
-  {
-   "city": "Raipur",
-   "parameter": "no2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 3.7,
-    "damped_trend": 3.24,
-    "gbt": 3.6,
-    "transformer": 3.65
-   }
-  },
-  {
-   "city": "Raipur",
-   "parameter": "o3",
-   "winner": "transformer",
-   "mae": {
-    "naive": 2.55,
-    "damped_trend": 2.43,
-    "gbt": 2.26,
-    "transformer": 1.55
-   }
-  },
-  {
-   "city": "Raipur",
-   "parameter": "pm10",
-   "winner": "transformer",
-   "mae": {
-    "naive": 17.62,
-    "damped_trend": 17.28,
-    "gbt": 13.89,
-    "transformer": 12.22
-   }
-  },
-  {
-   "city": "Raipur",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 5.96,
-    "damped_trend": 7.82,
-    "gbt": 6.92,
-    "transformer": 4.98
-   }
-  },
-  {
-   "city": "Raipur",
-   "parameter": "so2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 1.89,
-    "damped_trend": 1.59,
-    "gbt": 1.84,
-    "transformer": 1.81
-   }
-  },
-  {
-   "city": "Shillong",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.19,
-    "damped_trend": 0.13,
-    "gbt": 0.15,
-    "transformer": 0.32
+    "transformer": 0.19
    }
   },
   {
    "city": "Shillong",
    "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.03,
-    "damped_trend": 0.03,
-    "gbt": 0.11,
-    "transformer": 0.09
-   }
-  },
-  {
-   "city": "Shillong",
-   "parameter": "o3",
-   "winner": "naive",
-   "mae": {
-    "naive": 8.79,
-    "damped_trend": 13.88,
-    "gbt": 16.0,
-    "transformer": 17.76
-   }
-  },
-  {
-   "city": "Shillong",
-   "parameter": "pm10",
-   "winner": "transformer",
-   "mae": {
-    "naive": 6.2,
-    "damped_trend": 5.39,
-    "gbt": 7.53,
-    "transformer": 4.57
-   }
-  },
-  {
-   "city": "Shillong",
-   "parameter": "pm25",
    "winner": "damped_trend",
    "mae": {
-    "naive": 4.72,
-    "damped_trend": 3.22,
-    "gbt": 3.92,
-    "transformer": 3.68
-   }
-  },
-  {
-   "city": "Shillong",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 1.41,
-    "damped_trend": 2.1,
-    "gbt": 1.57,
-    "transformer": 1.53
-   }
-  },
-  {
-   "city": "Surat",
-   "parameter": "co",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.13,
+    "naive": 0.1,
     "damped_trend": 0.09,
-    "gbt": 0.22,
-    "transformer": 0.29
+    "gbt": 0.97,
+    "transformer": 0.27
    }
   },
   {
-   "city": "Surat",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 2.5,
-    "damped_trend": 2.92,
-    "gbt": 3.97,
-    "transformer": 2.46
-   }
-  },
-  {
-   "city": "Surat",
+   "city": "Shillong",
    "parameter": "o3",
-   "winner": "gbt",
-   "mae": {
-    "naive": 14.24,
-    "damped_trend": 13.43,
-    "gbt": 13.08,
-    "transformer": 55.6
-   }
-  },
-  {
-   "city": "Surat",
-   "parameter": "pm10",
-   "winner": "gbt",
-   "mae": {
-    "naive": 26.82,
-    "damped_trend": 26.75,
-    "gbt": 24.57,
-    "transformer": 27.08
-   }
-  },
-  {
-   "city": "Surat",
-   "parameter": "pm25",
-   "winner": "transformer",
-   "mae": {
-    "naive": 16.77,
-    "damped_trend": 18.43,
-    "gbt": 22.71,
-    "transformer": 13.96
-   }
-  },
-  {
-   "city": "Surat",
-   "parameter": "so2",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 3.82,
-    "damped_trend": 2.71,
-    "gbt": 4.96,
-    "transformer": 3.36
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "co",
    "winner": "naive",
    "mae": {
-    "naive": 0.12,
-    "damped_trend": 0.14,
-    "gbt": 0.63,
-    "transformer": 0.46
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "no2",
-   "winner": "naive",
-   "mae": {
-    "naive": 2.04,
-    "damped_trend": 2.93,
-    "gbt": 3.2,
-    "transformer": 6.29
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "o3",
-   "winner": "damped_trend",
-   "mae": {
-    "naive": 0.87,
-    "damped_trend": 0.66,
-    "gbt": 0.85,
-    "transformer": 1.4
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "pm10",
-   "winner": "naive",
-   "mae": {
-    "naive": 28.66,
-    "damped_trend": 30.96,
-    "gbt": 33.46,
-    "transformer": 33.92
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "pm25",
-   "winner": "gbt",
-   "mae": {
-    "naive": 16.87,
-    "damped_trend": 17.55,
-    "gbt": 14.67,
-    "transformer": 16.04
-   }
-  },
-  {
-   "city": "Vadodara",
-   "parameter": "so2",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.38,
-    "damped_trend": 0.54,
-    "gbt": 1.7,
-    "transformer": 2.09
-   }
-  },
-  {
-   "city": "Visakhapatnam",
-   "parameter": "co",
-   "winner": "naive",
-   "mae": {
-    "naive": 0.11,
-    "damped_trend": 0.15,
-    "gbt": 0.14,
-    "transformer": 0.15
-   }
-  },
-  {
-   "city": "Visakhapatnam",
-   "parameter": "no2",
-   "winner": "transformer",
-   "mae": {
-    "naive": 12.99,
-    "damped_trend": 10.81,
-    "gbt": 13.48,
+    "naive": 8.35,
+    "damped_trend": 13.25,
+    "gbt": 10.47,
     "transformer": 9.61
    }
   },
   {
-   "city": "Visakhapatnam",
+   "city": "Shillong",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 6.11,
+    "damped_trend": 5.74,
+    "gbt": 7.71,
+    "transformer": 4.84
+   }
+  },
+  {
+   "city": "Shillong",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 6.0,
+    "damped_trend": 7.1,
+    "gbt": 9.06,
+    "transformer": 6.64
+   }
+  },
+  {
+   "city": "Shillong",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 2.78,
+    "damped_trend": 3.47,
+    "gbt": 4.47,
+    "transformer": 12.04
+   }
+  },
+  {
+   "city": "Surat",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.22,
+    "damped_trend": 0.3,
+    "gbt": 0.23,
+    "transformer": 0.28
+   }
+  },
+  {
+   "city": "Surat",
+   "parameter": "no2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 10.24,
+    "damped_trend": 9.85,
+    "gbt": 8.85,
+    "transformer": 10.33
+   }
+  },
+  {
+   "city": "Surat",
    "parameter": "o3",
    "winner": "naive",
    "mae": {
-    "naive": 18.18,
-    "damped_trend": 21.14,
-    "gbt": 18.58,
-    "transformer": 27.44
+    "naive": 13.98,
+    "damped_trend": 16.62,
+    "gbt": 15.82,
+    "transformer": 33.8
+   }
+  },
+  {
+   "city": "Surat",
+   "parameter": "pm10",
+   "winner": "transformer",
+   "mae": {
+    "naive": 17.77,
+    "damped_trend": 20.7,
+    "gbt": 37.75,
+    "transformer": 15.43
+   }
+  },
+  {
+   "city": "Surat",
+   "parameter": "pm25",
+   "winner": "damped_trend",
+   "mae": {
+    "naive": 15.21,
+    "damped_trend": 11.72,
+    "gbt": 19.31,
+    "transformer": 14.84
+   }
+  },
+  {
+   "city": "Surat",
+   "parameter": "so2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 10.18,
+    "damped_trend": 8.8,
+    "gbt": 10.02,
+    "transformer": 8.28
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "co",
+   "winner": "naive",
+   "mae": {
+    "naive": 0.27,
+    "damped_trend": 0.34,
+    "gbt": 0.31,
+    "transformer": 0.41
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "no2",
+   "winner": "transformer",
+   "mae": {
+    "naive": 14.56,
+    "damped_trend": 12.38,
+    "gbt": 10.92,
+    "transformer": 9.54
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "o3",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.13,
+    "damped_trend": 1.37,
+    "gbt": 1.18,
+    "transformer": 1.43
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "pm10",
+   "winner": "naive",
+   "mae": {
+    "naive": 15.84,
+    "damped_trend": 19.07,
+    "gbt": 19.45,
+    "transformer": 29.95
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "pm25",
+   "winner": "naive",
+   "mae": {
+    "naive": 8.4,
+    "damped_trend": 12.82,
+    "gbt": 17.2,
+    "transformer": 15.58
+   }
+  },
+  {
+   "city": "Vadodara",
+   "parameter": "so2",
+   "winner": "naive",
+   "mae": {
+    "naive": 1.17,
+    "damped_trend": 1.59,
+    "gbt": 2.1,
+    "transformer": 1.94
+   }
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "co",
+   "winner": "transformer",
+   "mae": {
+    "naive": 0.27,
+    "damped_trend": 0.29,
+    "gbt": 0.31,
+    "transformer": 0.27
+   }
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "no2",
+   "winner": "gbt",
+   "mae": {
+    "naive": 15.16,
+    "damped_trend": 18.52,
+    "gbt": 13.18,
+    "transformer": 18.74
+   }
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "o3",
+   "winner": "transformer",
+   "mae": {
+    "naive": 22.92,
+    "damped_trend": 28.56,
+    "gbt": 16.62,
+    "transformer": 15.53
    }
   },
   {
    "city": "Visakhapatnam",
    "parameter": "pm10",
-   "winner": "transformer",
+   "winner": "naive",
    "mae": {
-    "naive": 36.39,
-    "damped_trend": 50.11,
-    "gbt": 38.25,
-    "transformer": 34.13
+    "naive": 38.85,
+    "damped_trend": 47.98,
+    "gbt": 41.62,
+    "transformer": 40.28
    }
   },
   {
    "city": "Visakhapatnam",
    "parameter": "pm25",
-   "winner": "gbt",
+   "winner": "naive",
    "mae": {
-    "naive": 22.41,
-    "damped_trend": 33.42,
-    "gbt": 19.71,
-    "transformer": 22.51
+    "naive": 21.4,
+    "damped_trend": 21.58,
+    "gbt": 27.31,
+    "transformer": 25.64
    }
   },
   {
@@ -2387,10 +2354,10 @@
    "parameter": "so2",
    "winner": "transformer",
    "mae": {
-    "naive": 11.33,
-    "damped_trend": 8.43,
-    "gbt": 7.87,
-    "transformer": 6.61
+    "naive": 5.29,
+    "damped_trend": 5.84,
+    "gbt": 5.17,
+    "transformer": 4.7
    }
   }
  ]

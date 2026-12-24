@@ -68,7 +68,6 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🚬 **Human impact, not just AQI** | Cigarette-equivalent exposure and estimated life-expectancy impact: numbers a non-expert actually feels |
 | 🌬️ **Real weather woven in** | Wind direction/speed, temperature, humidity, and UV per city, and the *ambient visuals themselves* respond to that live weather |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
-| 👁️ **Multimodal sky check** | Upload a photo of the sky; Gemini vision reads it against the city's *actual measured* AQI as a complement, never a substitute |
 | ⚡ **GPU-benchmarked pipeline** | The clean, aggregate, trend and anomaly pipeline runs **48.39×** faster on an NVIDIA T4 with cuDF/RAPIDS than pandas on CPU: the mean of 8 independent runs over 19.9M readings, with the per-run spread published |
 
 ---
@@ -143,7 +142,7 @@ VayuSense is one FastAPI app serving three distinct experiences, all sharing the
 ```
 ┌──────────────────────────────────────────────────────────────────┐
 │ ← Dashboard   Overview Alerts Compare Hotspots Pollutants Health   │
-│               Solutions Advisory Vision Calendar Trends Ask       │
+│               Solutions Advisory Calendar Trends Ask       │
 ├──────────────────────────────────────────────────────────────────┤
 │  ╭──────────╮  MODERATE  #6 of 36                    ● Overview  │
 │  │   87     │  Driven by PM2.5 · see full ranking ↓   ○ Alerts   │
@@ -158,7 +157,6 @@ VayuSense is one FastAPI app serving three distinct experiences, all sharing the
 │ HEALTH: 6 condition tabs, instant rule-based guidance, no LLM      │
 │ SOLUTIONS: air purifier / car filter / N95 / stay-indoor, by AQI   │
 │ ADVISORY: auto-generated public advisory text                     │
-│ VISION: upload a sky photo, Gemini reads it against real AQI       │
 │ CALENDAR: every archived day, colored by AQI band, all years       │
 │ TRENDS: monthly/annual averages, most/least-polluted callouts      │
 │ FORECAST: 90-day chart, 7-day rolling mean, bench-winning forecast │
@@ -236,21 +234,30 @@ This facts-first, advice-second separation keeps every recommendation auditable 
 
 Each browser session keeps a stable `session_id` shared by both agents across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
 
+## 🧪 How far to trust a number
+
+The data is built by `vayudata/` from the public OpenAQ archive, 2018 onwards (2023 and 2024 are nearly empty at the source):
+
+- **One unit everywhere:** CO in mg/m³, everything else in µg/m³. Government feeds labelled CO, NO2 and SO2 as "ppb" until 7 December 2026 when the values were already in mg/m³ or µg/m³.
+- **Faults are flagged before averaging:** impossible values, frozen readings, isolated spikes and all-zero hours are left out; readings at an instrument's limit, PM2.5 above PM10 and disagreement with neighbouring stations are marked.
+- **City value:** the median of station daily values, with a trust grade (A, B or C) from how many stations reported and how much they agreed.
+- **A second, learned fault detector** only warns and removes nothing. On planted faults from July 2026 onwards the rules scored precision 0.98 and recall 0.69, while the model scored 0.95 and 0.19, well short of its 0.7 recall target. Both miss slow sensor drift almost entirely (recall 0.04). See `benchmark/fault_detector.json`.
+
 ## 🔮 The Forecast Bench
 
-Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete in public**, across all **216 series** (36 cities × 6 pollutants):
+Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete in public**, across **213 series** (36 cities × 6 pollutants, less three in Imphal with too little usable history):
 
 | # | Method | How it works | Series won |
 |---|---|---|---|
-| 1 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | **105** |
-| 2 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 49 |
-| 3 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 36 |
-| 4 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features | 26 |
-| - | **BigQuery ML ARIMA_PLUS** | SQL-trained time-series models. Scored only when a BigQuery run covers the same period as the backtest; the last run (data to July 2026) is too old to compare with a November backtest, so it is currently excluded | not scored |
+| 1 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | **86** |
+| 2 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 55 |
+| 3 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 49 |
+| 4 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features | 23 |
+| - | **BigQuery ML ARIMA_PLUS** | SQL-trained time-series models. Scored only when a BigQuery run covers the same period as the backtest; the last run (data to July 2026) is too old to compare with a December backtest, so it is currently excluded | not scored |
 
 The four local methods are scored with an identical rolling-origin backtest (8 held-out 3-day windows over the archive's latest 24 days). The app **serves the best-scoring method that has stored forecasts** for each series and cites it everywhere: the scoreboard (`/api/forecast_bench`), the trend chart's dotted projection legend, and the chat agent's own phrasing ("projected by [method]; historical error ±X µg/m³").
 
-The honest result is the point: daily air-quality data is genuinely hard to forecast, and the scoreboard says so instead of pretending otherwise. Naive persistence wins the most series (105 of 216) and has the lowest mean error (8.33, against 9.39 for gradient boosting, 10.14 for the Transformer and 10.78 for the damped trend). The backtest window is the archive's last 24 days, 27 October to 19 November 2026, which spans Diwali and the smog season (Delhi's PM2.5 daily mean swung between about 50 and 280 in it), so every method's error is much higher than in the calmer summer window it was scored on previously. Errors from different windows must not be compared with each other. The Transformer was retrained on the expanded archive (training cutoff 2026-10-05). `python -m ml.freshness` reports when the model or the forecast cache has fallen behind the archive. All training/backtesting runs offline (`ml/bench.py`, `ml/bq_arima.py`); the live app only reads precomputed artifacts, so there's no runtime BigQuery dependency or new failure mode at request time.
+The honest result is the point: daily air-quality data is genuinely hard to forecast, and the scoreboard says so instead of pretending otherwise. Naive persistence wins the most series (86 of 213) and has the lowest mean error (7.77, against 8.66 for the damped trend, 8.72 for gradient boosting and 8.85 for the Transformer). The backtest window is the archive's last 24 days, 27 November to 20 December 2026, the smog season (Delhi's PM2.5 daily mean ranged from about 55 to 240), so errors are not comparable with scores from other windows. The forecasters learn from 2025 onwards only, because the public archive has almost nothing for 2023 and 2024. The Transformer was retrained on this data (training cutoff 2026-11-05). `python -m ml.freshness` reports when the model or the forecast cache has fallen behind. All training and backtesting runs offline (`ml/bench.py`, `ml/bq_arima.py`); the live app only reads precomputed files.
 
 ## 🚬 Human impact methodology
 
@@ -263,7 +270,7 @@ Both are clearly labeled as illustrative, decision-support estimates, never a me
 
 ## ⚡ Why GPU acceleration matters here
 
-The archive spans **57,116,820** real sensor readings from 262 stations across 36 cities and 6 pollutants (31 December 2022 to 19 November 2026), every Indian state except Goa. Turning that into a usable daily snapshot means cleaning, resampling to daily means, computing 7-day rolling trends, and flagging anomaly days, over **19,858,185** rows in the benchmarked pipeline.
+The GPU benchmark was run on an earlier snapshot of the archive: **57,116,820** sensor readings from 262 stations across 36 cities and 6 pollutants (31 December 2022 to 19 November 2026). Turning that into a daily snapshot means cleaning, resampling to daily means, computing 7-day rolling trends and flagging anomaly days, over **19,858,185** rows in the benchmarked pipeline.
 
 A single timing measurement can be skewed by GPU warm-up effects, other Colab tenants sharing the GPU, or one-off system noise, so this isn't a single run: it's the mean of **8 independent timed runs each**, CPU and GPU, with the full per-run distribution published, not just the average.
 
@@ -277,7 +284,7 @@ A single timing measurement can be skewed by GPU warm-up effects, other Colab te
 
 This isn't a cosmetic optimization: it's the difference between a nightly batch report and a dashboard that refreshes per city, per pollutant, the moment someone actually needs an answer. The benchmark notebook and raw output, including every individual run's timing, live in `benchmark/vayusense_gpu_benchmark.ipynb` / `benchmark/benchmark_results.json`, and the same numbers are served by the running app at `/api/benchmark` (the same file, `benchmark/benchmark_results.json`, is in the repository), never hardcoded into the UI.
 
-**Where the GPU is used, and where it is not.** The same clean, aggregate, trend and anomaly logic exists in two forms: cuDF on a T4 (the benchmark notebook) and pandas (the ingestion scripts and the nightly job). The nightly refresh deliberately stays on pandas: it pulls a handful of new days, and for a batch that small the cost of moving data onto a GPU outweighs the gain. The 48x figure is a measured result for the full-scale pipeline, not a claim that every request or every nightly run executes on a GPU.
+**Where the GPU is used, and where it is not.** The measured 48x figure comes from the benchmark notebook, which runs the clean, aggregate, trend and anomaly steps in cuDF on a T4 against pandas. The app and the data build (`vayudata/`) run on CPU with pandas.
 
 ---
 
@@ -361,13 +368,13 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 ```
 ingest/           OpenAQ archive discovery and bulk download scripts
 benchmark/        cuDF vs pandas GPU benchmark notebook, results, forecast bench
-agents/           ADK agent definitions (analyst, advisor), tools, alerts, vision
+agents/           ADK agent definitions (analyst, advisor), tools, alerts
 app/              FastAPI application: routes, Jinja2 templates, static assets
 data/             Processed datasets (parquet)
 deploy/           Dockerfile and deployment configuration
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            243 tests across 35 files, pytest (run in CI by .github/workflows/tests.yml)
+tests/            309 tests, pytest (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint, written but never used for the live deployment
 ```
 
@@ -381,7 +388,6 @@ vayusense/
 │   ├── tools.py           # data_analyst_agent's 8 tools
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
 │   ├── aqi.py              # EPA-method AQI computation, category bands
-│   ├── vision.py           # Gemini multimodal sky-photo assessment
 │   └── ...
 ├── app/
 │   ├── main.py             # FastAPI routes + REST API
@@ -397,13 +403,14 @@ vayusense/
 │   ├── bench.py            # local forecaster training + backtest
 │   ├── backtest.py         # rolling-origin backtest harness
 │   └── bq_arima.py         # BigQuery ML ARIMA_PLUS integration
-├── ingest/                 # OpenAQ discovery + bulk download
+├── vayudata/               # data build: units, stations, quality flags, fault detector
+├── ingest/                 # station list for live readings
 ├── benchmark/              # GPU benchmark notebook + recorded results
 ├── docs/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 243 tests, 35 files
+├── tests/                  # 309 tests
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -475,17 +482,16 @@ vayusense/
 |---|---|---|
 | `/api/ask` | POST | Ask a question, get the full analyst → advisor answer (non-streaming) |
 | `/api/ask/stream` | POST | Same pipeline, streamed via SSE, powers the Live Reasoning Trace |
-| `/api/vision-check?city=` | POST | Upload a sky photo, get a Gemini-vision read against the city's real AQI |
 
 </details>
 
 ## ✅ Testing
 
-**243 tests across 35 files**, covering the AQI computation, the agent tools and ADK wiring, RAG retrieval, forecast serving and backtesting, the Transformer pipeline, alerts, the advisory generator, live-data overlay logic, the GCS data-sync safeguards, the ingestion merge logic, and the HTTP layer itself (status codes, security headers, rate limits, the `/api/ask` and streaming endpoints, the vision upload, with Gemini faked so nothing needs the network or a key).
+**309 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
 pytest -q
-# 243 passed
+# 309 passed
 ```
 
 ## 🚀 Running locally
@@ -507,7 +513,7 @@ Then open `http://localhost:8090` for the landing page or `http://localhost:8090
 
 ## ☁️ Deployment
 
-VayuSense ships as a single Docker container (`deploy/Dockerfile`, non-root user, pinned dependencies) and was deployed on **Google Cloud Run**, using Vertex AI mode for Gemini access. Cloud Run scales to zero, the service was capped at 3 instances, and a nightly Cloud Run Job refreshes the data (see `deploy/nightly-refresh.md`). The service account follows least privilege (`deploy/harden_refresh_sa.sh`).
+VayuSense ships as a single Docker container (`deploy/Dockerfile`, non-root user, pinned dependencies) and was deployed on **Google Cloud Run**, using Vertex AI mode for Gemini access. Cloud Run scales to zero and the service was capped at 3 instances. The nightly refresh job that ran there has been retired; see `deploy/nightly-refresh.md` for how the data is rebuilt now. The service account follows least privilege (`deploy/harden_refresh_sa.sh`).
 
 The deployment ran on Google Cloud's free-trial credit, which has ended, so the public URL is not guaranteed to be up. Everything needed to run it is in this repository (the processed data and model weights are committed), and the local setup below takes a few minutes. `render.yaml` is a Render blueprint that was written as an alternative but has never been used or tested. The GPU benchmark runs separately, offline, on a Colab T4: the web app serves already-processed data and needs no GPU at request time.
 
@@ -520,7 +526,6 @@ Stated up front because they are the first things worth asking about.
 - **The forecasts are short-horizon statistical projections** (up to 7 days), not weather-model forecasts, and none of the methods use weather inputs. Naive persistence is a strong baseline for daily air quality, and it wins the most series: the bench reports that plainly.
 - **The bench has two honest limits.** Picking the best of four methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
-- **The sky-photo check is qualitative.** It is a Gemini vision read shown next to the measured AQI, never in place of it.
 - **Hosting.** See Deployment: the free-trial credit that paid for the Cloud Run deployment has ended.
 
 ## 🗺️ Roadmap

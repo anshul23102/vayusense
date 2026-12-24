@@ -15,6 +15,9 @@ from pathlib import Path
 
 import httpx
 
+from vayudata.limits import IMPOSSIBLE_ABOVE
+from vayudata.units import CO_LOOKS_LIKE_MILLIGRAMS, UnknownUnit, factor
+
 log = logging.getLogger("vayusense.live")
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.openaq.org/v3"
@@ -53,7 +56,6 @@ def _fetch(city: str) -> dict | None:
         return None
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     per_param: dict[str, list[float]] = {}
-    units: dict[str, str] = {}
     newest: datetime | None = None
     stations = 0
     for loc in locs[:5]:
@@ -74,15 +76,27 @@ def _fetch(city: str) -> dict | None:
             ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
             if ts < cutoff:
                 continue
-            per_param.setdefault(meta["parameter"], []).append(float(val))
-            units[meta["parameter"]] = meta["unit"]
+            parameter = meta["parameter"]
+            unit = meta["unit"]
+            if parameter == "co" and unit in ("µg/m³", "ug/m3") and float(val) < CO_LOOKS_LIKE_MILLIGRAMS:
+                unit = "mg/m³"
+            try:
+                value = float(val) * factor(parameter, unit)
+            except UnknownUnit as e:
+                log.warning("live reading ignored: %s", e)
+                continue
+            if value > IMPOSSIBLE_ABOVE.get(parameter, float("inf")):
+                log.warning("live %s reading %s %s ignored as impossible", parameter, val, meta["unit"])
+                continue
+            per_param.setdefault(parameter, []).append(value)
             newest = ts if newest is None or ts > newest else newest
             hit = True
         stations += 1 if hit else 0
     if not per_param:
         return None
     return {
-        "concs": {p: {"value": sum(v) / len(v), "unit": units[p]}
+        "concs": {p: {"value": round(sum(v) / len(v), 3),
+                      "unit": "mg/m³" if p == "co" else "µg/m³"}
                   for p, v in per_param.items()},
         "last_updated": newest.isoformat(),
         "stations": stations,

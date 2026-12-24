@@ -1,0 +1,362 @@
+location_id,city,name,provider,is_reference,lat,lon,station_id
+12,Kanpur,SPARTAN - IIT Kanpur,Spartan,True,26.519,80.233,12
+13,Delhi,"Delhi Technological University, Delhi - CPCB",CPCB,True,28.744,77.12,13
+15,Delhi,IGI Airport,CPCB,True,28.56,77.094,15
+16,Delhi,Civil Lines,CPCB,True,28.6787,77.2262,16
+17,Delhi,"R K Puram, Delhi - DPCC",CPCB,True,28.563262,77.186937,17
+50,Delhi,"Punjabi Bagh, Delhi - DPCC",CPCB,True,28.674045,77.131023,50
+103,Delhi,"Income Tax Office, Delhi - CPCB",CPCB,True,28.623499999999996,77.2494,103
+235,Delhi,"Anand Vihar, New Delhi - DPCC",CPCB,True,28.646835,77.316032,235
+236,Delhi,"Mandir Marg, Delhi - DPCC",CPCB,True,28.6341,77.2005,236
+354,Lucknow,"Lalbagh, DN Park",CPCB,True,26.84578611,80.93874444,354
+378,Chennai,Alandur Bus Depot,CPCB,True,12.99711389,80.19151667,378
+407,Hyderabad,"Zoo Park, Hyderabad - TSPCB",CPCB,True,17.349694,78.451437,407
+412,Bengaluru,"Peenya, Bengaluru - KSPCB",CPCB,True,13.0339,77.51321111,412
+431,Delhi,"IHBAS, Delhi - CPCB",CPCB,True,28.6821,77.305,431
+594,Bengaluru,"BTM Layout, Bengaluru - KSPCB",CPCB,True,12.912811110000002,77.60921944,594
+716,Kolkata,"Rabindra Bharati University, Kolkata - WBSPCB",CPCB,True,22.627875,88.3804,716
+797,Bengaluru,City Railway Station - KSPCB,CPCB,True,12.9773472,77.5706972222222,797
+910,Kolkata,Victoria Memorial - WBSPCB,CPCB,True,22.572646,88.36389499999996,910
+2345,Jaipur,VK Industrial Area Jaipur - RSPCB,CPCB,True,26.9738778,75.7738777777777,2345
+2456,Lucknow,"Talkatora District Industries Center, Lucknow - CPCB",CPCB,True,26.83399722,80.8917361,2456
+2459,Hyderabad,US Diplomatic Post: Hyderabad,StateAir Hyderabad,True,17.443464,78.47489,2459
+2460,Kolkata,US Diplomatic Post: Kolkata,StateAir Kolkata,True,22.547142,88.351048,2460
+2461,Chennai,US Diplomatic Post: Chennai,StateAir Chennai,True,13.052371,80.251932,2461
+2463,Lucknow,Central School,CPCB,True,26.85272778,80.99632778,2463
+2503,Delhi,"Shadipur, Delhi - CPCB",CPCB,True,28.651699999999998,77.1581,2503
+2549,Chennai,IIT,CPCB,True,12.992513890000001,80.23744722,2549
+2585,Pune,AAQMS Karve Road Pune,CPCB,True,18.497484,73.81349,2585
+2586,Chennai,"Manali, Chennai - CPCB",CPCB,True,13.164544,80.26285,2586
+2587,Faridabad,"Sector16A, Faridabad - HSPCB",CPCB,True,28.410122219999998,77.313775,2587
+2589,Bengaluru,SaneguravaHalli - KSPCB,CPCB,True,12.9916694,77.5458305555555,2589
+2592,Bengaluru,"BWSSB Kadabesanahalli, Bengaluru - KSPCB",CPCB,True,12.93890556,77.69727222,2592
+2594,Hyderabad,"Sanathnagar, Hyderabad - TSPCB",CPCB,True,17.42329722,78.47469722,2594
+2595,Kanpur,Nehru Nagar,CPCB,True,26.470308800000005,80.3251749,2595
+2597,Delhi,US Diplomatic Post: New Delhi,StateAir NewDelhi,True,28.598096,77.189066,2597
+2598,Mumbai,Navi Mumbai Municipal Corporation Airoli,CPCB,True,19.1494,72.9986,2598
+5404,Delhi,"Pusa, Delhi - IMD",CPCB,True,28.639645,77.146263,5404
+5509,Delhi,"Anand Vihar, Delhi - DPCC",caaqm,True,28.647622000000002,77.315809,235
+5540,Delhi,"Punjabi Bagh, Delhi - DPCC",caaqm,True,28.6670856,77.1301247,5540
+5541,Delhi,"Burari Crossing, New Delhi - IMD",CPCB,True,28.7256504,77.2011573,5541
+5546,Dhanbad,Tata Stadium - Jorapokhar - JSPCB,CPCB,True,23.707909,86.41467,5546
+5547,Bengaluru,"BWSSB Kadabesanahalli, Bengaluru - CPCB",caaqm,True,12.9352049,77.6814488,5547
+5548,Bengaluru,"BTM Layout, Bengaluru - CPCB",CPCB,True,12.9135218,77.5950804,5548
+5569,Ludhiana,"Punjab Agricultural University, Ludhiana - PPCB",CPCB,True,30.9028,75.8086,5569
+5570,Delhi,"Aya Nagar, New Delhi - IMD",CPCB,True,28.474261,77.131606,5570
+5574,Bengaluru,"City Railway Station, Bengaluru - KSPCB",CPCB,True,12.9756843,77.5660749,5574
+5581,Delhi,"Pusa, New Delhi - IMD",caaqm,True,28.610304,77.0996943,5581
+5586,Delhi,"Sirifort, Delhi - CPCB",CPCB,True,28.5504249,77.2159377,5586
+5592,Nashik,"Gangapur Road, Nashik - MPCB",CPCB,True,20.0073285,73.7762427,5592
+5593,Mumbai,"Pimpleshwar Mandir, Thane - MPCB",caaqm,True,19.192056,72.9585188,5593
+5598,Delhi,"Sector - 125, Noida, UP - UPPCB",CPCB,True,28.5447608,77.3231257,5598
+5599,Hyderabad,"Bollaram Industrial Area, Hyderabad - TSPCB",CPCB,True,17.540891,78.358528,5599
+5603,Indore,"Sector-2 Industrial Area, Pithampur - MPPCB",CPCB,True,22.624758,75.675238,5603
+5604,Lucknow,"Nishant Ganj, Lucknow - UPPCB",caaqm,True,26.871428,80.957145,5604
+5607,Bengaluru,"Peenya, Bengaluru - CPCB",CPCB,True,13.0270199,77.494094,5607
+5610,Delhi,"North Campus, DU, Delhi - IMD",CPCB,True,28.6573814,77.1585447,5610
+5612,Jaipur,"Shastri Nagar, Jaipur - RSPCB",CPCB,True,26.9502929,75.730943,5612
+5613,Delhi,"ITO, New Delhi - CPCB",CPCB,True,28.628624,77.24106,5613
+5614,Kolkata,"Padmapukur, Howrah - WBPCB",CPCB,True,22.5687319,88.2797276,5614
+5616,Delhi,"Sector - 62, Noida, UP - IMD",CPCB,True,28.6245479,77.3577104,5616
+5617,Faridabad,"Sector- 16A, Faridabad - HSPCB",caaqm,True,28.4088421,77.3099081,5617
+5621,Nagpur,"Opp GPO Civil Lines, Nagpur - MPCB",CPCB,True,21.152875,79.0517531,5621
+5622,Delhi,"NSIT Dwarka, Delhi - CPCB",CPCB,True,28.60909,77.0325413,5622
+5623,Hyderabad,"Central University, Hyderabad - TSPCB",CPCB,True,17.460103,78.334361,5623
+5626,Delhi,"DTU, New Delhi - CPCB",CPCB,True,28.7500499,77.1112615,5626
+5627,Delhi,"CRRI Mathura Road, New Delhi - IMD",CPCB,True,28.5512005,77.2735737,5627
+5628,Visakhapatnam,"GVM Corporation, Visakhapatnam - APPCB",CPCB,True,17.722682,83.308197,5628
+5630,Delhi,"Shadipur, Delhi - CPCB",CPCB,True,28.6514781,77.1473105,5630
+5631,Ahmedabad,"Maninagar, Ahmedabad - GPCB",CPCB,True,23.002657,72.591912,5631
+5632,Bhopal,"Sector-D Industrial Area, Mandideep - MPPCB",CPCB,True,23.10844,77.511428,5632
+5633,Jaipur,"Police Commissionerate, Jaipur - RSPCB",CPCB,True,26.9164092,75.7994901,5633
+5634,Delhi,"Lodhi Road, New Delhi - IMD",CPCB,True,28.5918245,77.2273074,5634
+5635,Jaipur,"Adarsh Nagar, Jaipur - RSPCB",CPCB,True,26.902909,75.836858,5635
+5639,Delhi,"R K Puram, New Delhi - DPCC",caaqm,True,28.5646102,77.1670103,5639
+5641,Delhi,"Mandir Marg, New Delhi - DPCC",caaqm,True,28.6372688,77.2005604,5641
+5644,Bengaluru,"Sanegurava Halli, Bengaluru - KSPCB",CPCB,True,12.990328,77.5431385,5644
+5647,Hyderabad,"Sanathnagar, Hyderabad - TSPCB",CPCB,True,17.4559458,78.4332152,5647
+5650,Delhi,"IGI Airport (T3), Delhi - IMD",CPCB,True,28.5627763,77.1180053,5650
+5652,Patna,"IGSC Planetarium Complex, Patna - BSPCB",CPCB,True,25.5941,85.1376,5652
+5655,Chennai,"Velachery Res. Area, Chennai - CPCB",CPCB,True,13.0052189,80.2398125,5655
+5657,Lucknow,"Central School, Lucknow - CPCB",caaqm,True,26.8821003,80.9302753,5657
+5659,Lucknow,"Lalbagh, Lucknow - CPCB",CPCB,True,26.8458805,80.9365541,5659
+5661,Pune,"Karve Road Pune, Pune - MPCB",CPCB,True,18.5011743,73.8165527,5661
+5662,Kanpur,"Nehru Nagar, Kanpur - UPPCB",CPCB,True,26.4703136,80.3229863,5662
+5665,Delhi,"Vasundhara, Ghaziabad - UPPCB",CPCB,True,28.6603346,77.3572563,5665
+5742,Delhi,"Patparganj, Delhi - DPCC",caaqm,True,28.6310495,77.2846218,5742
+5743,Delhi,"Rohini, Delhi - DPCC",caaqm,True,28.7407056,77.0577492,5743
+5744,Faridabad,"Dr. Karni Singh Shooting Range, Delhi - DPCC",caaqm,True,28.4997315,77.2649067,5744
+5753,Delhi,"Vivek Vihar, Delhi - DPCC",caaqm,True,28.6687803,77.3130982,5753
+5754,Delhi,"Jawaharlal Nehru Stadium, Delhi - DPCC",caaqm,True,28.5828503,77.2321778,5754
+5755,Delhi,"Major Dhyan Chand National Stadium, Delhi - DPCC",caaqm,True,28.6125027,77.2351994,5755
+5759,Delhi,"Sonia Vihar, Delhi - DPCC",caaqm,True,28.67795,77.29868,5759
+5761,Delhi,"Jahangirpuri, Delhi - DPCC",caaqm,True,28.7258373,77.1605631,5761
+5762,Delhi,"Ashok Vihar, Delhi - DPCC",caaqm,True,28.6957202,77.1812947,5762
+5765,Delhi,"Okhla Phase-2, Delhi - DPCC",caaqm,True,28.5366411,77.2664587,5765
+5766,Delhi,"Nehru Nagar, Delhi - DPCC",caaqm,True,28.5639543,77.2587868,5766
+6310,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",data.gov.in,True,22.5824635,88.35724470000001,6310
+6356,Delhi,"Pusa, Delhi - DPCC",CPCB,True,28.639645,77.146262,5404
+6357,Delhi,"Punjabi Bagh, Delhi - DPCC",caaqm,True,28.674045000000003,77.13102300000001,50
+6358,Delhi,"Mandir Marg, New Delhi - DPCC",CPCB,True,28.636429,77.201067,5641
+6359,Delhi,"IHBAS, Dilshad Garden,New Delhi - CPCB",CPCB,True,28.6811736,77.3025234,6359
+6442,Baddi,"Ratanpura, Rupnagar - Ambuja Cements",CPCB,True,31.0325454,76.5623046,6442
+6924,Delhi,"Indirapuram, Ghaziabad - UPPCB",CPCB,True,28.646233,77.358075,6924
+6927,Mumbai,"Colaba, Mumbai - MPCB",CPCB,True,18.91,72.82,6927
+6929,Delhi,"Major Dhyan Chand National Stadium, Delhi - DPCC",CPCB,True,28.611281,77.237738,6929
+6931,Delhi,"Dwarka-Sector 8, Delhi - DPCC",CPCB,True,28.5710274,77.0719006,6931
+6932,Delhi,"Alipur, Delhi - DPCC",CPCB,True,28.815329,77.15301,6932
+6934,Faridabad,"Dr. Karni Singh Shooting Range, Delhi - DPCC",CPCB,True,28.498571,77.26484,5744
+6937,Ahmedabad,"Sector-10, Gandhinagar - GPCB",CPCB,True,23.221714,72.654328,6937
+6938,Delhi,"Vivek Vihar, Delhi - DPCC",CPCB,True,28.672342,77.31526,6938
+6941,Guwahati,"Railway Colony, Guwahati - APCB",caaqm,True,26.144499999999997,91.7362,6941
+6942,Ahmedabad,"Phase-4 GIDC, Vatva - GPCB",CPCB,True,22.969611,72.6435,6942
+6943,Mumbai,"Mahape, Navi Mumbai - MPCB",CPCB,True,19.1135051,73.008978,6943
+6945,Mumbai,"Kurla, Mumbai - MPCB",CPCB,True,19.0863,72.8888,6945
+6946,Kolkata,"Belur Math, Howrah - WBPCB",CPCB,True,22.629801,88.352017,6946
+6948,Mumbai,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB",CPCB,True,19.10078,72.87462,6948
+6950,Kolkata,"Jadavpur, Kolkata - WBPCB",CPCB,True,22.49929,88.36917,6950
+6956,Mumbai,"Powai, Mumbai - MPCB",CPCB,True,19.1375,72.915056,6956
+6957,Delhi,"Jawaharlal Nehru Stadium, Delhi - DPCC",CPCB,True,28.58028,77.233829,6957
+6959,Mumbai,"Siddharth Nagar-Worli, Mumbai - IITM",CPCB,True,19.000083,72.813993,6959
+6960,Delhi,"Patparganj, Delhi - DPCC",CPCB,True,28.623748,77.287205,6960
+6965,Mumbai,"Borivali East, Mumbai - MPCB",CPCB,True,19.227474,72.864394,6965
+6966,Kochi,"Udyogamandal, Eloor - Kerala PCB",CPCB,True,10.073232,76.302765,6966
+6967,Mumbai,"Sion, Mumbai - MPCB",CPCB,True,19.047,72.8746,6967
+6972,Faridabad,"Nathu Colony, Ballabgarh - HSPCB",CPCB,True,28.3419248,77.319699,6972
+6973,Bengaluru,"Jayanagar 5th Block, Bengaluru - KSPCB",CPCB,True,12.920984,77.584908,6973
+6974,Bengaluru,"Bapuji Nagar, Bengaluru - KSPCB",CPCB,True,12.951913,77.539784,6974
+6975,Bengaluru,"Silk Board, Bengaluru - KSPCB",CPCB,True,12.917348,77.622813,6975
+6978,Faridabad,"Knowledge Park - III, Greater Noida - UPPCB",CPCB,True,28.47272,77.482,6978
+6980,Delhi,"Sector-1, Noida - UPPCB",CPCB,True,28.589247,77.321962,6980
+6981,Kolkata,"Fort William, Kolkata - WBPCB",CPCB,True,22.55664,88.342674,6981
+6983,Bengaluru,"Hombegowda Nagar, Bengaluru - KSPCB",CPCB,True,12.938539,77.5901,6983
+6984,Bengaluru,"Hebbal, Bengaluru - KSPCB",CPCB,True,13.029152,77.585901,6984
+6986,Faridabad,"Knowledge Park - V, Greater Noida - UPPCB",CPCB,True,28.557054,77.453663,6986
+6987,Mumbai,"Vile Parle West, Mumbai - MPCB",CPCB,True,19.10861,72.83622,6987
+6988,Delhi,"Sector-116, Noida - UPPCB",CPCB,True,28.56923,77.393848,6988
+7005,Delhi,"Loni, Ghaziabad - UPPCB",CPCB,True,28.757294,77.278792,7005
+7044,Delhi,"R K Puram, Delhi - DPCC",caaqm,True,28.563262000000005,77.186937,17
+7140,Lucknow,"Gomti Nagar, Lucknow - UPPCB",CPCB,True,26.86812,81.005119,7140
+7434,Delhi,"East Arjun Nagar, Delhi - CPCB",caaqm,True,28.655601699999995,77.2859318,7434
+7495,Patna,"DRM Office Danapur, Patna - BSPCB",CPCB,True,25.586562,85.043586,7495
+7850,Mumbai,"Bandra, Mumbai - MPCB",caaqm,True,19.0627,72.84614,7850
+7880,Aizawl,"Sikulpuikawn, Aizawl - Mizoram PCB",CPCB,True,23.7176342,92.7192841,7880
+8039,Mumbai,Mumbai,AirNow,True,19.07283,72.88261,8039
+8092,Delhi,"East Arjun Nagar, Delhi - CPCB",caaqm,True,28.655935,77.294904,8092
+8118,Delhi,New Delhi,AirNow,True,28.63576,77.22445,8118
+8171,Vadodara,"GIDC, Nandesari - Nandesari Ind. Association",CPCB,True,22.410802,73.097923,8171
+8172,Kolkata,US Diplomatic Post: Kolkata,StateAir Kolkata,True,22.56263,88.36304,8172
+8235,Delhi,"Jahangirpuri, Delhi - DPCC",CPCB,True,28.73282,77.170633,8235
+8239,Delhi,"Okhla Phase-2, Delhi - DPCC",CPCB,True,28.530785,77.271255,8239
+8365,Delhi,"Nehru Nagar, Delhi - DPCC",CPCB,True,28.56789,77.250515,8365
+8472,Delhi,"Bawana, Delhi - DPCC",CPCB,True,28.7762,77.051074,8472
+8475,Delhi,"Sonia Vihar, Delhi - DPCC",CPCB,True,28.710508,77.249485,8475
+8557,Hyderabad,Hyderabad,AirNow,True,17.38405,78.45636,8557
+8558,Chennai,Chennai,AirNow,True,13.08784,80.278475,8558
+8914,Coimbatore,"SIDCO Kurichi, Coimbatore - TNPCB",CPCB,True,10.942451,76.978996,8914
+8915,Delhi,"Wazirpur, Delhi - DPCC",CPCB,True,28.699793,77.165453,8915
+8916,Kochi,"Vyttila, Kochi - Kerala PCB",caaqm,True,9.969447,76.321186,8916
+8917,Delhi,"Ashok Vihar, Delhi - DPCC",CPCB,True,28.695381,77.181665,5762
+10484,Delhi,"Sri Aurobindo Marg, Delhi - DPCC",CPCB,True,28.531346,77.190156,10484
+10486,Delhi,"Mundka, Delhi - DPCC",CPCB,True,28.684678,77.076574,10486
+10487,Delhi,"Anand Vihar, Delhi - DPCC",caaqm,True,28.646835,77.316032,235
+10489,Delhi,"ITO, Delhi - CPCB",caaqm,True,28.628624,77.24106,5613
+10599,Patna,"Rajbansi Nagar, Patna - BSPCB",CPCB,True,25.599486,85.113666,10599
+10630,Patna,"Govt. High School Shikarpur, Patna - BSPCB",CPCB,True,25.592539,85.227158,10630
+10633,Kolkata,"Victoria, Kolkata - WBPCB",CPCB,True,22.5448082,88.3403691,10633
+10645,Patna,"Industrial Area, Hajipur - BSPCB",CPCB,True,25.697189,85.2459,10645
+10670,Patna,"Muradpur, Patna - BSPCB",CPCB,True,25.619651,85.147382,10670
+10697,Patna,"Samanpura, Patna - BSPCB",CPCB,True,25.596727,85.085624,10697
+10780,Chennai,"Manali Village, Chennai - TNPCB",CPCB,True,13.1662,80.2584,10780
+10820,Faridabad,"Sector 30, Faridabad - HSPCB",CPCB,True,28.4417,77.3217,10820
+10825,Faridabad,"Sector-51, Gurugram - HSPCB",CPCB,True,28.4227,77.0667,10825
+10831,Delhi,"Rohini, Delhi - DPCC",CPCB,True,28.732528,77.11992,10831
+10844,Kolkata,"Ghusuri, Howrah - WBPCB",CPCB,True,22.611968,88.347422,10844
+10851,Kolkata,"Bidhannagar, Kolkata - WBPCB",CPCB,True,22.58157048,88.41002457,10851
+10895,Shillong,"Lumpyngngad, Shillong - Meghalaya PCB",CPCB,True,25.5586,91.8985,10895
+10900,Faridabad,"Teri Gram, Gurugram - HSPCB",CPCB,True,28.4275,77.1465,10900
+10901,Kohima,"PWD Juction, Kohima - NPCB",CPCB,True,25.6635413,94.0989878,10901
+10903,Guwahati,"Railway Colony, Guwahati - APCB",CPCB,True,26.181742,91.78063,10903
+10904,Kolkata,"Rabindra Sarobar, Kolkata - WBPCB",CPCB,True,22.51106,88.35142,10904
+10908,Faridabad,"Sector 11, Faridabad - HSPCB",CPCB,True,28.376058,77.315741,10908
+10913,Bhopal,"T T Nagar, Bhopal - MPPCB",CPCB,True,23.233584,77.400574,10913
+10914,Baddi,"Sector-25, Chandigarh - CPCC",CPCB,True,30.751462,76.762879,10914
+10916,Kochi,"Kacheripady, Ernakulam - Kerala PCB",caaqm,True,9.985653,76.281342,10916
+10918,Kolkata,"Ballygunge, Kolkata - WBPCB",CPCB,True,22.5367507,88.3638022,10918
+10920,Faridabad,"New Industrial Town, Faridabad - HSPCB",CPCB,True,28.39072,77.30059,10920
+10921,Faridabad,"NISE Gwal Pahari, Gurugram - IMD",CPCB,True,28.422681,77.148944,10921
+11578,Chennai,"Royapuram, Chennai - TNPCB",CPCB,True,13.1036,80.2909,11578
+11579,Chennai,"Kodungaiyur, Chennai - TNPCB",CPCB,True,13.1278,80.2642,11579
+11581,Chennai,"Arumbakkam, Chennai - TNPCB",CPCB,True,13.0664,80.2112,11581
+11583,Agartala,"Kunjaban, Agartala - Tripura SPCB",caaqm,True,23.8628276,91.2887362,11583
+11602,Mumbai,"Bandra Kurla Complex, Mumbai - IITM",caaqm,True,19.053536000000005,72.84643,11602
+11603,Delhi,"Chandni Chowk, Delhi - IITM",CPCB,True,28.656756,77.227234,11603
+11604,Mumbai,"Deonar, Mumbai - IITM",caaqm,True,19.04946,72.923,11604
+11606,Mumbai,"Borivali East, Mumbai - IITM",CPCB,True,19.23241,72.86895,11606
+11607,Delhi,"Lodhi Road, Delhi - IITM",CPCB,True,28.588333,77.221667,11607
+11608,Pune,"Bhosari, Pune - IITM",caaqm,True,18.640051,73.848956,11608
+11609,Pune,"Mhada Colony, Pune - IITM",CPCB,True,18.57304,73.927715,11609
+11610,Pune,"Transport Nagar-Nigdi, Pune - IITM",CPCB,True,18.664282,73.763966,11610
+11611,Mumbai,"Malad West, Mumbai - IITM",CPCB,True,19.19709,72.82204,11611
+11612,Mumbai,"Sector-19A Nerul, Navi Mumbai - IITM",caaqm,True,19.044,73.03250000000001,11612
+11613,Pune,"Revenue Colony-Shivajinagar, Pune - IITM",CPCB,True,18.530085,73.849598,11613
+12024,Mumbai,"Chakala-Andheri East, Mumbai - IITM",CPCB,True,19.11074,72.86084,12024
+12039,Mumbai,"Khindipada-Bhandup West, Mumbai - IITM",CPCB,True,19.164394,72.928297,12039
+12040,Mumbai,"Mulund West, Mumbai - MPCB",CPCB,True,19.175,72.9419,12040
+12042,Pune,"Alandi, Pune - IITM",CPCB,True,18.675076,73.892743,12042
+12044,Mumbai,"Kandivali East, Mumbai - MPCB",CPCB,True,19.2058,72.8682,12044
+12045,Kanpur,"IITK, Kanpur - IITK",caaqm,True,26.511738999999995,80.235136,12045
+12046,Chennai,"Perungudi, Chennai - TNPCB",CPCB,True,12.9533,80.2357,12046
+42240,Guwahati,"Pan Bazaar, Guwahati - APCB",CPCB,True,26.1875,91.744194,42240
+60658,Pune,"Hadapsar, Pune - IITM",CPCB,True,18.501793,73.927532,60658
+60660,Pune,"MIT-Kothrud, Pune - IITM",caaqm,True,18.517754,73.8214883,60660
+60661,Mumbai,"Siddharth Nagar-Worli, Mumbai - IITM",caaqm,True,19.000083,72.813993,6959
+223146,Itanagar,"Naharlagun, Naharlagun - APSPCB",CPCB,True,27.103358,93.679645,223146
+227386,Lucknow,"B R Ambedkar University, Lucknow - UPPCB",CPCB,True,26.766433000000003,80.927299,227386
+227533,Ahmedabad,"Rakhial, Ahmedabad - IITM",CPCB,True,23.016834,72.625775,227533
+227534,Ahmedabad,"Gyaspur, Ahmedabad - IITM",CPCB,True,22.977134,72.553024,227534
+227536,Ahmedabad,"Chandkheda, Ahmedabad - IITM",CPCB,True,23.107969,72.574648,227536
+228297,Ahmedabad,"SVPI Airport Hansol, Ahmedabad - IITM",CPCB,True,23.076793,72.627874,228297
+228298,Ahmedabad,"Sardar Vallabhbhai Patel Stadium, Ahmedabad - IITM",CPCB,True,23.04307,72.56296800000001,228298
+228299,Ahmedabad,"GIFT City, Gandhinagar - IITM",caaqm,True,23.163798,72.677768,228299
+228300,Ahmedabad,"SAC ISRO Satellite, Ahmedabad - IITM",CPCB,True,23.023389,72.515201,228300
+228303,Ahmedabad,"SAC ISRO Bopal, Ahmedabad - IITM",CPCB,True,23.041137,72.456691,228303
+229252,Kanpur,"NSI Kalyanpur, Kanpur - UPPCB",CPCB,True,26.509953999999997,80.249612,229252
+229404,Lucknow,"Kukrail Picnic Spot-1, Lucknow - UPPCB",CPCB,True,26.90723,80.98579000000001,229404
+229473,Bengaluru,blore_India_07_14_official,HabitatMap,False,13.003347077,77.628012188,229473
+233415,Baddi,"Sector 22, Chandigarh - CPCC",CPCB,True,30.735567,76.77571400000001,233415
+234568,Kanpur,"FTI Kidwai Nagar, Kanpur - UPPCB",CPCB,True,26.428282,80.327067,234568
+301387,Ahmedabad,"Raikhad, Ahmedabad - IITM",CPCB,True,23.020509,72.579261,301387
+301389,Baddi,"HIMUDA Complex Phase-1, Baddi - HPPCB",CPCB,True,30.943887,76.801991,301389
+301390,Agartala,"Bardowali, Agartala - Tripura SPCB",CPCB,True,23.8175497,91.2726974,301390
+307463,Gangtok,"Zero Point GICI, Gangtok - SSPCB",caaqm,True,27.338529999999995,88.614099,307463
+313410,Imphal,"DM College of Science, Imphal - Manipur PCB",caaqm,True,24.8207389,93.94230849999998,313410
+313411,Shillong,"JN Stadium, Shillong - Meghalaya PCB",CPCB,True,25.5803419,91.8942571,313411
+313923,Imphal,"Manipur University, Imphal - Manipur PCB",caaqm,True,24.7524239,93.92862179999999,313923
+317035,Dehradun,"Doon University, Dehradun - UKPCB",CPCB,True,30.269444,78.044167,317035
+344103,Hyderabad,"ECIL Kapra, Hyderabad - TSPCB",CPCB,True,17.470431,78.566959,344103
+344104,Hyderabad,"Kompally Municipal Office, Hyderabad - TSPCB",CPCB,True,17.544898999999997,78.486949,344104
+344140,Hyderabad,"Somajiguda, Hyderabad - TSPCB",CPCB,True,17.417094,78.457437,344140
+344142,Hyderabad,"Nacharam_TSIIC IALA, Hyderabad - TSPCB",CPCB,True,17.429398,78.569354,344142
+346258,Hyderabad,"Kokapet, Hyderabad - TSPCB",CPCB,True,17.393559,78.33919399999999,346258
+352465,Hyderabad,"New Malakpet, Hyderabad - TSPCB",CPCB,True,17.37206,78.50864,352465
+358457,Coimbatore,"PSG College of Arts and Science, Coimbatore - TNPCB",CPCB,True,11.0328,77.0349,358457
+361378,Bhopal,"Paryavaran Parisar, Bhopal - MPPCB",CPCB,True,23.210494,77.425409,361378
+361411,Guwahati,"IITG, Guwahati - PCBA",caaqm,True,26.2028636,91.70046436,361411
+1236037,Kolkata,Dhopagachi,AirGradient,False,22.3743,88.415,1236037
+1285345,Kanpur,SPARTAN - IIT Kanpur,SPARTAN Network,True,26.5128,80.2316,1285345
+2498781,Bengaluru,SiriJaya,AirGradient,False,12.909153635368195,77.52476183092863,2498781
+2860223,Delhi,GK1 (Oberoi Terrace),AirGradient,False,28.5500047,77.2431058,2860223
+3174188,Indore,Malav,Clean Air Catalyst,True,22.70763,75.85257,3174188
+3174189,Indore,Bicholi Hapsi,Clean Air Catalyst,True,22.71771,75.93739,3174189
+3174190,Indore,Musakhedi,Clean Air Catalyst,True,22.6967,75.89488,3174190
+3409312,Bengaluru,"BWSSB Kadabesanahalli, Bengaluru - CPCB",CPCB,True,12.9352049,77.6814488,5547
+3409318,Lucknow,"Central School, Lucknow - CPCB",CPCB,True,26.8821003,80.9302753,5657
+3409320,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",CPCB,True,22.627875,88.3804,716
+3409322,Mumbai,"Pimpleshwar Mandir, Thane - MPCB",CPCB,True,19.192056,72.9585188,5593
+3409323,Mumbai,"Worli, Mumbai - MPCB",CPCB,True,18.9936162,72.8128113,3409323
+3409327,Agartala,"Kunjaban, Agartala - Tripura SPCB",CPCB,True,23.8628276,91.2887362,11583
+3409328,Mumbai,"Bandra Kurla Complex, Mumbai - IITM",CPCB,True,19.0627,72.84614,7850
+3409329,Mumbai,"Deonar, Mumbai - IITM",CPCB,True,19.04946,72.923,11604
+3409330,Mumbai,"Sector-19A Nerul, Navi Mumbai - IITM",CPCB,True,19.044,73.0325,11612
+3409331,Pune,"Bhosari, Pune - IITM",CPCB,True,18.640051,73.848956,11608
+3409336,Ahmedabad,"GIFT City, Gandhinagar - IITM",CPCB,True,23.163798,72.677768,228299
+3409340,Gangtok,"Zero Point GICI, Gangtok - SSPCB",CPCB,True,27.33853,88.614099,307463
+3409341,Imphal,"Manipur University, Imphal - Manipur PCB",CPCB,True,24.752423899999997,93.9286218,313923
+3409342,Imphal,"DM College of Science, Imphal - Manipur PCB",CPCB,True,24.8207389,93.9423085,313410
+3409360,Guwahati,"IITG, Guwahati - PCBA",CPCB,True,26.202863600000004,91.70046436,361411
+3409361,Raipur,"AIIMS, Raipur - CECB",CPCB,True,21.258815,81.578979,3409361
+3409362,Raipur,"Siltara Phase-II, Raipur - CECB",CPCB,True,21.371751,81.664929,3409362
+3409363,Raipur,"Krishak Nagar, Raipur - CECB",CPCB,True,21.237755,81.705301,3409363
+3409364,Raipur,"Bhatagaon New ISBT, Raipur - CECB",CPCB,True,21.219665,81.630094,3409364
+3409367,Raipur,"Hathkhoj, Bhilai - CECB",CPCB,True,21.224231,81.40835,3409367
+3409371,Surat,"Science Center, Surat - SMC",CPCB,True,21.170046,72.795405,3409371
+3409376,Guwahati,"Central Academy for SFS, Byrnihat - PCBA",CPCB,True,26.071317999999998,91.87488,3409376
+3409385,Bengaluru,"RVCE-Mailasandra, Bengaluru - KSPCB",CPCB,True,12.921418,77.502466,3409385
+3409388,Bengaluru,"Kasturi Nagar, Bengaluru - KSPCB",CPCB,True,13.003872,77.664217,3409388
+3409390,Guwahati,"LGBI Airport, Guwahati - PCBA",CPCB,True,26.10887,91.58954399999999,3409390
+3409393,Bengaluru,"Shivapura_Peenya, Bengaluru - KSPCB",CPCB,True,13.0246342,77.5080115,3409393
+3409413,Bhopal,"Idgah Hills, Bhopal - MPPCB",CPCB,True,23.264758999999998,77.381568,3409413
+3409414,Indore,"Vijay Nagar Scheme-78, Indore - Glenmark",CPCB,True,22.76726,75.8871,3409414
+3409415,Dhanbad,"Sardar Patel Nagar, Dhanbad - JSPCB",CPCB,True,23.80569,86.44268000000001,3409415
+3409430,Jaipur,"Mansarovar Sector-12, Jaipur - RSPCB",CPCB,True,26.843698,75.766894,3409430
+3409432,Jaipur,"Sector-2 Murlipura, Jaipur - RSPCB",CPCB,True,26.960669,75.771817,3409432
+3409433,Jaipur,"RIICO Sitapura, Jaipur - RSPCB",CPCB,True,26.786682,75.827928,3409433
+3409434,Bengaluru,"Jigani, Bengaluru - KSPCB",CPCB,True,12.7816279,77.6299145,3409434
+3409435,Pune,"Gavalinagar, Pimpri Chinchwad - MPCB",CPCB,True,18.63673,73.82487,3409435
+3409436,Pune,"Park Street Wakad, Pimpri Chinchwad - MPCB",CPCB,True,18.59051,73.77946,3409436
+3409437,Pune,"Thergaon, Pimpri Chinchwad - MPCB",CPCB,True,18.616318,73.765797,3409437
+3409438,Pune,"Katraj Dairy, Pune - MPCB",CPCB,True,18.45445,73.854155,3409438
+3409439,Pune,"Savitribai Phule Pune University, Pune - MPCB",CPCB,True,18.547056,73.826908,3409439
+3409451,Nashik,"Pandav Nagari, Nashik - MPCB",CPCB,True,19.9591346,73.7788008,3409451
+3409453,Nashik,"MIDC Ambad, Nashik - MPCB",CPCB,True,19.95022,73.73148,3409453
+3409454,Nashik,"Hirawadi, Nashik - MPCB",CPCB,True,20.021503,73.813844,3409454
+3409464,Nagpur,"Ambazari, Nagpur - MPCB",CPCB,True,21.121801,79.04952,3409464
+3409465,Nagpur,"Ram Nagar, Nagpur - MPCB",CPCB,True,21.143383,79.048912,3409465
+3409468,Nagpur,"Mahal, Nagpur - MPCB",CPCB,True,21.14472,79.107595,3409468
+3409469,Mumbai,"Kasarvadavali, Thane - MPCB",CPCB,True,19.26777,72.97182,3409469
+3409471,Mumbai,"Sector-2E Kalamboli, Navi Mumbai - MPCB",CPCB,True,19.02579,73.10297,3409471
+3409472,Mumbai,"Upvan Fort, Thane - MPCB",CPCB,True,19.222279,72.957979,3409472
+3409476,Mumbai,"CBD Belapur, Belapur - MPCB",CPCB,True,19.0243902,73.0406721,3409476
+3409477,Mumbai,"Kopripada-Vashi, Navi Mumbai - MPCB",CPCB,True,19.090337,73.014232,3409477
+3409478,Mumbai,"Bhayandar West, Mira-Bhayandar - MPCB",CPCB,True,19.296481,72.840923,3409478
+3409479,Mumbai,"Mindspace-Malad West, Mumbai - MPCB",CPCB,True,19.1878657,72.8304069,3409479
+3409482,Mumbai,"Bandra Kurla Complex, Mumbai - MPCB",CPCB,True,19.065931,72.862131,3409482
+3409483,Mumbai,"Chembur, Mumbai - MPCB",CPCB,True,19.0364585,72.8954371,3409483
+3409486,Mumbai,"Kherwadi_Bandra East, Mumbai - MPCB",CPCB,True,19.0632143,72.8456324,7850
+3409487,Mumbai,"Sanpada, Navi Mumbai - MPCB",CPCB,True,19.0575752,73.0151367,3409487
+3409496,Delhi,"New Moti Bagh, Delhi - MHUA",CPCB,True,28.57834,77.184,3409496
+3409498,Indore,"Residency Area, Indore - IMC",CPCB,True,22.7084,75.8815,3409498
+3409499,Indore,"Regional Park, Indore - MPPCB",CPCB,True,22.678,75.8559,3409499
+3409500,Indore,"Maguda Nagar, Indore - IMC",CPCB,True,22.7524,75.8872,3409500
+3409501,Indore,"Airport Area, Indore - IMC",CPCB,True,22.7289,75.8076,3409501
+3409505,Bhubaneswar,"Lingraj Mandir, Bhubaneswar - OSPCB",CPCB,True,20.24079,85.836784,3409505
+3409506,Bhubaneswar,"CDA Area, Cuttack - OSPCB",CPCB,True,20.48891,85.84768,3409506
+3409508,Bhubaneswar,"Patia, Bhubaneswar - OSPCB",CPCB,True,20.34652,85.8163,3409508
+3409509,Kolkata,"SVSPA Campus, Barrackpore - WBPCB",CPCB,True,22.7605581,88.3617589,3409509
+3409510,Mumbai,"Byculla, Mumbai - BMC",CPCB,True,18.9767,72.838,3409510
+3409511,Mumbai,"Shivaji Nagar, Mumbai - BMC",CPCB,True,19.060498,72.923356,3409511
+3409512,Mumbai,"Kandivali West, Mumbai - BMC",CPCB,True,19.215859,72.831718,3409512
+3409513,Mumbai,"Sewri, Mumbai - BMC",CPCB,True,19.000084,72.85673,3409513
+3409514,Mumbai,"Ghatkopar, Mumbai - BMC",CPCB,True,19.083694,72.920967,3409514
+3409523,Pune,"Bhumkar Nagar, Pune - IITM",CPCB,True,18.60577,73.749976,3409523
+3409524,Kolkata,"Botanical Garden, Howrah - WBPCB",CPCB,True,22.554954,88.292568,3409524
+3409526,Pune,"Panchawati_Pashan, Pune - IITM",CPCB,True,18.536457,73.805454,3409526
+3409528,Pune,"Savta Mali Nagar, Pimpri-Chinchwad - IITM",CPCB,True,18.614767,73.799516,3409528
+3409530,Kolkata,"Dasnagar, Howrah - WBPCB",CPCB,True,22.6025571,88.3105664,3409530
+3410005,Pune,"Dhankawadi, Pune - IITM",CPCB,True,18.459883,73.852193,3410005
+4663956,Delhi,"Santushti Apartments, Vasant Kunj",AirGradient,False,28.5266,77.1493,4663956
+4712609,Delhi,Air Check,AirGradient,False,28.623056,77.234167,4712609
+4720578,Hyderabad,Hyderabad,AirGradient,False,17.492676,78.405394,4720578
+5057509,Ahmedabad,IIMA Ventures,AirGradient,False,23.034568596154394,72.53287536498033,5057509
+6105800,Delhi,"Sector 1, Noida extension",AirGradient,False,28.583491,77.431714,6105800
+6112064,Nagpur,VNIT NAGPUR,AirGradient,False,21.123229,79.052856,6112064
+6119271,Bengaluru,Kumaraswamy Layout,AirGradient,False,12.9044,77.5649,6119271
+6119272,Delhi,"Sector - 5, Vasundhara, Ghaziabad, Uttar Pradesh ",AirGradient,False,28.658398,77.3780531,6119272
+6125489,Faridabad,"Uptitude Cloud Pvt Ltd - Sector 62, GGN",AirGradient,False,28.40240847053802,77.08477464826682,6125489
+6145551,Delhi,Anand Lok,AirGradient,False,28.5587,77.21886,6145551
+6146655,Bengaluru,Bellandur,AirGradient,False,12.9178128,77.6955288,6146655
+6148686,Delhi,"IIT Delhi, Delhi - IITM",CPCB,True,28.54246,77.191651,6148686
+6206921,Bengaluru,Koramangala,AirGradient,False,12.9370223,77.6115928,6206921
+6221294,Vadodara,"Bapunagar, Vadodara - Nexteng Enviro",CPCB,True,22.320153,73.216285,6221294
+6221295,Surat,"Katargam, Surat - Nexteng Enviro",CPCB,True,21.217779,72.834787,6221295
+6250050,Bhopal,"Industrial Area, Govindpura, Bhopal",AirGradient,False,23.258543,77.454474,6250050
+6254594,Delhi,"Talkatora Garden, Delhi - DPCC",CPCB,True,28.62181,77.1944633,6254594
+6254663,Delhi,"JNU, Delhi - DPCC",CPCB,True,28.540721,77.168544,6254663
+6254665,Delhi,"Commonwealth Sports Complex, Delhi - DPCC",CPCB,True,28.615828,77.271992,6254665
+6254666,Delhi,"IGNOU_Maidan Garhi, Delhi - DPCC",CPCB,True,28.493624,77.201159,6254666
+6257818,Delhi,"Cantonment Area, Delhi - DPCC",CPCB,True,28.594169,77.1251,6257818
+6290075,Guwahati,"15th Mile-Nongthymmai, Byrnihat - Meghalaya PCB",CPCB,True,26.079047,91.875185,6290075
+6299494,Delhi,"Prashant Garden, Khora - UPPCB",CPCB,True,28.61119,77.34206,6299494
+6299678,Delhi,"Ved Vihar-Loni, Ghaziabad - UPPCB",CPCB,True,28.739153,77.273668,6299678
+6514356,Bengaluru,"Malleswaram, Bangalore ",AirGradient,False,13.00074,77.56952,6514356
+6551511,Delhi,"Sector-26, Noida",AirGradient,False,28.57957,77.33481,6551511
+6551581,Faridabad,Anahad Foundation,AirGradient,False,28.46955,77.53798,6551581
+6551848,Delhi,A-Block Sector 51 NOIDA,AirGradient,False,28.575192163383132,77.3588970139366,6551848
+6551894,Delhi,A-Block Sector 51 NOIDA,AirGradient,False,28.576116908008302,77.3581101546761,6551848
+6551992,Kochi,Ambalamugal ,AirGradient,False,9.962843581133788,76.37254600354636,6551992
+6552035,Kochi,Ambalamugal ,AirGradient,False,9.96234,76.37288,6551992
+6552066,Delhi,A-Block Sector 51 NOIDA,AirGradient,False,28.576873540220475,77.36018178237182,6551848
+6552119,Delhi,A-Block Sector 51 NOIDA,AirGradient,False,28.576186219545633,77.36017692811858,6551848
+6552300,Chennai,Chennai,AirGradient,False,12.99121,80.235,6552300
+6552399,Chennai,Ant Gradient,AirGradient,False,13.0290333,80.2585626,6552399
