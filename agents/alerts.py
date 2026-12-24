@@ -13,9 +13,10 @@ module adds no new statistics, only a new lens on ones already tested.
 from __future__ import annotations
 
 import json
+from datetime import date
 
 from .aqi import CATEGORIES, pollutant_label
-from .tools import _daily, get_city_snapshot, list_cities
+from .tools import _daily, _today, get_city_snapshot, list_cities
 
 CATEGORY_BREACH = {"poor", "unhealthy", "severe", "hazardous"}
 WHO_BREACH_MULTIPLE = 2.0
@@ -25,8 +26,19 @@ WHO_BREACH_MULTIPLE = 2.0
 # positive-only cutoff: a spike worth telling someone about, not a
 # statistically-flagged data-quality day.
 ANOMALY_ZSCORE_MIN = 1.5
+# An alert is about now. Readings older than this raise none; younger ones say their date.
+ALERT_MAX_AGE_DAYS = 14
 
 _CATEGORY_RANK = {c["key"]: i for i, c in enumerate(CATEGORIES)}
+
+
+def _recent(day: str) -> bool:
+    return (_today() - date.fromisoformat(day[:10])).days <= ALERT_MAX_AGE_DAYS
+
+
+def _on(day: str) -> str:
+    d = date.fromisoformat(day[:10])
+    return f"{d.day} {d:%b %Y}"
 
 
 def _category_alert(city: str, snap: dict) -> dict | None:
@@ -34,7 +46,7 @@ def _category_alert(city: str, snap: dict) -> dict | None:
     if not cat_label:
         return None
     cat_key = cat_label.lower()
-    if cat_key not in CATEGORY_BREACH:
+    if cat_key not in CATEGORY_BREACH or not _recent(snap["data_as_of"]):
         return None
     return {
         "city": city,
@@ -43,8 +55,8 @@ def _category_alert(city: str, snap: dict) -> dict | None:
         "severity": cat_key,
         "aqi": snap["aqi"],
         "pollutant": snap["aqi_dominant"],
-        "message": f"{city}'s AQI is {cat_label} ({snap['aqi']}), driven by "
-                   f"{pollutant_label(snap['aqi_dominant'])}.",
+        "message": f"{city}'s AQI was {cat_label} ({snap['aqi']}) on {_on(snap['data_as_of'])}, "
+                   f"driven by {pollutant_label(snap['aqi_dominant'])}.",
     }
 
 
@@ -52,7 +64,7 @@ def _who_breach_alerts(city: str, snap: dict) -> list[dict]:
     out = []
     for param, p in snap.get("pollutants", {}).items():
         times = p.get("times_who_limit")
-        if times is not None and times >= WHO_BREACH_MULTIPLE:
+        if times is not None and times >= WHO_BREACH_MULTIPLE and _recent(p["latest_date"]):
             label = pollutant_label(param)
             out.append({
                 "city": city,
@@ -60,7 +72,8 @@ def _who_breach_alerts(city: str, snap: dict) -> list[dict]:
                 "type": "who_breach",
                 "pollutant": param,
                 "times_who": times,
-                "message": f"{city}'s {label} is {times}x the WHO 24-hour guideline.",
+                "message": f"{city}'s {label} was {times}x the WHO 24-hour guideline on "
+                           f"{_on(p['latest_date'])}.",
             })
     return out
 
@@ -83,7 +96,8 @@ def _anomaly_alerts(city: str) -> list[dict]:
         z = last.get("zscore")
         if z is None or _isnan(z):
             continue
-        if z >= ANOMALY_ZSCORE_MIN:
+        day = str(last["date"])[:10]
+        if z >= ANOMALY_ZSCORE_MIN and _recent(day):
             label = pollutant_label(param)
             out.append({
                 "city": city,
@@ -92,7 +106,7 @@ def _anomaly_alerts(city: str) -> list[dict]:
                 "pollutant": param,
                 "zscore": round(float(z), 1),
                 "message": f"{city}'s {label} spiked to {round(float(z), 1)} standard "
-                           f"deviations above its rolling baseline.",
+                           f"deviations above its rolling baseline on {_on(day)}.",
             })
     return out
 

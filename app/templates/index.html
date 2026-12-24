@@ -1458,7 +1458,7 @@ async function refresh(){
       const bad=v.times_who_limit&&v.times_who_limit>1;
       const liveTag=v.source==='live'?' <span class="livePulse" style="margin-left:2px"></span>':'';
       return `<div class="kpi"><div class="l">${pollutantLabel(k)} · ${v.trend}${liveTag}</div><div class="v">${v.daily_mean}</div>
-        <div class="who ${bad?'bad':'ok'}">${v.times_who_limit?v.times_who_limit+'× WHO':'-'}</div>${trustLine(v)}</div>`}).join('');
+        <div class="who ${bad?'bad':'ok'}">${v.times_who_limit!=null?v.times_who_limit+'× WHO':'-'}</div>${trustLine(v)}</div>`}).join('');
     $('scoreCity').textContent=CITY;
     $('exportLink').href=`/api/export?city=${encodeURIComponent(CITY)}&format=csv`;
     $('exportLinkJson').href=`/api/export?city=${encodeURIComponent(CITY)}&format=json`;
@@ -1497,7 +1497,7 @@ async function refresh(){
             <div class="cardIcon" style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:${b.color}1f;color:${b.color}"><svg style="width:20px;height:20px"><use href="#${POLL_ICON[p]||'ic-pm25'}"/></svg></div>
             <div style="color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.8px">${POLL_NAMES[p]||p}</div>
             <div class="num" style="font-size:26px;font-weight:600;margin:4px 0">${conc}<span style="font-size:13px;color:var(--dim);font-family:'Onest'"> ${unit}</span></div>
-            <div style="font-size:12px"><span style="color:${textSafeColor(b.key,b.color)}">● ${b.label}</span> · AQI ${sub}${sv.times_who_limit?` · ${sv.times_who_limit}× WHO (daily)`:''}</div>
+            <div style="font-size:12px"><span style="color:${textSafeColor(b.key,b.color)}">● ${b.label}</span> · AQI ${sub}${sv.times_who_limit!=null?` · ${sv.times_who_limit}× WHO (daily)`:''}</div>
           </button></div>`}).join('');
       }
     }catch(e){}
@@ -1525,7 +1525,10 @@ async function refresh(){
     const trend=s.pollutants[AQI_SNAPSHOT.dominant].trend;
     const cat=AQI_SNAPSHOT.category;
     let sentence;
-    if(cat.key==='good'){
+    if(s.data_is_stale&&AQI_SNAPSHOT.source!=='live'){
+      // an old reading is never described as today's air
+      sentence=`${CITY}'s latest reading, from <b>${s.data_as_of}</b>, was <b>${cat.label}</b>. It is ${s.data_age_days} days old, so it does not describe the air now.`;
+    }else if(cat.key==='good'){
       // "Good ... and getting worse" reads as a contradiction right before
       // reassuring someone it's safe -- soften the trend into a caveat
       // clause instead of conjoining it with the safety statement.

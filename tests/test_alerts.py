@@ -44,10 +44,13 @@ def test_sort_order_worst_first():
     assert ranks == sorted(ranks)
 
 
-def test_real_data_has_at_least_one_alert():
+def test_real_data_has_at_least_one_alert(monkeypatch):
     # Not a tautology about the implementation -- a live check that the
     # archive genuinely contains alert-worthy conditions right now, so this
     # test would actually fail if the feature silently stopped finding them.
+    # "now" is the archive's last day, so the test does not expire as the data ages
+    from agents import alerts as module
+    monkeypatch.setattr(module, "_today", lambda: module._daily()["date"].max().date())
     alerts = get_active_alerts()
     assert len(alerts) > 0
 
