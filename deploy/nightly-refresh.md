@@ -13,6 +13,7 @@ or many sensors changing scale at once) stops the build before anything is writt
 After a rebuild:
 
 ```bash
+pip install -r requirements.txt -r ml/requirements-ml.txt
 python -m ml.train_transformer   # retrain the Transformer
 python -m vayucast.weather        # past and upcoming weather forecasts, CAMS (into data/external/)
 python -m ml.bench               # regenerate the forecasts and their scores
