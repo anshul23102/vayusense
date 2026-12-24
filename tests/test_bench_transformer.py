@@ -28,7 +28,7 @@ def test_transformer_appears_in_bench_scores(tmp_path, monkeypatch):
         daily, horizon=7, test_margin_days=25, max_epochs=5)
     tt.save(model, vocab, norm_stats, cutoff, horizon=7)
 
-    bench, forecasts = bench_mod.run_bench(daily, bq=None)
+    bench, forecasts = bench_mod.run_bench(daily)
 
     assert "transformer" in bench["methods"]
     scored = [s for s in bench["series"] if "transformer" in s["mae"]]
@@ -45,7 +45,7 @@ def test_bench_survives_missing_transformer_weights(tmp_path, monkeypatch):
     tf._load.cache_clear()
 
     daily = _make_daily()
-    bench, forecasts = bench_mod.run_bench(daily, bq=None)
+    bench, forecasts = bench_mod.run_bench(daily)
 
     assert all("transformer" not in s["mae"] for s in bench["series"])
 

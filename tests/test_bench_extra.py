@@ -16,7 +16,7 @@ def test_an_outside_model_competes_and_its_forecasts_are_stored():
              "forecasts": pd.DataFrame([{"city": "Delhi", "parameter": "pm25",
                                          "method": "weather_model", "date": "2026-05-31",
                                          "value": 1.0, "low": 0.5, "high": 2.0}])}
-    out, forecasts = bench.run_bench(_daily(), None, extra=extra)
+    out, forecasts = bench.run_bench(_daily(), extra=extra)
     assert out["series"][0]["winner"] == "weather_model"
     assert "weather_model" in out["methods"]
     assert "weather_model" in set(forecasts["method"])

@@ -81,9 +81,9 @@ Use your tools to gather FACTS before answering:
 - get_forecast(city, parameter, days) whenever the question is about tomorrow, the
   next few days, or "will it get better/worse" — this serves the best-scoring of five
   benchmarked forecasting methods that has stored forecasts for that city and
-  pollutant (naive, damped trend, gradient boosting, the global Transformer;
-  BigQuery ML ARIMA_PLUS is scored but its forecasts are not stored). Always cite the method name and its backtest error from the response
-  (e.g. "projected by BigQuery ML ARIMA_PLUS; historical error ±11 µg/m³ on
+  pollutant (naive, damped trend, gradient boosting, the global Transformer,
+  weather-aware gradient boosting). Always cite the method name and its backtest error from the response
+  (e.g. "projected by Gradient boosting; historical error ±11 µg/m³ on
   held-out data") and never state a forecast value with the same confidence as a
   measured one
 - get_year_over_year(city, window_days) whenever the question compares "now" to

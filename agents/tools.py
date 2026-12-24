@@ -55,16 +55,6 @@ def _forecasts() -> pd.DataFrame:
     return pd.read_parquet(DATA_DIR / "forecasts.parquet")
 
 
-def invalidate_caches() -> None:
-    """Drop every in-memory cache derived from the processed parquet files,
-    so the next read picks up freshly-synced data (see app/data_sync.py).
-    Safe to call any time; caches simply repopulate on next access."""
-    _daily.cache_clear()
-    _league.cache_clear()
-    _forecasts.cache_clear()
-    _daily_overall_aqi_cached.cache_clear()
-
-
 @lru_cache(maxsize=1)
 def _bench() -> dict:
     path = Path(__file__).resolve().parent.parent / "benchmark" / "forecast_bench.json"
@@ -256,11 +246,9 @@ def range_note(method: str) -> str:
 
 def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
     """The method actually served for a series: the lowest-error method whose
-    forecasts are stored. The scoreboard can crown BigQuery ML ARIMA_PLUS, but
-    its forecasts come from a one-off BigQuery run and are deliberately not
-    stored (they would go stale), so it can be the scoreboard winner without
-    being servable. Serving the best method that exists, and saying so, beats
-    silently substituting a generic fallback that has no measured error."""
+    forecasts are stored. A method can score best without having stored forecasts
+    for a series; serving the best one that exists, and saying so, beats silently
+    substituting a generic fallback that has no measured error."""
     available = set(series_rows["method"])
     candidates = {m: v for m, v in mae.items() if m in available}
     return min(candidates, key=candidates.get) if candidates else None
@@ -310,9 +298,8 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
                  f"{bench['fold_scheme']['note']}). "
                  if served == winner else
                  f"Served by {label}, the best-scoring method with stored forecasts "
-                 f"(MAE {mae_val} ug/m3). {bench['methods'][winner]} scored lower on its "
-                 "single holdout, but its forecasts come from a one-off BigQuery run and "
-                 "are not stored, so it cannot be served. ")
+                 f"(MAE {mae_val} ug/m3). {bench['methods'][winner]} scored lower, but no "
+                 "forecast from it is stored for this series. ")
                 + "A short-term statistical projection, "
                 "not a meteorological forecast; reliability drops beyond 3-5 days."
             ),
@@ -369,8 +356,7 @@ def get_forecast_for_chart(city: str, parameter: str, days: int = 3) -> str:
 def get_forecast(city: str, parameter: str, days: int = 3) -> str:
     """Project the next few days of a pollutant's daily mean. Serves the best-scoring of
     six benchmarked methods (naive persistence, damped trend, gradient boosting,
-    global Transformer, a weather-aware gradient boosting model; BigQuery ML ARIMA_PLUS is scored but its forecasts are not
-    stored) that has stored forecasts for this city+pollutant, and cites that method's
+    global Transformer, a weather-aware gradient boosting model; stored) that has stored forecasts for this city+pollutant, and cites that method's
     measured historical error. A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
 
     Rows are counted from TODAY: days=1 is tomorrow. Every row has days_from_today.
