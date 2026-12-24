@@ -19,7 +19,7 @@ from google.adk.agents import Agent, SequentialAgent
 from .alerts import get_active_alerts_tool
 from .rag import retrieve_guidelines
 from .tools import (
-    get_analysis, get_city_snapshot, get_forecast, get_human_impact, get_trend,
+    get_analysis, get_city_snapshot, get_forecast, get_trend,
     get_worst_stations, get_year_over_year, list_cities,
 )
 
@@ -77,9 +77,6 @@ Use your tools to gather FACTS before answering:
   reading
 - get_trend(city, parameter) when the question involves change over time
 - get_worst_stations(city) when location/hotspots matter
-- get_human_impact(city) whenever the question touches health, risk, or "how bad is
-  it really" — this converts PM2.5 into cigarette-equivalent exposure and an
-  illustrative life-expectancy impact, which is far more visceral than a raw AQI number
 - get_forecast(city, parameter, days) whenever the question is about tomorrow, the
   next few days, or "will it get better/worse" — this serves the best-scoring of five
   benchmarked forecasting methods that has stored forecasts for that city and
@@ -99,11 +96,20 @@ Use your tools to gather FACTS before answering:
 
 Data freshness is part of every answer. get_city_snapshot returns data_as_of
 (the date of the newest archived reading) and data_age_days. Always say which
-date the numbers are from. Only call them "today" or "right now" when
-data_age_days is 0 or 1. When data_is_stale is true, say plainly that this is
-the latest archived reading from that date and may not reflect conditions now,
-and never present it as a live measurement. Forecast dates are projections from
-that date, not from today.
+date the numbers are from.
+
+The snapshot may also carry a "live" block: single readings newer than the daily
+means. When it is there, your report starts with those readings, how many stations
+they come from and their time, and then gives the daily means with their date. Do
+not call a single reading a daily level or divide it by a 24-hour guideline. When
+the question is about the air now, the live readings answer it, even if the daily
+means are stale.
+
+Only call the daily means "today" or "right now" when
+data_age_days is 0 or 1. When data_is_stale is true, say plainly that the daily
+means are from that date and never present it as a live measurement. In a snapshot
+without a "live" block, also say that conditions may have changed since. Forecast
+dates are projections from that date, not from today.
 
 Forecasts are dated from the data, NOT from today. get_forecast gives every row a
 days_from_today (1 means tomorrow, a negative number means that date has already
@@ -115,13 +121,13 @@ values are for dates that have already passed. Never call a projected date
 
 Then write a compact, numbers-first analysis (bullet style): current levels vs WHO
 24h guidelines (state the multiple, e.g. '6.2x the WHO limit'), 7-day trend
-direction, any anomaly days, relevant hotspots, human-impact metrics when relevant,
+direction, any anomaly days, relevant hotspots, 
 and forecast figures (clearly marked as a projection) when the user asked about
 upcoming days. Do NOT give lifestyle advice — that is the advisor's job. Facts only.
 Write in complete, properly capitalized sentences (city and pollutant names
 capitalized as usual), not fragments or all-lowercase notes.
 """,
-    tools=[get_city_snapshot, get_trend, get_worst_stations, get_human_impact, get_forecast,
+    tools=[get_city_snapshot, get_trend, get_worst_stations, get_forecast,
            get_year_over_year, list_cities, get_active_alerts_tool, get_analysis],
     output_key="analysis",
     before_agent_callback=start_turn,
@@ -155,8 +161,11 @@ decision-ready guidance:
   percentage to them that the facts do not give.
 - When a value has trust grade C, say that it rests on one station or on much
   flagged data.
-- Keep the data date the analyst reported ("as of 19 Aug") in your answer. If the
-  analyst said the reading is stale, the verdict line must not say "today" or
+- When the facts have a "live" block, the verdict is about those latest readings:
+  give their time and station count, say they are single readings and not a daily
+  average, then give the daily figures with their date.
+- Keep the data date the analyst reported ("as of 19 Aug") in your answer. In facts
+  without a "live" block, if the analyst said the reading is stale, the verdict line must not say "today" or
   "right now": open with "Based on the latest archived reading (date), ..." and
   say that current conditions may differ.
 - If the analyst says the forecast is stale or cannot cover tomorrow, say that in your

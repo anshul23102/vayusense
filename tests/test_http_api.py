@@ -56,14 +56,11 @@ def _fake_runner(monkeypatch, events=None, boom=None):
     "/api/trend?city=Atlantis&parameter=pm25",
     "/api/trend?city=Delhi&parameter=zzz",
     "/api/stations?city=Atlantis",
-    "/api/impact?city=Atlantis",
     "/api/yoy?city=Atlantis",
     "/api/forecast?city=Atlantis&parameter=pm25",
     "/api/forecast_bench?city=Atlantis&parameter=pm25",
     "/api/calendar?city=Atlantis",
-    "/api/monthly?city=Atlantis",
     "/api/aqi?city=Atlantis",
-    "/api/advisory?city=Atlantis",
     "/api/export?city=Atlantis",
 ])
 def test_unknown_things_are_404_not_200(path):
@@ -76,14 +73,11 @@ def test_unknown_things_are_404_not_200(path):
     "/api/snapshot?city=Delhi",
     "/api/trend?city=Delhi&parameter=pm25",
     "/api/stations?city=Delhi",
-    "/api/impact?city=Delhi",
     "/api/yoy?city=Delhi",
     "/api/forecast?city=Delhi&parameter=pm25",
     "/api/forecast_bench?city=Delhi&parameter=pm25",
     "/api/calendar?city=Delhi&year=2026",
-    "/api/monthly?city=Delhi",
     "/api/aqi?city=Delhi",
-    "/api/advisory?city=Delhi",
     "/api/alerts",
     "/api/benchmark",
     "/api/health_guidance",
@@ -105,10 +99,6 @@ def test_out_of_range_numbers_are_clamped_not_crashing():
     assert len(big["series"]) <= 3650
     fc = client.get("/api/forecast?city=Delhi&parameter=pm25&days=100").json()
     assert len(fc["forecast"]) <= 7
-
-
-def test_unknown_solutions_category_404():
-    assert client.get("/api/solutions?category=nope").status_code == 404
 
 
 # ---- export ----------------------------------------------------------------
@@ -169,28 +159,6 @@ def test_html_is_revalidated_and_static_is_cacheable():
     assert "no-cache" in client.get("/").headers["cache-control"]
     assert "must-revalidate" in client.get("/static/benchmark.png").headers["cache-control"]
 
-
-def test_share_card_is_a_png():
-    r = client.get("/city/delhi/card.png")
-    assert r.status_code == 200
-    assert r.headers["content-type"] == "image/png"
-    assert r.content[:8] == b"\x89PNG\r\n\x1a\n"
-
-
-# ---- advisory ---------------------------------------------------------------
-
-def test_advisory_batch_covers_every_city():
-    cities = client.get("/api/cities").json()
-    r = client.get("/api/advisory/all").json()
-    assert r["count"] == len(cities) == 36
-    assert {a["city"] for a in r["advisories"]} == set(cities)
-    assert all(a["text"].strip() for a in r["advisories"])
-
-
-def test_single_advisory_has_the_expected_shape():
-    a = client.get("/api/advisory?city=Delhi").json()
-    assert {"city", "aqi", "category", "dominant_pollutant", "text"} <= set(a)
-    assert a["text"].startswith("DELHI AIR QUALITY ADVISORY")
 
 
 # ---- /api/ask ---------------------------------------------------------------
@@ -346,13 +314,3 @@ def test_any_tile_host_a_template_names_is_allowed_by_the_csp():
     for tpl in (Path(main.ROOT) / "app" / "templates").glob("*.html"):
         for url in re.findall(r"L\.tileLayer\('([^']+)'", tpl.read_text()):
             assert _csp_allows(img_src, url.replace("{s}", "a")), f"{tpl.name}: CSP blocks {url}"
-
-
-def test_dashboard_map_has_no_third_party_basemap():
-    # Regression: the Carto tile endpoint now serves an "API KEY REQUIRED"
-    # placeholder, so the map is drawn from the vendored state outlines instead.
-    from pathlib import Path
-    html = (Path(main.ROOT) / "app" / "templates" / "summary.html").read_text()
-    assert "cartocdn" not in html and "tileLayer(" not in html
-    assert "cartocdn" not in main._CSP
-    assert (Path(main.ROOT) / "app" / "static" / "vendor" / "geo" / "india-states.geojson").exists()

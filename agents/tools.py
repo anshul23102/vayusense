@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from app import live
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 # WHO 2021 Global Air Quality Guideline levels, in each pollutant's own
@@ -130,6 +132,13 @@ def get_city_snapshot(city: str) -> str:
         out["aqi_basis"] = "EPA-method AQI from daily averages"
     except ValueError:
         pass
+    reading = live.get_live_city(city)
+    if reading:
+        out["live"] = {
+            "as_of": reading["last_updated"], "stations": reading["stations"],
+            "latest_readings": {p: round(float(m["value"]), 1) for p, m in reading["concs"].items()},
+            "note": "single latest readings, newer than the daily means above and not comparable "
+                    "with them or with 24-hour guidelines"}
     return json.dumps(out)
 
 
@@ -475,43 +484,6 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
             f"Average EPA-method daily AQI over the trailing {window_days} archived days, "
             "compared to the same calendar window exactly one year earlier, from the same "
             "processed archive used everywhere else in VayuSense."
-        ),
-    })
-
-
-def get_human_impact(city: str) -> str:
-    """Translate a city's annual average PM2.5 into two plain-human-stakes metrics that
-    go beyond a raw AQI number: (1) the equivalent daily cigarette exposure (Berkeley
-    Earth methodology: sustained 22 ug/m3 of PM2.5 for 24h ~= smoking 1 cigarette), and
-    (2) an illustrative life-expectancy impact using an AQLI-style coefficient (~0.98
-    years of life expectancy lost per 10 ug/m3 of PM2.5 sustained above the WHO annual
-    guideline of 5 ug/m3, based on published air-quality epidemiology). This is an
-    ESTIMATE for decision-support/awareness, not a medical or actuarial diagnosis.
-
-    Args:
-        city: City name, e.g. "Delhi".
-    """
-    df = _daily()
-    d = df[(df["city"].str.lower() == city.lower()) & (df["parameter"] == "pm25")]
-    if d.empty:
-        return json.dumps({"error": f"no PM2.5 data for {city}"})
-    annual_avg = float(d["mean"].mean())
-    who_annual = 5.0  # WHO 2021 annual PM2.5 guideline (ug/m3)
-    cigarettes_per_day = round(annual_avg / 22.0, 1)
-    excess = max(0.0, annual_avg - who_annual)
-    years_lost = round((excess / 10.0) * 0.98, 2)
-    return json.dumps({
-        "city": city,
-        "annual_avg_pm25": round(annual_avg, 1),
-        "who_annual_guideline": who_annual,
-        "cigarettes_per_day_equivalent": cigarettes_per_day,
-        "cigarettes_per_year_equivalent": round(cigarettes_per_day * 365, 0),
-        "estimated_life_expectancy_years_lost": years_lost,
-        "methodology": (
-            "Cigarette-equivalence: Berkeley Earth (22 ug/m3 sustained PM2.5 ~ 1 cigarette/day). "
-            "Life-expectancy impact: AQLI-style coefficient (~0.98 years per 10 ug/m3 of PM2.5 "
-            "sustained above the WHO annual guideline of 5 ug/m3). Illustrative estimate, not a "
-            "medical or actuarial diagnosis."
         ),
     })
 

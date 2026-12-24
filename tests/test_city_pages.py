@@ -31,7 +31,7 @@ def test_city_page_unknown_slug_404s():
 
 def test_dashboard_route_serves_summary_not_full_depth():
     """/dashboard is the generic, summary-only entry point (Phase 6G) — full
-    depth (pollutants, health guidance, solutions, calendar, trend/forecast,
+    depth (pollutants, health guidance, calendar, trend/forecast,
     chat) only exists on a specific /city/<slug> page."""
     r = client.get("/dashboard")
     assert r.status_code == 200
