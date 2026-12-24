@@ -645,35 +645,6 @@ if(!reduceMotion){
 /* emerge-from-dark reveals — always attach; CSS handles the reduced-motion timing. io itself is declared earlier so renderShowcase() can reuse it. */
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* 3D tilt cards — delegated at document level (not per-element) so it also
-   reaches showTile cards rendered later by renderShowcase()/renderCityGrid(),
-   not just the six static cards present at first paint. Skipped under
-   reduced motion (parallax-style rotation). */
-if(!reduceMotion){
-  const TILT_SELECTOR='.tilt, .showTile';
-  let tiltEl=null,tiltPressed=false;
-  document.addEventListener('mousemove',e=>{
-    const el=e.target.closest(TILT_SELECTOR);
-    if(el){
-      const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      /* Rotation alone reads as parallax proportional to card size, so small
-         tiles barely show it. Scale is size-independent -- keeps every card
-         family feeling equally tactile regardless of footprint. A plain CSS
-         :active would be silently overridden every tick by this inline
-         transform, so the press-state scale is applied here instead. */
-      const scale=tiltPressed?0.97:1.025;
-      el.style.transform=`perspective(850px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-3px) scale(${scale}) translateZ(0)`;
-      tiltEl=el;
-    }else if(tiltEl){
-      tiltEl.style.transform='';
-      tiltEl=null;
-    }
-  });
-  document.addEventListener('mouseleave',()=>{if(tiltEl){tiltEl.style.transform='';tiltEl=null}});
-  document.addEventListener('mousedown',e=>{if(e.target.closest(TILT_SELECTOR))tiltPressed=true});
-  document.addEventListener('mouseup',()=>{tiltPressed=false});
-}
-
 (function(){
   const bar=document.createElement('div');
   bar.id='scrollProgress';

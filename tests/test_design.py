@@ -42,8 +42,9 @@ def test_city_page_states_each_level_once_above_the_pollutant_cards():
     assert 'id="trust"' in text and 'id="pollGrid"' in text
 
 
-def test_cards_do_not_tilt_under_the_cursor():
-    text = page("/city/delhi")
+@pytest.mark.parametrize("path", ["/", "/dashboard", "/city/delhi"])
+def test_cards_do_not_tilt_under_the_cursor(path):
+    text = page(path)
     assert "rotateY(" not in text and "TILT_SELECTOR" not in text
 
 
