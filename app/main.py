@@ -8,7 +8,6 @@ import os
 import time
 import uuid
 from collections import defaultdict, deque
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -41,7 +40,8 @@ from agents.agent import root_agent
 from agents import tools as data_tools
 from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
-from agents.health_guidance import CONDITIONS, CONDITION_LABELS, GUIDANCE, citation as health_citation
+from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level,
+                                    citation as health_citation)
 from app import data_sync, live, weather
 
 log = logging.getLogger("vayusense.main")
@@ -278,7 +278,7 @@ def snapshot(city: str = "Delhi"):
             snap["aqi_category"] = aqi_category(aqi_val)["label"]
             snap["aqi_dominant"] = dominant
             snap["aqi_basis"] = ("live measurements where available, archive fallback otherwise"
-                                  if lv else "EPA-method AQI from daily averages")
+                                  if lv else "CPCB National AQI method applied to daily averages")
         except ValueError:
             pass
     return snap
@@ -324,7 +324,9 @@ def trust(city: str = "Delhi", parameter: str = "pm25"):
                     "stale": forecast.get("forecast_is_stale"), "rows": forecast["forecast"]}
     live_now = snap.get("live")
     return {"city": snap["city"], "levels": levels, "forecast": forecast,
-            "live": live_now and {"as_of": live_now["as_of"], "stations": live_now["stations"]}}
+            # only when the headline index really rests on them
+            "live": live_now and (_city_aqi(city, allow_fetch=False) or {}).get("source") == "live"
+                    and {"oldest_reading_at": live_now["oldest_reading_at"], "stations": live_now["stations"]} or None}
 
 
 @app.get("/api/analysis")
@@ -423,6 +425,13 @@ def _archive_concs(city: str) -> tuple[dict, dict, str] | None:
 def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
     lv = live.get_live_city(city) if allow_fetch else live.peek_live_city(city)
     if lv:
+        # too few pollutants reporting for an index: use the archive instead
+        try:
+            overall_aqi({p: m["value"] for p, m in lv["concs"].items()},
+                        {p: m["unit"] for p, m in lv["concs"].items()})
+        except ValueError:
+            lv = None
+    if lv:
         concs = {p: m["value"] for p, m in lv["concs"].items()}
         units = {p: m["unit"] for p, m in lv["concs"].items()}
         source, last_updated, stations = "live", lv["last_updated"], lv.get("stations")
@@ -433,12 +442,13 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
         if arch is None:
             return None
         concs, units, last_updated = arch
-        source, basis, stations = "archive", "EPA-method AQI from daily averages", None
+        source, basis, stations = "archive", "CPCB National AQI method applied to daily averages", None
     try:
         aqi, dominant, subs = overall_aqi(concs, units)
     except ValueError:
         return None
     return {"city": city, "aqi": aqi, "category": aqi_category(aqi),
+            "advice": advice_level(aqi_category(aqi)["key"], concs, units),
             "dominant": dominant, "sub_aqi": subs,
             "concs": {p: round(float(v), 1) for p, v in concs.items()},
             "units": units,
@@ -455,19 +465,23 @@ def city_aqi(city: str = "Delhi"):
     # that actually produced its "aqi" — no city can show a live hero number
     # while its own ranking row silently used a different (stale) basis.
     others = [c for c in json.loads(data_tools.list_cities()) if c.lower() != city.lower()]
-    with ThreadPoolExecutor(max_workers=max(len(others), 1)) as pool:
-        results = list(pool.map(lambda c: _city_aqi(c, allow_fetch=True), others))
+    # Never fetch 35 cities inside one request: OpenAQ allows 60 calls a minute.
+    live.refresh_in_background(others)
+    results = [_city_aqi(c, allow_fetch=False) for c in others]
     ranking = [{"city": main_out["city"], "aqi": main_out["aqi"],
-                "category": main_out["category"]["label"],
+                "category": main_out["category"]["label"], "key": main_out["category"]["key"],
                 "dominant": main_out["dominant"], "source": main_out["source"]}]
     for c, row in zip(others, results):
         if row is None:
             continue
-        ranking.append({"city": c, "aqi": row["aqi"], "category": row["category"]["label"],
+        ranking.append({"city": c, "aqi": row["aqi"], "category": row["category"]["label"], "key": row["category"]["key"],
                         "dominant": row["dominant"], "source": row["source"]})
     ranking.sort(key=lambda x: -x["aqi"])
     main_out["ranking"] = ranking
-    main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), EPA-method archive fallback otherwise"
+    main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), CPCB-method archive fallback otherwise"
+    waiting = live.pending(others)
+    if waiting:
+        main_out["ranking_basis"] += f". Live readings for {waiting} more cities are still arriving: reload in a few minutes"
     main_out["of"] = len(ranking)
     main_out["rank"] = next((i + 1 for i, r in enumerate(ranking)
                              if r["city"].lower() == city.lower()), None)
@@ -513,7 +527,7 @@ def calendar_api(city: str = "Delhi", year: int = 2025):
     years = sorted({int(d["date"][:4]) for d in days})
     sel = [d for d in days if d["date"].startswith(f"{year}-")]
     return {"city": city, "year": year, "years_available": years,
-            "basis": "EPA-method daily AQI from the archive", "days": sel}
+            "basis": "CPCB-method daily AQI from the archive", "days": sel}
 
 
 @app.get("/api/export")

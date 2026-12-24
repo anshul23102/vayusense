@@ -8,7 +8,7 @@ def test_health_guidance_api_shape():
     assert set(out["labels"]) == set(CONDITIONS)
     assert set(out["guidance"]) == set(CONDITIONS)
     for cond in CONDITIONS:
-        assert set(out["guidance"][cond]) == {"good", "moderate", "poor", "unhealthy", "severe", "hazardous"}
+        assert set(out["guidance"][cond]) == {"good", "satisfactory", "moderate", "poor", "very_poor", "severe"}
         for cat, cell in out["guidance"][cond].items():
             assert set(cell) == {"summary", "dos", "donts"}
             assert cell["dos"] and cell["donts"]

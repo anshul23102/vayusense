@@ -103,3 +103,33 @@ def test_an_unknown_unit_is_dropped(monkeypatch):
 
 def test_tiny_government_co_labelled_micrograms_is_milligrams(monkeypatch):
     assert _co(monkeypatch, 1.6, "µg/m³")["concs"]["co"] == {"value": 1.6, "unit": "mg/m³"}
+
+
+def test_the_time_given_is_that_of_the_oldest_reading_used(monkeypatch):
+    live.reset()
+    station = {"sensors": {"901": {"parameter": "pm25", "unit": "µg/m³"}}}
+    monkeypatch.setattr(live, "_locations",
+                        lambda: {"Testville": [{"location_id": 7, **station}, {"location_id": 8, **station}]})
+    monkeypatch.setattr(live, "_api_key", lambda: "k")
+    old, new = _payload(hours_ago=20), _payload(hours_ago=1)
+    ignored = _payload(hours_ago=30)                 # too old to be used, so not reported
+    old["results"] += ignored["results"]
+    monkeypatch.setattr(live, "_get_json", lambda url: new if url.endswith("/8/latest") else old)
+    out = live.get_live_city("Testville")
+    assert out["last_updated"] == old["results"][0]["datetime"]["utc"]
+
+
+def test_the_pages_say_the_live_time_is_the_oldest_reading():
+    from pathlib import Path
+    for page in ("index.html", "summary.html"):
+        html = (Path("app/templates") / page).read_text()
+        assert "oldest reading used" in html and "updated $" not in html
+
+
+def test_the_chat_is_told_the_live_time_is_the_oldest_reading(monkeypatch):
+    import agents.tools as tools
+    monkeypatch.setattr(live, "get_live_city", lambda c: {
+        "concs": {"pm25": {"value": 40.0, "unit": "µg/m³"}},
+        "last_updated": "2026-12-23T11:30:00+00:00", "stations": 2})
+    block = json.loads(tools.get_city_snapshot("Delhi"))["live"]
+    assert block["oldest_reading_at"] == "2026-12-23T11:30:00+00:00"

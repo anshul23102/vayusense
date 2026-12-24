@@ -5,7 +5,7 @@ and "identify patterns, trends, and anomalies".
 
 Deliberately built on statistics the pipeline already computes and already
 trusts elsewhere: category() and times_who_limit are exactly what
-get_city_snapshot() already returns per pollutant; the rolling z-score is
+get_archive_snapshot() already returns per pollutant; the rolling z-score is
 the same column the ingestion pipeline uses to silently drop sensor-fault
 city-days (see benchmark/extend_2026.py's run_pipeline docstring). This
 module adds no new statistics, only a new lens on ones already tested.
@@ -15,10 +15,10 @@ from __future__ import annotations
 import json
 from datetime import date
 
-from .aqi import CATEGORIES, pollutant_label
-from .tools import _daily, _today, get_city_snapshot, list_cities
+from .aqi import CATEGORIES, category, pollutant_label
+from .tools import _daily, _today, get_archive_snapshot, list_cities
 
-CATEGORY_BREACH = {"poor", "unhealthy", "severe", "hazardous"}
+CATEGORY_BREACH = {"moderate", "poor", "very_poor", "severe"}  # AQI 101 and up
 WHO_BREACH_MULTIPLE = 2.0
 # The pipeline's own "anomaly" boolean is cut at |zscore| > 2.0 for a
 # different purpose (dropping sensor faults from the merged archive) and
@@ -45,7 +45,7 @@ def _category_alert(city: str, snap: dict) -> dict | None:
     cat_label = snap.get("aqi_category")
     if not cat_label:
         return None
-    cat_key = cat_label.lower()
+    cat_key = category(snap["aqi"])["key"]
     if cat_key not in CATEGORY_BREACH or not _recent(snap["data_as_of"]):
         return None
     return {
@@ -114,7 +114,7 @@ def _anomaly_alerts(city: str) -> list[dict]:
 def get_active_alerts() -> list[dict]:
     """Every current alert across all tracked cities, worst-first.
 
-    Sort key: category breaches (ranked hazardous > severe > unhealthy >
+    Sort key: category breaches (ranked severe > very poor > poor >
     poor) come first for a given city, then WHO breaches by descending
     multiple, then anomalies by descending z-score. Across cities, category
     breaches as a group sort before WHO breaches as a group, which sort
@@ -124,7 +124,7 @@ def get_active_alerts() -> list[dict]:
     alerts: list[dict] = []
     for city in cities:
         try:
-            snap = json.loads(get_city_snapshot(city))
+            snap = json.loads(get_archive_snapshot(city))
         except Exception:
             continue
         if "error" in snap:

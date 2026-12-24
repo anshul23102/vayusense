@@ -35,7 +35,7 @@ STALE_AFTER_DAYS = 3
 # after midnight in India is told it is still yesterday.
 IST = timezone(timedelta(hours=5, minutes=30))
 
-from .aqi import ARCHIVE_UNITS, category as _aqi_category, overall_aqi as _overall_aqi
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, overall_aqi as _overall_aqi
 
 
 @lru_cache(maxsize=1)
@@ -84,6 +84,15 @@ def get_city_snapshot(city: str) -> str:
     Args:
         city: City name, e.g. "Delhi".
     """
+    return _snapshot(city, live.get_live_city(city))
+
+
+def get_archive_snapshot(city: str) -> str:
+    """The same snapshot without asking OpenAQ, for work that loops over every city."""
+    return _snapshot(city, None)
+
+
+def _snapshot(city: str, reading: dict | None) -> str:
     df = _daily()
     d = df[df["city"].str.lower() == city.lower()]
     if d.empty:
@@ -129,17 +138,33 @@ def get_city_snapshot(city: str) -> str:
         out["aqi"] = aqi_val
         out["aqi_category"] = _aqi_category(aqi_val)["label"]
         out["aqi_dominant"] = dominant
-        out["aqi_basis"] = "EPA-method AQI from daily averages"
+        out["aqi_basis"] = "CPCB National AQI method applied to daily averages"
     except ValueError:
         pass
-    reading = live.get_live_city(city)
     if reading:
         out["live"] = {
-            "as_of": reading["last_updated"], "stations": reading["stations"],
+            "oldest_reading_at": reading["last_updated"], "stations": reading["stations"],
             "latest_readings": {p: round(float(m["value"]), 1) for p, m in reading["concs"].items()},
             "note": "single latest readings, newer than the daily means above and not comparable "
                     "with them or with 24-hour guidelines"}
+    if "aqi" in out:
+        out["advice_level"] = _advice(out["aqi"], concs, reading)
     return json.dumps(out)
+
+
+def _advice(aqi_val: int, daily: dict, reading: dict | None) -> dict:
+    """How careful health advice should be: the worse of daily means and live readings."""
+    from .health_guidance import advice_level  # imported here: it imports this module
+    key = _aqi_category(aqi_val)["key"]
+    best = {**advice_level(key, daily, ARCHIVE_UNITS), "based_on": "daily means"}
+    if reading:
+        concs = {p: m["value"] for p, m in reading["concs"].items()}
+        units = {p: m["unit"] for p, m in reading["concs"].items()}
+        now = advice_level(key, concs, units)
+        order = [c["key"] for c in CATEGORIES]
+        if order.index(now["key"]) > order.index(best["key"]):
+            best = {**now, "based_on": "live readings"}
+    return best
 
 
 def get_trend(city: str, parameter: str, days: int = 30) -> str:
@@ -414,7 +439,7 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
 
 @lru_cache(maxsize=64)  # must exceed the 36 tracked cities, or a full sweep thrashes
 def _daily_overall_aqi_cached(city_key: str) -> tuple:
-    """Per-day EPA-method overall AQI for a city, across its FULL archived
+    """Per-day CPCB-method overall AQI for a city, across its FULL archived
     history (all years) -- the same aggregation calendar_api/monthly_api use
     in app/main.py, duplicated here so it's available as an agent tool
     without importing the web app module."""
@@ -481,7 +506,7 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
         "pct_change": pct_change,
         "verdict": verdict,
         "methodology": (
-            f"Average EPA-method daily AQI over the trailing {window_days} archived days, "
+            f"Average CPCB-method daily AQI over the trailing {window_days} archived days, "
             "compared to the same calendar window exactly one year earlier, from the same "
             "processed archive used everywhere else in VayuSense."
         ),

@@ -4,7 +4,7 @@ from agents.health_guidance import (
     CONDITIONS, CONDITION_LABELS, GUIDANCE, citation, get_guidance,
 )
 
-CATEGORY_KEYS = ["good", "moderate", "poor", "unhealthy", "severe", "hazardous"]
+CATEGORY_KEYS = ["good", "satisfactory", "moderate", "poor", "very_poor", "severe"]
 
 
 def test_all_conditions_have_labels():
@@ -33,7 +33,7 @@ def test_no_duplicate_summary_within_a_condition():
 
 
 def test_get_guidance_returns_cell():
-    assert get_guidance("asthma", "hazardous") == GUIDANCE["asthma"]["hazardous"]
+    assert get_guidance("asthma", "very_poor") == GUIDANCE["asthma"]["very_poor"]
 
 
 def test_get_guidance_raises_on_unknown_inputs():

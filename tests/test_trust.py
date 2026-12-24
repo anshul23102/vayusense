@@ -11,7 +11,9 @@ from app.main import app
 
 client = TestClient(app)
 
-LIVE = {"concs": {"pm25": {"value": 301.0, "unit": "µg/m³"}},
+LIVE = {"concs": {"pm25": {"value": 301.0, "unit": "µg/m³"},
+                  "pm10": {"value": 380.0, "unit": "µg/m³"},
+                  "no2": {"value": 60.0, "unit": "µg/m³"}},
         "last_updated": "2026-12-24T09:30:00+00:00", "stations": 3}
 
 
@@ -48,7 +50,7 @@ def test_a_live_index_says_it_rests_on_single_readings(live_reading):
 
 def test_chat_sees_the_live_readings_beside_the_daily_means(live_reading):
     snap = json.loads(tools.get_city_snapshot("Delhi"))
-    assert snap["live"]["latest_readings"] == {"pm25": 301.0}
+    assert snap["live"]["latest_readings"] == {"pm25": 301.0, "pm10": 380.0, "no2": 60.0}
     assert snap["live"]["stations"] == 3
     assert snap["pollutants"]["pm25"]["daily_mean"] != 301.0
 
@@ -63,3 +65,10 @@ def test_both_agents_are_told_that_live_readings_come_before_the_stale_archive()
     for prompt in (agent.data_analyst_agent.instruction, agent.health_advisor_agent.instruction):
         assert '"live" block' in prompt
         assert "without a \"live\" block" in prompt
+
+
+def test_readings_too_thin_for_an_index_are_not_called_the_headline(monkeypatch):
+    thin = {"concs": {"pm25": {"value": 40.0, "unit": "µg/m³"}},
+            "last_updated": "2026-12-24T09:30:00+00:00", "stations": 1}
+    monkeypatch.setattr(live, "get_live_city", lambda city: thin)
+    assert client.get("/api/trust?city=Delhi").json()["live"] is None

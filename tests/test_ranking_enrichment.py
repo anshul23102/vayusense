@@ -8,7 +8,7 @@ def test_ranking_rows_have_dominant_and_source(monkeypatch):
     out = city_aqi(city="Delhi")
     assert len(out["ranking"]) >= 8
     for row in out["ranking"]:
-        assert set(row) == {"city", "aqi", "category", "dominant", "source"}
+        assert set(row) == {"city", "aqi", "category", "key", "dominant", "source"}
         assert row["source"] in {"live", "archive"}
     assert out["ranking"] == sorted(out["ranking"], key=lambda r: -r["aqi"])
 
@@ -20,7 +20,7 @@ def test_ranking_row_source_matches_the_data_that_produced_its_aqi(monkeypatch):
     cache peek, so a city could show source=live with an archive-derived
     number (e.g. Delhi hero=59 live vs ranking=318 archive, both for "now")."""
     def fake_live(c):
-        return {"concs": {"pm25": {"value": 11.0, "unit": "µg/m³"}},
+        return {"concs": {p: {"value": 11.0, "unit": "µg/m³"} for p in ("pm25", "pm10", "no2")},
                 "last_updated": "2026-07-21T00:00:00+00:00", "stations": 1} if c == "Delhi" else None
     monkeypatch.setattr(live, "get_live_city", fake_live)
     out = city_aqi(city="Delhi")
