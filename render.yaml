@@ -13,5 +13,7 @@ services:
       - key: GOOGLE_API_KEY
         sync: false
       # optional: without it the app shows archived days, not live readings
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
       - key: OPENAQ_API_KEY
         sync: false

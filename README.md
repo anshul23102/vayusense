@@ -415,6 +415,7 @@ pip install -r requirements.txt
 #   GOOGLE_API_KEY=your_gemini_api_key
 #   MODEL=gemini-2.5-flash
 #   OPENAQ_API_KEY=your_openaq_key    (optional, for live readings)
+#   DATA_GOV_IN_API_KEY=your_key      (optional, CPCB's hourly feed from data.gov.in)
 
 uvicorn app.main:app --reload --port 8090
 ```
@@ -426,7 +427,7 @@ Then open `http://localhost:8090` for the landing page or `http://localhost:8090
 VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user, pinned dependencies) on [Render](https://vayusense-kggf.onrender.com), described by `render.yaml`. It is on the free plan, which sleeps after 15 minutes without visitors and takes about a minute to wake.
 
 - Render deploys each push to `main`. Add `[skip render]` to the commit message to push without deploying.
-- Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
+- Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `DATA_GOV_IN_API_KEY` and `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
 - The server installs `requirements.txt` only. Training and tests also need `ml/requirements-ml.txt`.
 - Data does not refresh by itself. See `deploy/nightly-refresh.md` for how it is rebuilt.
 

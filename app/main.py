@@ -38,11 +38,11 @@ from agents.alerts import get_active_alerts
 from agents import checker
 from agents.agent import root_agent
 from agents import tools as data_tools
-from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
+from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
 from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level,
                                     citation as health_citation)
-from app import live, weather
+from app import cpcb_feed, live, weather
 
 log = logging.getLogger("vayusense.main")
 ROOT = Path(__file__).resolve().parent.parent
@@ -232,6 +232,7 @@ def snapshot(city: str = "Delhi"):
     if "error" in snap:
         return JSONResponse(snap, status_code=404)
     snap.pop("live", None)  # this endpoint overlays live values itself, below
+    snap.pop("live_index", None)
     # Overlay live concentrations where available, same live-preferred/
     # archive-fallback discipline as _city_aqi(), so this KPI strip never
     # shows a stale winter-archive reading next to a live hero AQI for the
@@ -239,7 +240,7 @@ def snapshot(city: str = "Delhi"):
     lv = live.get_live_city(city)
     # only when the headline index rests on them too: one or two live readings
     # must not replace daily means under an archive figure
-    if lv and (_city_aqi(city, allow_fetch=True) or {}).get("source") != "live":
+    if lv and (_city_aqi(city, allow_fetch=True) or {}).get("provider") != "openaq":
         lv = None
     if "pollutants" in snap:
         for entry in snap["pollutants"].values():
@@ -314,10 +315,15 @@ def trust(city: str = "Delhi", parameter: str = "pm25"):
                     "typical_error": forecast.get("backtest_mae"), "range_note": forecast["range_note"],
                     "stale": forecast.get("forecast_is_stale"), "rows": forecast["forecast"]}
     live_now = snap.get("live")
-    return {"city": snap["city"], "levels": levels, "forecast": forecast,
-            # only when the headline index really rests on them
-            "live": live_now and (_city_aqi(city, allow_fetch=False) or {}).get("source") == "live"
-                    and {"oldest_reading_at": live_now["oldest_reading_at"], "stations": live_now["stations"]} or None}
+    # only when the headline index really rests on them
+    head = _city_aqi(city, allow_fetch=False) or {}
+    behind = None
+    if head.get("provider") == "cpcb":
+        behind = {"oldest_reading_at": head["last_updated"], "stations": head["stations"], "provider": "cpcb"}
+    elif head.get("provider") == "openaq" and live_now:
+        behind = {"oldest_reading_at": live_now["oldest_reading_at"], "stations": live_now["stations"],
+                  "provider": "openaq"}
+    return {"city": snap["city"], "levels": levels, "forecast": forecast, "live": behind}
 
 
 @app.get("/api/analysis")
@@ -413,7 +419,29 @@ def _archive_concs(city: str) -> tuple[dict, dict, str] | None:
     return concs, dict(ARCHIVE_UNITS), str(latest.date())
 
 
+def _feed_aqi(city: str, allow_fetch: bool) -> dict | None:
+    """The index from CPCB's own feed. It carries scores, not concentrations, so
+    none are shown; the health advice works them back out to stay cautious."""
+    got = cpcb_feed.get_city(city, allow_fetch)
+    if got is None:
+        return None
+    subs, n = got["subs"], got["stations"]
+    dominant = max(subs, key=subs.get)
+    aqi = subs[dominant]
+    behind = {p: concentration_for(p, v) for p, v in subs.items()}
+    units = {p: "mgm3" if p == "co" else "ugm3" for p in subs}
+    return {"city": city, "aqi": aqi, "category": aqi_category(aqi),
+            "advice": advice_level(aqi_category(aqi)["key"], behind, units),
+            "dominant": dominant, "sub_aqi": subs, "concs": {}, "units": {},
+            "source": "live", "provider": "cpcb", "last_updated": got["last_updated"],
+            "basis": f"CPCB hourly feed, average of {n} station{'' if n == 1 else 's'}",
+            "stations": n, "live_partial": None}
+
+
 def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
+    official = _feed_aqi(city, allow_fetch)
+    if official:
+        return official
     lv = live.get_live_city(city) if allow_fetch else live.peek_live_city(city)
     partial = None  # a live reading too thin for an index, shown beside it
     if lv:
@@ -447,7 +475,7 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
             "dominant": dominant, "sub_aqi": subs,
             "concs": {p: round(float(v), 1) for p, v in concs.items()},
             "units": units,
-            "source": source, "last_updated": last_updated, "basis": basis, "stations": stations,
+            "source": source, "provider": "openaq" if source == "live" else None, "last_updated": last_updated, "basis": basis, "stations": stations,
             "live_partial": partial}
 
 
@@ -462,7 +490,9 @@ def city_aqi(city: str = "Delhi"):
     # while its own ranking row silently used a different (stale) basis.
     others = [c for c in json.loads(data_tools.list_cities()) if c.lower() != city.lower()]
     # Never fetch 35 cities inside one request: OpenAQ allows 60 calls a minute.
-    live.refresh_in_background(others)
+    # OpenAQ is only asked about the cities the government feed does not cover
+    uncovered = [c for c in others if not cpcb_feed.get_city(c, allow_fetch=False)]
+    live.refresh_in_background(uncovered)
     results = [_city_aqi(c, allow_fetch=False) for c in others]
     ranking = [{"city": main_out["city"], "aqi": main_out["aqi"],
                 "category": main_out["category"]["label"], "key": main_out["category"]["key"],
@@ -474,8 +504,8 @@ def city_aqi(city: str = "Delhi"):
                         "dominant": row["dominant"], "source": row["source"]})
     ranking.sort(key=lambda x: -x["aqi"])
     main_out["ranking"] = ranking
-    main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), CPCB-method archive fallback otherwise"
-    waiting = live.pending(others)
+    main_out["ranking_basis"] = "CPCB's hourly feed or live OpenAQ readings where available, the archive otherwise"
+    waiting = live.pending(uncovered)
     if waiting:
         main_out["ranking_basis"] += f". Live readings for {waiting} more cities are still arriving: reload in a few minutes"
     main_out["of"] = len(ranking)

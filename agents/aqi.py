@@ -91,6 +91,17 @@ def pollutant_aqi(parameter: str, value: float, unit: str = "ugm3") -> int | Non
     return min(500, max(401, round(400 + (conc - c_hi) * 100 / (c_hi - c_lo))))
 
 
+def concentration_for(parameter: str, sub_aqi: float) -> float:
+    """The concentration behind a sub-index, in the table's unit: the inverse of
+    pollutant_aqi, for feeds that publish only the sub-index."""
+    table = BREAKPOINTS[parameter]
+    for (c_lo, c_hi), (i_lo, i_hi) in zip(table, AQI_BANDS):
+        if sub_aqi <= i_hi:
+            return max(c_lo, c_lo + (sub_aqi - i_lo) * (c_hi - c_lo) / (i_hi - i_lo))
+    c_lo, c_hi = table[-1]
+    return c_hi + (sub_aqi - 400) * (c_hi - c_lo) / 100
+
+
 def overall_aqi(concs: dict[str, float], units: dict[str, str]) -> tuple[int, str, dict[str, int]]:
     subs: dict[str, int] = {}
     for p, v in concs.items():
