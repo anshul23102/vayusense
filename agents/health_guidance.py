@@ -6,6 +6,9 @@ Category keys match agents/aqi.py's CATEGORIES exactly. Each cell is a summary
 line plus concrete Do's and Don'ts, scaled to severity."""
 from __future__ import annotations
 
+from .aqi import CATEGORIES, to_cpcb_unit
+from .tools import WHO_24H
+
 CONDITIONS = ["general", "children", "elderly", "asthma", "heart", "outdoor_workers"]
 
 CONDITION_LABELS = {
@@ -217,6 +220,31 @@ def get_guidance(condition: str, category_key: str) -> dict:
     return GUIDANCE[condition][category_key]
 
 
+# CPCB's bands are lenient, so advice also steps up once a pollutant passes these
+# multiples of WHO's 24-hour guideline: one step per multiple passed.
+WHO_STEPS = (1.0, 2.0, 3.5, 8.0, 15.0)
+_KEYS = [c["key"] for c in CATEGORIES]
+
+
+def advice_level(category_key: str, concs: dict[str, float], units: dict[str, str]) -> dict:
+    """The stricter of the index category and the WHO multiples. `raised_by` names
+    the pollutant only when the multiples made the advice stricter."""
+    worst, times = None, 0.0
+    for p, v in concs.items():
+        conc = to_cpcb_unit(p, v, units.get(p, "ugm3")) if v is not None else None
+        if conc is None or p not in WHO_24H:
+            continue
+        ratio = round(conc / WHO_24H[p], 1)
+        if ratio > times:
+            worst, times = p, ratio
+    by_who = sum(times > step for step in WHO_STEPS)
+    level = max(_KEYS.index(category_key), by_who)
+    raised = level > _KEYS.index(category_key)
+    return {"key": _KEYS[level], "label": CATEGORIES[level]["label"],
+            "raised_by": {"pollutant": worst, "times_who": times} if raised else None}
+
+
 def citation() -> str:
     return ("Guidance based on WHO Air Quality Guidelines and US EPA activity advice, "
-            "matched to India's six AQI categories.")
+            "matched to India's six AQI categories and made stricter when a "
+            "pollutant is well over its WHO 24-hour guideline.")

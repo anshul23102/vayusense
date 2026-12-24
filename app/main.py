@@ -41,7 +41,8 @@ from agents.agent import root_agent
 from agents import tools as data_tools
 from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
-from agents.health_guidance import CONDITIONS, CONDITION_LABELS, GUIDANCE, citation as health_citation
+from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level,
+                                    citation as health_citation)
 from app import data_sync, live, weather
 
 log = logging.getLogger("vayusense.main")
@@ -446,6 +447,7 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
     except ValueError:
         return None
     return {"city": city, "aqi": aqi, "category": aqi_category(aqi),
+            "advice": advice_level(aqi_category(aqi)["key"], concs, units),
             "dominant": dominant, "sub_aqi": subs,
             "concs": {p: round(float(v), 1) for p, v in concs.items()},
             "units": units,

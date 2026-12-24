@@ -35,7 +35,7 @@ STALE_AFTER_DAYS = 3
 # after midnight in India is told it is still yesterday.
 IST = timezone(timedelta(hours=5, minutes=30))
 
-from .aqi import ARCHIVE_UNITS, category as _aqi_category, overall_aqi as _overall_aqi
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, overall_aqi as _overall_aqi
 
 
 @lru_cache(maxsize=1)
@@ -139,7 +139,24 @@ def get_city_snapshot(city: str) -> str:
             "latest_readings": {p: round(float(m["value"]), 1) for p, m in reading["concs"].items()},
             "note": "single latest readings, newer than the daily means above and not comparable "
                     "with them or with 24-hour guidelines"}
+    if "aqi" in out:
+        out["advice_level"] = _advice(out["aqi"], concs, reading)
     return json.dumps(out)
+
+
+def _advice(aqi_val: int, daily: dict, reading: dict | None) -> dict:
+    """How careful health advice should be: the worse of daily means and live readings."""
+    from .health_guidance import advice_level  # imported here: it imports this module
+    key = _aqi_category(aqi_val)["key"]
+    best = {**advice_level(key, daily, ARCHIVE_UNITS), "based_on": "daily means"}
+    if reading:
+        concs = {p: m["value"] for p, m in reading["concs"].items()}
+        units = {p: m["unit"] for p, m in reading["concs"].items()}
+        now = advice_level(key, concs, units)
+        order = [c["key"] for c in CATEGORIES]
+        if order.index(now["key"]) > order.index(best["key"]):
+            best = {**now, "based_on": "live readings"}
+    return best
 
 
 def get_trend(city: str, parameter: str, days: int = 30) -> str:

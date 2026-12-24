@@ -826,7 +826,7 @@ addEventListener('popstate', ()=>{
   if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); }
 });
 const HEALTH_ICON={general:'ic-lungs',children:'ic-child',elderly:'ic-elder',asthma:'ic-asthma',heart:'ic-heart',outdoor_workers:'ic-worker'};
-let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory';
+let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory', ADVICE={key:'satisfactory',raised_by:null};
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Six waypoints, not
 // every section -- sections between chapters just keep the most recent
@@ -866,15 +866,17 @@ function renderHealthPanel(){
   $('healthTabs').innerHTML=HEALTH_DATA.conditions.map(c=>
     `<button type="button" class="healthTab ${c===ACTIVE_CONDITION?'on':''}" onclick="selectHealthTab('${c}')">
       <svg><use href="#${HEALTH_ICON[c]||'ic-lungs'}"/></svg>${HEALTH_DATA.labels[c]}</button>`).join('');
-  const cell=HEALTH_DATA.guidance[ACTIVE_CONDITION][CURRENT_CATEGORY_KEY];
-  const bandColor=RAMP[CURRENT_CATEGORY_KEY]||'var(--blueSolid)';
+  const cell=HEALTH_DATA.guidance[ACTIVE_CONDITION][ADVICE.key];
+  const bandColor=RAMP[ADVICE.key]||'var(--blueSolid)';
+  const r=ADVICE.raised_by;
+  const why=r?`<p class="scoreTxt" style="font-size:12px;margin-bottom:8px">Stricter than the index: the ${ADVICE.live?'latest':'daily'} ${pollutantLabel(r.pollutant)} level is ${r.times_who} times WHO's 24-hour guideline, so this is the advice for ${ADVICE.label.toLowerCase()} air.</p>`:'';
   $('healthPanel').innerHTML=`
     <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
       <div style="width:48px;height:48px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:${bandColor}22;color:${bandColor}">
         <svg style="width:26px;height:26px"><use href="#${HEALTH_ICON[ACTIVE_CONDITION]||'ic-lungs'}"/></svg>
       </div>
       <div style="flex:1;min-width:200px">
-        <p style="font-size:15px;line-height:1.55;font-weight:500">${cell.summary}</p>
+        ${why}<p style="font-size:15px;line-height:1.55;font-weight:500">${cell.summary}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
           <div>
             <div style="color:var(--ok);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Do</div>
@@ -1352,7 +1354,7 @@ async function refresh(){
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         if(a.rank && a.of){ $('aqiRank').style.display=''; $('aqiRank').textContent=`#${a.rank} of ${a.of}`; } else { $('aqiRank').style.display='none'; }
         $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
-        CURRENT_CATEGORY_KEY=a.category.key; renderHealthPanel();
+        CURRENT_CATEGORY_KEY=a.category.key; ADVICE={...a.advice,live:a.source==='live'}; renderHealthPanel();
         $('citiesBasis').textContent=`Ranked on ${a.ranking_basis||'the latest archive day, all cities'}`;
         RANKING_DATA=a.ranking; CITIES_EXPANDED=false;
         renderCitiesTable();
