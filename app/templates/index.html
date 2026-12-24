@@ -754,6 +754,18 @@
   <p class="impactNote" id="benchFoldNote"></p>
 </section>
 
+<section class="section reveal" id="analysis" style="display:none">
+  <div class="sectionHead">
+    <div class="kicker">Analysis</div>
+    <h2>Did the air change, or just the weather?</h2>
+    <p id="changeNote"></p>
+  </div>
+  <div class="kpiStrip" id="changeGrid"></div>
+  <p class="impactNote" id="warnNow"></p>
+  <p class="impactNote" id="warnRecord"></p>
+  <p class="impactNote" id="spellNote"></p>
+</section>
+
 <section class="section reveal" id="ask">
 <div class="sectionHead">
   <div class="kicker">Ask</div>
@@ -1546,6 +1558,7 @@ async function refresh(){
   renderHotspots();
   renderWeather();
   renderYoy();
+  renderAnalysis();
   renderAlerts();
 }
 
@@ -1582,6 +1595,39 @@ async function shareCard(){
   }catch(e){
     window.open(imgUrl,'_blank');
   }
+}
+
+async function renderAnalysis(){
+  const myToken=refreshToken, box=$('analysis');
+  const names={pm25:'PM2.5',pm10:'PM10',no2:'NO₂',o3:'O₃',so2:'SO₂',co:'CO'};
+  const signed=v=>(v>0?'+':'')+v+'%';
+  try{
+    const res=await fetch(`/api/analysis?city=${CITY}`);
+    const a=await res.json();
+    if(myToken!==refreshToken)return;
+    if(!res.ok){box.style.display='none';return;}
+    box.style.display='';
+    $('changeNote').textContent=a.trends.length
+      ?`${a.trends[0].years[1]} against ${a.trends[0].years[0]}, same stations and same calendar days. The large number is the change left after allowing for wind, rain, temperature, humidity and season.`
+      :'No station here reported through both of the last two years, so no fair comparison is possible.';
+    $('changeGrid').innerHTML=a.trends.map(t=>`<div class="kpi"><div class="l">${names[t.parameter]}</div>
+      <div class="v">${signed(t.adjusted_pct)}</div>
+      <div class="l">${t.verdict}</div>
+      <div class="l">as measured ${signed(t.observed_pct)} · ${t.stations} station${t.stations===1?'':'s'}</div></div>`).join('');
+    const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+    const ahead=a.warnings.filter(w=>w.warn);
+    const last=a.warnings.map(w=>w.date).sort().pop();
+    $('warnNow').textContent=!a.warnings.length?'No early warning for this city.'
+      :(last<today?`The data ends ${a.warnings[0].issued}, so the days it could warn about have passed. `:'')
+        +(ahead.length?`Very poor PM2.5 (above ${a.episode_threshold} µg/m³) ${last<today?'was':'is'} expected on ${ahead.map(w=>`${w.date} (${Math.round(w.probability*100)}%)`).join(', ')}.`
+                      :`No very poor PM2.5 ${last<today?'was':'is'} expected for the three days after ${a.warnings[0].issued}.`);
+    const r=a.warning_record['1'].model;
+    $('warnRecord').textContent=`Record one day ahead, all cities, ${a.warning_tested_on[0]} to ${a.warning_tested_on[1]}: ${Math.round(r.precision*100)}% of warnings came true and ${Math.round(r.recall*100)}% of very poor days were warned of. For the first day of a spell, only ${Math.round(r.onset_recall*100)}% were.`;
+    const spells=a.episodes.slice(-5).reverse();
+    $('spellNote').textContent=spells.length
+      ?`${a.episodes.length} very poor spells on record. Latest: `+spells.map(e=>`${e.start} to ${e.end} (${e.days} days, peak ${e.peak})`).join('; ')+'.'
+      :'No spell of two or more very poor PM2.5 days on record.';
+  }catch(e){ box.style.display='none'; }
 }
 
 async function renderYoy(){

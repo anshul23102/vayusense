@@ -352,6 +352,26 @@ def impact(city: str = "Delhi"):
     return _tool_response(data_tools.get_human_impact(city))
 
 
+@app.get("/api/analysis")
+def analysis(city: str = "Delhi"):
+    """What changed since last year after allowing for weather, the city's bad spells, and
+    early warnings. Precomputed by `python -m vayuanalysis.run`."""
+    path = ROOT / "benchmark" / "analysis.json"
+    match = next((c for c in json.loads(data_tools.list_cities()) if c.lower() == city.lower()), None)
+    if match is None or not path.exists():
+        return JSONResponse({"error": f"no analysis for '{city}'"}, status_code=404)
+    report = json.loads(path.read_text())
+    mine = lambda rows: [r for r in rows if r["city"] == match]
+    return {
+        "city": match, "data_until": report["data_until"], "trends": mine(report["trends"]),
+        "episodes": mine(report["episodes"]["list"]),
+        "episode_threshold": report["episodes"]["threshold_pm25"],
+        "warnings": mine(report["warnings"]["ahead"]),
+        "warning_record": report["warnings"]["scores_by_days_ahead"],
+        "warning_tested_on": report["warnings"]["tested_on"],
+    }
+
+
 @app.get("/api/yoy")
 def yoy(city: str = "Delhi", window: int = 7):
     return _tool_response(data_tools.get_year_over_year(city, window))

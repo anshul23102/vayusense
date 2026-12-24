@@ -277,6 +277,26 @@ Three limits. The backtest assumes the data for a day is available that day, whi
 
 The other forecasters learn from 2025 onwards, because the public archive has almost nothing for 2023 and 2024. The Transformer's training cutoff is 2026-11-05. `python -m ml.freshness` reports when the model or the forecast cache has fallen behind. Weather comes from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use). All training and backtesting runs offline; the live app only reads precomputed files.
 
+## 🔎 Analysis: what changed, and what is coming
+
+Built by `python -m vayuanalysis.run` into `benchmark/analysis.json`, served at `/api/analysis` and shown on each city page.
+
+**Emissions or weather?** 2026 is compared with 2025 on the same calendar days, using only stations that reported through both years. A linear model in logs allows for wind, rain, temperature, humidity and season; what remains for the year is the change the weather does not explain. The range comes from resampling two-week blocks. A city needs three such stations for a verdict, which leaves 115 of 176 city and pollutant pairs. For PM2.5 that is 6 that fell, 2 that rose and 12 with no clear change. A change left over is a sign that something other than weather moved (emissions, or also instruments), not proof of which.
+
+Longer comparisons are not possible fairly: only one station reported in both 2019 and 2026, so any multi-year trend mixes real change with a different set of stations.
+
+**Very poor spells.** At least two days with city PM2.5 above 120 µg/m³, allowing one cleaner day between: 294 since 2018.
+
+**Early warning.** A classifier gives the chance of a very poor day one to three days ahead. Its cut-off was chosen on June to November 2025 and tested on December 2025 to December 2026:
+
+| Days ahead | Warnings that came true | Very poor days warned of | First day of a spell warned of |
+|---|---|---|---|
+| 1 | 67% | 71% | 33% |
+| 2 | 63% | 69% | 34% |
+| 3 | 61% | 68% | 33% |
+
+"Very poor today, so very poor tomorrow" does almost as well one day ahead (68% and 68%) but never catches a first day. The warning is better than that rule mainly on first days and further ahead.
+
 ## 🚬 Human impact methodology
 
 `get_human_impact` (`agents/tools.py`) converts a city's annual average PM2.5 into two metrics a non-expert actually feels:
@@ -392,7 +412,7 @@ data/             Processed datasets (parquet)
 deploy/           Dockerfile and deployment configuration
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            341 tests, pytest (run in CI by .github/workflows/tests.yml)
+tests/            355 tests, pytest (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint, written but never used for the live deployment
 ```
 
@@ -428,7 +448,7 @@ vayusense/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 341 tests
+├── tests/                  # 355 tests
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -475,6 +495,7 @@ vayusense/
 |---|---|---|
 | `/api/forecast?city=&parameter=&days=` | GET | Short-term projection from the bench-winning method, with cited error |
 | `/api/forecast_bench?city=&parameter=` | GET | Full backtest scoreboard across all methods |
+| `/api/analysis?city=` | GET | Weather-adjusted change since last year, very poor spells, early warnings |
 | `/api/benchmark` | GET | Recorded GPU-vs-CPU benchmark results (live-served, never hardcoded) |
 
 </details>
@@ -505,11 +526,11 @@ vayusense/
 
 ## ✅ Testing
 
-**341 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
+**355 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
 pytest -q
-# 341 passed
+# 355 passed
 ```
 
 ## 🚀 Running locally

@@ -159,6 +159,19 @@ def fetch_latest(store: Path = STORE, get=get_json, log=print) -> None:
     log("latest forecasts fetched")
 
 
+def fetch_observed(store: Path = STORE, start: str = "2025-01-01", today: date | None = None,
+                   log=print) -> None:
+    """Observed (reanalysis) weather for recent years, from one source throughout. Comparing two
+    years needs this: mixing it with forecasts would read a model's bias as a change."""
+    end = (today or date.today()) - timedelta(days=6)        # reanalysis runs a few days behind
+    for i, city in enumerate(sorted(CITY_QUERIES), 1):
+        cached(store / "observed" / f"{city}.parquet", REANALYSIS,
+               {**_where(city), "hourly": ",".join(VARIABLES), "start_date": start,
+                "end_date": str(end)},
+               partial(to_daily, city=city, leads=(0,)), until=str(end - timedelta(days=1)))
+        log(f"{i}/{len(CITY_QUERIES)} {city}")
+
+
 def fetch_all(store: Path = STORE, today: date | None = None, log=print) -> None:
     end = (today or date.today()) - timedelta(days=1)
     jobs = list(_jobs(store, end))
