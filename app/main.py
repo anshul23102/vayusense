@@ -428,12 +428,16 @@ def _archive_concs(city: str) -> tuple[dict, dict, str] | None:
 
 def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
     lv = live.get_live_city(city) if allow_fetch else live.peek_live_city(city)
+    partial = None  # a live reading too thin for an index, shown beside it
     if lv:
         # too few pollutants reporting for an index: use the archive instead
         try:
             overall_aqi({p: m["value"] for p, m in lv["concs"].items()},
                         {p: m["unit"] for p, m in lv["concs"].items()})
         except ValueError:
+            partial = {"readings": [{"parameter": k, "value": round(float(m["value"]), 1), "unit": m["unit"]}
+                                    for k, m in lv["concs"].items()],
+                       "oldest_reading_at": lv["last_updated"], "stations": lv.get("stations")}
             lv = None
     if lv:
         concs = {p: m["value"] for p, m in lv["concs"].items()}
@@ -456,7 +460,8 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
             "dominant": dominant, "sub_aqi": subs,
             "concs": {p: round(float(v), 1) for p, v in concs.items()},
             "units": units,
-            "source": source, "last_updated": last_updated, "basis": basis, "stations": stations}
+            "source": source, "last_updated": last_updated, "basis": basis, "stations": stations,
+            "live_partial": partial}
 
 
 @app.get("/api/aqi")
