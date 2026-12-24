@@ -64,7 +64,7 @@
   .sectionHead:first-child{margin-top:0}
   .kicker{color:var(--blueSolid);font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
   .sectionHead h1,.sectionHead h2{font-size:25px;font-weight:700;letter-spacing:-.01em}
-  .sectionHead p{color:var(--dim);font-size:14px;margin-top:4px;max-width:520px}
+  .sectionHead p{color:var(--dim);font-size:14px;margin-top:4px}
 
   .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
   .section{border-top:1px solid var(--line);padding:36px 0 6px;margin-top:10px;scroll-margin-top:90px}
@@ -101,7 +101,8 @@
   .ring .val small{color:var(--dim);font-size:11px;margin-top:3px}
   .verdict{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;font-weight:600;font-size:13px;border:1px solid;margin-bottom:10px}
   .vdot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
-  .scoreTxt{color:var(--dim);font-size:13.5px;line-height:1.6;max-width:280px}
+  .scoreTxt{color:var(--dim);font-size:13.5px;line-height:1.6}
+  #scoreLive{flex:1;min-width:220px}
 
   .impactNote{color:var(--dim);font-size:11px;line-height:1.5;margin-top:12px;opacity:.75}
 
@@ -306,13 +307,13 @@
 
 <section class="section reveal" id="cityBoard">
   <div class="sectionHead"><div class="kicker">Early warning</div><h2>Every city at a glance</h2>
-    <p id="citiesBasis" class="scoreTxt" style="max-width:640px"></p></div>
+    <p id="citiesBasis" class="scoreTxt"></p></div>
   <div id="board"><p class="scoreTxt">Loading…</p></div>
 </section>
 
 <section class="section reveal" id="jumps">
   <div class="sectionHead"><div class="kicker">Out of the ordinary</div><h2>Sudden jumps</h2>
-    <p class="scoreTxt" style="max-width:640px">Pollutants well above that city's own recent level on its latest day. The number says how far above, in standard deviations.</p></div>
+    <p class="scoreTxt">Pollutants well above that city's own recent level on its latest day. The number says how far above, in standard deviations.</p></div>
   <div id="jumpsList"><p class="scoreTxt">Loading…</p></div>
 </section>
 

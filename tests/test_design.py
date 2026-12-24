@@ -1,4 +1,7 @@
 """Design audit: what the pages no longer carry, and what replaced it."""
+import shutil
+import subprocess
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -56,3 +59,48 @@ def test_landing_page_does_not_call_old_data_current():
 
 def test_calendar_year_buttons_wrap_on_a_phone():
     assert 'id="calYears" style="display:flex;flex-wrap:wrap' in page("/city/delhi")
+
+
+def test_city_page_sections_use_the_full_width():
+    text = page("/city/delhi")
+    assert ".sectionHead p{color:var(--dim);font-size:14px;margin-top:4px}" in text
+    for capped in ("gap:22px;max-width:560px", 'class="s6"><div class="objCard cardIn"',
+                   "line-height:1.6;max-width:520px"):
+        assert capped not in text, capped
+
+
+def test_calendar_shows_more_months_when_there_is_room():
+    text = page("/city/delhi")
+    assert "function calMonthsShown()" in text
+
+
+def test_chat_suggestions_can_be_built(tmp_path):
+    """A name this function needs was once deleted with the city ranking; the error
+    was swallowed and the pollutant cards below silently stopped appearing."""
+    node = shutil.which("node") or "/opt/homebrew/bin/node"
+    text = page("/city/delhi")
+    start = text.index("function computeInitialSuggestions()")
+    body = text[start:text.index("function renderAskSuggestions()", start)]
+    for city in ("Delhi", "Mumbai"):
+        script = tmp_path / f"{city}.js"
+        script.write_text(f"const CITY='{city}';\n{body}\nconsole.log(computeInitialSuggestions()[1])")
+        out = subprocess.run([node, str(script)], capture_output=True, text=True)
+        assert out.returncode == 0, out.stderr
+        assert out.stdout.startswith(f"Compare {city} vs ") and f"vs {city} " not in out.stdout
+
+
+@pytest.mark.parametrize("path,caps", [
+    ("/city/delhi", ["max-width:280px"]),
+    ("/dashboard", ["max-width:280px", "max-width:520px", 'style="max-width:640px"']),
+    ("/", [".lead{color:var(--dim);font-size:17px;max-width:640px"]),
+])
+def test_no_text_is_capped_to_half_the_page(path, caps):
+    text = page(path)
+    for cap in caps:
+        assert cap not in text, cap
+
+
+def test_calendar_days_are_tinted_not_solid_blocks():
+    text = page("/city/delhi")
+    assert "background:${RAMP[d.key]}" not in text
+    assert 'class="calDay" style="--c:${RAMP[d.key]};--fill:${calFill(d.key)}%"' in text
