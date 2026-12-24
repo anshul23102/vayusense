@@ -324,7 +324,9 @@ def trust(city: str = "Delhi", parameter: str = "pm25"):
                     "stale": forecast.get("forecast_is_stale"), "rows": forecast["forecast"]}
     live_now = snap.get("live")
     return {"city": snap["city"], "levels": levels, "forecast": forecast,
-            "live": live_now and {"as_of": live_now["as_of"], "stations": live_now["stations"]}}
+            # only when the headline index really rests on them
+            "live": live_now and (_city_aqi(city, allow_fetch=False) or {}).get("source") == "live"
+                    and {"oldest_reading_at": live_now["oldest_reading_at"], "stations": live_now["stations"]} or None}
 
 
 @app.get("/api/analysis")

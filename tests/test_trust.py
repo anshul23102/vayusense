@@ -65,3 +65,10 @@ def test_both_agents_are_told_that_live_readings_come_before_the_stale_archive()
     for prompt in (agent.data_analyst_agent.instruction, agent.health_advisor_agent.instruction):
         assert '"live" block' in prompt
         assert "without a \"live\" block" in prompt
+
+
+def test_readings_too_thin_for_an_index_are_not_called_the_headline(monkeypatch):
+    thin = {"concs": {"pm25": {"value": 40.0, "unit": "µg/m³"}},
+            "last_updated": "2026-12-24T09:30:00+00:00", "stations": 1}
+    monkeypatch.setattr(live, "get_live_city", lambda city: thin)
+    assert client.get("/api/trust?city=Delhi").json()["live"] is None

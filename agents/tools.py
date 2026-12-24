@@ -143,7 +143,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
         pass
     if reading:
         out["live"] = {
-            "as_of": reading["last_updated"], "stations": reading["stations"],
+            "oldest_reading_at": reading["last_updated"], "stations": reading["stations"],
             "latest_readings": {p: round(float(m["value"]), 1) for p, m in reading["concs"].items()},
             "note": "single latest readings, newer than the daily means above and not comparable "
                     "with them or with 24-hour guidelines"}

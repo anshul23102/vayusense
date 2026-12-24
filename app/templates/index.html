@@ -1349,7 +1349,7 @@ async function refresh(){
         v.innerHTML='<span class="vdot"></span>'+a.category.label;
         v.style.color=textSafeColor(a.category.key,a.category.color);v.style.borderColor=a.category.color;
         $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)} · <a href="#cities" style="color:inherit;text-decoration:underline">see full ranking ↓</a>`;
-        $('aqiMeta').textContent=`${a.basis} · updated ${readableTime(a.last_updated)}`;
+        $('aqiMeta').textContent=`${a.basis} · ${a.source==='live'?'oldest reading used':'data from'} ${readableTime(a.last_updated)}`;
         renderMomentum(t.series, pollutantLabel(p));
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         if(a.rank && a.of){ $('aqiRank').style.display=''; $('aqiRank').textContent=`#${a.rank} of ${a.of}`; } else { $('aqiRank').style.display='none'; }

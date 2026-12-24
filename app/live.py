@@ -104,7 +104,7 @@ def _fetch(city: str, per_minute: int = PER_MINUTE) -> dict | None:
         return None
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     per_param: dict[str, list[float]] = {}
-    newest: datetime | None = None
+    oldest: datetime | None = None
     stations = 0
     _reserve(len(locs[:5]), per_minute)
     for loc in locs[:5]:
@@ -142,7 +142,7 @@ def _fetch(city: str, per_minute: int = PER_MINUTE) -> dict | None:
                 log.warning("live %s reading %s %s ignored as impossible", parameter, val, meta["unit"])
                 continue
             per_param.setdefault(parameter, []).append(value)
-            newest = ts if newest is None or ts > newest else newest
+            oldest = ts if oldest is None or ts < oldest else oldest
             hit = True
         stations += 1 if hit else 0
     if not per_param:
@@ -151,7 +151,8 @@ def _fetch(city: str, per_minute: int = PER_MINUTE) -> dict | None:
         "concs": {p: {"value": round(sum(v) / len(v), 3),
                       "unit": "mg/m³" if p == "co" else "µg/m³"}
                   for p, v in per_param.items()},
-        "last_updated": newest.isoformat(),
+        # the oldest reading behind these values, so the time never flatters them
+        "last_updated": oldest.isoformat(),
         "stations": stations,
     }
 

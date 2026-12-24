@@ -168,7 +168,7 @@ decision-ready guidance:
 - When a value has trust grade C, say that it rests on one station or on much
   flagged data.
 - When the facts have a "live" block, the verdict is about those latest readings:
-  give their time and station count, say they are single readings and not a daily
+  give oldest_reading_at (say it is the oldest of the readings) and station count, say they are single readings and not a daily
   average, then give the daily figures with their date.
 - Keep the data date the analyst reported ("as of 19 Aug") in your answer. In facts
   without a "live" block, if the analyst said the reading is stale, the verdict line must not say "today" or
