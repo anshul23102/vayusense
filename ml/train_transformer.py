@@ -15,6 +15,7 @@ import pandas as pd
 import torch
 from torch import nn
 
+from .history import recent
 from .transformer_config import CONTEXT_DAYS, TEST_MARGIN_DAYS, assert_leakage_margin_safe
 from .transformer_dataset import Vocab, build_training_examples, build_vocab
 from .transformer_model import SequenceTransformer
@@ -124,7 +125,7 @@ def save(model: SequenceTransformer, vocab: Vocab, norm_stats: dict,
 
 
 def main() -> None:
-    daily = pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet")
+    daily = recent(pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet"))
     # VAYUSENSE_MAX_EPOCHS lets an unattended run cap the number of rounds; early
     # stopping still ends it sooner when the validation error stops improving.
     model, vocab, norm_stats, cutoff = train(

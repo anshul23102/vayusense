@@ -1,5 +1,5 @@
 """Real HTTP-level tests (routing, status codes, headers, rate limits) through
-FastAPI's TestClient. The Gemini runner and the vision call are replaced with
+FastAPI's TestClient. The Gemini runner is replaced with
 fakes, so nothing here needs the network or spends a billed call."""
 import json
 from collections import defaultdict, deque
@@ -19,7 +19,6 @@ def _isolated(monkeypatch):
     monkeypatch.setattr(main.live, "get_live_city", lambda city: None)
     monkeypatch.setattr(main.live, "peek_live_city", lambda city: None)
     monkeypatch.setattr(main, "_ask_hits", defaultdict(deque))
-    monkeypatch.setattr(main, "_vision_hits", defaultdict(deque))
 
 
 # ---- fake ADK runner -------------------------------------------------------
@@ -306,55 +305,6 @@ def test_stream_reports_an_error_frame_instead_of_dropping_the_connection(monkey
 
 def test_stream_validates_like_ask(monkeypatch):
     assert client.post("/api/ask/stream", json={"question": ""}).status_code == 400
-
-
-# ---- /api/vision-check -------------------------------------------------------
-
-PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
-
-
-def _upload(data=PNG, mime="image/png", city="Delhi"):
-    return client.post(f"/api/vision-check?city={city}", files={"file": ("sky.png", data, mime)})
-
-
-def test_vision_success_passes_city_and_measured_aqi_to_the_model(monkeypatch):
-    seen = {}
-
-    def fake(image_bytes, mime, city, aqi, category):
-        seen.update(mime=mime, city=city, aqi=aqi, category=category, n=len(image_bytes))
-        return "Looks hazy."
-    monkeypatch.setattr(main, "assess_sky_photo", fake)
-    r = _upload()
-    assert r.status_code == 200
-    assert r.json()["assessment"] == "Looks hazy."
-    assert seen["city"] == "Delhi" and seen["mime"] == "image/png" and seen["n"] == len(PNG)
-    assert seen["aqi"] == r.json()["aqi"]
-
-
-def test_vision_rejects_wrong_type_oversize_and_unknown_city(monkeypatch):
-    monkeypatch.setattr(main, "assess_sky_photo", lambda *a: "never called")
-    assert _upload(mime="application/pdf").status_code == 400
-    assert _upload(data=b"x" * (main.MAX_IMAGE_BYTES + 1)).status_code == 400
-    assert _upload(city="Atlantis").status_code == 404
-
-
-def test_vision_failure_is_503_and_does_not_leak(monkeypatch):
-    def boom(*a):
-        raise RuntimeError("api key AIza-secret")
-    monkeypatch.setattr(main, "assess_sky_photo", boom)
-    r = _upload()
-    assert r.status_code == 503
-    assert "AIza-secret" not in r.text
-
-
-def test_vision_is_rate_limited_on_its_own_bucket(monkeypatch):
-    monkeypatch.setattr(main, "assess_sky_photo", lambda *a: "ok")
-    codes = [_upload().status_code for _ in range(main.VISION_RATE_LIMIT + 1)]
-    assert codes[-1] == 429
-    assert codes[:main.VISION_RATE_LIMIT] == [200] * main.VISION_RATE_LIMIT
-    # exhausting vision does not touch the ask budget
-    _fake_runner(monkeypatch, [_Event("health_advisor", text="ok")])
-    assert client.post("/api/ask", json={"question": "hi"}).status_code == 200
 
 
 # ---- CSP must allow every origin the page actually loads at runtime ------------

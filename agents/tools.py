@@ -76,7 +76,8 @@ def list_cities() -> str:
 
 def get_city_snapshot(city: str) -> str:
     """Get the latest air-quality snapshot for a city: most recent daily mean per
-    pollutant, the 7-day rolling trend, WHO guideline comparison, and anomaly flags.
+    pollutant, the 7-day rolling trend, WHO guideline comparison, anomaly flags, and a trust grade
+    (A best, C weakest) with the number of monitoring stations behind the value.
 
     Args:
         city: City name, e.g. "Delhi".
@@ -109,6 +110,11 @@ def get_city_snapshot(city: str) -> str:
             "times_who_limit": round(float(last["mean"]) / who, 1) if who else None,
             "is_anomaly_day": bool(last["anomaly"]),
         }
+        if "trust" in grp.columns and pd.notna(last["trust"]):
+            # A: several stations that agree; B: some concern; C: one station or much flagged
+            out["pollutants"][param].update(
+                trust=str(last["trust"]), stations=int(last["n_stations"]),
+                stations_available=int(last["n_available"]))
     as_of = max(v["latest_date"] for v in out["pollutants"].values())
     age_days = (_today() - date.fromisoformat(as_of)).days
     out["today"] = str(_today())

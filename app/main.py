@@ -27,7 +27,7 @@ load_dotenv()
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 logging.getLogger("vayusense").setLevel(logging.INFO)
 
-from fastapi import FastAPI, File, Request, UploadFile
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from google.adk.agents.run_config import RunConfig, StreamingMode
@@ -37,7 +37,6 @@ from pydantic import BaseModel
 
 from agents.advisory import generate_advisory, generate_advisory_batch
 from agents.alerts import get_active_alerts
-from agents.vision import ALLOWED_MIME_TYPES, MAX_IMAGE_BYTES, assess_sky_photo
 from agents.agent import root_agent
 from agents import tools as data_tools
 from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
@@ -100,15 +99,12 @@ async def static_cache_control(request: Request, call_next):
 # nonce-based CSP isn't a realistic option without rewriting every template's
 # inline JS, which is out of scope here; this still meaningfully restricts
 # object embedding, framing, and where else content can load from.
-# img-src needs blob: for the vision-check feature's photo preview
-# (URL.createObjectURL) -- caught live: without it, the preview silently
-# failed to render (confirmed with real image bytes, not just bad test data).
 _CSP = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' https://cdn.plot.ly; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com; "
-    "img-src 'self' data: blob:; "
+    "img-src 'self' data:; "
     "connect-src 'self'; "
     "object-src 'none'; "
     "base-uri 'self'; "
@@ -149,18 +145,10 @@ class AskBody(BaseModel):
 
 # In-process sliding-window rate limit for endpoints that trigger a real,
 # billed Gemini call -- guards against a cost-bomb from unrestricted use.
-# Per-process only (fine for a single Cloud Run instance; not a distributed
-# limiter). Separate buckets per endpoint so vision-check (an image call,
-# heavier per-request) doesn't share a budget with ask (text chat) --
-# tripping one doesn't silently eat into the other's allowance.
+# Per-process only (fine for a single instance; not a distributed limiter).
 ASK_RATE_LIMIT = 8          # max requests
 ASK_RATE_WINDOW = 60        # per this many seconds, per client IP
 _ask_hits: dict[str, deque] = defaultdict(deque)
-
-VISION_RATE_LIMIT = 5
-VISION_RATE_WINDOW = 60
-_vision_hits: dict[str, deque] = defaultdict(deque)
-
 
 # Number of trusted reverse proxies in front of the app. On Cloud Run's default
 # URL there is one (Google's front end), which APPENDS the connecting client's
@@ -307,6 +295,9 @@ def snapshot(city: str = "Delhi"):
                 entry["daily_mean"] = value
                 entry["times_who_limit"] = round(value / who, 1) if who else None
                 entry["source"] = "live"
+                # the grade describes the archive value this one replaces
+                for key in ("trust", "stations", "stations_available"):
+                    entry.pop(key, None)
         # Recompute the overall AQI from the (possibly live-overlaid)
         # concentrations too, so it can never disagree with the per-
         # pollutant values sitting right next to it in this same response.
@@ -614,48 +605,6 @@ def alerts_api(city: str | None = None):
         alerts = [a for a in alerts if a["city"].lower() == city.lower()]
     return {"count": len(alerts), "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).isoformat()}
-
-
-@app.post("/api/vision-check")
-async def vision_check_api(request: Request, city: str = "Delhi", file: UploadFile = File(...)):
-    """Upload a sky/visibility photo and get a qualitative Gemini-vision read
-    on it, in the context of the city's real measured AQI -- see
-    agents/vision.py. Multimodal input, explicitly framed as a complement to
-    the sensor data, never a substitute for it."""
-    client_id = _client_id(request)
-    if _rate_limited(client_id, _vision_hits, VISION_RATE_LIMIT, VISION_RATE_WINDOW):
-        log.warning("rate limit hit: vision-check client=%s", client_id)
-        return JSONResponse(
-            {"error": "Too many photo uploads right now. Please wait a moment and try again."},
-            status_code=429,
-        )
-    if file.content_type not in ALLOWED_MIME_TYPES:
-        return JSONResponse(
-            {"error": f"Unsupported file type '{file.content_type}'. Please upload a JPEG, PNG, WEBP, or HEIC photo."},
-            status_code=400,
-        )
-    # Reject on the declared length before touching the body, then read at most
-    # one byte past the cap: a bare post-hoc len() check would already have
-    # spooled an arbitrarily large upload to memory/disk before rejecting it.
-    too_large = JSONResponse(
-        {"error": "That photo is too large (max 8 MB). Please try a smaller image."},
-        status_code=400,
-    )
-    declared = request.headers.get("content-length")
-    if declared and declared.isdigit() and int(declared) > MAX_IMAGE_BYTES:
-        return too_large
-    image_bytes = await file.read(MAX_IMAGE_BYTES + 1)
-    if len(image_bytes) > MAX_IMAGE_BYTES:
-        return too_large
-    row = _city_aqi(city, allow_fetch=True)
-    if row is None:
-        return JSONResponse({"error": f"no AQI data for city '{city}'"}, status_code=404)
-    try:
-        assessment = assess_sky_photo(image_bytes, file.content_type, city, row["aqi"], row["category"]["label"])
-    except Exception as e:
-        log.exception("vision_check_api() failed for city=%r", city)
-        return JSONResponse({"error": _friendly_llm_error(e)}, status_code=503)
-    return {"city": city, "aqi": row["aqi"], "category": row["category"]["label"], "assessment": assessment}
 
 
 @app.get("/api/health_guidance")

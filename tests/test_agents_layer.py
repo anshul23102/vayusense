@@ -1,4 +1,4 @@
-"""Agent layer: ADK wiring, RAG retrieval, the vision call and the advisory
+"""Agent layer: ADK wiring, RAG retrieval, and the advisory
 generator. Gemini is never called; embeddings and the genai client are faked."""
 import json
 import zlib
@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from agents import advisory, agent, rag, tools, vision
+from agents import advisory, agent, rag, tools
 
 
 # ---- ADK wiring --------------------------------------------------------------
@@ -100,31 +100,6 @@ def test_corpus_figures_agree_with_the_constants_the_app_uses():
             assert str(int(value)) in who24
     # 8x and 4x claims in the CPCB passage follow from 40/5 and 60/15
     assert 40 / 5 == 8 and 60 / 15 == 4
-
-
-# ---- vision --------------------------------------------------------------------
-
-def test_vision_prompt_carries_city_aqi_and_the_not_a_measurement_caveat(monkeypatch):
-    captured = {}
-
-    class FakeModels:
-        def generate_content(self, model, contents):
-            captured["model"], captured["contents"] = model, contents
-            return SimpleNamespace(text="Hazy skyline.")
-
-    monkeypatch.setattr(vision, "_client", lambda: SimpleNamespace(models=FakeModels()))
-    out = vision.assess_sky_photo(b"\x89PNG0", "image/png", "Delhi", 187, "Poor")
-    assert out == "Hazy skyline."
-    assert captured["model"] == vision.MODEL
-    prompt = captured["contents"][1]
-    assert "Delhi" in prompt and "187" in prompt and "Poor" in prompt
-    assert "not a measurement" in prompt
-
-
-def test_vision_limits_and_types():
-    assert vision.MAX_IMAGE_BYTES == 8 * 1024 * 1024
-    assert {"image/jpeg", "image/png", "image/webp"} <= vision.ALLOWED_MIME_TYPES
-    assert "application/pdf" not in vision.ALLOWED_MIME_TYPES
 
 
 # ---- advisory ------------------------------------------------------------------
@@ -250,7 +225,9 @@ def _bench_and_stored():
 
 def test_every_series_is_served_by_its_best_method_that_has_stored_forecasts():
     bench, fc = _bench_and_stored()
-    assert len(bench["series"]) == 216
+    # 36 cities x 6 pollutants, less Imphal PM2.5, PM10 and O3: its one station reads zero half
+    # the time, and without those hours it has too little history to be scored
+    assert len(bench["series"]) == 213
     for s in bench["series"]:
         stored = set(fc[(fc["city"] == s["city"]) & (fc["parameter"] == s["parameter"])]["method"])
         out = json.loads(tools.get_forecast(s["city"], s["parameter"], 3))

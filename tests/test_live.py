@@ -68,3 +68,38 @@ def test_peek_never_fetches(monkeypatch):
     monkeypatch.setattr(live, "_get_json",
                         lambda url: (_ for _ in ()).throw(AssertionError("fetched")))
     assert live.peek_live_city("Testville") is None
+
+
+# ---- units: a live number is shown in the right unit or not at all ----------
+
+def _co(monkeypatch, value, unit):
+    from app import live
+    live._cache.clear()
+    monkeypatch.setenv("OPENAQ_API_KEY", "k")
+    monkeypatch.setattr(live, "_locations", lambda: {"Delhi": [
+        {"location_id": 1, "sensors": {"901": {"parameter": "co", "unit": unit}}}]})
+    monkeypatch.setattr(live, "_get_json", lambda url: _payload("co", value, unit))
+    out = live.get_live_city("Delhi")
+    live._cache.clear()
+    return out
+
+
+def test_live_co_in_micrograms_is_shown_in_milligrams(monkeypatch):
+    got = _co(monkeypatch, 770.0, "µg/m³")["concs"]["co"]
+    assert got == {"value": 0.77, "unit": "mg/m³"}
+
+
+def test_old_government_ppb_label_is_read_as_milligrams(monkeypatch):
+    assert _co(monkeypatch, 0.8, "ppb")["concs"]["co"] == {"value": 0.8, "unit": "mg/m³"}
+
+
+def test_a_value_that_is_impossible_for_its_label_is_dropped(monkeypatch):
+    assert _co(monkeypatch, 770.0, "ppb") is None
+
+
+def test_an_unknown_unit_is_dropped(monkeypatch):
+    assert _co(monkeypatch, 5.0, "particles/cm³") is None
+
+
+def test_tiny_government_co_labelled_micrograms_is_milligrams(monkeypatch):
+    assert _co(monkeypatch, 1.6, "µg/m³")["concs"]["co"] == {"value": 1.6, "unit": "mg/m³"}

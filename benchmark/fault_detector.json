@@ -1,0 +1,147 @@
+{
+ "periods": {
+  "train_until": "2026-03-31 23:00:00",
+  "tune_from": "2026-04-01",
+  "test_from": "2026-07-01"
+ },
+ "margin": 1.2,
+ "margins_tried_on_tune_period": {
+  "0.0": {
+   "precision": 0.455,
+   "recall": 0.316
+  },
+  "0.2": {
+   "precision": 0.48,
+   "recall": 0.31
+  },
+  "0.3": {
+   "precision": 0.537,
+   "recall": 0.302
+  },
+  "0.5": {
+   "precision": 0.663,
+   "recall": 0.281
+  },
+  "0.8": {
+   "precision": 0.792,
+   "recall": 0.244
+  },
+  "1.2": {
+   "precision": 0.852,
+   "recall": 0.18
+  }
+ },
+ "planted_faults_on_test_period": {
+  "all": {
+   "planted_hours": 42774,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.979,
+    "recall": 0.692
+   },
+   "model": {
+    "precision": 0.949,
+    "recall": 0.193
+   },
+   "both": {
+    "precision": 0.966,
+    "recall": 0.696
+   }
+  },
+  "stuck": {
+   "planted_hours": 44109,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.95,
+    "recall": 0.956
+   },
+   "model": {
+    "precision": 0.069,
+    "recall": 0.001
+   },
+   "both": {
+    "precision": 0.94,
+    "recall": 0.956
+   }
+  },
+  "spike": {
+   "planted_hours": 46413,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.986,
+    "recall": 0.982
+   },
+   "model": {
+    "precision": 0.988,
+    "recall": 0.783
+   },
+   "both": {
+    "precision": 0.977,
+    "recall": 0.991
+   }
+  },
+  "drift": {
+   "planted_hours": 45864,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.926,
+    "recall": 0.044
+   },
+   "model": {
+    "precision": 0.049,
+    "recall": 0.001
+   },
+   "both": {
+    "precision": 0.771,
+    "recall": 0.044
+   }
+  },
+  "scale": {
+   "planted_hours": 46466,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.991,
+    "recall": 0.391
+   },
+   "model": {
+    "precision": 0.78,
+    "recall": 0.033
+   },
+   "both": {
+    "precision": 0.968,
+    "recall": 0.4
+   }
+  },
+  "zeros": {
+   "planted_hours": 46359,
+   "rows": 4667806,
+   "rules": {
+    "precision": 0.992,
+    "recall": 0.924
+   },
+   "model": {
+    "precision": 0.871,
+    "recall": 0.067
+   },
+   "both": {
+    "precision": 0.982,
+    "recall": 0.928
+   }
+  }
+ },
+ "targets": {
+  "precision": 0.8,
+  "recall": 0.7
+ },
+ "share_of_real_test_hours_flagged": 0.0004,
+ "review_flags": 100,
+ "rule_flags_in_data": {
+  "impossible": 66864,
+  "stuck": 577362,
+  "spike": 30662,
+  "all_zero": 129932,
+  "pm_order": 108580,
+  "at_limit": 28636,
+  "neighbour": 164075
+ }
+}

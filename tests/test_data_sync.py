@@ -123,7 +123,7 @@ def test_wrong_schema_is_rejected(monkeypatch, tmp_path):
 
 def test_empty_file_is_rejected(monkeypatch, tmp_path):
     payloads = _all_valid()
-    payloads["hourly_recent.parquet"] = lambda p, f: _write_valid(p, f, rows=0)
+    payloads["station_league.parquet"] = lambda p, f: _write_valid(p, f, rows=0)
     changed, _ = _run_sync(monkeypatch, tmp_path, payloads)
     assert changed is False
 

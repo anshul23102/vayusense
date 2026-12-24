@@ -10,37 +10,117 @@
    }
   },
   {
-   "location_id": 4663956,
+   "location_id": 8915,
    "sensors": {
-    "13273790": {
+    "12235119": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235121": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235122": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235123": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235124": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235126": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 4712609,
+   "location_id": 17,
    "sensors": {
-    "15289075": {
+    "12234782": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234784": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234785": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234786": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234787": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234789": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 6105800,
+   "location_id": 50,
    "sensors": {
-    "14453757": {
+    "12234791": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234793": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234794": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234795": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234796": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234798": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 6145551,
+   "location_id": 5586,
    "sensors": {
-    "14745878": {
+    "12234764": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234766": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234767": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234768": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234769": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234771": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -48,103 +128,10 @@
  ],
  "Mumbai": [
   {
-   "location_id": 6959,
+   "location_id": 8039,
    "sensors": {
-    "20029": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236430": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "20030": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236432": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "20031": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236433": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20032": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236434": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20033": {
+    "23320": {
      "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236435": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20034": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
-   "location_id": 12039,
-   "sensors": {
-    "40636": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236389": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12236391": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "40639": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236392": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "40634": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "40615": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236393": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "40608": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236394": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236396": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "40617": {
-     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -154,11 +141,11 @@
    "sensors": {
     "12235909": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235911": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235912": {
      "parameter": "o3",
@@ -174,36 +161,36 @@
     },
     "12235916": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 3409328,
+   "location_id": 6956,
    "sensors": {
-    "12708241": {
+    "12235891": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
-    "12708243": {
+    "12235893": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
-    "12708244": {
+    "12235894": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12708245": {
+    "12235895": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12708246": {
+    "12235896": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12708248": {
+    "12235898": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -212,11 +199,11 @@
    "sensors": {
     "12238271": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238273": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238274": {
      "parameter": "o3",
@@ -232,7 +219,36 @@
     },
     "12238278": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409472,
+   "sensors": {
+    "12238280": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238282": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238283": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238284": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238285": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238287": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
@@ -243,11 +259,11 @@
    "sensors": {
     "12238553": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238555": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238556": {
      "parameter": "o3",
@@ -263,7 +279,7 @@
     },
     "12238560": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -272,38 +288,18 @@
    "sensors": {
     "12235675": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "35352": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35353": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235677": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235678": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "35354": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35355": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235679": {
      "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35356": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235680": {
@@ -312,10 +308,6 @@
     },
     "12235682": {
      "parameter": "so2",
-     "unit": "ppb"
-    },
-    "35447": {
-     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -323,53 +315,29 @@
   {
    "location_id": 10904,
    "sensors": {
-    "36549": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235962": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "36551": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235964": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235965": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36581": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36602": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235966": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36609": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235967": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36651": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235969": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -378,11 +346,11 @@
    "sensors": {
     "12235560": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235562": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235563": {
      "parameter": "o3",
@@ -398,79 +366,54 @@
     },
     "12235567": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 3409524,
+   "location_id": 5614,
    "sensors": {
-    "12243953": {
+    "12234970": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
-    "12243955": {
+    "12234972": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
-    "12243956": {
+    "12234973": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12243957": {
+    "12234974": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12243958": {
+    "12234975": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12243960": {
+    "12234977": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
  ],
  "Chennai": [
   {
-   "location_id": 8558,
-   "sensors": {
-    "5077812": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
    "location_id": 5655,
    "sensors": {
     "12235526": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "15110": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15117": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235528": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "15132": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235529": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1305376": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235530": {
@@ -481,15 +424,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15136": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235533": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "15138": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -498,24 +433,12 @@
   {
    "location_id": 10780,
    "sensors": {
-    "36026": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235791": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235793": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "36023": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36021": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235794": {
@@ -526,57 +449,29 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36019": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36018": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235796": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36017": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235798": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
    "location_id": 11578,
    "sensors": {
-    "39325": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236294": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "39323": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236296": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12236297": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39389": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39322": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236298": {
@@ -587,15 +482,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "39321": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236301": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "39324": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -606,22 +493,10 @@
    "sensors": {
     "12236303": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "39330": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39328": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236305": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "39331": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236306": {
@@ -632,23 +507,32 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "39327": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236308": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39326": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236310": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 11581,
+   "sensors": {
+    "12236272": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
     },
-    "39329": {
+    "12236273": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236274": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236276": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -657,38 +541,17 @@
  ],
  "Bengaluru": [
   {
-   "location_id": 6206921,
-   "sensors": {
-    "15203555": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
    "location_id": 6975,
    "sensors": {
-    "20171": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235280": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "20154": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235282": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12235283": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "20168": {
+    "12235283": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -696,105 +559,40 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "20161": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235285": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20156": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235287": {
      "parameter": "so2",
-     "unit": "ppb"
-    },
-    "20176": {
-     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 3409434,
+   "location_id": 3409393,
    "sensors": {
-    "12243003": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12243005": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12243006": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12243007": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12243008": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12243010": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 5607,
-   "sensors": {
-    "12235365": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "15270": {
+    "12237640": {
      "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12235367": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14850": {
+    "12237642": {
      "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
-    "40537": {
+    "12237643": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12235368": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235369": {
+    "12237644": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1303005": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235370": {
+    "12237645": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14859": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235372": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "14862": {
+    "12237647": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -803,24 +601,12 @@
   {
    "location_id": 6973,
    "sensors": {
-    "20173": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235262": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235264": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "20175": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20155": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235265": {
@@ -831,23 +617,69 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "20172": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235267": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "20162": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235269": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 6974,
+   "sensors": {
+    "12235235": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
     },
-    "20152": {
+    "12235237": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235238": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235239": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235240": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235242": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 6983,
+   "sensors": {
+    "12235253": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235255": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235256": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235257": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235258": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235260": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -860,30 +692,14 @@
    "sensors": {
     "12235578": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "710": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "712": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235580": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "711": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235581": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "715": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235582": {
@@ -894,17 +710,9 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "714": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "713": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235585": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -913,22 +721,10 @@
    "sensors": {
     "12242125": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "15049": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15051": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12242127": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "15058": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12242128": {
@@ -939,15 +735,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15065": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12242131": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "15061": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -956,32 +744,16 @@
   {
    "location_id": 344140,
    "sensors": {
-    "1960604": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237111": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "1960586": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237113": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "1960600": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237114": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1960606": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237115": {
@@ -992,15 +764,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1960587": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237118": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "1960599": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1009,53 +773,29 @@
   {
    "location_id": 352465,
    "sensors": {
-    "2002324": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237084": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "2002328": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237086": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "2002325": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237087": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2002329": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237088": {
      "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "2002327": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237089": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2002326": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237091": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -1064,30 +804,14 @@
    "sensors": {
     "12235395": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14820": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14842": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235397": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14843": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235398": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14813": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235399": {
@@ -1098,15 +822,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15217": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235402": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "15221": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1115,15 +831,131 @@
  ],
  "Pune": [
   {
+   "location_id": 11613,
+   "sensors": {
+    "12236458": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236460": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236461": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236462": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236463": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236465": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409436,
+   "sensors": {
+    "12237991": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237993": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237994": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237995": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237996": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237998": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409437,
+   "sensors": {
+    "12243012": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243014": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243015": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243016": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243017": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243019": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409438,
+   "sensors": {
+    "12248365": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12248367": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12248368": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12248369": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12248370": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12248372": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
    "location_id": 3409439,
    "sensors": {
     "12238000": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238002": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238003": {
      "parameter": "o3",
@@ -1139,146 +971,6 @@
     },
     "12238007": {
      "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 3409528,
-   "sensors": {
-    "12238705": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12238707": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12238708": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12238709": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12238710": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
-   "location_id": 11609,
-   "sensors": {
-    "39447": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236438": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "39446": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236440": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12236441": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39448": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39445": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236442": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "39444": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236443": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
-   "location_id": 11610,
-   "sensors": {
-    "12236452": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12236454": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12236455": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236456": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236457": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
-   "location_id": 60658,
-   "sensors": {
-    "12236444": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "389768": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236446": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "389753": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236447": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "389774": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236448": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "389758": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "389762": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236449": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -1286,10 +978,30 @@
  ],
  "Ahmedabad": [
   {
-   "location_id": 5057509,
+   "location_id": 6937,
    "sensors": {
-    "13587481": {
+    "12235726": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235728": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235729": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235730": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235731": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235733": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -1297,138 +1009,74 @@
   {
    "location_id": 6942,
    "sensors": {
-    "20136": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235735": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "20140": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235737": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235738": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "19964": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "19959": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235739": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "20141": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235740": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "20138": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235741": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 228297,
+   "location_id": 228303,
    "sensors": {
-    "1315784": {
+    "12236562": {
      "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12236580": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12236582": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "1315792": {
+    "12236564": {
      "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12236583": {
+    "12236565": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1315769": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236584": {
+    "12236566": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1315800": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236585": {
+    "12236567": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1315797": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1315787": {
+    "12236569": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
-    },
-    "12236587": {
-     "parameter": "so2",
-     "unit": "ppb"
     }
    }
   },
   {
    "location_id": 5631,
    "sensors": {
-    "14996": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235666": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14991": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235668": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14986": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235669": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35977": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235670": {
@@ -1439,68 +1087,36 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14964": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14963": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235673": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 6937,
+   "location_id": 227533,
    "sensors": {
-    "19927": {
+    "12236535": {
      "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12235726": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12235728": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "19924": {
+    "12236537": {
      "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12235729": {
+    "12236538": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "19923": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235730": {
+    "12236539": {
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "19951": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235731": {
+    "12236540": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "19949": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235733": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "19942": {
+    "12236542": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1511,32 +1127,16 @@
   {
    "location_id": 2456,
    "sensors": {
-    "4712": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235569": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "5231": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235571": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235572": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36695": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36696": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235573": {
@@ -1547,68 +1147,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14237": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14238": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235576": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 5659,
-   "sensors": {
-    "12235517": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "15151": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15149": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235519": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12235520": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15148": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36168": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235521": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235522": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15143": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235524": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "15142": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1617,27 +1156,15 @@
   {
    "location_id": 7140,
    "sensors": {
-    "20574": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235980": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "36690": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235982": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12235983": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36688": {
+    "12235983": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -1645,76 +1172,11 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1348528": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36687": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235985": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36671": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235987": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 227386,
-   "sensors": {
-    "1311821": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236616": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12236618": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "1311816": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1311814": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236619": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1311815": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236620": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236621": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1311823": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236623": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "1311828": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1723,32 +1185,16 @@
   {
    "location_id": 229404,
    "sensors": {
-    "1321500": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236625": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "1321497": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236627": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12236628": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1321499": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1321496": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236629": {
@@ -1759,15 +1205,65 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1321498": {
+    "12236632": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409318,
+   "sensors": {
+    "12235473": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235475": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235476": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235477": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235478": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "12236632": {
+    "12235480": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 227386,
+   "sensors": {
+    "12236616": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
     },
-    "1321495": {
+    "12236618": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236619": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236620": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236621": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236623": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -1776,34 +1272,101 @@
  ],
  "Patna": [
   {
+   "location_id": 5652,
+   "sensors": {
+    "12235333": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235335": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235336": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235337": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235339": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 10599,
+   "sensors": {
+    "12236097": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236099": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236100": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236101": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236102": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236104": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 10670,
+   "sensors": {
+    "12236088": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236090": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236091": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236092": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236093": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236095": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
    "location_id": 10697,
    "sensors": {
     "12236106": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "35630": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35631": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236108": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "35632": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236109": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35633": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236110": {
@@ -1814,17 +1377,9 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "35635": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35636": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236113": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -1833,208 +1388,25 @@
    "sensors": {
     "12236177": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "35360": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236179": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "35350": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35348": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236180": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "35341": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236181": {
      "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35337": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236182": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "35336": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236184": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 10645,
-   "sensors": {
-    "35429": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236195": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "35427": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236197": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "35423": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236198": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35417": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236199": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35413": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236200": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35411": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236202": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 10670,
-   "sensors": {
-    "35527": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236088": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12236090": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "35526": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236091": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35519": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236092": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35517": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236093": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35516": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "35515": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236095": {
-     "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 7495,
-   "sensors": {
-    "21729": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236186": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "21730": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236188": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "21731": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236189": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236190": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "21732": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236191": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "21733": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236193": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "21734": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -2045,32 +1417,16 @@
   {
    "location_id": 5612,
    "sensors": {
-    "14864": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234871": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14873": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234873": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14888": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234874": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14894": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234875": {
@@ -2081,70 +1437,9 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15005": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15134": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234878": {
      "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 5633,
-   "sensors": {
-    "12234800": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "14982": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
-    },
-    "12234802": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14977": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12234803": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14975": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14973": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12234804": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12234805": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14971": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14970": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12234807": {
-     "parameter": "so2",
-     "unit": "ppb"
     }
    }
   },
@@ -2153,11 +1448,11 @@
    "sensors": {
     "12237964": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237966": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237967": {
      "parameter": "o3",
@@ -2173,7 +1468,7 @@
     },
     "12237971": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2182,11 +1477,11 @@
    "sensors": {
     "12237973": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237975": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237976": {
      "parameter": "o3",
@@ -2202,7 +1497,36 @@
     },
     "12237980": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 5633,
+   "sensors": {
+    "12234800": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234802": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234803": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234804": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234805": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234807": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2211,11 +1535,11 @@
    "sensors": {
     "12237946": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237948": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237949": {
      "parameter": "o3",
@@ -2231,7 +1555,7 @@
     },
     "12237953": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
@@ -2242,11 +1566,11 @@
    "sensors": {
     "12237451": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237453": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237454": {
      "parameter": "pm10",
@@ -2258,7 +1582,7 @@
     },
     "12237457": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2267,11 +1591,11 @@
    "sensors": {
     "15308624": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "15308626": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "15308628": {
      "parameter": "o3",
@@ -2287,7 +1611,7 @@
     },
     "15308632": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
@@ -2296,32 +1620,16 @@
   {
    "location_id": 5662,
    "sensors": {
-    "15153": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235509": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "15155": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235510": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235511": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15179": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1348527": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235512": {
@@ -2332,17 +1640,9 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15183": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15184": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235515": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2351,17 +1651,9 @@
    "sensors": {
     "12236688": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "1320641": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236690": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "1320644": {
      "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -2369,33 +1661,17 @@
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1320639": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1320642": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236692": {
      "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1320643": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236693": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1320645": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236695": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2404,25 +1680,13 @@
    "sensors": {
     "12236810": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "1349383": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1349386": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236812": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12236813": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1349385": {
+    "12236813": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -2430,23 +1694,11 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "1349384": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "1349388": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236815": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236817": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "1349387": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -2481,15 +1733,44 @@
  ],
  "Nagpur": [
   {
+   "location_id": 5621,
+   "sensors": {
+    "12235621": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235623": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235624": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235625": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235626": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235628": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
    "location_id": 3409465,
    "sensors": {
     "12238217": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238219": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238220": {
      "parameter": "o3",
@@ -2505,89 +1786,7 @@
     },
     "12238224": {
      "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 5621,
-   "sensors": {
-    "14940": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
-    },
-    "12235621": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "14927": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235623": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12235624": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14908": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15259": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235625": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15258": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235626": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235628": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "15245": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
-   "location_id": 3409464,
-   "sensors": {
-    "12238208": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "12238210": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12238211": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12238212": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12238213": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12238215": {
-     "parameter": "so2",
-     "unit": "ppb"
     }
    }
   },
@@ -2596,11 +1795,11 @@
    "sensors": {
     "12238244": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238246": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238247": {
      "parameter": "o3",
@@ -2616,15 +1815,35 @@
     },
     "12238251": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
-   "location_id": 6112064,
+   "location_id": 3409464,
    "sensors": {
-    "14499369": {
+    "12238208": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238210": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238211": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238212": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238213": {
      "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238215": {
+     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -2634,24 +1853,12 @@
   {
    "location_id": 5603,
    "sensors": {
-    "14839": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234916": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14836": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234918": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "15268": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234919": {
@@ -2662,23 +1869,11 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14856": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14891": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234921": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234923": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "14903": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -2689,11 +1884,11 @@
    "sensors": {
     "12238472": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238474": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238475": {
      "parameter": "o3",
@@ -2709,7 +1904,7 @@
     },
     "12238479": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2718,11 +1913,11 @@
    "sensors": {
     "12238481": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238483": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238484": {
      "parameter": "o3",
@@ -2738,7 +1933,7 @@
     },
     "12238488": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2747,11 +1942,11 @@
    "sensors": {
     "12815117": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12815119": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12815120": {
      "parameter": "o3",
@@ -2767,7 +1962,7 @@
     },
     "12815124": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2776,11 +1971,11 @@
    "sensors": {
     "12238490": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238492": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238493": {
      "parameter": "o3",
@@ -2796,45 +1991,24 @@
     },
     "12238497": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
  ],
  "Bhopal": [
   {
-   "location_id": 6250050,
-   "sensors": {
-    "15520291": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
    "location_id": 5632,
    "sensors": {
-    "14965": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234925": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14968": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12234927": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12234928": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14972": {
+    "12234928": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -2842,25 +2016,13 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14989": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14995": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234930": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "15001": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12234932": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2869,22 +2031,10 @@
    "sensors": {
     "12236016": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "36612": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236018": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "36613": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36614": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12236019": {
@@ -2895,25 +2045,13 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36615": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "36616": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236021": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "36617": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12236023": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2922,11 +2060,11 @@
    "sensors": {
     "12237806": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237808": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12237809": {
      "parameter": "o3",
@@ -2942,7 +2080,7 @@
     },
     "12237813": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -2951,25 +2089,13 @@
    "sensors": {
     "12237353": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "2042942": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "2042811": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12237355": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12237356": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2042810": {
+    "12237356": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
@@ -2977,25 +2103,13 @@
      "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2042813": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "2042812": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237358": {
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2042814": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12237360": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
@@ -3004,40 +2118,20 @@
   {
    "location_id": 5628,
    "sensors": {
-    "14969": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235455": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "14957": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235457": {
      "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14950": {
-     "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235458": {
      "parameter": "o3",
      "unit": "\u00b5g/m\u00b3"
     },
-    "14947": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12235459": {
      "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14944": {
-     "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
     "12235460": {
@@ -3046,10 +2140,6 @@
     },
     "12235462": {
      "parameter": "so2",
-     "unit": "ppb"
-    },
-    "14939": {
-     "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
    }
@@ -3057,60 +2147,15 @@
  ],
  "Vadodara": [
   {
-   "location_id": 8171,
-   "sensors": {
-    "23777": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236157": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "23775": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236158": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "12236159": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "23774": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "23776": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236160": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12236161": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "23778": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    }
-   }
-  },
-  {
    "location_id": 6221294,
    "sensors": {
     "15308612": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "15308614": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "15308616": {
      "parameter": "o3",
@@ -3126,7 +2171,32 @@
     },
     "15308620": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 8171,
+   "sensors": {
+    "12236157": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236158": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236159": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236160": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236161": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }
@@ -3137,11 +2207,11 @@
    "sensors": {
     "12235800": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235802": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12235803": {
      "parameter": "o3",
@@ -3157,39 +2227,23 @@
     },
     "12235807": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
   {
    "location_id": 358457,
    "sensors": {
-    "2028405": {
-     "parameter": "co",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "13146094": {
      "parameter": "co",
-     "unit": "ppb"
-    },
-    "2028425": {
-     "parameter": "no2",
      "unit": "\u00b5g/m\u00b3"
     },
     "12244858": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12244859": {
      "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "2028401": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "2028411": {
-     "parameter": "pm10",
      "unit": "\u00b5g/m\u00b3"
     },
     "12354707": {
@@ -3200,15 +2254,7 @@
      "parameter": "pm25",
      "unit": "\u00b5g/m\u00b3"
     },
-    "2028431": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
     "12253614": {
-     "parameter": "so2",
-     "unit": "ppb"
-    },
-    "2028407": {
      "parameter": "so2",
      "unit": "\u00b5g/m\u00b3"
     }
@@ -3217,15 +2263,44 @@
  ],
  "Nashik": [
   {
+   "location_id": 5592,
+   "sensors": {
+    "12235630": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235632": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235633": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235634": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235635": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235637": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
    "location_id": 3409451,
    "sensors": {
     "12241407": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238109": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238110": {
      "parameter": "o3",
@@ -3241,60 +2316,7 @@
     },
     "12238114": {
      "parameter": "so2",
-     "unit": "ppb"
-    }
-   }
-  },
-  {
-   "location_id": 5592,
-   "sensors": {
-    "12235630": {
-     "parameter": "co",
-     "unit": "ppb"
-    },
-    "14868": {
-     "parameter": "co",
      "unit": "\u00b5g/m\u00b3"
-    },
-    "12235632": {
-     "parameter": "no2",
-     "unit": "ppb"
-    },
-    "14798": {
-     "parameter": "no2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "15265": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235633": {
-     "parameter": "o3",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235634": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14795": {
-     "parameter": "pm10",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14794": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235635": {
-     "parameter": "pm25",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "14793": {
-     "parameter": "so2",
-     "unit": "\u00b5g/m\u00b3"
-    },
-    "12235637": {
-     "parameter": "so2",
-     "unit": "ppb"
     }
    }
   },
@@ -3303,11 +2325,11 @@
    "sensors": {
     "12238125": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238127": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238128": {
      "parameter": "o3",
@@ -3323,7 +2345,7 @@
     },
     "12238132": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   },
@@ -3332,11 +2354,11 @@
    "sensors": {
     "12238134": {
      "parameter": "co",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238136": {
      "parameter": "no2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
     },
     "12238137": {
      "parameter": "o3",
@@ -3352,7 +2374,1278 @@
     },
     "12238141": {
      "parameter": "so2",
-     "unit": "ppb"
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Guwahati": [
+  {
+   "location_id": 10903,
+   "sensors": {
+    "12235756": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235758": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235759": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235760": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235761": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235763": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 42240,
+   "sensors": {
+    "12236485": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236487": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236488": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236489": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236490": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236491": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409360,
+   "sensors": {
+    "12237362": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237364": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237365": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237366": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237367": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237369": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409376,
+   "sensors": {
+    "12237489": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237491": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237492": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237493": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237494": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237496": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409390,
+   "sensors": {
+    "12237613": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237615": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237616": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237617": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237618": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237620": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Raipur": [
+  {
+   "location_id": 3409362,
+   "sensors": {
+    "12237380": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237382": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237383": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237384": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237385": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237387": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409363,
+   "sensors": {
+    "12237389": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237391": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237392": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237393": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237394": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237396": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409364,
+   "sensors": {
+    "12263426": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12263428": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12263429": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12263430": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12263431": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12263433": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409367,
+   "sensors": {
+    "12237416": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237418": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237419": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237420": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237421": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237423": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409361,
+   "sensors": {
+    "12237371": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237373": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237374": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237375": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237376": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237378": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Faridabad": [
+  {
+   "location_id": 17,
+   "sensors": {
+    "12234782": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234784": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234785": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234786": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234787": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234789": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 5586,
+   "sensors": {
+    "12234764": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234766": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234767": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234768": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234769": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12234771": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 5598,
+   "sensors": {
+    "12235182": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235184": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235185": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235186": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235187": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235189": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 6929,
+   "sensors": {
+    "12235042": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235044": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235045": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235046": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235047": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235049": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 6960,
+   "sensors": {
+    "12235096": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235098": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235099": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235100": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235101": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235103": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Baddi": [
+  {
+   "location_id": 10914,
+   "sensors": {
+    "12235971": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235973": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235974": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235975": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235976": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235978": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 233415,
+   "sensors": {
+    "12236801": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236803": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236804": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236805": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236806": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236808": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 301389,
+   "sensors": {
+    "12237039": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237041": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237042": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237043": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237044": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237046": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 6442,
+   "sensors": {
+    "12291450": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12291452": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12291453": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12291454": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12291456": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Dhanbad": [
+  {
+   "location_id": 5546,
+   "sensors": {
+    "12242969": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242971": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242972": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242973": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242974": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242976": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409415,
+   "sensors": {
+    "12242996": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242998": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242999": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243000": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243001": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12243002": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Kochi": [
+  {
+   "location_id": 6966,
+   "sensors": {
+    "12235837": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235839": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235840": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235841": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235842": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235844": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 8916,
+   "sensors": {
+    "26031": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "26030": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "26029": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "26028": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "26027": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "26033": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 10916,
+   "sensors": {
+    "36636": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "36631": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "36630": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "36626": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "36625": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Imphal": [
+  {
+   "location_id": 3409342,
+   "sensors": {
+    "12242150": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242152": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242153": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242154": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242155": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242157": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409341,
+   "sensors": {
+    "12237066": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237068": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237069": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237070": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237071": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237073": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 313410,
+   "sensors": {
+    "1776514": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1776520": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1776521": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1776518": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1776524": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1776519": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 313923,
+   "sensors": {
+    "1779958": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1779956": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1779959": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1779954": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1779955": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1779957": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Shillong": [
+  {
+   "location_id": 10895,
+   "sensors": {
+    "12235998": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236000": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236001": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236002": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236003": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236005": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 313411,
+   "sensors": {
+    "12403013": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12403015": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12403016": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12403017": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12403018": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12403020": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Aizawl": [
+  {
+   "location_id": 7880,
+   "sensors": {
+    "12236263": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236265": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236266": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236267": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236268": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236270": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Kohima": [
+  {
+   "location_id": 10901,
+   "sensors": {
+    "12236329": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236331": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236332": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236333": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236334": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12236336": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Bhubaneswar": [
+  {
+   "location_id": 3409505,
+   "sensors": {
+    "12238517": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238519": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238520": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238521": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238522": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238524": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409506,
+   "sensors": {
+    "12238526": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238528": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238529": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238530": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238531": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238533": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409508,
+   "sensors": {
+    "12238544": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238546": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238547": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238548": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238549": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12238551": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Ludhiana": [
+  {
+   "location_id": 5569,
+   "sensors": {
+    "12235421": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235423": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235424": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235425": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235426": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12235428": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Gangtok": [
+  {
+   "location_id": 3409340,
+   "sensors": {
+    "12237057": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237059": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237060": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237061": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237062": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237064": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 307463,
+   "sensors": {
+    "1744313": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1744314": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1744315": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1744316": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1744312": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "1744317": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Agartala": [
+  {
+   "location_id": 301390,
+   "sensors": {
+    "12237048": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237050": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237051": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237052": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237053": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237055": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 3409327,
+   "sensors": {
+    "16453541": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "16453543": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "16453545": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "16453546": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "16453547": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "16453548": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  },
+  {
+   "location_id": 11583,
+   "sensors": {
+    "39348": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "39346": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "39349": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "39345": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "39344": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "39347": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Dehradun": [
+  {
+   "location_id": 317035,
+   "sensors": {
+    "12237075": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237077": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237078": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237079": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237080": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12237082": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
+    }
+   }
+  }
+ ],
+ "Itanagar": [
+  {
+   "location_id": 223146,
+   "sensors": {
+    "12242141": {
+     "parameter": "co",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242143": {
+     "parameter": "no2",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242144": {
+     "parameter": "o3",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242145": {
+     "parameter": "pm10",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242146": {
+     "parameter": "pm25",
+     "unit": "\u00b5g/m\u00b3"
+    },
+    "12242148": {
+     "parameter": "so2",
+     "unit": "\u00b5g/m\u00b3"
     }
    }
   }

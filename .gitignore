@@ -9,3 +9,8 @@ data/raw/
 .ipynb_checkpoints/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
+data/hourly/
+
+# build output the app does not read, and local backups of data/processed
+data/processed/daily_station.parquet
+data/processed_backup*/

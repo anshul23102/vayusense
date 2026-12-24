@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .history import recent
 from .backtest import HORIZON, MIN_HISTORY, N_FOLDS, backtest_series
 from .forecasters import LOCAL_FORECASTERS
 from .transformer_forecaster import UnknownSeriesError, transformer_forecast
@@ -149,7 +150,7 @@ def run_bench(daily: pd.DataFrame, bq: dict | None) -> tuple[dict, pd.DataFrame]
 
 
 def main() -> None:
-    daily = pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet")
+    daily = recent(pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet"))
     bq_path = ROOT / "ml" / "bq_results.json"
     bq = json.loads(bq_path.read_text()) if bq_path.exists() else None
     bench, forecasts = run_bench(daily, bq)
