@@ -496,6 +496,7 @@
           <div class="verdict" id="verdict" style="color:var(--amber);border-color:var(--amber)">…</div>
           <p class="scoreTxt" id="scoreTxt">Crunching the latest readings…</p>
           <p class="scoreTxt" id="aqiMeta" style="font-size:11.5px;opacity:.8;margin-top:6px"></p>
+          <p class="scoreTxt" id="livePartial" style="display:none;margin-top:8px;font-size:12px"></p>
           <p class="scoreTxt" id="momentum" style="font-size:12px;font-weight:600;margin-top:6px;display:none"></p>
         </div>
       </div>
@@ -1130,6 +1131,11 @@ async function refresh(){
         v.style.color=textSafeColor(a.category.key,a.category.color);v.style.borderColor=a.category.color;
         $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)}`;
         $('aqiMeta').textContent=`${a.basis} · ${a.source==='live'?'oldest reading used':'data from'} ${readableTime(a.last_updated)}`;
+        const lp=a.live_partial;
+        $('livePartial').style.display=lp?'':'none';
+        if(lp) $('livePartial').innerHTML='<span class="livePulse"></span> Live: '
+          +lp.readings.map(r=>`<b>${pollutantLabel(r.parameter)} ${r.value} ${unitLabel(r.unit)}</b>`).join(', ')
+          +` from ${lp.stations} station${lp.stations===1?'':'s'}, ${new Date(lp.oldest_reading_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. Too few pollutants for an index, so this is not part of the index above.`;
         renderMomentum(t.series, pollutantLabel(p));
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
@@ -1159,7 +1165,7 @@ async function refresh(){
     let sentence;
     if(s.data_is_stale&&AQI_SNAPSHOT.source!=='live'){
       // an old reading is never described as today's air
-      sentence=`${CITY}'s latest reading, from <b>${s.data_as_of}</b>, was <b>${cat.label}</b>. It is ${s.data_age_days} days old, so it does not describe the air now.`;
+      sentence=`${CITY}'s latest full day of data, <b>${s.data_as_of}</b>, was <b>${cat.label}</b>. It is ${s.data_age_days} days old, so it does not describe the air now.`;
     }else{
       // the category and the trend can rest on different days, so each says which
       const name=pollutantLabel(AQI_SNAPSHOT.dominant);
