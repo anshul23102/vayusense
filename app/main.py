@@ -250,6 +250,10 @@ def snapshot(city: str = "Delhi"):
     # shows a stale winter-archive reading next to a live hero AQI for the
     # same city.
     lv = live.get_live_city(city)
+    # only when the headline index rests on them too: one or two live readings
+    # must not replace daily means under an archive figure
+    if lv and (_city_aqi(city, allow_fetch=True) or {}).get("source") != "live":
+        lv = None
     if "pollutants" in snap:
         for entry in snap["pollutants"].values():
             entry["source"] = "archive"
