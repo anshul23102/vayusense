@@ -4,15 +4,13 @@
 
 ### AI decision intelligence for the air 36 Indian cities breathe, right now.
 
-[![Live Demo](https://img.shields.io/badge/live_demo-offline_(trial_ended)-lightgrey?style=for-the-badge&logo=googlechrome&logoColor=white)](#-running-locally)
-[![Cloud Run](https://img.shields.io/badge/built_for-Cloud%20Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](deploy/Dockerfile)
+[![Live Demo](https://img.shields.io/badge/live_demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://vayusense-kggf.onrender.com)
 [![Tests](https://github.com/anshul23102/vayusense/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/anshul23102/vayusense/actions/workflows/tests.yml)
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?style=flat-square&logo=google&logoColor=white)](https://google.github.io/adk-docs/)
 [![Gemini 2.5 Flash](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75FF?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![BigQuery ML](https://img.shields.io/badge/BigQuery-ML%20ARIMA__PLUS-669DF6?style=flat-square&logo=googlebigquery&logoColor=white)](https://cloud.google.com/bigquery-ml/docs)
 [![NVIDIA RAPIDS](https://img.shields.io/badge/NVIDIA-cuDF%20%2F%20RAPIDS-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://rapids.ai/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](deploy/Dockerfile)
 
@@ -63,7 +61,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
 | 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
-| 📈 **Forecasts that compete in public** | Four forecasting methods (plus BigQuery ML ARIMA_PLUS when a current run exists), backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
+| 📈 **Forecasts that compete in public** | Five forecasting methods (plus BigQuery ML ARIMA_PLUS when a current run exists), backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
 
@@ -88,13 +86,13 @@ The chat shows each tool call as it happens, then says how many figures in the a
 ```mermaid
 flowchart TD
     A["OpenAQ public archive (AWS S3)\n57.1M+ raw sensor readings, 36 cities, 6 pollutants"] --> B
-    B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas in the scripts and nightly job; the cuDF/RAPIDS version of the same logic\nbenchmarked on a T4 at 48.39× faster, mean of 8 runs)"] --> C
+    B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas in the data build; the cuDF/RAPIDS version of the same logic\nbenchmarked on a T4 at 48.39× faster, mean of 8 runs)"] --> C
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
     D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
     E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting (BigQuery ML ARIMA_PLUS when a current run exists)"] --> F
     F["FastAPI application (app/main.py)\nlanding + dashboard + city pages + REST API + chat SSE"] --> G
-    G["Docker container\ndeployed on Google Cloud Run"]
+    G["Docker container\ndeployed on Render"]
 ```
 
 ## 🤝 Multi-agent design (Google ADK + Gemini)
@@ -116,7 +114,7 @@ sequenceDiagram
     HA-->>U: one-line verdict + 2–4 concrete, safety-first recommendations
 ```
 
-1. **`data_analyst_agent`** gathers facts before saying anything, using nine tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_human_impact`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool` and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
+1. **`data_analyst_agent`** gathers facts before saying anything, using eight tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool` and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
 2. **`health_advisor_agent`** receives that report, and the tools' own results as JSON, through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to quote an official document on what to do, on rules and action plans, or on why a threshold is what it is.
 
 This facts-first, advice-second separation keeps every recommendation auditable.
@@ -222,7 +220,7 @@ Every screen shares one language: **the air's actual severity drives the interfa
 | 🌫️ **Living Atmosphere** | A soft background glow that tints toward the current city's severity color and deepens with scroll depth |
 | 🫁 **Breathing Motion** | The logo and AQI ring pulse faster but *shallower* as air gets worse: labored breathing as a metaphor, not decoration |
 | 🌆 **Smog Vignette** | Screen edges darken with severity: visibility itself as the metaphor, distinct from color or motion |
-| 🧭 **Scroll-driven storytelling** | A chapter rail tracks scroll position through every section (12 stops on the city page, 5 on the dashboard), with header parallax and a scroll-linked atmosphere boost; a mobile chapter pill carries the same orientation below 900px where the rail has no room |
+| 🧭 **Scroll-driven storytelling** | A chapter rail tracks scroll position through every section (11 stops on the city page, 4 on the dashboard), with header parallax and a scroll-linked atmosphere boost; a mobile chapter pill carries the same orientation below 900px where the rail has no room |
 | 💓 **Live data pulse** | The AQI ring and stat cards glow once, in the current severity color, the instant fresh data actually lands |
 | 🔄 **Smooth city-switch transition** | The whole hero dips and restores on an actual city change, never on a mere pollutant switch |
 | 🌬️ **Wind-driven particles** | Background haze particles drift with the *real* reported wind direction and speed for the current city, not just a generic animation |
@@ -244,20 +242,19 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 **Google Cloud**
 - Gemini 2.5 Flash: both agents
 - Google ADK: sequential multi-agent orchestration + session memory
-- BigQuery ML: ARIMA_PLUS forecasting
-- Cloud Run: earlier deployment (ended with the free-trial credit)
+- BigQuery ML: ARIMA_PLUS forecasting (optional, scored only when a current run exists)
 
 </td><td valign="top">
 
 **NVIDIA**
 - cuDF / RAPIDS: GPU dataframe processing
-- T4 GPU (Google Colab): benchmark hardware (the production web app and nightly job do not use a GPU)
+- T4 GPU (Google Colab): benchmark hardware (the web app and data build do not use a GPU)
 
 </td><td valign="top">
 
 **ML bench (offline)**
 - scikit-learn `HistGradientBoosting`
-- PyTorch: the global Transformer forecaster (trained offline, served as a 441 KB weights file on CPU)
+- PyTorch: the global Transformer forecaster (trained and run offline on CPU; the server reads its stored forecasts and does not install PyTorch)
 - Rolling-origin backtesting, identical folds per method
 
 </td></tr>
@@ -292,11 +289,11 @@ benchmark/        cuDF vs pandas GPU benchmark notebook, results, forecast bench
 agents/           ADK agent definitions (analyst, advisor), tools, alerts
 app/              FastAPI application: routes, Jinja2 templates, static assets
 data/             Processed datasets (parquet)
-deploy/           Dockerfile and deployment configuration
+deploy/           Dockerfile and data refresh notes
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            357 tests, pytest (run in CI by .github/workflows/tests.yml)
-render.yaml       Render blueprint, written but never used for the live deployment
+tests/            pytest suite (run in CI by .github/workflows/tests.yml)
+render.yaml       Render blueprint for the web service
 ```
 
 <details>
@@ -306,7 +303,7 @@ render.yaml       Render blueprint, written but never used for the live deployme
 vayusense/
 ├── agents/
 │   ├── agent.py          # ADK sequential pipeline definition
-│   ├── tools.py           # data_analyst_agent's 9 tools
+│   ├── tools.py           # data_analyst_agent's 8 tools
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
 │   ├── aqi.py              # India's CPCB AQI, category bands
 │   └── ...
@@ -329,7 +326,7 @@ vayusense/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 357 tests
+├── tests/                  # pytest suite
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -403,11 +400,11 @@ vayusense/
 
 ## ✅ Testing
 
-**357 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
+The tests cover the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
+pip install -r requirements.txt -r ml/requirements-ml.txt
 pytest -q
-# 357 passed
 ```
 
 ## 🚀 Running locally
@@ -421,6 +418,7 @@ pip install -r requirements.txt
 #   GOOGLE_GENAI_USE_VERTEXAI=FALSE
 #   GOOGLE_API_KEY=your_gemini_api_key
 #   MODEL=gemini-2.5-flash
+#   OPENAQ_API_KEY=your_openaq_key    (optional, for live readings)
 
 uvicorn app.main:app --reload --port 8090
 ```
@@ -429,9 +427,14 @@ Then open `http://localhost:8090` for the landing page or `http://localhost:8090
 
 ## ☁️ Deployment
 
-VayuSense ships as a single Docker container (`deploy/Dockerfile`, non-root user, pinned dependencies) and was deployed on **Google Cloud Run**, using Vertex AI mode for Gemini access. Cloud Run scales to zero and the service was capped at 3 instances. The nightly refresh job that ran there has been retired; see `deploy/nightly-refresh.md` for how the data is rebuilt now. The service account follows least privilege (`deploy/harden_refresh_sa.sh`).
+VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user, pinned dependencies) on [Render](https://vayusense-kggf.onrender.com), described by `render.yaml`. It is on the free plan, which sleeps after 15 minutes without visitors and takes about a minute to wake.
 
-The deployment ran on Google Cloud's free-trial credit, which has ended, so the public URL is not guaranteed to be up. Everything needed to run it is in this repository (the processed data and model weights are committed), and the local setup below takes a few minutes. `render.yaml` is a Render blueprint that was written as an alternative but has never been used or tested. The GPU benchmark runs separately, offline, on a Colab T4: the web app serves already-processed data and needs no GPU at request time.
+- Render deploys each push to `main`. Add `[skip render]` to the commit message to push without deploying.
+- Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
+- The server installs `requirements.txt` only. Training and tests also need `ml/requirements-ml.txt`.
+- Data does not refresh by itself. See `deploy/nightly-refresh.md` for how it is rebuilt.
+
+An earlier deployment ran on Google Cloud Run until its free-trial credit ended. The GPU benchmark runs separately, offline, on a Colab T4.
 
 ## ⚖️ Design decisions and known limitations
 
@@ -443,7 +446,7 @@ Stated up front because they are the first things worth asking about.
 - **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model uses weather, and it is only as good as the weather forecast it is given.
 - **The bench has two honest limits.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
-- **Hosting.** See Deployment: the free-trial credit that paid for the Cloud Run deployment has ended.
+- **Hosting is a free instance.** It sleeps when idle, so the first visit after a quiet spell is slow.
 
 ## 🗺️ Roadmap
 
