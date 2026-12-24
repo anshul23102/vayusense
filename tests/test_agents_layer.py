@@ -1,11 +1,11 @@
-"""Agent layer: ADK wiring, RAG retrieval, and the advisory
+"""Agent layer: ADK wiring, RAG retrieval
 generator. Gemini is never called; embeddings and the genai client are faked."""
 import json
 from types import SimpleNamespace
 
 import pytest
 
-from agents import advisory, agent, rag, tools
+from agents import agent, rag, tools
 from vayurag import store, tables
 
 
@@ -18,7 +18,7 @@ def test_pipeline_is_two_stage_analyst_then_advisor():
 def test_analyst_has_exactly_the_data_tools_and_hands_off_via_state():
     analyst = agent.data_analyst_agent
     assert {t.__name__ for t in analyst.tools} == {
-        "get_city_snapshot", "get_trend", "get_worst_stations", "get_human_impact",
+        "get_city_snapshot", "get_trend", "get_worst_stations", 
         "get_forecast", "get_year_over_year", "list_cities", "get_active_alerts_tool", "get_analysis"}
     assert analyst.output_key == "analysis"
     assert "Do NOT give lifestyle advice" in analyst.instruction
@@ -89,67 +89,6 @@ def test_corpus_figures_agree_with_the_constants_the_app_uses():
     assert 40 / 5 == 8 and 60 / 15 == 4
 
 
-# ---- advisory ------------------------------------------------------------------
-
-def _stub(monkeypatch, aqi, dominant="pm25", cigs=4.0, forecast=None):
-    monkeypatch.setattr(advisory, "get_city_snapshot", lambda c: json.dumps(
-        {"city": c, "aqi": aqi, "aqi_dominant": dominant}))
-    monkeypatch.setattr(advisory, "get_human_impact", lambda c: json.dumps(
-        {"cigarettes_per_day_equivalent": cigs}))
-    monkeypatch.setattr(advisory, "get_forecast", lambda c, p, days=3: json.dumps(
-        forecast or {"error": "none"}))
-
-
-def test_bad_air_adds_sensitive_group_guidance(monkeypatch):
-    _stub(monkeypatch, aqi=260)                     # severe
-    a = advisory.generate_advisory("Delhi")
-    assert a["category_key"] == "severe"
-    assert "Sensitive groups needing additional precautions" in a["text"]
-    assert a["cigarette_equivalent"] == 4.0
-
-
-def test_good_air_does_not_alarm(monkeypatch):
-    _stub(monkeypatch, aqi=40)
-    a = advisory.generate_advisory("Delhi")
-    assert a["category_key"] == "good"
-    assert "Sensitive groups needing additional precautions" not in a["text"]
-
-
-def test_advisory_always_states_its_basis(monkeypatch):
-    _stub(monkeypatch, aqi=120)
-    text = advisory.generate_advisory("Delhi")["text"]
-    assert "EPA-method AQI from real archived sensor data" in text
-
-
-@pytest.mark.parametrize("values,phrase", [
-    ([100, 130], "likely to worsen"),
-    ([100, 70], "likely to improve"),
-    ([100, 104], "expected to hold roughly steady"),
-])
-def test_forecast_outlook_direction_and_hedging(monkeypatch, values, phrase):
-    fc = {"method_label": "Naive persistence", "backtest_mae": 9.5,
-          "forecast": [{"value": v} for v in values]}
-    _stub(monkeypatch, aqi=120, forecast=fc)
-    outlook = advisory._forecast_outlook("Delhi", "pm25")
-    assert phrase in outlook
-    assert "projected by Naive persistence" in outlook and "9.5" in outlook
-
-
-def test_outlook_admits_when_there_is_no_backtest(monkeypatch):
-    fc = {"method_label": "Damped trend", "backtest_mae": None, "forecast": [{"value": 5}, {"value": 5}]}
-    _stub(monkeypatch, aqi=60, forecast=fc)
-    assert "no held-out backtest available" in advisory._forecast_outlook("Delhi", "pm25")
-
-
-def test_outlook_is_none_when_forecast_unavailable(monkeypatch):
-    _stub(monkeypatch, aqi=60)
-    assert advisory._forecast_outlook("Delhi", "pm25") is None
-
-
-def test_unknown_city_returns_an_error_not_an_exception():
-    assert "error" in advisory.generate_advisory("Atlantis")
-
-
 # ---- agent tools: guards against model-chosen arguments -------------------------
 
 def test_tool_arguments_chosen_by_the_model_are_clamped():
@@ -177,28 +116,6 @@ def test_analyst_is_told_to_state_the_data_date_and_not_to_say_today():
     assert "data_as_of" in text and "data_is_stale" in text
     assert "never present it as a live measurement" in text
     assert "data as of" in agent.health_advisor_agent.instruction.lower() or "as of" in agent.health_advisor_agent.instruction
-
-
-def _stub_snapshot(monkeypatch, **extra):
-    snap = {"aqi": 150, "aqi_dominant": "pm25", **extra}
-    monkeypatch.setattr(advisory, "get_city_snapshot", lambda c: json.dumps(snap))
-    monkeypatch.setattr(advisory, "get_human_impact", lambda c: json.dumps({"cigarettes_per_day_equivalent": 3}))
-    monkeypatch.setattr(advisory, "get_forecast", lambda c, p, days=3: json.dumps({"error": "none"}))
-
-
-def test_stale_advisory_says_it_is_not_a_live_measurement(monkeypatch):
-    _stub_snapshot(monkeypatch, data_as_of="2026-08-19", data_age_days=91, data_is_stale=True)
-    a = advisory.generate_advisory("Delhi")
-    assert "Data as of 2026-08-19 (91 days old" in a["text"]
-    assert "not a live measurement" in a["text"]
-    assert a["data_as_of"] == "2026-08-19" and a["data_is_stale"] is True
-
-
-def test_fresh_advisory_does_not_cry_stale(monkeypatch):
-    _stub_snapshot(monkeypatch, data_as_of="2026-11-17", data_age_days=1, data_is_stale=False)
-    a = advisory.generate_advisory("Delhi")
-    assert "Data as of 2026-11-17." in a["text"]
-    assert "not a live measurement" not in a["text"]
 
 
 # ---- what is served must be what the scoreboard says it is ---------------------
@@ -313,10 +230,3 @@ def test_agents_are_told_how_to_handle_tomorrow():
     a = agent.data_analyst_agent.instruction
     assert "days_from_today" in a and "forecast_is_stale" in a and "'tomorrow'" in a
     assert "Never turn a projected date" in agent.health_advisor_agent.instruction
-
-
-def test_stale_forecast_gives_no_upcoming_outlook(monkeypatch):
-    fc = {"method_label": "Naive", "backtest_mae": 1.0, "forecast_is_stale": True,
-          "forecast": [{"value": 5}, {"value": 9}]}
-    monkeypatch.setattr(advisory, "get_forecast", lambda c, p, days=3: json.dumps(fc))
-    assert advisory._forecast_outlook("Delhi", "pm25") is None

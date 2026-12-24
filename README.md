@@ -35,8 +35,7 @@ Gen AI Academy APAC 2026, Cohort 2: *"AI for Better Living and Smarter Communiti
 - [Architecture](#-architecture)
 - [Multi-agent design (Google ADK + Gemini)](#-multi-agent-design-google-adk--gemini)
 - [The Forecast Bench](#-the-forecast-bench)
-- [Human impact methodology](#-human-impact-methodology)
-- [Why GPU acceleration matters here](#-why-gpu-acceleration-matters-here)
+- [GPU benchmark (offline)](#-gpu-benchmark-offline)
 - [The immersive design system](#-the-immersive-design-system)
 - [Technology stack](#-technology-stack)
 - [Repository layout](#-repository-layout)
@@ -55,7 +54,7 @@ Delhi NCR, and most of urban India, breathes some of the most dangerous air of a
 
 The raw data to answer these questions already exists in public sensor networks, but it's fragmented across stations, buried in raw CSVs, and unreadable to anyone who isn't a data analyst.
 
-**VayuSense closes that gap.** It takes tens of millions of raw sensor readings, processes them with a pipeline that was benchmarked 48x faster on a GPU, reasons over them with a grounded two-agent AI pipeline, and turns all of it into one direct, human answer to the question *"is it safe right now?"*, wrapped in an interface designed to feel like a living instrument, not a spreadsheet.
+**VayuSense closes that gap.** It takes tens of millions of raw sensor readings, flags the faulty ones, reasons over them with a grounded two-agent AI pipeline, and turns all of it into one direct, human answer to the question *"is it safe right now?"*, wrapped in an interface designed to feel like a living instrument, not a spreadsheet.
 
 ## 🎯 What VayuSense actually does
 
@@ -65,132 +64,22 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
 | 📈 **Forecasts that compete in public** | Four forecasting methods (plus BigQuery ML ARIMA_PLUS when a current run exists), backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
-| 🚬 **Human impact, not just AQI** | Cigarette-equivalent exposure and estimated life-expectancy impact: numbers a non-expert actually feels |
-| 🌬️ **Real weather woven in** | Wind direction/speed, temperature, humidity, and UV per city, and the *ambient visuals themselves* respond to that live weather |
+| 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
-| ⚡ **GPU-benchmarked pipeline** | The clean, aggregate, trend and anomaly pipeline runs **48.39×** faster on an NVIDIA T4 with cuDF/RAPIDS than pandas on CPU: the mean of 8 independent runs over 19.9M readings, with the per-run spread published |
 
 ---
 
-## 🖼️ Tour: every page, every feature
+## 🖼️ The three pages
 
-VayuSense is one FastAPI app serving three distinct experiences, all sharing the same severity-driven visual language (see [the design system](#-the-immersive-design-system) below).
+| Page | What is on it |
+|---|---|
+| `/` | What the project answers, with Delhi's latest figure, its age, its station count and the forecast's past error, all read from the live endpoints |
+| `/dashboard` | The worst city right now, active alerts, all 36 cities ranked, and year over year |
+| `/city/<slug>` | The current index with what it rests on, a trust panel (date, grade, stations, forecast range), alerts, hotspots, pollutants, health guidance, trend and forecast, calendar, forecast bench, analysis and the chat |
 
-### 1. Landing page (`/`)
+The headline index is an estimate from the single latest readings when a city has live data, and is labelled as one: the index itself is defined on 24-hour averages. When there is no live data the page uses the latest archived daily means and gives their date.
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  VayuSense        Why   How it works   GPU benchmark   [Dashboard]│
-├──────────────────────────────────────────────────────────────────┤
-│                                                                    │
-│                    VAYUSENSE                                      │
-│         ● GPU-accelerated · Multi-agent AI · 57.1M readings        │
-│                                                                    │
-│              Know when the air is safe.                           │
-│     Every breath in Delhi carries a cost most dashboards          │
-│           never show you. [See your city's air →]                 │
-│                                                                    │
-│   57.1M readings   48.39× faster   36 cities·6 pollutants   2 agents│
-├──────────────────────────────────────────────────────────────────┤
-│  WHAT'S ACTUALLY INSIDE: not a score, a whole instrument panel    │
-│  [Live trends] [Health guidance] [Forecast bench] [Human impact]  │
-├──────────────────────────────────────────────────────────────────┤
-│  PICK A CITY: worst-AQI-8 cities shown, "+28 more" → search/dash  │
-├──────────────────────────────────────────────────────────────────┤
-│  THE REAL NUMBER: cigarette-equivalent exposure, life expectancy  │
-│  GPU BENCHMARK: 48.39× cuDF vs pandas, live from /api/benchmark   │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-- A **live, worst-AQI-8 city grid** (not all 36, that's the dashboard's job), each tile bordered in its own severity color, plus a "+28 more cities tracked live" line with **Search a city** and **Open Live Dashboard** actions
-- A **cursor-reactive aurora + haze particle field** in the background, tinted and sped up by the *worst active alert's* severity, with a search bar that jumps straight to any of the 36 cities
-- A **GPU benchmark showcase**, pulling the live, current benchmark numbers straight from `/api/benchmark`, never a stale, hardcoded figure
-- The archive-reading counter, speedup multiplier, and city/pollutant counts are all **real, live API values**, not marketing copy
-
-### 2. Live dashboard (`/dashboard`)
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  VayuSense                                    [Search a city...] │
-├──────────────────────────────────────────────────────────────────┤
-│ RIGHT NOW               ● Overview  (chapter rail, desktop only) │
-│ What does today's air actually cost you?           ○ Alerts     │
-│                                                     ○ Compare    │
-│  ╭──────────╮  MODERATE                            ○ Year/Year  │
-│  │   87     │  #6 of 36 · Worst right now          ○ Live map   │
-│  │ AQI EPA  │  Driven by PM2.5                                  │
-│  ╰──────────╯  29°C · 78% · 23km/h · UV3                        │
-│                HUMAN IMPACT: 3.9/day cigs · 7.8yrs impact         │
-├──────────────────────────────────────────────────────────────────┤
-│ EARLY WARNING: active alerts, worst-first, "Generate advisory"    │
-├──────────────────────────────────────────────────────────────────┤
-│ COMPARE: the full, honest 36-city leaderboard                    │
-├──────────────────────────────────────────────────────────────────┤
-│ YEAR OVER YEAR: trailing 7-day AQI vs same week last year         │
-├──────────────────────────────────────────────────────────────────┤
-│ LIVE: real wind vectors (Open-Meteo) + AQI heatmap (Leaflet)      │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-- The hero snapshot always shows the **actual worst city nationally, right now**, not a fixed default, with an explicit **"Worst right now"** badge so it reads as intentional
-- A **live wind + AQI heatmap** built on Leaflet + `leaflet-velocity`, sampling real wind vectors across India and overlaying a red-to-green AQI heatmap on `geoBoundaries` state outlines
-- The full, unfiltered **36-city ranking table** (correctly *not* curated here, since this is the command-center view)
-- A **desktop chapter rail** (five stops: Overview → Alerts → Compare → Year/Year → Live map) that tracks scroll position, plus a **mobile chapter pill** carrying the same orientation on narrow viewports where the rail has no room
-
-### 3. City instrument panel (`/city/<slug>`)
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│ ← Dashboard   Overview Alerts Compare Hotspots Pollutants Health   │
-│               Solutions Advisory Calendar Trends Ask       │
-├──────────────────────────────────────────────────────────────────┤
-│  ╭──────────╮  MODERATE  #6 of 36                    ● Overview  │
-│  │   87     │  Driven by PM2.5 · see full ranking ↓   ○ Alerts   │
-│  │ AQI EPA  │  updated 2026-07-29                      ○ Compare │
-│  ╰──────────╯  29°C · 78% · 23km/h · UV3               ○ Hotspots│
-│  HUMAN IMPACT: 3.9 cigs/day · 7.8yr impact              ⋮ (12 stops)│
-├──────────────────────────────────────────────────────────────────┤
-│ EARLY WARNING: alerts for this city, with generated advisories    │
-│ COMPARE: rank-centered window (neighbors, not the national top-5) │
-│ HOTSPOTS: worst monitoring stations by average PM2.5              │
-│ POLLUTANTS: 6 sub-AQI cards, click one → retargets the trend chart│
-│ HEALTH: 6 condition tabs, instant rule-based guidance, no LLM      │
-│ SOLUTIONS: air purifier / car filter / N95 / stay-indoor, by AQI   │
-│ ADVISORY: auto-generated public advisory text                     │
-│ CALENDAR: every archived day, colored by AQI band, all years       │
-│ TRENDS: monthly/annual averages, most/least-polluted callouts      │
-│ FORECAST: 90-day chart, 7-day rolling mean, bench-winning forecast │
-│ ASK: the multi-agent chat, scoped to this city                    │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-Every one of those twelve sections is a real rail stop: the chapter rail expands to match the nav exactly, filtering out the Forecast Bench stop automatically on cities where that section has no data to show yet.
-
-Extra touches unique to this page:
-- **Rank-centered ranking window**: the Compare section shows five cities *centered on this city's actual national rank*, comparable neighbors, not an unrelated national top-5, with "Show all 36 cities" one click away
-- **Smooth city-switch transition**: picking a new city (search or dropdown) dips and restores the whole hero once, marking an actual place change; a mere pollutant-dropdown switch never triggers it
-- A **live data pulse**: the AQI ring and every KPI card briefly glow in the current severity color the moment fresh data actually lands, on load and on every city switch
-- A **shareable OG card**: `/city/<slug>/card.png` renders a branded PNG with the city's AQI, category, and human-impact numbers baked in, for link previews
-
-### 4. Ask VayuSense (the multi-agent chat)
-
-Embedded at the bottom of every city page (and reachable app-wide), with a **Live Reasoning Trace**: as the data-analyst agent actually calls its tools, a chip appears in real time for each one (`get_city_snapshot`, `get_trend`, `get_forecast`, and so on) before the health-advisor's answer streams in. No fabricated timing: it renders exactly what the SSE stream sends, as it happens.
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│ ASK VAYUSENSE   ADK MULTI-AGENT   ANALYST → ADVISOR    [New chat] │
-├──────────────────────────────────────────────────────────────────┤
-│ Namaste! I analyze millions of readings before I answer.          │
-│                                                                    │
-│ [Is it safe for outdoor sports?] [Compare Delhi vs Mumbai]         │
-│ [Which are the worst hotspots?]                                   │
-│                                                                    │
-│  ⚙ get_city_snapshot  ⚙ get_trend  ⚙ get_forecast   ← live chips  │
-│  "Delhi's PM2.5 is 6.2× the WHO 24-hour limit today, trending..." │
-├──────────────────────────────────────────────────────────────────┤
-│ [Ask about air quality, health risk, timing...]         [Ask →]  │
-└──────────────────────────────────────────────────────────────────┘
-```
+The chat shows each tool call as it happens, then says how many figures in the answer were found in the data it used.
 
 ---
 
@@ -315,32 +204,11 @@ Longer comparisons are not possible fairly: only one station reported in both 20
 
 "Very poor today, so very poor tomorrow" does almost as well one day ahead (68% and 68%) but never catches a first day. The warning is better than that rule mainly on first days and further ahead.
 
-## 🚬 Human impact methodology
+## ⚡ GPU benchmark (offline)
 
-`get_human_impact` (`agents/tools.py`) converts a city's annual average PM2.5 into two metrics a non-expert actually feels:
+A notebook compares the clean, aggregate, trend and anomaly steps in pandas on a CPU with cuDF/RAPIDS on an NVIDIA T4, on a snapshot of 19,858,185 readings: 15.373 s against 0.318 s, a **48.39×** speedup (mean of 8 runs each, ±1.71×). The notebook and every run are in [benchmark/](benchmark/).
 
-- **Cigarette-equivalent exposure**: Berkeley Earth methodology: ~22 µg/m³ of sustained 24-hour PM2.5 ≈ smoking one cigarette
-- **Estimated life-expectancy impact**: AQLI-style coefficient: ~0.98 years lost per additional 10 µg/m³ sustained above the WHO annual guideline of 5 µg/m³
-
-Both are clearly labeled as illustrative, decision-support estimates, never a medical or actuarial diagnosis.
-
-## ⚡ Why GPU acceleration matters here
-
-The GPU benchmark was run on an earlier snapshot of the archive: **57,116,820** sensor readings from 262 stations across 36 cities and 6 pollutants (31 December 2022 to 19 November 2026). Turning that into a daily snapshot means cleaning, resampling to daily means, computing 7-day rolling trends and flagging anomaly days, over **19,858,185** rows in the benchmarked pipeline.
-
-A single timing measurement can be skewed by GPU warm-up effects, other Colab tenants sharing the GPU, or one-off system noise, so this isn't a single run: it's the mean of **8 independent timed runs each**, CPU and GPU, with the full per-run distribution published, not just the average.
-
-<div align="center">
-
-| | pandas (CPU) | NVIDIA cuDF/RAPIDS (T4 GPU) | Speedup |
-|---|:---:|:---:|:---:|
-| **Pipeline time (mean of 8 runs)** | 15.373s | 0.318s | **48.39×** (±1.71× across runs) |
-
-</div>
-
-This isn't a cosmetic optimization: it's the difference between a nightly batch report and a dashboard that refreshes per city, per pollutant, the moment someone actually needs an answer. The benchmark notebook and raw output, including every individual run's timing, live in `benchmark/vayusense_gpu_benchmark.ipynb` / `benchmark/benchmark_results.json`, and the same numbers are served by the running app at `/api/benchmark` (the same file, `benchmark/benchmark_results.json`, is in the repository), never hardcoded into the UI.
-
-**Where the GPU is used, and where it is not.** The measured 48x figure comes from the benchmark notebook, which runs the clean, aggregate, trend and anomaly steps in cuDF on a T4 against pandas. The app and the data build (`vayudata/`) run on CPU with pandas.
+The app and the data build (`vayudata/`) run on CPU with pandas. The GPU is used only in this benchmark.
 
 ---
 
@@ -359,7 +227,7 @@ Every screen shares one language: **the air's actual severity drives the interfa
 | 🔄 **Smooth city-switch transition** | The whole hero dips and restores on an actual city change, never on a mere pollutant switch |
 | 🌬️ **Wind-driven particles** | Background haze particles drift with the *real* reported wind direction and speed for the current city, not just a generic animation |
 | 🌗 **Day/night ambient density** | Particle density/brightness follows real IST time-of-day, recomputed every 5 minutes |
-| 🚨 **Early-warning alerts** | Category breaches, WHO exceedances, and z-score anomalies computed across all 36 cities and surfaced worst-first, with one-click AI-generated advisories |
+| 🚨 **Early-warning alerts** | Category breaches, WHO exceedances, and z-score anomalies computed across all 36 cities and surfaced worst-first |
 | 🎯 **Rank-centered ranking window** | The per-city Compare section centers on *that city's* actual rank: comparable neighbors, not an arbitrary top-5 |
 | 🗺️ **Curated landing grid** | The landing page shows the real worst-8 cities right now, not all 36 (that's the dashboard's job), with a clear path to "see all" |
 | 💬 **Live Reasoning Trace** | Ask VayuSense's tool calls render as they actually happen, not batched after the fact |
@@ -377,7 +245,7 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 - Gemini 2.5 Flash: both agents
 - Google ADK: sequential multi-agent orchestration + session memory
 - BigQuery ML: ARIMA_PLUS forecasting
-- Cloud Run: production deployment (Vertex AI mode, real Cloud Billing quota)
+- Cloud Run: earlier deployment (ended with the free-trial credit)
 
 </td><td valign="top">
 
@@ -401,15 +269,12 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 - Space Grotesk (headlines/numerals) + IBM Plex Sans (body)
 - pandas + PyArrow: local data access
 - httpx: request-time OpenAQ live layer, TTL-cached
-- Pillow: server-rendered OG share cards
 - Docker: containerized deployment
 
 </td><td valign="top">
 
 **Live context**
 - Open-Meteo: real-time weather + wind per city
-- Leaflet + `leaflet-velocity` + `leaflet-heat`: the dashboard's live wind/AQI map
-- geoBoundaries: state outline data (CC BY 2.5 India)
 
 </td><td valign="top">
 
@@ -430,7 +295,7 @@ data/             Processed datasets (parquet)
 deploy/           Dockerfile and deployment configuration
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            379 tests, pytest (run in CI by .github/workflows/tests.yml)
+tests/            357 tests, pytest (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint, written but never used for the live deployment
 ```
 
@@ -448,8 +313,6 @@ vayusense/
 ├── app/
 │   ├── main.py             # FastAPI routes + REST API
 │   ├── weather.py          # Open-Meteo current-weather fetcher
-│   ├── wind.py             # live wind grid for the dashboard map
-│   ├── card.py             # OG share-card PNG renderer
 │   ├── data_sync.py        # cache invalidation on data refresh
 │   └── templates/
 │       ├── landing.html    # public landing page
@@ -466,7 +329,7 @@ vayusense/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 379 tests
+├── tests/                  # 357 tests
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -483,7 +346,6 @@ vayusense/
 | `/` | GET | Public landing page |
 | `/dashboard` | GET | Main interactive dashboard |
 | `/city/<slug>` | GET | Dedicated, shareable per-city instrument panel; URL and tab title stay in sync with in-page city switches |
-| `/city/<slug>/card.png` | GET | Server-rendered OG share card (PNG) for that city |
 
 </details>
 
@@ -495,12 +357,11 @@ vayusense/
 | `/api/cities` | GET | List of all tracked cities |
 | `/api/aqi?city=` | GET | EPA-method AQI (live-preferred, archive fallback), category, sub-AQIs, full national ranking |
 | `/api/snapshot?city=` | GET | Latest pollutant levels, trend, WHO comparison, EPA AQI |
+| `/api/trust?city=&parameter=` | GET | Date, grade and station count behind each level; forecast range and past error |
 | `/api/calendar?city=&year=` | GET | Per-day AQI for every archived day of a year |
-| `/api/monthly?city=` | GET | Monthly/annual averages, most/least-polluted months, YoY change |
 | `/api/yoy?city=` / `/api/yoy_ranking` | GET | Trailing 7-day AQI vs the same week last year, per city and nationally |
 | `/api/trend?city=&parameter=&days=` | GET | Daily + 7-day rolling series for one pollutant |
 | `/api/stations?city=` | GET | Worst pollution hotspots by monitoring station |
-| `/api/impact?city=` | GET | Cigarette-equivalent and life-expectancy impact estimates |
 | `/api/alerts?city=` | GET | Early-warning alerts: category breaches, WHO exceedances, anomalies |
 | `/api/export?city=&format=` | GET | Raw archive export, CSV or JSON |
 
@@ -524,8 +385,6 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/api/health_guidance` | GET | Full rule-based guidance table (6 conditions × 6 categories) |
-| `/api/solutions?category=` | GET | Recommended protective actions for a given AQI category |
-| `/api/advisory?city=` / `/api/advisory/all` | GET | Auto-generated public advisory text |
 | `/api/weather?city=` | GET | Real-time temperature, humidity, wind speed/direction, UV |
 | `/api/wind-grid` | GET | Live wind vector grid for the dashboard's map |
 | `/api/city-coords` | GET | Lat/lon for every tracked city |
@@ -544,11 +403,11 @@ vayusense/
 
 ## ✅ Testing
 
-**379 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
+**357 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
 pytest -q
-# 379 passed
+# 357 passed
 ```
 
 ## 🚀 Running locally

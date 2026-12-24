@@ -22,7 +22,7 @@
   body{background:var(--bg);color:var(--txt);font-family:'Onest',-apple-system,sans-serif;overflow-x:hidden}
   h1,h2,h3,.sectionHead h1,.sectionHead h2{font-family:var(--disp)}
   .num{font-family:var(--disp);font-variant-numeric:tabular-nums}
-  .ring .val b,.kpi .v,.impactStat .n,.bench .big,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
+  .ring .val b,.kpi .v,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
   canvas#haze{position:fixed;inset:0;z-index:0;pointer-events:none}
   #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(95px);opacity:.4;
     background:
@@ -125,10 +125,6 @@
   .alertCityLink a:hover{text-decoration:underline}
   .alertBadge{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:99px}
   .alertMsg{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5}
-  .alertGenBtn{margin-top:10px}
-  .alertAdvisoryBox{margin-top:12px;display:none}
-  .alertAdvisoryBox pre{white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.6;
-    color:var(--txt);margin:0;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px}
   .alertEmpty{padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(61,252,158,.06);
     color:var(--dim);font-size:13.5px}
   .card{position:relative;padding:24px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);
@@ -143,8 +139,6 @@
      chips) elsewhere, so the hover treatment is scoped to the one .tag
      that's actually a button -- Share had zero hover feedback despite
      being clickable. */
-  #shareBtn{transition:color .15s,background .15s,border-color .15s,transform .15s cubic-bezier(.2,.8,.2,1)}
-  #shareBtn:hover{color:var(--txt);background:rgba(255,255,255,.04);border-color:rgba(157,193,255,.4);transform:translateY(-1px)}
 
   /* Press feedback: hover alone never fires on touch, so every clickable
      control here also gets a distinct :active state -- the only tactile
@@ -161,7 +155,6 @@
   .scoreWrap.heroFade{opacity:.4;transform:scale(.985)}
   @media(max-width:480px){
     .scoreWrap{flex-wrap:wrap}
-    .moodChar{display:none}
   }
   .chartGlow{transition:filter .35s}
   .chartGlow.hovering{filter:drop-shadow(0 0 20px rgba(127,176,255,.16))}
@@ -181,12 +174,6 @@
   .vdot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
   .scoreTxt{color:var(--dim);font-size:13.5px;line-height:1.6;max-width:280px}
 
-  .impactGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
-  .impactStat{border-left:1px solid var(--line);border-radius:0;padding:6px 16px}
-  .impactStat .n{font-size:30px;font-weight:700;line-height:1;transition:text-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
-  .impactStat:hover .n{text-shadow:0 0 24px rgba(255,92,133,.45);transform:translateX(2px)}
-  .impactStat .n span{font-size:15px;font-weight:600;color:var(--dim)}
-  .impactStat .l{color:var(--dim);font-size:12px;margin-top:5px}
   .impactNote{color:var(--dim);font-size:11px;line-height:1.5;margin-top:12px;opacity:.75}
   .yoyCard{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
   .yoyCard .pct{font-family:var(--disp);font-size:30px;font-weight:700;line-height:1;white-space:nowrap}
@@ -201,9 +188,6 @@
   .kpi .who{font-size:11px;font-weight:600}
   .who.bad{color:var(--bad)} .who.ok{color:var(--ok)}
 
-  .bench{display:flex;gap:18px;align-items:center}
-  .bench .big{font-size:42px;font-weight:700;color:var(--nv);text-shadow:0 0 28px rgba(154,219,63,.28)}
-  .bench small{color:var(--dim);display:block;font-size:12px;line-height:1.5}
 
   #chat{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding-right:4px}
   #chat::-webkit-scrollbar{width:6px} #chat::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
@@ -350,13 +334,6 @@
   @keyframes panelFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   .panelFade{animation:panelFadeIn .25s cubic-bezier(.2,.8,.2,1)}
   .livePulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dfc9e;margin-right:5px;animation:pulse 1.6s infinite}
-  .moodChar{width:64px;height:80px;flex:none;margin-left:auto;transition:color .4s}
-  .moodChar use{transition:opacity .25s}
-  .smokeWrap{position:relative;width:26px;height:26px;display:inline-block;vertical-align:-8px;margin-left:6px}
-  .puff{position:absolute;bottom:0;left:50%;width:8px;height:8px;border-radius:50%;background:rgba(169,180,208,.5);
-    animation:puffRise 2.4s ease-in infinite}
-  .puff:nth-child(2){animation-delay:.8s;left:40%}
-  .puff:nth-child(3){animation-delay:1.6s;left:60%}
   @keyframes puffRise{0%{transform:translate(-50%,0) scale(.4);opacity:0}
     30%{opacity:.7}100%{transform:translate(-50%,-24px) scale(1.3);opacity:0}}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -439,11 +416,10 @@
     .kpi.skel .v,.kpi.skel .who{animation:none}
     .livePulse{animation:none}
     .pulseOnce{animation:none}
-    .puff{animation:none;opacity:0}
     .aqiPointer{transition:none}
     .cardIn{animation:none !important;opacity:1 !important;transform:none !important}
     .panelFade{animation:none !important}
-    .objCard,.card,.cityIconBadge,.calDay,.impactStat .n,.ring{transition:none !important}
+    .objCard,.card,.cityIconBadge,.calDay,.ring{transition:none !important}
     html{scroll-behavior:auto}
     /* No tilt/scale here (motion is opted out of), so hover needs to read
        through color alone: a visible border brighten + stronger fill,
@@ -493,47 +469,10 @@
   <symbol id="ic-so2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 10.3L9.6 9.6M15.2 10.3L14.4 9.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
   <symbol id="ic-no2" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.5" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 11.3L8 14.3M14.5 11.3L16 14.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
   <symbol id="ic-o3" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="ic-purifier" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 9c1.5 1 4.5 1 6 0M9 13c1.5 1 4.5 1 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="12" cy="17" r="1" fill="currentColor"/></symbol>
-  <symbol id="ic-carfilter" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M4 14h16M8 6v12M12 6v12M16 6v12" stroke="currentColor" stroke-width="1.1"/></symbol>
-  <symbol id="ic-mask" viewBox="0 0 24 24"><path d="M4 12c0-3 3-5 8-5s8 2 8 5-3 6-8 6-8-3-8-6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h8M4 12l-2-1M20 12l2-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
-  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="ic-temp" viewBox="0 0 24 24"><path d="M12 14.5V5a2 2 0 1 0-4 0v9.5a4 4 0 1 0 4 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="17" r="1.3" fill="currentColor"/></symbol>
   <symbol id="ic-humidity" viewBox="0 0 24 24"><path d="M12 3c3 4.5 5 7.8 5 10.5a5 5 0 0 1-10 0C7 10.8 9 7.5 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="ic-uv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-  <symbol id="mood-good" viewBox="0 0 80 100">
-    <ellipse cx="40" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <path d="M18 58a22 22 0 0 1 44 0v14a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <circle cx="40" cy="34" r="20" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <path d="M27 54c4-16 22-16 26 0" fill="currentColor" opacity=".9"/>
-    <path d="M10 60c-4-10 0-20 8-22M70 60c4-10 0-20-8-22" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="33" cy="31" r="2.3" fill="#f3f6fd"/><circle cx="47" cy="31" r="2.3" fill="#f3f6fd"/>
-    <path d="M31 40c3 4 15 4 18 0" fill="none" stroke="#f3f6fd" stroke-width="2.2" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mood-uneasy" viewBox="0 0 80 100">
-    <ellipse cx="40" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <path d="M18 60a22 22 0 0 1 44 0v12a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <circle cx="40" cy="36" r="19" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <path d="M27 55c4-13 22-13 26 0" fill="currentColor" opacity=".9"/>
-    <path d="M34 62c2 3 2 8 0 11M46 62c-2 3-2 8 0 11" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="33" cy="34" r="2.1" fill="#f3f6fd"/><circle cx="47" cy="34" r="2.1" fill="#f3f6fd"/>
-    <path d="M29 26l7 2M51 26l-7 2" fill="none" stroke="#f3f6fd" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M32 43h16" fill="none" stroke="#f3f6fd" stroke-width="2.2" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mood-cough" viewBox="0 0 80 100">
-    <ellipse cx="42" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <g transform="translate(2 6) rotate(6 40 60)">
-      <path d="M18 60a22 22 0 0 1 44 0v12a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-      <circle cx="38" cy="38" r="18" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-      <path d="M26 56c4-12 20-12 24 0" fill="currentColor" opacity=".9"/>
-      <path d="M46 66c6 2 11 8 10 15" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M30 60c-6 3-9 9-8 16" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M27 28l6 4M49 28l-6 4" fill="none" stroke="#f3f6fd" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="38" cy="46" rx="5" ry="4" fill="#f3f6fd"/>
-      <ellipse cx="52" cy="60" rx="8" ry="7" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    </g>
-    <path d="M62 40q6-2 6-9M66 30q7 0 8-8M70 20q6 1 8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-  </symbol>
 </svg>
 <div id="aurora"></div>
 <div id="atmosphere"></div>
@@ -566,7 +505,7 @@
     </div>
   </div>
   <div class="navLinks" id="navLinks">
-    <a href="#overview">Overview</a><a href="#alerts">Alerts</a><a href="#cities">Compare</a><a href="#hotspots">Hotspots</a><a href="#pollutants">Pollutants</a><a href="#health">Health</a><a href="#solutions">Solutions</a><a href="#advisory">Advisory</a><a href="#calendar">Calendar</a><a href="#trends">Trends</a><a href="#bench">Forecast bench</a><a href="#ask">Ask</a>
+    <a href="#overview">Overview</a><a href="#trust">Trust</a><a href="#alerts">Alerts</a><a href="#cities">Compare</a><a href="#hotspots">Hotspots</a><a href="#pollutants">Pollutants</a><a href="#health">Health</a><a href="#calendar">Calendar</a><a href="#trend">Trend</a><a href="#bench">Forecast bench</a><a href="#ask">Ask</a>
   </div>
 </nav>
 
@@ -574,15 +513,14 @@
 
 <div class="sectionHead reveal">
   <div class="kicker">Right now</div>
-  <h1>What does today's air actually cost you?</h1>
-  <p>Not just a number: the real, lived stakes of breathing this city's air.</p>
+  <h1>What is the air like, and how sure can we be?</h1>
+  <p>Every reading with its age and the stations behind it, every forecast with its range and past error.</p>
 </div>
 
 <section class="section reveal" id="overview" style="border-top:none;padding-top:0">
 <div class="grid">
-  <div class="s6">
-      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag" id="aqiSource">…</span><span class="tag" id="aqiRank" style="display:none"></span>
-        <button type="button" id="shareBtn" class="tag" style="cursor:pointer;font:inherit;background:transparent;color:var(--dim);-webkit-appearance:none;appearance:none" onclick="shareCard()">Share ⤴</button></div>
+  <div class="s12">
+      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag" id="aqiSource">…</span><span class="tag" id="aqiRank" style="display:none"></span></div>
       <div class="scoreWrap" id="scoreWrap">
         <div class="ring" id="scoreRing">
           <svg width="150" height="150" viewBox="0 0 150 150">
@@ -598,7 +536,6 @@
           <p class="scoreTxt" id="aqiMeta" style="font-size:11.5px;opacity:.8;margin-top:6px"></p>
           <p class="scoreTxt" id="momentum" style="font-size:12px;font-weight:600;margin-top:6px;display:none"></p>
         </div>
-        <svg id="moodChar" class="moodChar" aria-hidden="true" style="color:var(--amber)"><use id="moodCharUse" href="#mood-uneasy"/></svg>
       </div>
       <div class="aqiScale" aria-hidden="true">
         <div class="aqiBar">
@@ -614,21 +551,6 @@
       </div>
   </div>
 
-  <div class="s6">
-      <div class="eyebrow"><svg class="ic-i"><use href="#ic-lungs"/></svg> Human impact <span class="tag">beyond AQI</span></div>
-      <div class="impactGrid">
-        <div class="impactStat">
-          <div class="n" id="impCig">–<span> /day</span></div>
-          <div class="l">Cigarette-equivalent exposure</div>
-        </div>
-        <div class="impactStat">
-          <div class="n" id="impYears">–<span> yrs</span></div>
-          <div class="l">Est. life expectancy impact</div>
-        </div>
-      </div>
-      <p class="impactNote">Illustrative estimate: Berkeley Earth cigarette-equivalence & AQLI-style life-expectancy coefficient, based on published air-quality epidemiology. Not a medical diagnosis.</p>
-  </div>
-
   <div class="s12" id="yoyBlock" style="display:none">
       <div class="eyebrow"><svg class="ic-i"><use href="#ic-signal"/></svg> Year over year <span class="tag">real archive, not live</span></div>
       <div class="yoyCard" id="yoyCard"></div>
@@ -639,6 +561,14 @@
       <div class="kpiStrip" id="kpis"></div>
   </div>
 </div>
+</section>
+
+<section class="section reveal" id="trust" style="display:none">
+  <div class="sectionHead"><div class="kicker">Trust</div><h2>How far can you trust this?</h2>
+    <p id="trustLive"></p></div>
+  <div class="kpiStrip" id="trustLevels" style="flex-wrap:wrap"></div>
+  <p class="impactNote" id="trustForecast"></p>
+  <p class="impactNote">Grade A: several stations that agree. B: some doubt. C: one station, or many readings flagged as faulty.</p>
 </section>
 
 <section class="section reveal" id="alerts">
@@ -673,52 +603,19 @@
   <div class="objCard" id="healthPanel" style="min-height:70px"></div>
 </section>
 
-<section class="section reveal" id="solutions">
-  <div class="sectionHead"><div class="kicker">Protect yourself</div><h2>Solutions for current AQI</h2>
-    <p id="solutionsCitation" class="scoreTxt"></p></div>
-  <div class="grid" id="solutionsGrid"></div>
-</section>
-
-<section class="section reveal" id="advisory">
-  <div class="sectionHead"><div class="kicker">Automation</div><h2>Auto-generated public advisory</h2>
-    <p class="scoreTxt" style="max-width:none">One click synthesizes today's AQI, condition-specific guidance, and
-      forecast outlook into a ready-to-publish notice for a school, clinic, or city office: instant and free,
-      rule-based rather than an LLM call, so it can run for every tracked city at once with no added cost.</p></div>
-  <div class="objCard" id="advisoryCard" style="min-height:70px">
-    <button type="button" class="yearChip" id="genAdvisoryBtn" onclick="generateAdvisory()">Generate today's advisory</button>
-    <div id="advisoryOutput" style="display:none;margin-top:16px">
-      <pre id="advisoryText" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.65;color:var(--txt);margin:0;padding:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px"></pre>
-      <div style="display:flex;gap:10px;margin-top:14px">
-        <button type="button" class="yearChip" id="copyAdvisoryBtn" onclick="copyAdvisory()">Copy</button>
-        <button type="button" class="yearChip" onclick="downloadAdvisory()">Download .txt</button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section reveal" id="trend">
 <div class="sectionHead">
   <div class="kicker">Trend</div>
   <h2>How it's moved, and where it's heading</h2>
 </div>
 <div class="grid">
-  <div class="s8">
+  <div class="s12">
       <div class="eyebrow">90-day pollution trend <span class="tag">daily mean · 7-day rolling</span></div>
       <div id="trendChart" class="chartGlow" style="height:320px"></div>
       <details class="impactNote" id="forecastNote" style="display:none;margin-top:12px">
         <summary style="cursor:pointer;color:var(--dim)">Dotted line = short-term statistical projection (not a measurement), with a widening uncertainty band. Methodology ▾</summary>
         <p id="forecastMethod" style="margin-top:6px"></p>
       </details>
-  </div>
-  <div class="s4">
-    <div class="objCard">
-      <div class="eyebrow"><svg class="ic-i"><use href="#ic-bolt"/></svg> NVIDIA acceleration</div>
-      <div class="bench">
-        <div class="big" id="speedup">-</div>
-        <small><span id="benchRows"></span><br><span id="benchTimes"></span><br>RAPIDS cuDF vs pandas · T4 GPU</small>
-      </div>
-      <img src="/static/benchmark.png" alt="Bar chart comparing pipeline processing time over 19,858,185 sensor readings, mean of 8 runs: pandas on CPU took 15.37 seconds versus cuDF on an NVIDIA T4 GPU at 0.32 seconds, a 48.4 times speedup" style="width:100%;margin-top:14px;border-radius:14px;border:1px solid var(--line)" onerror="this.style.display='none'">
-    </div>
   </div>
 </div>
 </section>
@@ -734,16 +631,6 @@
   </div>
   <div id="calGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;max-width:560px"></div>
   <div id="calLegend" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;color:var(--dim);font-size:11.5px"></div>
-</section>
-
-<section class="section reveal" id="trends">
-  <div class="sectionHead"><div class="kicker">Long view</div><h2>Monthly &amp; annual trends</h2></div>
-  <div id="monthlyChart" class="chartGlow" style="height:300px"></div>
-  <div class="grid" style="margin-top:18px">
-    <div class="s4"><div class="objCard num" id="mostMonth"></div></div>
-    <div class="s4"><div class="objCard num" id="leastMonth"></div></div>
-    <div class="s4"><div class="objCard num" id="annualCompare"></div></div>
-  </div>
 </section>
 
 <section class="section reveal" id="bench" style="display:none">
@@ -900,7 +787,7 @@ function pulseData(){
     ring.style.setProperty('--pulseColor',`rgba(${r},${g},${b},.55)`);
     ring.classList.remove('pulseOnce'); void ring.offsetWidth; ring.classList.add('pulseOnce');
   }
-  document.querySelectorAll('.kpi, .impactStat').forEach((el,i)=>{
+  document.querySelectorAll('.kpi').forEach((el,i)=>{
     el.style.setProperty('--pulseColor',`rgba(${r},${g},${b},.35)`);
     el.classList.remove('pulseOnce'); void el.offsetWidth;
     setTimeout(()=>el.classList.add('pulseOnce'), Math.min(i,6)*25);
@@ -911,6 +798,8 @@ const POLL_ICON={pm25:'ic-pm25',pm10:'ic-pm10',co:'ic-co',so2:'ic-so2',no2:'ic-n
 const POLL_UNITS={co:'mg/m³'};
 // The API reports the archive's internal unit codes (see agents/aqi.py
 // ARCHIVE_UNITS); map them to their display form so raw codes never surface.
+// a full timestamp is shown in the reader's own time; a plain date stays as it is
+function readableTime(v){ return String(v).includes('T') ? new Date(v).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}) : v; }
 const UNIT_LABELS={ugm3:'µg/m³',mgm3:'mg/m³',ppb:'ppb',ppm:'ppm'};
 function unitLabel(u){ return UNIT_LABELS[u]||u; }
 // The grade describes the archived daily value, so live readings carry none.
@@ -918,13 +807,6 @@ const TRUST_TEXT={A:'several stations agree',B:'some doubt',C:'weak: one station
 function trustLine(v){
   if(!v.trust||v.source==='live')return '';
   return `<div class="trust" title="${TRUST_TEXT[v.trust]||''}">Trust ${v.trust} · ${v.stations} station${v.stations===1?'':'s'}</div>`;
-}
-const MOOD_SYMBOL={good:'mood-good',moderate:'mood-good',poor:'mood-uneasy',unhealthy:'mood-uneasy',severe:'mood-cough',hazardous:'mood-cough'};
-function renderMoodChar(color){
-  const sym='#'+(MOOD_SYMBOL[CURRENT_CATEGORY_KEY]||'mood-uneasy');
-  const use=$('moodCharUse');
-  if(use.getAttribute('href')!==sym) use.setAttribute('href',sym);
-  $('moodChar').style.color=color||RAMP[CURRENT_CATEGORY_KEY]||'var(--amber)';
 }
 const CITY_ICON={Delhi:'ic-delhi',Mumbai:'ic-mumbai',Kolkata:'ic-kolkata',Chennai:'ic-chennai',
   Bengaluru:'ic-bengaluru',Hyderabad:'ic-hyderabad',Pune:'ic-pune',Ahmedabad:'ic-ahmedabad',
@@ -941,7 +823,7 @@ addEventListener('popstate', ()=>{
   const slug = m[1].toLowerCase();
   const opts = [...$('citySel').options].map(o=>o.value);
   const match = opts.find(c=>c.toLowerCase()===slug);
-  if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); renderTrends(); }
+  if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); }
 });
 const HEALTH_ICON={general:'ic-lungs',children:'ic-child',elderly:'ic-elder',asthma:'ic-asthma',heart:'ic-heart',outdoor_workers:'ic-worker'};
 let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='moderate';
@@ -958,15 +840,14 @@ let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='moderate
 // off both the active-chapter math and the click-to-scroll target.
 const CHAPTERS=[
   {id:'overview',label:'Overview'},
+  {id:'trust',label:'Trust'},
   {id:'alerts',label:'Alerts'},
   {id:'cities',label:'Compare'},
   {id:'hotspots',label:'Hotspots'},
   {id:'pollutants',label:'Pollutants'},
   {id:'health',label:'Health'},
-  {id:'solutions',label:'Solutions'},
-  {id:'advisory',label:'Advisory'},
+  {id:'trend',label:'Trend'},
   {id:'calendar',label:'Calendar'},
-  {id:'trends',label:'Trends'},
   {id:'bench',label:'Forecast bench'},
   {id:'ask',label:'Ask'},
 ];
@@ -1010,33 +891,8 @@ function renderHealthPanel(){
   const panel=$('healthPanel');
   panel.classList.remove('panelFade'); void panel.offsetWidth; panel.classList.add('panelFade');
 }
-const SOLUTION_ICON={air_purifier:'ic-purifier',car_filter:'ic-carfilter',n95_mask:'ic-mask',stay_indoor:'ic-home'};
-const STATUS_COLOR={'Not needed':'var(--ok)',Optional:'var(--ok)',Recommended:'var(--amber)',Advised:'var(--amber)',Must:'var(--bad)'};
-async function renderSolutions(){
-  try{
-    const r=await (await fetch(`/api/solutions?category=${CURRENT_CATEGORY_KEY}`)).json();
-    if(!r.solutions){$('solutions').style.display='none';return}
-    $('solutions').style.display='';
-    $('solutionsGrid').innerHTML=r.solutions.map((s,i)=>{
-      const c=STATUS_COLOR[s.status]||'var(--dim)';
-      return `<div class="s6"><div class="objCard cardIn" style="animation-delay:${i*40}ms;border-left:3px solid ${c}">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="cardIcon" style="width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;background:${c}22;color:${c}">
-            <svg style="width:21px;height:21px"><use href="#${SOLUTION_ICON[s.type]||'ic-home'}"/></svg>
-          </div>
-          <div style="flex:1">
-            <div style="font-size:14px;font-weight:600">${s.label}</div>
-            <div style="font-size:12px;color:${c};font-weight:600">${s.status}</div>
-          </div>
-        </div>
-        <p style="font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.5">${s.tip}</p>
-      </div></div>`;
-    }).join('');
-    $('solutionsCitation').textContent=r.citation;
-  }catch(e){$('solutions').style.display='none'}
-}
 function selectCity(c){
-  CITY=c;$('citySel').value=c;syncCityUrl(c);refresh();renderCalendar();renderTrends();
+  CITY=c;$('citySel').value=c;syncCityUrl(c);refresh();renderCalendar();
   $('overview').scrollIntoView({behavior:'smooth'});
 }
 let NAV_SEARCH_HI=-1;
@@ -1273,11 +1129,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
    document level so it works on cards rendered after page load (pollutant
    cards, hotspots, forecast bench), not just ones present at first paint. */
 if(!reduceMotion){
-  // #askCard and #advisoryCard are excluded -- the tilt reads
+  // #askCard is excluded -- the tilt reads
   // oddly on cards this tall/text-dense (live chat log, generated report,
   // uploaded photo + assessment), unlike the shorter stat/pollutant cards
   // it was designed for.
-  const TILT_SELECTOR='.objCard:not(#advisoryCard), .card:not(#askCard)';
+  const TILT_SELECTOR='.objCard, .card:not(#askCard)';
   let tiltEl=null;
   document.addEventListener('mousemove',e=>{
     const el=e.target.closest(TILT_SELECTOR);
@@ -1308,7 +1164,7 @@ function PLOT_HOVER_HOOK(divId){
 async function loadCities(){
   const cities=await (await fetch('/api/cities')).json();
   $('citySel').innerHTML=cities.map(c=>`<option ${c===CITY?'selected':''}>${c}</option>`).join('');
-  $('citySel').onchange=()=>{CITY=$('citySel').value;syncCityUrl(CITY);refresh();renderCalendar();renderTrends()};
+  $('citySel').onchange=()=>{CITY=$('citySel').value;syncCityUrl(CITY);refresh();renderCalendar()};
   $('paramSel').onchange=refresh;
 }
 
@@ -1491,12 +1347,12 @@ async function refresh(){
         v.innerHTML='<span class="vdot"></span>'+a.category.label;
         v.style.color=textSafeColor(a.category.key,a.category.color);v.style.borderColor=a.category.color;
         $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)} · <a href="#cities" style="color:inherit;text-decoration:underline">see full ranking ↓</a>`;
-        $('aqiMeta').textContent=`${a.basis} · updated ${a.last_updated}`;
+        $('aqiMeta').textContent=`${a.basis} · updated ${readableTime(a.last_updated)}`;
         renderMomentum(t.series, pollutantLabel(p));
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         if(a.rank && a.of){ $('aqiRank').style.display=''; $('aqiRank').textContent=`#${a.rank} of ${a.of}`; } else { $('aqiRank').style.display='none'; }
         $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
-        CURRENT_CATEGORY_KEY=a.category.key; renderHealthPanel(); renderSolutions(); renderMoodChar(a.category.color);
+        CURRENT_CATEGORY_KEY=a.category.key; renderHealthPanel();
         $('citiesBasis').textContent=`Ranked on ${a.ranking_basis||'the latest archive day, all cities'}`;
         RANKING_DATA=a.ranking; CITIES_EXPANDED=false;
         renderCitiesTable();
@@ -1518,39 +1374,21 @@ async function refresh(){
   }
   $('scoreLive').classList.remove('loading');
   if(cityChanging){ $('scoreWrap').classList.remove('heroFade'); LAST_TRANSITIONED_CITY=CITY; }
-  const imp=await (await fetch(`/api/impact?city=${CITY}`)).json();
-  if(myToken!==refreshToken)return;
-  if(imp.cigarettes_per_day_equivalent!==undefined){
-    if(!$('impCigNum')){
-      $('impCig').innerHTML=`<span id="impCigNum">0</span><span> /day</span><span class="smokeWrap" aria-hidden="true"><span class="puff"></span><span class="puff"></span><span class="puff"></span></span>`;
-      $('impYears').innerHTML=`<span id="impYearsNum">0</span><span> yrs</span>`;
-    }
-    countUp($('impCigNum'), imp.cigarettes_per_day_equivalent, {decimals:1});
-    countUp($('impYearsNum'), imp.estimated_life_expectancy_years_lost, {decimals:2});
-  }
-  // Category, trend, and human-impact each already exist elsewhere on the
-  // page (badge, KPI arrows, impact card) but nothing combines them into
-  // the single takeaway the app's own pitch promises. Rule-based, not an
-  // LLM call: instant, free, and never inconsistent with the numbers next
-  // to it, matching the same "instant, zero added latency" discipline as
-  // the health guidance panel.
-  if(AQI_SNAPSHOT && AQI_SNAPSHOT.dominant && s.pollutants && s.pollutants[AQI_SNAPSHOT.dominant]
-     && imp.cigarettes_per_day_equivalent!==undefined){
+  // One rule-based sentence joining the category and the trend.
+  if(AQI_SNAPSHOT && AQI_SNAPSHOT.dominant && s.pollutants && s.pollutants[AQI_SNAPSHOT.dominant]){
     const trend=s.pollutants[AQI_SNAPSHOT.dominant].trend;
     const cat=AQI_SNAPSHOT.category;
     let sentence;
     if(s.data_is_stale&&AQI_SNAPSHOT.source!=='live'){
       // an old reading is never described as today's air
       sentence=`${CITY}'s latest reading, from <b>${s.data_as_of}</b>, was <b>${cat.label}</b>. It is ${s.data_age_days} days old, so it does not describe the air now.`;
-    }else if(cat.key==='good'){
-      // "Good ... and getting worse" reads as a contradiction right before
-      // reassuring someone it's safe -- soften the trend into a caveat
-      // clause instead of conjoining it with the safety statement.
-      const goodTrend=trend==='rising'?', though it is trending upward':trend==='falling'?' and improving further':' and holding steady';
-      sentence=`${CITY}'s air is <b>Good</b> right now${goodTrend}; still safe for everyone to be outside today.`;
     }else{
-      const trendPhrase=trend==='rising'?'and getting worse':trend==='falling'?'and improving':'and holding steady';
-      sentence=`${CITY}'s air is <b>${cat.label}</b> ${trendPhrase}; today's exposure carries about the same health burden as smoking <b>${imp.cigarettes_per_day_equivalent.toFixed(1)}</b> cigarettes today.`;
+      // the category and the trend can rest on different days, so each says which
+      const name=pollutantLabel(AQI_SNAPSHOT.dominant);
+      const trendPhrase=trend==='rising'?'was rising':trend==='falling'?'was falling':'was steady';
+      const now=AQI_SNAPSHOT.source==='live'?`${CITY}'s latest readings put the air at <b>${cat.label}</b>.`
+        :`${CITY}'s air was <b>${cat.label}</b> on ${s.data_as_of}.`;
+      sentence=`${now} Daily ${name} ${trendPhrase} up to ${s.data_as_of}.`;
     }
     $('synthesisText').innerHTML=sentence;
     $('synthesisBox').style.display='';
@@ -1559,44 +1397,36 @@ async function refresh(){
   }
   renderHotspots();
   renderWeather();
+  renderTrust();
   renderYoy();
   renderAnalysis();
   renderAlerts();
 }
 
-async function shareCard(){
-  const btn=$('shareBtn');
-  const orig=btn.textContent;
-  const imgUrl=`/city/${CITY.toLowerCase()}/card.png`;
-  // Mobile: the OS share sheet (with the image attached) is genuinely the
-  // better experience -- it can hand the file straight to WhatsApp/Messages.
-  // Desktop: browsers' share sheets often have no real "save" option (macOS
-  // Safari's doesn't), so a direct file download is what "share" actually
-  // needs to mean there.
-  const isTouchDevice = matchMedia('(pointer: coarse)').matches;
+
+async function renderTrust(){
+  const myToken=refreshToken, box=$('trust');
   try{
-    const resp=await fetch(imgUrl);
-    const blob=await resp.blob();
-    if(isTouchDevice && navigator.canShare){
-      const file=new File([blob], `vayusense_${CITY.toLowerCase()}.png`, {type:'image/png'});
-      if(navigator.canShare({files:[file]})){
-        await navigator.share({files:[file], title:`${CITY}'s air quality right now, via VayuSense`});
-        return;
-      }
-    }
-    const blobUrl=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=blobUrl;
-    a.download=`vayusense_${CITY.toLowerCase()}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(blobUrl), 4000);
-    btn.textContent='Downloaded ✓';
-    setTimeout(()=>btn.textContent=orig,1800);
-  }catch(e){
-    window.open(imgUrl,'_blank');
-  }
+    const res=await fetch(`/api/trust?city=${CITY}&parameter=${$('paramSel').value}`);
+    const t=await res.json();
+    if(myToken!==refreshToken)return;
+    if(!res.ok){box.style.display='none';return;}
+    box.style.display='';
+    $('trustLive').textContent=(t.live
+      ?`The headline figure comes from single latest readings at ${t.live.stations} station${t.live.stations===1?'':'s'}. `
+      :'No live reading right now, so the headline figure comes from the archive. ')
+      +'Below are the latest full daily means, and how much stands behind each.';
+    $('trustLevels').innerHTML=t.levels.map(l=>`<div class="kpi"><div class="l">${pollutantLabel(l.parameter)}</div>
+      <div class="v">${l.value}<small style="font-size:11px"> ${unitLabel(POLL_UNITS[l.parameter]||'µg/m³')}</small></div>
+      <div class="l">${l.date} · ${l.age_days===0?'today':l.age_days+' day'+(l.age_days===1?'':'s')+' old'}</div>
+      <div class="l">${l.trust?`grade ${l.trust} · ${l.stations} of ${l.stations_available} stations`:'not graded'}</div></div>`).join('');
+    const f=t.forecast;
+    const rows=f?f.rows.map(r=>`${r.date}: ${r.value} (${r.low} to ${r.high})`).join('; '):'';
+    $('trustForecast').textContent=!f?'No forecast for this pollutant.'
+      :`${pollutantLabel(f.parameter)} forecast by ${f.method}${rows?': '+rows:': none of its days are still ahead'}. `
+        +`${f.range_note[0].toUpperCase()+f.range_note.slice(1)}. Its past typical miss: ${f.typical_error} µg/m³.`
+        +(f.stale?' It starts from old data, so it cannot speak for tomorrow.':'');
+  }catch(e){ box.style.display='none'; }
 }
 
 async function renderAnalysis(){
@@ -1748,69 +1578,7 @@ function renderCalendarPage(){
   $('calLegend').innerHTML=BANDS.map(([lo,hi,k,l])=>`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${RAMP[k]};vertical-align:-1px"></span> ${l} ${lo}${hi<9999?'–'+hi:'+'}</span>`).join('');
 }
 
-async function renderTrends(){
-  try{
-    const t=await (await fetch(`/api/monthly?city=${CITY}`)).json();
-    if(!t.months){$('trends').style.display='none';return}
-    $('trends').style.display='';
-    const months=t.months;
-    const peakIdx=months.findIndex(m=>m.month===t.most_polluted.month);
-    const troughIdx=months.findIndex(m=>m.month===t.least_polluted.month);
-    const fm=m=>{const [y,mo]=m.split('-');return MONTHS[+mo-1]+' '+y};
-    // The peak/trough months are already called out in the two cards below --
-    // tie that story directly to the chart instead of leaving the bars as an
-    // unannotated wall of color: a slightly thicker, brighter outline on
-    // those two bars plus a small on-chart label pointing at each.
-    const outlineWidths=months.map((_,i)=>(i===peakIdx||i===troughIdx)?2:0);
-    const outlineColors=months.map((_,i)=>i===peakIdx?'#ff8a9f':i===troughIdx?'#6ffcb8':'rgba(0,0,0,0)');
-    Plotly.newPlot('monthlyChart',[{x:months.map(m=>m.month),y:months.map(m=>m.avg_aqi),type:'bar',
-      marker:{color:months.map(m=>RAMP[m.key]),line:{width:outlineWidths,color:outlineColors},cornerradius:5},
-      hovertemplate:'%{x}<br>AQI %{y} (%{customdata})<extra></extra>',
-      customdata:months.map(m=>bandOf(m.avg_aqi).label)}],
-      {paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#a9b4d0',family:'Onest',size:12},
-       margin:{t:34,r:10,b:60,l:42},yaxis:{gridcolor:'rgba(255,255,255,.04)',title:'Avg AQI'},xaxis:{tickangle:-40},
-       hoverlabel:{bgcolor:'#1c2540',bordercolor:'rgba(255,255,255,.15)',font:{color:'#f3f6fd',family:'Onest',size:12}},
-       transition:{duration:250,easing:'cubic-in-out'},
-       annotations:[
-         peakIdx>=0?{x:months[peakIdx].month,y:months[peakIdx].avg_aqi,text:`▲ worst · ${fm(months[peakIdx].month)}`,
-           showarrow:false,yanchor:'bottom',yshift:6,font:{color:'#ff8a9f',size:10.5,family:'Onest'}}:null,
-         troughIdx>=0?{x:months[troughIdx].month,y:months[troughIdx].avg_aqi,text:`▼ best · ${fm(months[troughIdx].month)}`,
-           showarrow:false,yanchor:'bottom',yshift:6,font:{color:'#6ffcb8',size:10.5,family:'Onest'}}:null,
-       ].filter(Boolean)},
-      {displayModeBar:false});
-    PLOT_HOVER_HOOK('monthlyChart');
-    $('mostMonth').innerHTML=`<div style="font-size:11px;color:var(--dim)">Most polluted month</div><div style="font-size:24px;font-weight:600;margin:3px 0">${t.most_polluted.avg_aqi}</div><div style="font-size:12px;color:var(--dim)">${fm(t.most_polluted.month)}</div>`;
-    $('mostMonth').style.borderLeft=`3px solid ${RAMP[bandOf(t.most_polluted.avg_aqi).key]}`;
-    $('leastMonth').innerHTML=`<div style="font-size:11px;color:var(--dim)">Least polluted month</div><div style="font-size:24px;font-weight:600;margin:3px 0">${t.least_polluted.avg_aqi}</div><div style="font-size:12px;color:var(--dim)">${fm(t.least_polluted.month)}</div>`;
-    $('leastMonth').style.borderLeft=`3px solid ${RAMP[bandOf(t.least_polluted.avg_aqi).key]}`;
-    const a=t.annual;
-    if(a.length>=2){
-      const dir=t.annual_change_pct<0?'improvement':'worsening';
-      $('annualCompare').innerHTML=`<div style="font-size:11px;color:var(--dim)">Annual average</div><div style="font-size:17px;font-weight:600;margin:6px 0">${a.map(x=>`${x.year}: ${x.avg_aqi}`).join(' → ')}</div><div style="font-size:12px;color:var(--dim)">${Math.abs(t.annual_change_pct)}% ${dir}</div>`;
-    }else{
-      $('annualCompare').innerHTML=`<div style="font-size:11px;color:var(--dim)">Annual average</div><div style="font-size:17px;font-weight:600;margin:6px 0">${a[0].year}: ${a[0].avg_aqi}</div><div style="font-size:12px;color:var(--dim)">Only one year of archive so far</div>`;
-    }
-    $('annualCompare').style.borderLeft='3px solid var(--blueSolid)';
-  }catch(e){}
-}
 
-async function loadBench(){try{const b=await (await fetch('/api/benchmark')).json();
-  if(b.speedup){$('speedup').textContent=b.speedup+'×';$('benchRows').textContent=b.rows.toLocaleString()+' sensor readings';
-  $('benchTimes').textContent=`pandas ${b.cpu_seconds}s → cuDF ${b.gpu_seconds}s`}}catch(e){}}
-
-// Command palette: Ctrl/Cmd+K quick navigation. City list is read on
-// demand from the existing #citySel dropdown (already populated by
-// loadCities()) rather than fetched again.
-let CMD_OPEN=false, CMD_HI=-1, CMD_MATCHES=[];
-function cmdItems(){
-  const cities=[...$('citySel').options].map(o=>({type:'city',label:o.value,action:()=>{selectCity(o.value);closeCmdPalette()}}));
-  const actions=[
-    {type:'action',label:'Open Live Dashboard',action:()=>{location.href='/dashboard'}},
-    {type:'action',label:'Open Landing Page',action:()=>{location.href='/'}},
-    {type:'action',label:'Ask VayuSense',action:()=>{closeCmdPalette();$('ask').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('q').focus(),300)}},
-  ];
-  return [...actions,...cities];
-}
 function openCmdPalette(){
   CMD_OPEN=true;
   $('cmdPalette').style.display='flex';
@@ -1928,59 +1696,11 @@ async function renderAlerts(){
           <span class="alertBadge" style="background:${color}22;color:${textSafeColor(a.severity,color)}">${ALERT_TYPE_LABEL[a.type](a)}</span>
         </div>
         <div class="alertMsg">${esc(a.message)}</div>
-        <div class="alertGenBtn"><button type="button" class="yearChip" id="alertGenBtn${i}" onclick="generateAlertAdvisory(${i},'${esc(a.city).replace(/'/g,"\\'")}')">Generate advisory</button></div>
-        <div class="alertAdvisoryBox" id="alertAdvisoryBox${i}">
-          <pre id="alertAdvisoryText${i}"></pre>
-        </div>
       </div>`;
     }).join('');
   }catch(e){
     list.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>';
   }
-}
-async function generateAlertAdvisory(i,city){
-  const btn=$('alertGenBtn'+i), box=$('alertAdvisoryBox'+i), pre=$('alertAdvisoryText'+i);
-  if(box.style.display==='block'){box.style.display='none';btn.textContent='Generate advisory';return}
-  btn.disabled=true;const origLabel=btn.textContent;btn.textContent='Generating…';
-  try{
-    const r=await (await fetch(`/api/advisory?city=${encodeURIComponent(city)}`)).json();
-    if(r.error){btn.textContent='Not enough data for this city';return}
-    pre.textContent=r.text;
-    box.style.display='block';
-    btn.textContent='Hide advisory';
-  }catch(e){
-    btn.textContent='Something went wrong, try again';
-  }finally{
-    btn.disabled=false;
-  }
-}
-async function generateAdvisory(){
-  const btn=$('genAdvisoryBtn');
-  btn.disabled=true;const origLabel=btn.textContent;btn.textContent='Generating…';
-  try{
-    const r=await (await fetch(`/api/advisory?city=${encodeURIComponent(CITY)}`)).json();
-    if(r.error){$('advisoryOutput').style.display='none';btn.textContent='Not enough data for this city';return}
-    $('advisoryText').textContent=r.text;
-    $('advisoryOutput').style.display='';
-    btn.textContent='Regenerate';
-  }catch(e){
-    btn.textContent='Something went wrong, try again';
-  }finally{
-    btn.disabled=false;
-  }
-}
-function copyAdvisory(){
-  navigator.clipboard.writeText($('advisoryText').textContent);
-  const b=$('copyAdvisoryBtn');const orig=b.textContent;
-  b.textContent='Copied!';setTimeout(()=>{b.textContent=orig},1500);
-}
-function downloadAdvisory(){
-  const blob=new Blob([$('advisoryText').textContent],{type:'text/plain'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`vayusense_${CITY.toLowerCase()}_advisory.txt`;
-  a.click();
-  URL.revokeObjectURL(a.href);
 }
 async function ask(){
   if(askBusy)return;
@@ -2080,7 +1800,7 @@ async function ask(){
   askBusy=false;$('askBtn').disabled=false;$('q').disabled=false;chat.scrollTop=chat.scrollHeight;
 }
 
-loadCities().then(()=>{refresh();renderCalendar();renderTrends()});loadBench();loadHealthGuidance();
+loadCities().then(()=>{refresh();renderCalendar()});loadHealthGuidance();
 </script>
 </body>
 </html>

@@ -7,8 +7,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23cfe0ff'/%3E%3Cstop offset='100%25' stop-color='%23b9a8fb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/static/vendor/leaflet-velocity/leaflet-velocity.css">
 <style>
   :root{
     --bg:#131b30; --txt:#f3f6fd; --dim:#a9b4d0; --line:rgba(255,255,255,.11);
@@ -23,7 +21,7 @@
   body{background:var(--bg);color:var(--txt);font-family:'Onest',-apple-system,sans-serif;overflow-x:hidden}
   h1,h2,h3,.sectionHead h1,.sectionHead h2{font-family:var(--disp)}
   .num{font-family:var(--disp);font-variant-numeric:tabular-nums}
-  .ring .val b,.impactStat .n,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
+  .ring .val b,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
   canvas#haze{position:fixed;inset:0;z-index:0;pointer-events:none}
   #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(95px);opacity:.4;
     background:
@@ -86,17 +84,12 @@
   .alertCityLink:hover{text-decoration:underline}
   .alertBadge{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:99px}
   .alertMsg{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5}
-  .alertGenBtn{margin-top:10px}
-  .alertAdvisoryBox{margin-top:12px;display:none}
-  .alertAdvisoryBox pre{white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.6;
-    color:var(--txt);margin:0;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px}
   .alertEmpty{padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(61,252,158,.06);
     color:var(--dim);font-size:13.5px}
 
   .scoreWrap{display:flex;align-items:center;gap:24px}
   @media(max-width:480px){
     .scoreWrap{flex-wrap:wrap}
-    .moodChar{display:none}
   }
   .ring{position:relative;width:150px;height:150px;flex:none;transition:filter .3s}
   .ring:hover{filter:drop-shadow(0 0 22px var(--ringGlow,rgba(127,176,255,.35)))}
@@ -110,12 +103,6 @@
   .vdot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
   .scoreTxt{color:var(--dim);font-size:13.5px;line-height:1.6;max-width:280px}
 
-  .impactGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
-  .impactStat{border-left:1px solid var(--line);border-radius:0;padding:6px 16px}
-  .impactStat .n{font-size:30px;font-weight:700;line-height:1;transition:text-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
-  .impactStat:hover .n{text-shadow:0 0 24px rgba(255,92,133,.45);transform:translateX(2px)}
-  .impactStat .n span{font-size:15px;font-weight:600;color:var(--dim)}
-  .impactStat .l{color:var(--dim);font-size:12px;margin-top:5px}
   .impactNote{color:var(--dim);font-size:11px;line-height:1.5;margin-top:12px;opacity:.75}
 
   .foot{color:var(--dim);font-size:12.5px;text-align:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
@@ -140,19 +127,6 @@
   .weatherStrip .wItem{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12.5px}
   .weatherStrip .wItem svg{width:16px;height:16px;flex:none;color:var(--blueSolid)}
   .weatherStrip .wItem b{color:var(--txt);font-weight:600}
-  #windMapContainer{background:#0b1020}
-  .windMapTip{background:#141b31 !important;color:var(--txt) !important;border:1px solid var(--line) !important;
-    font-family:'Onest',sans-serif !important;font-size:12.5px !important;border-radius:8px !important}
-  .leaflet-control-attribution{background:rgba(15,21,40,.7) !important;color:var(--dim) !important}
-  .leaflet-control-attribution a{color:var(--blueSolid) !important}
-  .windMapHint{background:rgba(15,21,40,.75);color:#f3f6fd;font-family:'Onest',sans-serif;font-size:12px;
-    padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none;white-space:nowrap}
-  .windMapPopup .leaflet-popup-content-wrapper{background:#141b31;color:var(--txt);border-radius:12px;
-    font-family:'Onest',sans-serif;border:1px solid var(--line)}
-  .windMapPopup .leaflet-popup-content{font-size:13px;line-height:1.6;margin:12px 14px}
-  .windMapPopup .leaflet-popup-tip{background:#141b31}
-  .leaflet-control-zoom a{background:#141b31 !important;color:var(--txt) !important;border-color:var(--line) !important}
-  .leaflet-control-zoom a:hover{background:#1c2540 !important}
   .cityRow{display:flex;align-items:center;gap:14px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s,padding-left .2s cubic-bezier(.2,.8,.2,1)}
   .cityRow:first-child{border-top:none}
   .cityRow:hover{background:rgba(255,255,255,.03);padding-left:10px}
@@ -196,13 +170,6 @@
   .yoyRow .pctSmall{font-family:var(--disp);font-weight:700;font-size:15px;white-space:nowrap}
   @media (max-width:640px){.yoyRankGrid{grid-template-columns:1fr}}
   .livePulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dfc9e;margin-right:5px;animation:pulse 1.6s infinite}
-  .moodChar{width:64px;height:80px;flex:none;margin-left:auto;transition:color .4s}
-  .moodChar use{transition:opacity .25s}
-  .smokeWrap{position:relative;width:26px;height:26px;display:inline-block;vertical-align:-8px;margin-left:6px}
-  .puff{position:absolute;bottom:0;left:50%;width:8px;height:8px;border-radius:50%;background:rgba(169,180,208,.5);
-    animation:puffRise 2.4s ease-in infinite}
-  .puff:nth-child(2){animation-delay:.8s;left:40%}
-  .puff:nth-child(3){animation-delay:1.6s;left:60%}
   @keyframes puffRise{0%{transform:translate(-50%,0) scale(.4);opacity:0}
     30%{opacity:.7}100%{transform:translate(-50%,-24px) scale(1.3);opacity:0}}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -264,7 +231,6 @@
     .logo .dot,#scoreRing{animation:none}
     .livePulse{animation:none}
     .pulseOnce{animation:none}
-    .puff{animation:none;opacity:0}
     .aqiPointer{transition:none}
     .cardIn{animation:none !important;opacity:1 !important;transform:none !important}
     html{scroll-behavior:auto}
@@ -302,39 +268,6 @@
   <symbol id="ic-humidity" viewBox="0 0 24 24"><path d="M12 3c3 4.5 5 7.8 5 10.5a5 5 0 0 1-10 0C7 10.8 9 7.5 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="ic-uv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-  <symbol id="mood-good" viewBox="0 0 80 100">
-    <ellipse cx="40" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <path d="M18 58a22 22 0 0 1 44 0v14a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <circle cx="40" cy="34" r="20" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <path d="M27 54c4-16 22-16 26 0" fill="currentColor" opacity=".9"/>
-    <path d="M10 60c-4-10 0-20 8-22M70 60c4-10 0-20-8-22" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="33" cy="31" r="2.3" fill="#f3f6fd"/><circle cx="47" cy="31" r="2.3" fill="#f3f6fd"/>
-    <path d="M31 40c3 4 15 4 18 0" fill="none" stroke="#f3f6fd" stroke-width="2.2" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mood-uneasy" viewBox="0 0 80 100">
-    <ellipse cx="40" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <path d="M18 60a22 22 0 0 1 44 0v12a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <circle cx="40" cy="36" r="19" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    <path d="M27 55c4-13 22-13 26 0" fill="currentColor" opacity=".9"/>
-    <path d="M34 62c2 3 2 8 0 11M46 62c-2 3-2 8 0 11" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="33" cy="34" r="2.1" fill="#f3f6fd"/><circle cx="47" cy="34" r="2.1" fill="#f3f6fd"/>
-    <path d="M29 26l7 2M51 26l-7 2" fill="none" stroke="#f3f6fd" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M32 43h16" fill="none" stroke="#f3f6fd" stroke-width="2.2" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mood-cough" viewBox="0 0 80 100">
-    <ellipse cx="42" cy="88" rx="20" ry="5" fill="#000" opacity=".18"/>
-    <g transform="translate(2 6) rotate(6 40 60)">
-      <path d="M18 60a22 22 0 0 1 44 0v12a22 22 0 0 1-44 0z" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-      <circle cx="38" cy="38" r="18" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-      <path d="M26 56c4-12 20-12 24 0" fill="currentColor" opacity=".9"/>
-      <path d="M46 66c6 2 11 8 10 15" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M30 60c-6 3-9 9-8 16" fill="none" stroke="#a9b4d0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M27 28l6 4M49 28l-6 4" fill="none" stroke="#f3f6fd" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="38" cy="46" rx="5" ry="4" fill="#f3f6fd"/>
-      <ellipse cx="52" cy="60" rx="8" ry="7" fill="#1c2540" stroke="#a9b4d0" stroke-width="1.6"/>
-    </g>
-    <path d="M62 40q6-2 6-9M66 30q7 0 8-8M70 20q6 1 8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-  </symbol>
 </svg>
 <div id="aurora"></div>
 <div id="atmosphere"></div>
@@ -360,13 +293,13 @@
 
 <div class="sectionHead reveal">
   <div class="kicker">Right now</div>
-  <h1>What does today's air actually cost you?</h1>
+  <h1>Where is the air worst, and how sure can we be?</h1>
   <p>A quick read across all 36 tracked cities. Tap any city for the full instrument panel: pollutants, health guidance, calendar, and forecasts.</p>
 </div>
 
 <section class="section reveal" id="overview" style="border-top:none;padding-top:0">
 <div class="grid">
-  <div class="s6">
+  <div class="s12">
       <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag worstBadge">Worst right now</span><span class="tag" id="aqiSource">…</span><span class="tag" id="aqiRank" style="display:none"></span></div>
       <div class="scoreWrap">
         <div class="ring" id="scoreRing">
@@ -382,7 +315,6 @@
           <p class="scoreTxt" id="scoreTxt">Crunching the latest readings…</p>
           <p class="scoreTxt" id="aqiMeta" style="font-size:11.5px;opacity:.8;margin-top:6px"></p>
         </div>
-        <svg id="moodChar" class="moodChar" aria-hidden="true" style="color:var(--amber)"><use id="moodCharUse" href="#mood-uneasy"/></svg>
       </div>
       <div class="aqiScale" aria-hidden="true">
         <div class="aqiBar">
@@ -394,20 +326,6 @@
       <div id="weatherStrip" class="weatherStrip" aria-hidden="true"></div>
   </div>
 
-  <div class="s6">
-      <div class="eyebrow"><svg class="ic-i"><use href="#ic-lungs"/></svg> Human impact <span class="tag">beyond AQI</span></div>
-      <div class="impactGrid">
-        <div class="impactStat">
-          <div class="n" id="impCig">–<span> /day</span></div>
-          <div class="l">Cigarette-equivalent exposure</div>
-        </div>
-        <div class="impactStat">
-          <div class="n" id="impYears">–<span> yrs</span></div>
-          <div class="l">Est. life expectancy impact</div>
-        </div>
-      </div>
-      <p class="impactNote">Illustrative estimate: Berkeley Earth cigarette-equivalence & AQLI-style life-expectancy coefficient, based on published air-quality epidemiology. Not a medical diagnosis.</p>
-  </div>
 </div>
 </section>
 
@@ -430,19 +348,9 @@
   <div class="yoyRankGrid" id="yoyRankGrid"></div>
 </section>
 
-<section class="section reveal" id="windmap">
-  <div class="sectionHead"><div class="kicker">Live</div><h2>Wind and air quality map</h2>
-    <p class="scoreTxt" style="max-width:none">Real wind vectors sampled across India (Open-Meteo), animated with <a href="https://github.com/weacast/leaflet-velocity" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">leaflet-velocity</a>. The red-to-green overlay is a live AQI heatmap; state boundaries via <a href="https://www.geoboundaries.org" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">geoBoundaries</a> (CC BY 2.5 India).</p></div>
-  <div id="windMapContainer" style="height:520px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"></div>
-  <p class="scoreTxt" id="windMapNote" style="margin-top:10px;max-width:none"></p>
-</section>
-
-<p class="foot">Want the full instrument panel: pollutants, health guidance, solutions, calendar, forecasts? <a href="#cities">Tap any city above ↑</a></p>
+<p class="foot">Want the full instrument panel: pollutants, health guidance, calendar, forecasts, and how far to trust each number? <a href="#cities">Tap any city above ↑</a></p>
 </div>
 
-<script src="/static/vendor/leaflet/leaflet.js"></script>
-<script src="/static/vendor/leaflet-velocity/leaflet-velocity.js"></script>
-<script src="/static/vendor/leaflet-heat/leaflet-heat.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 function pollutantLabel(code){ code=(code||'').toLowerCase(); return code==='pm25'?'PM2.5':code.toUpperCase(); }
@@ -523,7 +431,7 @@ function pulseData(){
     ring.style.setProperty('--pulseColor',`rgba(${r},${g},${b},.55)`);
     ring.classList.remove('pulseOnce'); void ring.offsetWidth; ring.classList.add('pulseOnce');
   }
-  document.querySelectorAll('.kpi, .impactStat').forEach((el,i)=>{
+  document.querySelectorAll('.kpi').forEach((el,i)=>{
     el.style.setProperty('--pulseColor',`rgba(${r},${g},${b},.35)`);
     el.classList.remove('pulseOnce'); void el.offsetWidth;
     setTimeout(()=>el.classList.add('pulseOnce'), Math.min(i,6)*25);
@@ -533,7 +441,6 @@ const CITY_ICON={Delhi:'ic-delhi',Mumbai:'ic-mumbai',Kolkata:'ic-kolkata',Chenna
   Bengaluru:'ic-bengaluru',Hyderabad:'ic-hyderabad',Pune:'ic-pune',Ahmedabad:'ic-ahmedabad',
   Lucknow:'ic-lucknow',Patna:'ic-patna',Jaipur:'ic-jaipur',Surat:'ic-surat',Kanpur:'ic-kanpur',Nagpur:'ic-nagpur',Indore:'ic-indore',Bhopal:'ic-bhopal',Visakhapatnam:'ic-visakhapatnam',Vadodara:'ic-vadodara',Coimbatore:'ic-coimbatore',Nashik:'ic-nashik',};
 function cityIcon(c){return CITY_ICON[c]||'ic-generic'}
-const MOOD_SYMBOL={good:'mood-good',moderate:'mood-good',poor:'mood-uneasy',unhealthy:'mood-uneasy',severe:'mood-cough',hazardous:'mood-cough'};
 let CURRENT_CATEGORY_KEY='moderate';
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Same implementation
@@ -544,7 +451,6 @@ const CHAPTERS=[
   {id:'alerts',label:'Alerts'},
   {id:'cities',label:'Compare'},
   {id:'yoyRanking',label:'Year/Year'},
-  {id:'windmap',label:'Live map'},
 ];
 let SCROLL_DEPTH=0;
 function applyScrollAtmosphere(){
@@ -617,12 +523,6 @@ if(!reduceMotion){
   }
   addEventListener('scroll',()=>{ if(!railTicking){ railTicking=true; requestAnimationFrame(updateStory); } },{passive:true});
   updateStory();
-}
-function renderMoodChar(color){
-  const sym='#'+(MOOD_SYMBOL[CURRENT_CATEGORY_KEY]||'mood-uneasy');
-  const use=$('moodCharUse');
-  if(use.getAttribute('href')!==sym) use.setAttribute('href',sym);
-  $('moodChar').style.color=color||RAMP[CURRENT_CATEGORY_KEY]||'var(--amber)';
 }
 
 function countUp(el, target, {decimals=0, duration=900}={}){
@@ -814,11 +714,11 @@ async function loadOverview(){
     v.innerHTML='<span class="vdot"></span>'+a.category.label;
     v.style.color=textSafeColor(a.category.key,a.category.color);v.style.borderColor=a.category.color;
     $('scoreTxt').innerHTML=`Driven by ${pollutantLabel(a.dominant)} · <a href="#cities" style="color:inherit;text-decoration:underline">see full ranking ↓</a>`;
-    $('aqiMeta').textContent=`${a.basis} · updated ${a.last_updated}`;
+    $('aqiMeta').textContent=`${a.basis} · updated ${String(a.last_updated).includes('T')?new Date(a.last_updated).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):a.last_updated}`;
     $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         if(a.rank && a.of){ $('aqiRank').style.display=''; $('aqiRank').textContent=`#${a.rank} of ${a.of}`; } else { $('aqiRank').style.display='none'; }
     $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
-    CURRENT_CATEGORY_KEY=a.category.key; renderMoodChar(a.category.color); renderWeather(a.city);
+    CURRENT_CATEGORY_KEY=a.category.key; renderWeather(a.city);
     $('citiesBasis').textContent=`Ranked on ${a.ranking_basis||'the latest archive day, all cities'}`;
     $('citiesTable').innerHTML=a.ranking.map((r,i)=>{
       const catKey=r.category?.toLowerCase?.();
@@ -832,14 +732,6 @@ async function loadOverview(){
         <div class="cityGo">→</div>
       </div>`;
     }).join('');
-    renderWindMap(a.ranking);
-  }
-  const imp=await (await fetch(`/api/impact?city=${worstCity}`)).json();
-  if(imp.cigarettes_per_day_equivalent!==undefined){
-    $('impCig').innerHTML=`<span id="impCigNum">0</span><span> /day</span><span class="smokeWrap" aria-hidden="true"><span class="puff"></span><span class="puff"></span><span class="puff"></span></span>`;
-    $('impYears').innerHTML=`<span id="impYearsNum">0</span><span> yrs</span>`;
-    countUp($('impCigNum'), imp.cigarettes_per_day_equivalent, {decimals:1});
-    countUp($('impYearsNum'), imp.estimated_life_expectancy_years_lost, {decimals:2});
   }
   renderYoyRanking();
   renderAlerts();
@@ -869,30 +761,10 @@ async function renderAlerts(){
           <span class="alertBadge" style="background:${color}22;color:${textSafeColor(a.severity,color)}">${ALERT_TYPE_LABEL[a.type](a)}</span>
         </div>
         <div class="alertMsg">${esc(a.message)}</div>
-        <div class="alertGenBtn"><button type="button" class="yearChip" id="alertGenBtn${i}" onclick="generateAlertAdvisory(${i},'${esc(a.city).replace(/'/g,"\\'")}')">Generate advisory</button></div>
-        <div class="alertAdvisoryBox" id="alertAdvisoryBox${i}">
-          <pre id="alertAdvisoryText${i}"></pre>
-        </div>
       </div>`;
     }).join('');
   }catch(e){
     list.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>';
-  }
-}
-async function generateAlertAdvisory(i,city){
-  const btn=$('alertGenBtn'+i), box=$('alertAdvisoryBox'+i), pre=$('alertAdvisoryText'+i);
-  if(box.style.display==='block'){box.style.display='none';btn.textContent='Generate advisory';return}
-  btn.disabled=true;btn.textContent='Generating…';
-  try{
-    const r=await (await fetch(`/api/advisory?city=${encodeURIComponent(city)}`)).json();
-    if(r.error){btn.textContent='Not enough data for this city';return}
-    pre.textContent=r.text;
-    box.style.display='block';
-    btn.textContent='Hide advisory';
-  }catch(e){
-    btn.textContent='Something went wrong, try again';
-  }finally{
-    btn.disabled=false;
   }
 }
 
@@ -930,103 +802,6 @@ async function renderWeather(city){
     ].filter(Boolean);
     strip.innerHTML=items.map(([ic,val])=>`<span class="wItem"><svg><use href="#${ic}"/></svg><b>${val}</b></span>`).join('');
   }catch(e){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; }
-}
-
-let WIND_MAP=null, WIND_LAYER=null, WIND_MARKERS_ADDED=false;
-async function renderWindMap(ranking){
-  const container=$('windMapContainer');
-  if(!container || typeof L==='undefined'){ return; }
-  if(!WIND_MAP){
-    // zoom 5 (not fitBounds): windMapContainer is a wide, short box (roughly
-    // 2.2:1), but India's own extent is closer to square -- fitBounds to
-    // India's real bbox has to zoom out until that box's *height* fits,
-    // which drags in a huge amount of extra width (Africa to China) well
-    // past India's borders. A fixed zoom tuned for this container's actual
-    // shape gives a tighter, honestly-India-focused default view instead.
-    WIND_MAP=L.map(container, {center:[22.5,80], zoom:5, minZoom:3, maxZoom:9, scrollWheelZoom:false, zoomControl:true});
-    // No raster basemap on purpose. The free Carto tile endpoint this used to
-    // call now answers every tile with an "API KEY REQUIRED" placeholder, and
-    // a third-party tile host is one more dependency, one more allowed CSP
-    // origin and one more place a visitor's browser gets contacted. The state
-    // outlines below are vendored, so the map is complete without it.
-    WIND_MAP.attributionControl.addAttribution('State outlines &copy; <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (CC BY)');
-
-    // Scroll normally scrolls the page; hold Ctrl/Cmd to zoom the map,
-    // same interaction pattern as the aqi.in/IQAir reference maps.
-    if(!matchMedia('(pointer:coarse)').matches){
-      const hint=L.control({position:'topright'});
-      hint.onAdd=function(){
-        const div=L.DomUtil.create('div','windMapHint');
-        div.innerHTML=(navigator.platform.toUpperCase().indexOf('MAC')>=0?'⌘':'Ctrl')+' + scroll to zoom';
-        return div;
-      };
-      hint.addTo(WIND_MAP);
-    }
-    container.addEventListener('wheel', function(e){
-      if(e.ctrlKey || e.metaKey){
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 1 : -1;
-        WIND_MAP.setZoom(WIND_MAP.getZoom() + delta, {animate:true});
-      }
-    }, {passive:false});
-
-    // India + state boundaries, so the country's shape and internal
-    // divisions are immediately legible instead of relying on tile labels.
-    fetch('/static/vendor/geo/india-states.geojson').then(r=>r.json()).then(geo=>{
-      L.geoJSON(geo, {
-        style:{color:'#cfe0ff', weight:1.3, opacity:.75, fillOpacity:0, dashArray:null},
-        onEachFeature:(feature,layer)=>{
-          if(feature.properties && feature.properties.shapeName){
-            layer.bindTooltip(feature.properties.shapeName, {sticky:true, className:'windMapTip'});
-          }
-        },
-      }).addTo(WIND_MAP);
-    }).catch(()=>{});
-  }
-  if(!WIND_MARKERS_ADDED && ranking && ranking.length){
-    try{
-      const coords=await (await fetch('/api/city-coords')).json();
-      const heatPoints=[];
-      ranking.forEach(r=>{
-        const c=coords[r.city];
-        if(!c)return;
-        const color=RAMP[r.category?.toLowerCase?.()]||'#7fb0ff';
-        // Hazardous (301+) reads as full intensity; scales down from there,
-        // same severity ceiling as the rest of the app's AQI Ramp.
-        heatPoints.push([c[0], c[1], Math.min(r.aqi/300, 1)]);
-        L.circleMarker([c[0],c[1]], {radius:9, color:'#0b1020', fillColor:color, fillOpacity:.95, weight:2}).addTo(WIND_MAP)
-          .bindTooltip(r.city, {direction:'top', className:'windMapTip', offset:[0,-6]})
-          .bindPopup(`<b>${r.city}</b><br>AQI ${r.aqi} (US EPA) · ${r.category}<br>Dominant: ${pollutantLabel(r.dominant)}<br><a href="/city/${r.city.toLowerCase()}" style="color:#7fb0ff">Open full city page →</a>`, {className:'windMapPopup'});
-      });
-      if(typeof L.heatLayer==='function' && heatPoints.length){
-        L.heatLayer(heatPoints, {
-          radius:45, blur:35, maxZoom:9, max:1,
-          gradient:{0.0:'#3dfc9e', 0.17:'#ffc247', 0.33:'#ff9640', 0.5:'#ff5c85', 0.67:'#ef4fc0', 1.0:'#c93a5a'},
-        }).addTo(WIND_MAP);
-      }
-      WIND_MARKERS_ADDED=true;
-    }catch(e){}
-  }
-  try{
-    const grid=await (await fetch('/api/wind-grid')).json();
-    if(grid.error) { $('windMapNote').textContent='Wind data temporarily unavailable, showing city markers only.'; return; }
-    if(WIND_LAYER){ WIND_MAP.removeLayer(WIND_LAYER); }
-    WIND_LAYER=L.velocityLayer({
-      displayValues:true,
-      displayOptions:{velocityType:'Wind', position:'bottomleft', emptyString:'No wind data'},
-      data: grid,
-      maxVelocity: 20,
-      velocityScale: 0.01,
-      colorScale: ['#3dfc9e','#ffc247','#ff9640','#ff5c85','#ef4fc0'],
-    });
-    WIND_LAYER.addTo(WIND_MAP);
-    // The bundled canvasLayer's own requestAnimFrame-driven first draw doesn't
-    // reliably self-trigger on this Leaflet build; kick it once explicitly.
-    setTimeout(()=>{ if(WIND_LAYER && WIND_LAYER.onDrawLayer) WIND_LAYER.onDrawLayer(); }, 50);
-    $('windMapNote').textContent=`Wind field refreshed: ${grid[0]?.header?.refTime||''}`;
-  }catch(e){
-    $('windMapNote').textContent='Wind data temporarily unavailable, showing city markers only.';
-  }
 }
 
 loadCities();

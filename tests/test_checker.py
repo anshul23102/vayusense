@@ -30,3 +30,13 @@ def test_thousands_separators_are_read_as_one_number():
 def test_exponents_in_units_are_not_figures():
     answer = r"60 $\mu\text{g/m}^3$, or 60 µg/m^{3}."
     assert check(answer, ["60"]) == {"checked": 2, "unsupported": []}
+
+
+def test_a_clock_time_from_the_data_is_not_a_missing_figure():
+    seen = ["{'as_of': '2026-12-24T09:30:00+00:00', 'pm25': 365.6}"]
+    assert check("At 09:30 UTC PM2.5 was 365.6.", seen)["unsupported"] == []
+
+
+def test_a_clock_time_the_data_does_not_have_is_still_flagged():
+    seen = ["{'as_of': '2026-12-24T09:30:00+00:00'}"]
+    assert check("Readings were taken at 14:45.", seen)["unsupported"] == ["14", "45"]

@@ -9,7 +9,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -19,7 +19,7 @@ load_dotenv()
 
 # Python's root logger defaults to WARNING with no handler configured, so
 # every log.info() call across this codebase's own loggers (all namespaced
-# "vayusense.*" -- app/data_sync.py, app/live.py, app/weather.py, app/wind.py,
+# "vayusense.*" -- app/data_sync.py, app/live.py, app/weather.py,
 # this module) was silently invisible in Cloud Run's log stream, including
 # the GCS data-sync success confirmation. Scoped to "vayusense" specifically,
 # not the root logger, so this doesn't also crank up verbose INFO-level
@@ -35,7 +35,6 @@ from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel
 
-from agents.advisory import generate_advisory, generate_advisory_batch
 from agents.alerts import get_active_alerts
 from agents import checker
 from agents.agent import root_agent
@@ -43,8 +42,7 @@ from agents import tools as data_tools
 from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
 from agents.health_guidance import CONDITIONS, CONDITION_LABELS, GUIDANCE, citation as health_citation
-from agents.solutions import citation as solutions_citation, get_solutions
-from app import card, data_sync, live, weather, wind
+from app import data_sync, live, weather
 
 log = logging.getLogger("vayusense.main")
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,14 +85,7 @@ async def static_cache_control(request: Request, call_next):
 
 # Every third-party origin this app's HTML actually loads from, enumerated by
 # grepping app/templates/*.html rather than guessed -- cdn.plot.ly (charts) and
-# fonts.googleapis.com/fonts.gstatic.com (webfont). Leaflet used to come from
-# unpkg.com; it is now vendored under /static/vendor/leaflet alongside its
-# plugins, so that origin is gone from the policy entirely rather than left
-# trusted for a script the app no longer fetches. The dashboard map used to
-# pull Carto basemap tiles from JavaScript at runtime, which a grep of the
-# HTML tags missed (the hardened policy blocked them); Carto has since put its
-# free tiles behind an API key, so the basemap was removed rather than allowed.
-# tests/test_http_api.py checks that any tile host a template names is allowed.
+# fonts.googleapis.com/fonts.gstatic.com (webfont).
 # Templates use inline <script>/style= throughout, so
 # 'unsafe-inline' is required for script-src/style-src -- a stricter,
 # nonce-based CSP isn't a realistic option without rewriting every template's
@@ -217,41 +208,16 @@ def city_page(slug: str):
         title = f"{match} air quality: {row['aqi']} AQI ({row['category']['label']}) | VayuSense"
         desc = (f"{match}'s AQI is {row['aqi']} ({row['category']['label']}), driven by "
                 f"{aqi_pollutant_label(row['dominant'])}. Air quality intelligence from real OpenAQ sensor data.")
-        image = f"/city/{slug.lower()}/card.png"
         meta = (
             f'<meta property="og:title" content="{title}">'
             f'<meta property="og:description" content="{desc}">'
-            f'<meta property="og:image" content="{image}">'
             f'<meta property="og:type" content="website">'
-            f'<meta name="twitter:card" content="summary_large_image">'
+            f'<meta name="twitter:card" content="summary">'
             f'<meta name="twitter:title" content="{title}">'
             f'<meta name="twitter:description" content="{desc}">'
-            f'<meta name="twitter:image" content="{image}">'
         )
         html = html.replace("</head>", meta + "</head>")
     return html
-
-
-@app.get("/city/{slug}/card.png")
-def city_card(slug: str, request: Request):
-    cities = json.loads(data_tools.list_cities())
-    match = next((c for c in cities if c.lower() == slug.lower()), None)
-    if match is None:
-        return JSONResponse({"error": f"unknown city '{slug}'"}, status_code=404)
-    row = _city_aqi(match, allow_fetch=True)
-    if row is None:
-        return JSONResponse({"error": f"no data for city '{match}'"}, status_code=404)
-    imp = json.loads(data_tools.get_human_impact(match))
-    png = card.render_card(
-        city=match, aqi=row["aqi"], category_key=row["category"]["key"],
-        category_label=row["category"]["label"], dominant=row["dominant"],
-        source=row["source"], updated=row["last_updated"],
-        cigarettes_per_day=imp.get("cigarettes_per_day_equivalent", 0),
-        years_lost=imp.get("estimated_life_expectancy_years_lost", 0),
-        site_host=request.url.hostname or "",
-    )
-    return Response(content=png, media_type="image/png",
-                     headers={"Cache-Control": "public, max-age=1800"})
 
 
 def _tool_response(raw: str):
@@ -278,6 +244,7 @@ def snapshot(city: str = "Delhi"):
     snap = json.loads(data_tools.get_city_snapshot(city))
     if "error" in snap:
         return JSONResponse(snap, status_code=404)
+    snap.pop("live", None)  # this endpoint overlays live values itself, below
     # Overlay live concentrations where available, same live-preferred/
     # archive-fallback discipline as _city_aqi(), so this KPI strip never
     # shows a stale winter-archive reading next to a live hero AQI for the
@@ -325,19 +292,6 @@ def weather_api(city: str = "Delhi"):
     return w
 
 
-@app.get("/api/wind-grid")
-def wind_grid_api():
-    grid = wind.get_wind_grid()
-    if grid is None:
-        return JSONResponse({"error": "wind grid unavailable"}, status_code=503)
-    return grid
-
-
-@app.get("/api/city-coords")
-def city_coords_api():
-    return {city: [lat, lon] for city, (lat, lon) in weather.CITY_COORDS.items()}
-
-
 @app.get("/api/trend")
 def trend(city: str = "Delhi", parameter: str = "pm25", days: int = 60):
     return _tool_response(data_tools.get_trend(city, parameter, days))
@@ -348,9 +302,29 @@ def stations(city: str = "Delhi"):
     return _tool_response(data_tools.get_worst_stations(city))
 
 
-@app.get("/api/impact")
-def impact(city: str = "Delhi"):
-    return _tool_response(data_tools.get_human_impact(city))
+@app.get("/api/trust")
+def trust(city: str = "Delhi", parameter: str = "pm25"):
+    """How far each number can be trusted: the age and station backing of every
+    level, and what the forecast's range and past error are."""
+    snap = json.loads(data_tools.get_city_snapshot(city))
+    if "error" in snap:
+        return JSONResponse(snap, status_code=404)
+    today = data_tools._today()
+    levels = [{"parameter": p, "value": v["daily_mean"], "date": v["latest_date"],
+               "age_days": (today - date.fromisoformat(v["latest_date"])).days,
+               "trust": v.get("trust"), "stations": v.get("stations"),
+               "stations_available": v.get("stations_available")}
+              for p, v in snap["pollutants"].items()]
+    forecast = json.loads(data_tools.get_forecast(snap["city"], parameter, 3))
+    if "error" in forecast:
+        forecast = None
+    else:
+        forecast = {"parameter": parameter, "method": forecast["method_label"],
+                    "typical_error": forecast.get("backtest_mae"), "range_note": forecast["range_note"],
+                    "stale": forecast.get("forecast_is_stale"), "rows": forecast["forecast"]}
+    live_now = snap.get("live")
+    return {"city": snap["city"], "levels": levels, "forecast": forecast,
+            "live": live_now and {"as_of": live_now["as_of"], "stations": live_now["stations"]}}
 
 
 @app.get("/api/analysis")
@@ -451,13 +425,15 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
     if lv:
         concs = {p: m["value"] for p, m in lv["concs"].items()}
         units = {p: m["unit"] for p, m in lv["concs"].items()}
-        source, last_updated, basis = "live", lv["last_updated"], "latest measurements"
+        source, last_updated, stations = "live", lv["last_updated"], lv.get("stations")
+        basis = (f"estimate from single latest readings at {stations} station{'' if stations == 1 else 's'}; "
+                 "the index is defined on 24-hour averages")
     else:
         arch = _archive_concs(city)
         if arch is None:
             return None
         concs, units, last_updated = arch
-        source, basis = "archive", "EPA-method AQI from daily averages"
+        source, basis, stations = "archive", "EPA-method AQI from daily averages", None
     try:
         aqi, dominant, subs = overall_aqi(concs, units)
     except ValueError:
@@ -466,7 +442,7 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
             "dominant": dominant, "sub_aqi": subs,
             "concs": {p: round(float(v), 1) for p, v in concs.items()},
             "units": units,
-            "source": source, "last_updated": last_updated, "basis": basis}
+            "source": source, "last_updated": last_updated, "basis": basis, "stations": stations}
 
 
 @app.get("/api/aqi")
@@ -540,32 +516,6 @@ def calendar_api(city: str = "Delhi", year: int = 2025):
             "basis": "EPA-method daily AQI from the archive", "days": sel}
 
 
-@app.get("/api/monthly")
-def monthly_api(city: str = "Delhi"):
-    days = _daily_overall(city)
-    if not days:
-        return JSONResponse({"error": f"no data for city '{city}'"}, status_code=404)
-    by_month: dict[str, list[int]] = {}
-    by_year: dict[int, list[int]] = {}
-    for d in days:
-        by_month.setdefault(d["date"][:7], []).append(d["aqi"])
-        by_year.setdefault(int(d["date"][:4]), []).append(d["aqi"])
-    months = [{"month": m, "avg_aqi": round(sum(v) / len(v)),
-               "key": aqi_category(round(sum(v) / len(v)))["key"]}
-              for m, v in sorted(by_month.items())]
-    most = max(months, key=lambda m: m["avg_aqi"])
-    least = min(months, key=lambda m: m["avg_aqi"])
-    annual = [{"year": y, "avg_aqi": round(sum(v) / len(v))}
-              for y, v in sorted(by_year.items())]
-    change = round((annual[-1]["avg_aqi"] - annual[0]["avg_aqi"])
-                   / annual[0]["avg_aqi"] * 100, 1) if len(annual) >= 2 else 0.0
-    return {"city": city, "basis": "EPA-method daily AQI from the archive",
-            "months": months,
-            "most_polluted": {"month": most["month"], "avg_aqi": most["avg_aqi"]},
-            "least_polluted": {"month": least["month"], "avg_aqi": least["avg_aqi"]},
-            "annual": annual, "annual_change_pct": change}
-
-
 @app.get("/api/export")
 def export_data(city: str = "Delhi", format: str = "csv"):
     # An unrecognised format used to fall through to CSV silently, so a client
@@ -594,26 +544,6 @@ def export_data(city: str = "Delhi", format: str = "csv"):
                      headers={"Content-Disposition": f'attachment; filename="{fname_base}.csv"'})
 
 
-@app.get("/api/advisory")
-def advisory_api(city: str = "Delhi"):
-    """Automated, ready-to-publish public advisory for one city -- rule-based,
-    not an LLM call (see agents/advisory.py), so this is instant and free to
-    generate on every request."""
-    result = generate_advisory(city)
-    if "error" in result:
-        return JSONResponse(result, status_code=404)
-    return result
-
-
-@app.get("/api/advisory/all")
-def advisory_batch_api():
-    """Every tracked city's advisory in one call -- the concrete "automate
-    workflows at scale" claim: this is a full batch run, not 36 sequential
-    per-city requests, and completes in well under a second."""
-    results = generate_advisory_batch()
-    return {"count": len(results), "advisories": results}
-
-
 @app.get("/api/alerts")
 def alerts_api(city: str | None = None):
     """Every current alert across all tracked cities -- category-threshold
@@ -632,15 +562,6 @@ def alerts_api(city: str | None = None):
 def health_guidance_api():
     return {"conditions": CONDITIONS, "labels": CONDITION_LABELS,
             "guidance": GUIDANCE, "citation": health_citation()}
-
-
-@app.get("/api/solutions")
-def solutions_api(category: str = "moderate"):
-    try:
-        solutions = get_solutions(category)
-    except KeyError:
-        return JSONResponse({"error": f"unknown category '{category}'"}, status_code=404)
-    return {"category": category, "solutions": solutions, "citation": solutions_citation()}
 
 
 @lru_cache(maxsize=1)

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 
+CLOCK = re.compile(r"(?<!\d)\d{1,2}:\d{2}(?!\d)")
 NUMBER = re.compile(r"(?<![A-Za-z\d.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![A-Za-z\d.])\d+(?:\.\d+)?")
 
 
@@ -25,6 +26,10 @@ def check(answer: str, evidence: list[str]) -> dict:
     A figure may be a rounding of an evidence figure, or a fraction quoted as a percentage."""
     known = [_value(t) for e in evidence for t in NUMBER.findall(e)]
     known += [v * 100 for v in known if 0 < v < 1]
+    # a clock time quoted from a timestamp is not a figure; "09" would not match "9"
+    for clock in set(CLOCK.findall(answer)):
+        if any(clock in e for e in evidence):
+            answer = answer.replace(clock, "")
     claims = _claims(answer)
     unsupported = []
     for token in claims:
