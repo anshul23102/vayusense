@@ -22,6 +22,7 @@ METHOD_LABELS = {
     "gbt": "Gradient boosting",
     "arima_plus": "BigQuery ML ARIMA_PLUS",
     "transformer": "Transformer (global, multi-city)",
+    "weather_model": "Weather-aware gradient boosting",
 }
 
 
@@ -85,7 +86,10 @@ def _bq_is_current(daily: pd.DataFrame, bq: dict | None) -> bool:
     return (daily["date"].max() - (first - pd.Timedelta(days=1))).days <= BQ_MAX_LAG_DAYS
 
 
-def run_bench(daily: pd.DataFrame, bq: dict | None) -> tuple[dict, pd.DataFrame]:
+def run_bench(daily: pd.DataFrame, bq: dict | None,
+              extra: dict | None = None) -> tuple[dict, pd.DataFrame]:
+    """`extra` is a method computed outside: its scores on the same held-out days and its
+    forecasts (see vayucast/serve.py)."""
     daily = daily.copy()
     daily["date"] = pd.to_datetime(daily["date"])
     bq_used = bq if _bq_is_current(daily, bq) else None
@@ -118,12 +122,17 @@ def run_bench(daily: pd.DataFrame, bq: dict | None) -> tuple[dict, pd.DataFrame]
             # the same way arima_plus is absent without a bq_results.json
             # match.
             pass
+        if extra and (city, parameter) in extra["scores"]:
+            scores["weather_model"] = extra["scores"][(city, parameter)]
         series_out.append({
             "city": city, "parameter": parameter,
             "winner": min(scores, key=scores.get),
             "mae": {k: round(v, 2) for k, v in scores.items()},
         })
         forecast_rows += _final_forecast_rows(grp, city, parameter)
+        if extra:
+            f = extra["forecasts"]
+            forecast_rows += f[(f["city"] == city) & (f["parameter"] == parameter)].to_dict("records")
     # bq["series"]' MAE is reused above for scoring/winner-selection -- a
     # historical backtest error doesn't go stale. bq["forecasts"] is NOT
     # reused, deliberately: those rows are dated relative to whenever
@@ -138,7 +147,7 @@ def run_bench(daily: pd.DataFrame, bq: dict | None) -> tuple[dict, pd.DataFrame]
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "fold_scheme": {
             "n_folds": N_FOLDS, "horizon_days": HORIZON, "min_history_days": MIN_HISTORY,
-            "note": ("identical rolling-origin folds for naive/damped_trend/gbt/transformer"
+            "note": ("identical rolling-origin folds for naive/damped_trend/gbt/transformer/weather_model"
                      + ("; arima_plus scored on a single 24-day holdout" if bq_used else "")),
         },
         "methods": METHOD_LABELS,
@@ -149,11 +158,23 @@ def run_bench(daily: pd.DataFrame, bq: dict | None) -> tuple[dict, pd.DataFrame]
     return bench, pd.DataFrame(forecast_rows)
 
 
+def _weather_model(archive: pd.DataFrame) -> dict | None:
+    """The weather-aware model, if its weather has been fetched (`python -m vayucast.weather`)."""
+    from vayucast import run, serve, weather
+
+    if not any((weather.STORE / "forecast_runs").glob("*.parquet")):
+        print("no weather data: the weather model is left out")
+        return None
+    return serve.build(archive[["city", "parameter", "date", "mean"]], run.load_weather())
+
+
 def main() -> None:
-    daily = recent(pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet"))
+    archive = pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet")
+    daily = recent(archive)
+    extra = _weather_model(archive)
     bq_path = ROOT / "ml" / "bq_results.json"
     bq = json.loads(bq_path.read_text()) if bq_path.exists() else None
-    bench, forecasts = run_bench(daily, bq)
+    bench, forecasts = run_bench(daily, bq, extra=extra)
     (ROOT / "benchmark" / "forecast_bench.json").write_text(json.dumps(bench, indent=1))
     forecasts.to_parquet(ROOT / "data" / "processed" / "forecasts.parquet", index=False)
     print(f"bench: {len(bench['series'])} series, {len(forecasts)} forecast rows, "

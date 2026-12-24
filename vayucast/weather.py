@@ -1,0 +1,182 @@
+"""Daily weather and CAMS values for each city, from Open-Meteo (no key, non-commercial use).
+
+`lead` says how old the forecast was: 0 is reanalysis (what really happened), 1 to 7 is what
+was forecast that many days before. A backtest must only use leads that were known in time.
+
+    python -m vayucast.weather        fetch everything that is missing
+"""
+from __future__ import annotations
+
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, timedelta
+from functools import partial
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+from vayudata.cities import CITY_QUERIES
+
+STORE = Path("data/external")
+REANALYSIS = "https://archive-api.open-meteo.com/v1/archive"
+PREVIOUS_RUNS = "https://previous-runs-api.open-meteo.com/v1/forecast"
+FORECAST = "https://api.open-meteo.com/v1/forecast"
+CAMS = "https://air-quality-api.open-meteo.com/v1/air-quality"
+VARIABLES = ["wind_speed_10m", "wind_direction_10m", "precipitation", "temperature_2m",
+             "relative_humidity_2m"]
+CAMS_VARIABLES = {"pm2_5": "pm25", "pm10": "pm10", "nitrogen_dioxide": "no2",
+                  "sulphur_dioxide": "so2", "ozone": "o3", "carbon_monoxide": "co"}
+LEADS = (1, 3, 7)
+MIN_HOURS = 18
+TIMEZONE = "Asia/Kolkata"
+
+
+def _send(url, params):
+    r = requests.get(url, params=params, timeout=120)
+    return r.status_code, r.json()
+
+
+def get_json(url, params, send=_send, sleep=time.sleep, tries=40) -> dict:
+    """One request, waiting out the free tier's rate limits."""
+    for _ in range(tries):
+        try:
+            status, body = send(url, params)
+        except (requests.RequestException, ValueError):
+            sleep(30)
+            continue
+        if status == 200:
+            return body
+        reason = str(body.get("reason", ""))
+        if status != 429 and status < 500:
+            raise RuntimeError(f"{url}: {status} {reason}")
+        print(f"waiting: {reason}", flush=True)
+        sleep(3600 if "Daily" in reason else 900 if "Hourly" in reason else 65)
+    raise RuntimeError(f"{url}: still refused after {tries} tries")
+
+
+def cached(path: Path, url: str, params: dict, parse, get=get_json, until=None) -> pd.DataFrame:
+    """`until`: the last day the file must reach; an older copy is fetched again."""
+    path = Path(path)
+    if path.exists():
+        frame = pd.read_parquet(path)
+        if until is None or (len(frame) and frame["date"].max() >= pd.Timestamp(until)):
+            return frame
+    frame = parse(get(url, params))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_parquet(path, index=False)
+    return frame
+
+
+def half_years(start: str, end: str) -> list[tuple[str, str]]:
+    """The server drops requests that take too long, so long spans are asked for in pieces."""
+    first = pd.date_range(start, end, freq="6MS")
+    last = [d - pd.Timedelta(days=1) for d in first[1:]] + [pd.Timestamp(end)]
+    return [(str(a.date()), str(b.date())) for a, b in zip(first, last)]
+
+
+def to_daily(payload: dict, city: str, leads: tuple) -> pd.DataFrame:
+    hourly = payload["hourly"]
+    day = pd.to_datetime(pd.Series(hourly["time"])).dt.normalize()
+    frames = []
+    for lead in leads:
+        suffix = f"_previous_day{lead}" if f"{VARIABLES[0]}_previous_day{lead}" in hourly else ""
+        h = pd.DataFrame({v: pd.to_numeric(pd.Series(hourly[v + suffix]), errors="coerce")
+                          for v in VARIABLES})
+        h["date"] = day
+        h = h.dropna()
+        # direction is where the wind comes from, so it blows the opposite way
+        radians = np.radians(h["wind_direction_10m"])
+        h["wind_u"] = -h["wind_speed_10m"] * np.sin(radians)
+        h["wind_v"] = -h["wind_speed_10m"] * np.cos(radians)
+        d = h.groupby("date").agg(
+            wind=("wind_speed_10m", "mean"), wind_u=("wind_u", "mean"),
+            wind_v=("wind_v", "mean"), rain=("precipitation", "sum"),
+            temp=("temperature_2m", "mean"), rh=("relative_humidity_2m", "mean"),
+            hours=("wind_speed_10m", "size")).reset_index()
+        d = d[d["hours"] >= MIN_HOURS].drop(columns="hours")
+        frames.append(d.assign(city=city, lead=lead))
+    return pd.concat(frames, ignore_index=True)
+
+
+def cams_to_daily(payload: dict, city: str) -> pd.DataFrame:
+    hourly = payload["hourly"]
+    h = pd.DataFrame({ours: pd.to_numeric(pd.Series(hourly[theirs]), errors="coerce")
+                      for theirs, ours in CAMS_VARIABLES.items()})
+    h["co"] = h["co"] / 1000          # the archive keeps CO in mg/m3
+    h["date"] = pd.to_datetime(pd.Series(hourly["time"])).dt.normalize()
+    long = h.melt("date", var_name="parameter", value_name="value").dropna()
+    d = long.groupby(["date", "parameter"])["value"].agg(["mean", "size"]).reset_index()
+    d = d[d["size"] >= MIN_HOURS].rename(columns={"mean": "cams"}).drop(columns="size")
+    return d.assign(city=city)
+
+
+def _where(city: str) -> dict:
+    lat, lon = CITY_QUERIES[city]["coordinates"].split(",")
+    return {"latitude": lat, "longitude": lon, "timezone": TIMEZONE}
+
+
+WORKERS = 4
+
+
+def _jobs(store: Path, end: date):
+    """(label, arguments for `cached`) for every file the store should hold."""
+    names = ",".join(VARIABLES)
+    cities = sorted(CITY_QUERIES)
+    for city in cities:
+        yield f"{city} CAMS", (
+            store / "cams" / f"{city}.parquet", CAMS,
+            {**_where(city), "hourly": ",".join(CAMS_VARIABLES), "domains": "cams_global",
+             "start_date": "2025-09-01", "end_date": str(end)},
+            partial(cams_to_daily, city=city), str(end - timedelta(days=1)))
+    # the air quality archive has almost nothing for 2024, so past forecasts start at 2025
+    for start, stop in half_years("2025-01-01", str(end)):
+        for city in cities:
+            # one lead per request: several together take longer than the server allows
+            for lead in LEADS:
+                yield f"{city} {start} lead {lead}", (
+                    store / "forecast_runs" / f"{city}_{start}_{lead}.parquet", PREVIOUS_RUNS,
+                    {**_where(city), "start_date": start, "end_date": stop,
+                     "hourly": ",".join(f"{v}_previous_day{lead}" for v in VARIABLES)},
+                    partial(to_daily, city=city, leads=(lead,)),
+                    str(pd.Timestamp(stop).date() - timedelta(days=1)))
+    for city in cities:
+        yield f"{city} reanalysis", (
+            store / "reanalysis" / f"{city}.parquet", REANALYSIS,
+            {**_where(city), "hourly": names, "start_date": "2020-01-01", "end_date": "2022-12-31"},
+            partial(to_daily, city=city, leads=(0,)))
+
+
+def fetch_latest(store: Path = STORE, get=get_json, log=print) -> None:
+    """The newest forecast for each city, marked lead -1. It fills the days ahead of us."""
+    for city in sorted(CITY_QUERIES):
+        payload = get(FORECAST, {**_where(city), "hourly": ",".join(VARIABLES),
+                                 "past_days": 10, "forecast_days": 10})
+        path = store / "forecast_latest" / f"{city}.parquet"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        to_daily(payload, city, (-1,)).to_parquet(path, index=False)
+    log("latest forecasts fetched")
+
+
+def fetch_all(store: Path = STORE, today: date | None = None, log=print) -> None:
+    end = (today or date.today()) - timedelta(days=1)
+    jobs = list(_jobs(store, end))
+    failed = []
+    with ThreadPoolExecutor(WORKERS) as pool:
+        futures = {pool.submit(cached, *args[:4], until=args[4] if len(args) > 4 else None): label
+                   for label, args in jobs}
+        for done, future in enumerate(as_completed(futures), 1):
+            try:
+                future.result()
+                log(f"{done}/{len(jobs)} {futures[future]}")
+            except RuntimeError as e:
+                failed.append(futures[future])
+                log(f"{done}/{len(jobs)} FAILED {futures[future]}: {e}")
+    log(f"finished, {len(failed)} failed")
+
+
+if __name__ == "__main__":
+    say = lambda m: print(m, flush=True)
+    fetch_all(log=say)
+    fetch_latest(log=say)
