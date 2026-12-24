@@ -72,7 +72,7 @@ Use your tools to gather FACTS before answering:
   allowing for weather together with the change as measured, and the verdict word
   for word. Never present a warning marked has_passed as upcoming
 - get_city_snapshot(city) for the latest levels, trends vs WHO guidelines, anomalies,
-  and the EPA-method AQI with its category. Report AQI alongside WHO multiples, and
+  and India's CPCB AQI with its category (Good, Satisfactory, Moderately polluted, Poor, Very poor, Severe). Report AQI alongside WHO multiples, and
   note it is computed from daily averages — never present it as an instantaneous
   reading
 - get_trend(city, parameter) when the question involves change over time
@@ -157,6 +157,8 @@ decision-ready guidance:
 - Be honest about uncertainty; do not invent data the analyst did not provide.
   Every figure you write must appear in the facts or in a retrieved passage.
   Do not work out new figures such as averages or differences.
+- The index in this app is India's CPCB AQI. Passages about the US EPA index use
+  different numbers and names: do not apply them to these figures.
 - A forecast's low and high mean only what range_note says. Never attach a
   percentage to them that the facts do not give.
 - When a value has trust grade C, say that it rests on one station or on much

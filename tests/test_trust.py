@@ -11,7 +11,9 @@ from app.main import app
 
 client = TestClient(app)
 
-LIVE = {"concs": {"pm25": {"value": 301.0, "unit": "µg/m³"}},
+LIVE = {"concs": {"pm25": {"value": 301.0, "unit": "µg/m³"},
+                  "pm10": {"value": 380.0, "unit": "µg/m³"},
+                  "no2": {"value": 60.0, "unit": "µg/m³"}},
         "last_updated": "2026-12-24T09:30:00+00:00", "stations": 3}
 
 
@@ -48,7 +50,7 @@ def test_a_live_index_says_it_rests_on_single_readings(live_reading):
 
 def test_chat_sees_the_live_readings_beside_the_daily_means(live_reading):
     snap = json.loads(tools.get_city_snapshot("Delhi"))
-    assert snap["live"]["latest_readings"] == {"pm25": 301.0}
+    assert snap["live"]["latest_readings"] == {"pm25": 301.0, "pm10": 380.0, "no2": 60.0}
     assert snap["live"]["stations"] == 3
     assert snap["pollutants"]["pm25"]["daily_mean"] != 301.0
 

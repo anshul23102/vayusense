@@ -116,8 +116,8 @@
   .aqiBar span{height:100%}
   .aqiBar span:first-child{border-radius:99px 0 0 99px}
   .aqiBar span:last-child{border-radius:0 99px 99px 0}
-  .sGood{background:#3dfc9e}.sMod{background:#ffc247}.sPoor{background:#ff9640}
-  .sUnh{background:#ff5c85}.sSev{background:#ef4fc0}.sHaz{background:#c93a5a}
+  .sGood{background:#3dfc9e}.sSat{background:#ffc247}.sMod{background:#ff9640}
+  .sPoor{background:#ff5c85}.sVPoor{background:#ef4fc0}.sSev{background:#c93a5a}
   .aqiPointer{position:absolute;top:-6px;left:0;width:0;height:0;transform:translateX(-5px);
     border-left:5px solid transparent;border-right:5px solid transparent;
     border-top:7px solid var(--txt);transition:left .8s cubic-bezier(.2,.8,.2,1)}
@@ -308,7 +308,7 @@
             <circle id="ringArc" cx="75" cy="75" r="65" fill="none" stroke="#ffc247" stroke-width="12"
                     stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1),stroke .4s"/>
           </svg>
-          <div class="val"><b id="aqiVal">–</b><small>AQI (US EPA)</small></div>
+          <div class="val"><b id="aqiVal">–</b><small>AQI (India, CPCB)</small></div>
         </div>
         <div class="liveRegion" id="scoreLive" aria-live="polite">
           <div class="verdict" id="verdict" style="color:var(--amber);border-color:var(--amber)">…</div>
@@ -318,10 +318,10 @@
       </div>
       <div class="aqiScale" aria-hidden="true">
         <div class="aqiBar">
-          <span style="flex:50" class="sGood"></span><span style="flex:50" class="sMod"></span><span style="flex:50" class="sPoor"></span><span style="flex:50" class="sUnh"></span><span style="flex:100" class="sSev"></span><span style="flex:199" class="sHaz"></span>
+          <span style="flex:50" class="sGood"></span><span style="flex:50" class="sSat"></span><span style="flex:100" class="sMod"></span><span style="flex:100" class="sPoor"></span><span style="flex:100" class="sVPoor"></span><span style="flex:100" class="sSev"></span>
           <div class="aqiPointer" id="aqiPointer"></div>
         </div>
-        <div class="aqiLabels"><span>Good</span><span>Moderate 51</span><span>Poor 101</span><span>Unhealthy 151</span><span>Severe 201</span><span>Hazardous 301+</span></div>
+        <div class="aqiLabels"><span>Good</span><span>Satisfactory 51</span><span>Moderate 101</span><span>Poor 201</span><span>Very poor 301</span><span>Severe 401+</span></div>
       </div>
       <div id="weatherStrip" class="weatherStrip" aria-hidden="true"></div>
   </div>
@@ -355,18 +355,18 @@
 const $ = id => document.getElementById(id);
 function pollutantLabel(code){ code=(code||'').toLowerCase(); return code==='pm25'?'PM2.5':code.toUpperCase(); }
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RAMP={good:'#3dfc9e',moderate:'#ffc247',poor:'#ff9640',unhealthy:'#ff5c85',severe:'#ef4fc0',hazardous:'#c93a5a'};
+const RAMP={good:'#3dfc9e',satisfactory:'#ffc247',moderate:'#ff9640',poor:'#ff5c85',very_poor:'#ef4fc0',severe:'#c93a5a'};
 // See index.html for why: Oxblood is correct for fills/strokes (3:1 threshold)
 // but fails WCAG AA as small text (3.45:1) -- lightened only at text call sites.
-function textSafeColor(key,color){ return key==='hazardous' ? '#d25c76' : (color||RAMP[key]); }
+function textSafeColor(key,color){ return key==='severe' ? '#d25c76' : (color||RAMP[key]); }
 
 // Living Atmosphere: see index.html for the full rationale. Same six RAMP
 // anchor colors, same order, so the ambient tint always agrees with the
 // category badge already on screen.
 const SEVERITY_STOPS=[[0,[61,252,158]],[50,[61,252,158]],[100,[255,194,71]],
-  [150,[255,150,64]],[200,[255,92,133]],[300,[239,79,192]],[400,[201,58,90]]];
+  [200,[255,150,64]],[300,[255,92,133]],[400,[239,79,192]],[500,[201,58,90]]];
 function severityColor(aqi){
-  const a=Math.max(0,Math.min(400,aqi));
+  const a=Math.max(0,Math.min(500,aqi));
   for(let i=0;i<SEVERITY_STOPS.length-1;i++){
     const [lo,c0]=SEVERITY_STOPS[i],[hi,c1]=SEVERITY_STOPS[i+1];
     if(a<=hi){const t=hi===lo?0:(a-lo)/(hi-lo);return c0.map((v,k)=>Math.round(v+(c1[k]-v)*t))}
@@ -441,7 +441,7 @@ const CITY_ICON={Delhi:'ic-delhi',Mumbai:'ic-mumbai',Kolkata:'ic-kolkata',Chenna
   Bengaluru:'ic-bengaluru',Hyderabad:'ic-hyderabad',Pune:'ic-pune',Ahmedabad:'ic-ahmedabad',
   Lucknow:'ic-lucknow',Patna:'ic-patna',Jaipur:'ic-jaipur',Surat:'ic-surat',Kanpur:'ic-kanpur',Nagpur:'ic-nagpur',Indore:'ic-indore',Bhopal:'ic-bhopal',Visakhapatnam:'ic-visakhapatnam',Vadodara:'ic-vadodara',Coimbatore:'ic-coimbatore',Nashik:'ic-nashik',};
 function cityIcon(c){return CITY_ICON[c]||'ic-generic'}
-let CURRENT_CATEGORY_KEY='moderate';
+let CURRENT_CATEGORY_KEY='satisfactory';
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Same implementation
 // as index.html's, adapted to this page's five sections (no Health/Trends/
@@ -721,7 +721,7 @@ async function loadOverview(){
     CURRENT_CATEGORY_KEY=a.category.key; renderWeather(a.city);
     $('citiesBasis').textContent=`Ranked on ${a.ranking_basis||'the latest archive day, all cities'}`;
     $('citiesTable').innerHTML=a.ranking.map((r,i)=>{
-      const catKey=r.category?.toLowerCase?.();
+      const catKey=r.key;
       const color=RAMP[catKey]||a.category.color;
       return `<div class="cityRow cardIn" style="animation-delay:${i*30}ms" onclick="goToCity('${r.city}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')goToCity('${r.city}')">
         <div class="cityIconBadge" style="background:${color}22"><svg style="color:${color}"><use href="#${cityIcon(r.city)}"/></svg></div>
@@ -738,10 +738,10 @@ async function loadOverview(){
 }
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-const ALERT_TYPE_LABEL={category_breach:a=>a.severity.toUpperCase(),
+const ALERT_TYPE_LABEL={category_breach:a=>a.severity.replace('_',' ').toUpperCase(),
   who_breach:a=>`WHO ${a.times_who}x`, anomaly:a=>`ANOMALY ${a.zscore}σ`};
 function alertBadgeColor(a){
-  if(a.type==='category_breach')return RAMP[a.severity]||RAMP.hazardous;
+  if(a.type==='category_breach')return RAMP[a.severity]||RAMP.severe;
   if(a.type==='who_breach')return 'var(--blueSolid)';
   return 'var(--violet)';
 }

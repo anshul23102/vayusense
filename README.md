@@ -218,7 +218,7 @@ Every screen shares one language: **the air's actual severity drives the interfa
 
 | Feature | What it does |
 |---|---|
-| 🌈 **Severity color ramp** | Six anchor colors (good → hazardous) computed once and reused everywhere: ring strokes, alert badges, rail dots, particle tint |
+| 🌈 **Severity color ramp** | Six anchor colors (good → severe) computed once and reused everywhere: ring strokes, alert badges, rail dots, particle tint |
 | 🌫️ **Living Atmosphere** | A soft background glow that tints toward the current city's severity color and deepens with scroll depth |
 | 🫁 **Breathing Motion** | The logo and AQI ring pulse faster but *shallower* as air gets worse: labored breathing as a metaphor, not decoration |
 | 🌆 **Smog Vignette** | Screen edges darken with severity: visibility itself as the metaphor, distinct from color or motion |
@@ -308,7 +308,7 @@ vayusense/
 │   ├── agent.py          # ADK sequential pipeline definition
 │   ├── tools.py           # data_analyst_agent's 9 tools
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
-│   ├── aqi.py              # EPA-method AQI computation, category bands
+│   ├── aqi.py              # India's CPCB AQI, category bands
 │   └── ...
 ├── app/
 │   ├── main.py             # FastAPI routes + REST API
@@ -355,8 +355,8 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/api/cities` | GET | List of all tracked cities |
-| `/api/aqi?city=` | GET | EPA-method AQI (live-preferred, archive fallback), category, sub-AQIs, full national ranking |
-| `/api/snapshot?city=` | GET | Latest pollutant levels, trend, WHO comparison, EPA AQI |
+| `/api/aqi?city=` | GET | CPCB AQI (live-preferred, archive fallback), category, sub-AQIs, full national ranking |
+| `/api/snapshot?city=` | GET | Latest pollutant levels, trend, WHO comparison, CPCB AQI |
 | `/api/trust?city=&parameter=` | GET | Date, grade and station count behind each level; forecast range and past error |
 | `/api/calendar?city=&year=` | GET | Per-day AQI for every archived day of a year |
 | `/api/yoy?city=` / `/api/yoy_ranking` | GET | Trailing 7-day AQI vs the same week last year, per city and nationally |
@@ -437,7 +437,7 @@ The deployment ran on Google Cloud's free-trial credit, which has ended, so the 
 
 Stated up front because they are the first things worth asking about.
 
-- **AQI is computed from daily averages**, using the US EPA method, not from the 1-hour and 8-hour windows EPA specifies. It is labelled "EPA-method AQI from daily averages" everywhere it appears, and it is a decision-support number, not a regulatory one.
+- **The index is India's CPCB National AQI** (Good, Satisfactory, Moderately polluted, Poor, Very poor, Severe), with the breakpoints from the government's [launch release](https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654). It is applied to daily averages, or to single live readings, while CPCB defines it on 24-hour values (8-hour for ozone and carbon monoxide). As CPCB requires, there is no index without three pollutants, one of them PM2.5 or PM10. The 2023 and 2024 archive holds PM2.5 alone, so those years have no index.
 - **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). The archive lags real time by several days.
 - **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model uses weather, and it is only as good as the weather forecast it is given.
 - **The bench has two honest limits.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.

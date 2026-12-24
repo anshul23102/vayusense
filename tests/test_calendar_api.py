@@ -1,6 +1,6 @@
 from app.main import _daily_overall, calendar_api
 
-VALID = {"good", "moderate", "poor", "unhealthy", "severe", "hazardous"}
+VALID = {"good", "satisfactory", "moderate", "poor", "very_poor", "severe"}
 
 
 def test_daily_overall_shape():
@@ -17,15 +17,20 @@ def test_calendar_year_filter():
     assert len(out["days"]) >= 300
     assert all(d["date"].startswith("2025-") for d in out["days"])
     assert 2025 in out["years_available"]
-    assert out["basis"] == "EPA-method daily AQI from the archive"
+    assert out["basis"] == "CPCB-method daily AQI from the archive"
 
 
 def test_calendar_multi_year_city():
-    # Every city's archive now spans 2024, 2025, and into 2026
+    out = calendar_api(city="Chennai", year=2022)
+    assert {2022, 2025, 2026}.issubset(set(out["years_available"]))
+    assert len(out["days"]) >= 100
+    assert all(d["date"].startswith("2022-") for d in out["days"])
+
+
+def test_years_that_only_measured_pm25_have_no_index():
+    # CPCB needs three pollutants; the 2023 and 2024 archive holds PM2.5 alone
     out = calendar_api(city="Chennai", year=2024)
-    assert {2024, 2025, 2026}.issubset(set(out["years_available"]))
-    assert len(out["days"]) >= 250
-    assert all(d["date"].startswith("2024-") for d in out["days"])
+    assert out["days"] == [] and 2024 not in out["years_available"]
 
 
 def test_calendar_unknown_city():

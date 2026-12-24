@@ -6,7 +6,7 @@ from agents import alerts
 
 def _snap(data_date: str, age: int):
     return json.dumps({
-        "city": "Imphal", "aqi": 180, "aqi_category": "Unhealthy", "aqi_dominant": "so2",
+        "city": "Imphal", "aqi": 180, "aqi_category": "Moderately polluted", "aqi_dominant": "so2",
         "data_as_of": data_date, "data_age_days": age,
         "pollutants": {"so2": {"latest_date": data_date, "times_who_limit": 2.7}},
     })
@@ -38,3 +38,10 @@ def test_an_old_pollutant_in_a_current_city_is_left_out(monkeypatch):
     snap["pollutants"]["so2"]["latest_date"] = "2025-07-27"
     monkeypatch.setattr(alerts, "get_city_snapshot", lambda city: json.dumps(snap))
     assert [a["type"] for a in alerts.get_active_alerts()] == ["category_breach"]
+
+
+def test_a_multi_word_category_still_raises_its_alert(monkeypatch):
+    _wire(monkeypatch, "2026-12-20", date(2026, 12, 24))
+    found = alerts.get_active_alerts()
+    breach = next(a for a in found if a["type"] == "category_breach")
+    assert breach["severity"] == "moderate" and "Moderately polluted" in breach["message"]

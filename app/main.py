@@ -278,7 +278,7 @@ def snapshot(city: str = "Delhi"):
             snap["aqi_category"] = aqi_category(aqi_val)["label"]
             snap["aqi_dominant"] = dominant
             snap["aqi_basis"] = ("live measurements where available, archive fallback otherwise"
-                                  if lv else "EPA-method AQI from daily averages")
+                                  if lv else "CPCB National AQI method applied to daily averages")
         except ValueError:
             pass
     return snap
@@ -423,6 +423,13 @@ def _archive_concs(city: str) -> tuple[dict, dict, str] | None:
 def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
     lv = live.get_live_city(city) if allow_fetch else live.peek_live_city(city)
     if lv:
+        # too few pollutants reporting for an index: use the archive instead
+        try:
+            overall_aqi({p: m["value"] for p, m in lv["concs"].items()},
+                        {p: m["unit"] for p, m in lv["concs"].items()})
+        except ValueError:
+            lv = None
+    if lv:
         concs = {p: m["value"] for p, m in lv["concs"].items()}
         units = {p: m["unit"] for p, m in lv["concs"].items()}
         source, last_updated, stations = "live", lv["last_updated"], lv.get("stations")
@@ -433,7 +440,7 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
         if arch is None:
             return None
         concs, units, last_updated = arch
-        source, basis, stations = "archive", "EPA-method AQI from daily averages", None
+        source, basis, stations = "archive", "CPCB National AQI method applied to daily averages", None
     try:
         aqi, dominant, subs = overall_aqi(concs, units)
     except ValueError:
@@ -458,16 +465,16 @@ def city_aqi(city: str = "Delhi"):
     with ThreadPoolExecutor(max_workers=max(len(others), 1)) as pool:
         results = list(pool.map(lambda c: _city_aqi(c, allow_fetch=True), others))
     ranking = [{"city": main_out["city"], "aqi": main_out["aqi"],
-                "category": main_out["category"]["label"],
+                "category": main_out["category"]["label"], "key": main_out["category"]["key"],
                 "dominant": main_out["dominant"], "source": main_out["source"]}]
     for c, row in zip(others, results):
         if row is None:
             continue
-        ranking.append({"city": c, "aqi": row["aqi"], "category": row["category"]["label"],
+        ranking.append({"city": c, "aqi": row["aqi"], "category": row["category"]["label"], "key": row["category"]["key"],
                         "dominant": row["dominant"], "source": row["source"]})
     ranking.sort(key=lambda x: -x["aqi"])
     main_out["ranking"] = ranking
-    main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), EPA-method archive fallback otherwise"
+    main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), CPCB-method archive fallback otherwise"
     main_out["of"] = len(ranking)
     main_out["rank"] = next((i + 1 for i, r in enumerate(ranking)
                              if r["city"].lower() == city.lower()), None)
@@ -513,7 +520,7 @@ def calendar_api(city: str = "Delhi", year: int = 2025):
     years = sorted({int(d["date"][:4]) for d in days})
     sel = [d for d in days if d["date"].startswith(f"{year}-")]
     return {"city": city, "year": year, "years_available": years,
-            "basis": "EPA-method daily AQI from the archive", "days": sel}
+            "basis": "CPCB-method daily AQI from the archive", "days": sel}
 
 
 @app.get("/api/export")

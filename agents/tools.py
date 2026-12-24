@@ -129,7 +129,7 @@ def get_city_snapshot(city: str) -> str:
         out["aqi"] = aqi_val
         out["aqi_category"] = _aqi_category(aqi_val)["label"]
         out["aqi_dominant"] = dominant
-        out["aqi_basis"] = "EPA-method AQI from daily averages"
+        out["aqi_basis"] = "CPCB National AQI method applied to daily averages"
     except ValueError:
         pass
     reading = live.get_live_city(city)
@@ -414,7 +414,7 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
 
 @lru_cache(maxsize=64)  # must exceed the 36 tracked cities, or a full sweep thrashes
 def _daily_overall_aqi_cached(city_key: str) -> tuple:
-    """Per-day EPA-method overall AQI for a city, across its FULL archived
+    """Per-day CPCB-method overall AQI for a city, across its FULL archived
     history (all years) -- the same aggregation calendar_api/monthly_api use
     in app/main.py, duplicated here so it's available as an agent tool
     without importing the web app module."""
@@ -481,7 +481,7 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
         "pct_change": pct_change,
         "verdict": verdict,
         "methodology": (
-            f"Average EPA-method daily AQI over the trailing {window_days} archived days, "
+            f"Average CPCB-method daily AQI over the trailing {window_days} archived days, "
             "compared to the same calendar window exactly one year earlier, from the same "
             "processed archive used everywhere else in VayuSense."
         ),

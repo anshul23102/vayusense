@@ -240,8 +240,8 @@
   .aqiBar span{height:100%}
   .aqiBar span:first-child{border-radius:99px 0 0 99px}
   .aqiBar span:last-child{border-radius:0 99px 99px 0}
-  .sGood{background:#3dfc9e}.sMod{background:#ffc247}.sPoor{background:#ff9640}
-  .sUnh{background:#ff5c85}.sSev{background:#ef4fc0}.sHaz{background:#c93a5a}
+  .sGood{background:#3dfc9e}.sSat{background:#ffc247}.sMod{background:#ff9640}
+  .sPoor{background:#ff5c85}.sVPoor{background:#ef4fc0}.sSev{background:#c93a5a}
   .aqiPointer{position:absolute;top:-6px;left:0;width:0;height:0;transform:translateX(-5px);
     border-left:5px solid transparent;border-right:5px solid transparent;
     border-top:7px solid var(--txt);transition:left .8s cubic-bezier(.2,.8,.2,1)}
@@ -528,7 +528,7 @@
             <circle id="ringArc" cx="75" cy="75" r="65" fill="none" stroke="#ffc247" stroke-width="12"
                     stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1),stroke .4s"/>
           </svg>
-          <div class="val"><b id="aqiVal">–</b><small>AQI (US EPA)</small></div>
+          <div class="val"><b id="aqiVal">–</b><small>AQI (India, CPCB)</small></div>
         </div>
         <div class="liveRegion" id="scoreLive" aria-live="polite">
           <div class="verdict" id="verdict" style="color:var(--amber);border-color:var(--amber)">…</div>
@@ -539,10 +539,10 @@
       </div>
       <div class="aqiScale" aria-hidden="true">
         <div class="aqiBar">
-          <span style="flex:50" class="sGood"></span><span style="flex:50" class="sMod"></span><span style="flex:50" class="sPoor"></span><span style="flex:50" class="sUnh"></span><span style="flex:100" class="sSev"></span><span style="flex:199" class="sHaz"></span>
+          <span style="flex:50" class="sGood"></span><span style="flex:50" class="sSat"></span><span style="flex:100" class="sMod"></span><span style="flex:100" class="sPoor"></span><span style="flex:100" class="sVPoor"></span><span style="flex:100" class="sSev"></span>
           <div class="aqiPointer" id="aqiPointer"></div>
         </div>
-        <div class="aqiLabels"><span>Good</span><span>Moderate 51</span><span>Poor 101</span><span>Unhealthy 151</span><span>Severe 201</span><span>Hazardous 301+</span></div>
+        <div class="aqiLabels"><span>Good</span><span>Satisfactory 51</span><span>Moderate 101</span><span>Poor 201</span><span>Very poor 301</span><span>Severe 401+</span></div>
       </div>
       <div id="weatherStrip" class="weatherStrip" aria-hidden="true"></div>
       <div id="synthesisBox" class="synthesisBox" style="display:none">
@@ -622,7 +622,7 @@
 
 <section class="section reveal" id="calendar">
   <div class="sectionHead"><div class="kicker">Calendar</div><h2>Air quality calendar</h2>
-    <p>Every archive day, colored by its EPA-method daily AQI. <a id="exportLink" href="/api/export?city=Delhi&format=csv" style="color:inherit;text-decoration:underline">Download the full daily archive (CSV)</a> · <a id="exportLinkJson" href="/api/export?city=Delhi&format=json" style="color:inherit;text-decoration:underline">JSON</a></p></div>
+    <p>Every archive day with an index, colored by India's CPCB AQI worked out from daily means. A day needs at least three pollutants, so 2023 and 2024, when only PM2.5 was archived, are not shown. <a id="exportLink" href="/api/export?city=Delhi&format=csv" style="color:inherit;text-decoration:underline">Download the full daily archive (CSV)</a> · <a id="exportLinkJson" href="/api/export?city=Delhi&format=json" style="color:inherit;text-decoration:underline">JSON</a></p></div>
   <div id="calYears" style="display:flex;gap:8px;margin-bottom:16px"></div>
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
     <button type="button" id="calPrev" class="yearChip" onclick="calPage(-1)" aria-label="Previous months">◀</button>
@@ -690,15 +690,15 @@
 <script>
 const $ = id => document.getElementById(id);
 function pollutantLabel(code){ code=(code||'').toLowerCase(); return code==='pm25'?'PM2.5':code.toUpperCase(); }
-const RAMP={good:'#3dfc9e',moderate:'#ffc247',poor:'#ff9640',unhealthy:'#ff5c85',severe:'#ef4fc0',hazardous:'#c93a5a'};
-// Oxblood (Hazardous) is correct for graphical fills/strokes (ring arc, calendar
+const RAMP={good:'#3dfc9e',satisfactory:'#ffc247',moderate:'#ff9640',poor:'#ff5c85',very_poor:'#ef4fc0',severe:'#c93a5a'};
+// Oxblood (Severe) is correct for graphical fills/strokes (ring arc, calendar
 // cells, chart bars: 3:1 non-text threshold) but only 3.45:1 against the night
 // background -- fails WCAG AA (4.5:1) when used as small text (verdict labels,
 // category text). This lightened variant is used ONLY at those text call sites;
 // the AQI Ramp's actual brand color is untouched everywhere else.
-function textSafeColor(key,color){ return key==='hazardous' ? '#d25c76' : (color||RAMP[key]); }
-const BANDS=[[0,50,'good','Good'],[51,100,'moderate','Moderate'],[101,150,'poor','Poor'],[151,200,'unhealthy','Unhealthy'],[201,300,'severe','Severe'],[301,9999,'hazardous','Hazardous']];
-function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{key:k,label:l,color:RAMP[k]};return{key:'hazardous',label:'Hazardous',color:RAMP.hazardous}}
+function textSafeColor(key,color){ return key==='severe' ? '#d25c76' : (color||RAMP[key]); }
+const BANDS=[[0,50,'good','Good'],[51,100,'satisfactory','Satisfactory'],[101,200,'moderate','Moderately polluted'],[201,300,'poor','Poor'],[301,400,'very_poor','Very poor'],[401,9999,'severe','Severe']];
+function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{key:k,label:l,color:RAMP[k]};return{key:'severe',label:'Severe',color:RAMP.severe}}
 
 // Living Atmosphere: walks the SAME six RAMP anchor colors, in the same
 // order, as the AQI ramp bar already on screen -- so the ambient tint at
@@ -707,9 +707,9 @@ function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{k
 // it produces a muddy desaturated grey-green around "moderate", which reads
 // as a bug rather than a feeling.
 const SEVERITY_STOPS=[[0,[61,252,158]],[50,[61,252,158]],[100,[255,194,71]],
-  [150,[255,150,64]],[200,[255,92,133]],[300,[239,79,192]],[400,[201,58,90]]];
+  [200,[255,150,64]],[300,[255,92,133]],[400,[239,79,192]],[500,[201,58,90]]];
 function severityColor(aqi){
-  const a=Math.max(0,Math.min(400,aqi));
+  const a=Math.max(0,Math.min(500,aqi));
   for(let i=0;i<SEVERITY_STOPS.length-1;i++){
     const [lo,c0]=SEVERITY_STOPS[i],[hi,c1]=SEVERITY_STOPS[i+1];
     if(a<=hi){const t=hi===lo?0:(a-lo)/(hi-lo);return c0.map((v,k)=>Math.round(v+(c1[k]-v)*t))}
@@ -826,7 +826,7 @@ addEventListener('popstate', ()=>{
   if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); }
 });
 const HEALTH_ICON={general:'ic-lungs',children:'ic-child',elderly:'ic-elder',asthma:'ic-asthma',heart:'ic-heart',outdoor_workers:'ic-worker'};
-let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='moderate';
+let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory';
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Six waypoints, not
 // every section -- sections between chapters just keep the most recent
@@ -1237,7 +1237,7 @@ function renderMomentum(series,pollLabel){
   const m=computeMomentum(series);
   if(!m){ el.style.display='none'; return; }
   const good=m.dir==='improving';
-  el.style.color=good?RAMP.good:RAMP.unhealthy;
+  el.style.color=good?RAMP.good:RAMP.poor;
   el.textContent=`${good?'📉':'📈'} ${pollLabel}'s 7-day trend has been ${m.dir} for ${m.streak} straight days`;
   el.style.display='';
 }
@@ -1520,9 +1520,10 @@ async function renderHotspots(){
   }catch(e){}
 }
 function overallFromPm25(v){
-  if(v<=12)return 0+v/12*50; if(v<=35.4)return 51+(v-12.1)/(35.4-12.1)*49;
-  if(v<=55.4)return 101+(v-35.5)/(55.4-35.5)*49; if(v<=150.4)return 151+(v-55.5)/(150.4-55.5)*49;
-  if(v<=250.4)return 201+(v-150.5)/(250.4-150.5)*99; return 301+(v-250.5)/(500.4-250.5)*199;
+  const C=[[0,30,0,50],[31,60,51,100],[61,90,101,200],[91,120,201,300],[121,250,301,400]];
+  const x=Math.round(v);
+  for(const [lo,hi,a,b] of C)if(x<=hi)return Math.round(a+(x-lo)*(b-a)/(hi-lo));
+  return Math.min(500,Math.max(401,Math.round(400+(x-250)*100/129)));
 }
 
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1671,10 +1672,10 @@ function renderTrace(trace){
   }).join('');
   return chips?`<div class="traceRow"><span class="traceLabel">Data used</span>${chips}</div>`:'';
 }
-const ALERT_TYPE_LABEL={category_breach:a=>a.severity.toUpperCase(),
+const ALERT_TYPE_LABEL={category_breach:a=>a.severity.replace('_',' ').toUpperCase(),
   who_breach:a=>`WHO ${a.times_who}x`, anomaly:a=>`ANOMALY ${a.zscore}σ`};
 function alertBadgeColor(a){
-  if(a.type==='category_breach')return RAMP[a.severity]||RAMP.hazardous;
+  if(a.type==='category_breach')return RAMP[a.severity]||RAMP.severe;
   if(a.type==='who_breach')return 'var(--blueSolid)';
   return 'var(--violet)';
 }

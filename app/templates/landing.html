@@ -320,12 +320,12 @@
 
 <script>
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RAMP={good:'#3dfc9e',moderate:'#ffc247',poor:'#ff9640',unhealthy:'#ff5c85',severe:'#ef4fc0',hazardous:'#c93a5a'};
+const RAMP={good:'#3dfc9e',satisfactory:'#ffc247',moderate:'#ff9640',poor:'#ff5c85',very_poor:'#ef4fc0',severe:'#c93a5a'};
 // See DESIGN.md audit note: Oxblood is correct for fills/strokes (3:1 threshold)
 // but fails WCAG AA as small text (3.45:1) -- lightened only at text call sites.
-function textSafeColor(key,color){ return key==='hazardous' ? '#d25c76' : (color||RAMP[key]); }
-const BANDS=[[0,50,'good','Good'],[51,100,'moderate','Moderate'],[101,150,'poor','Poor'],[151,200,'unhealthy','Unhealthy'],[201,300,'severe','Severe'],[301,9999,'hazardous','Hazardous']];
-function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{key:k,label:l,color:RAMP[k]};return{key:'hazardous',label:'Hazardous',color:RAMP.hazardous}}
+function textSafeColor(key,color){ return key==='severe' ? '#d25c76' : (color||RAMP[key]); }
+const BANDS=[[0,50,'good','Good'],[51,100,'satisfactory','Satisfactory'],[101,200,'moderate','Moderately polluted'],[201,300,'poor','Poor'],[301,400,'very_poor','Very poor'],[401,9999,'severe','Severe']];
+function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{key:k,label:l,color:RAMP[k]};return{key:'severe',label:'Severe',color:RAMP.severe}}
 
 // Living Atmosphere: see index.html for the full rationale. The landing
 // page has no single city in context, so it reflects the worst active
@@ -333,9 +333,9 @@ function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{k
 // city's AQI -- a first-time visitor feels "here's what's happening in
 // India's air right now" before clicking anything.
 const SEVERITY_STOPS=[[0,[61,252,158]],[50,[61,252,158]],[100,[255,194,71]],
-  [150,[255,150,64]],[200,[255,92,133]],[300,[239,79,192]],[400,[201,58,90]]];
+  [200,[255,150,64]],[300,[255,92,133]],[400,[239,79,192]],[500,[201,58,90]]];
 function severityColor(aqi){
-  const a=Math.max(0,Math.min(400,aqi));
+  const a=Math.max(0,Math.min(500,aqi));
   for(let i=0;i<SEVERITY_STOPS.length-1;i++){
     const [lo,c0]=SEVERITY_STOPS[i],[hi,c1]=SEVERITY_STOPS[i+1];
     if(a<=hi){const t=hi===lo?0:(a-lo)/(hi-lo);return c0.map((v,k)=>Math.round(v+(c1[k]-v)*t))}
@@ -514,8 +514,8 @@ function renderShowcase(){
       on identical folds and the loser is shown too.</p></div>`);
   }
   tiles.push(`<div class="showTile reveal d1"><div class="ic"><svg><use href="#ic-signal"/></svg></div>
-    <h3>Air quality calendar</h3><p>Every archived day, for every tracked city, colored by its EPA-method
-    AQI band. Real measured history you can actually scan for patterns, not just a today-snapshot.</p></div>`);
+    <h3>Air quality calendar</h3><p>Every archived day, for every tracked city, colored by its band on India's
+    CPCB index. Real measured history you can actually scan for patterns, not just a today-snapshot.</p></div>`);
   if(top){
     tiles.push(`<div class="showTile reveal d2"><div class="ic"><svg><use href="#${cityIcon(top.city)}"/></svg></div>
       <h3>${top.city} leads today</h3><p>Ranked #1 of ${LANDING_DATA.cities.length} tracked cities right now at
@@ -524,7 +524,7 @@ function renderShowcase(){
   }
   tiles.push(`<div class="showTile reveal d3"><div class="ic"><svg><use href="#ic-heart"/></svg></div>
     <h3>Guidance by condition</h3><p>Instant, rule-based advice for six groups: children, elderly, asthma,
-    heart conditions, outdoor workers, and general, keyed to WHO/EPA thresholds. Zero added latency: no
+    heart conditions, outdoor workers, and general, matched to India's AQI categories. Zero added latency: no
     model call per click.</p></div>`);
   grid.innerHTML=tiles.join('');
   document.querySelectorAll('#showcaseGrid .reveal').forEach(el=>io.observe(el));

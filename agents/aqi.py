@@ -1,34 +1,35 @@
-"""US EPA AQI computation (pure functions, no I/O).
+"""India's National Air Quality Index, as published by CPCB (pure functions).
 
-Breakpoints: EPA tables, PM2.5 per the May-2024 update. Archive-derived AQI is
-computed from daily means, not EPA's 1h/8h windows — callers must label it
-"EPA-method AQI from daily averages"."""
+Breakpoints: the government's launch release,
+https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654
+PM, NO2, SO2 are 24-hour values and O3, CO 8-hour ones. The app has daily means
+and single live readings, so callers must say the method was applied to those."""
 from __future__ import annotations
 
 import math
 
-# (concentration_low, concentration_high) per band, in EPA units:
-# pm25/pm10 ug/m3, o3/so2/no2 ppb, co ppm.
+# (low, high) concentration for Good .. Very poor. ug/m3, except CO in mg/m3.
 BREAKPOINTS: dict[str, list[tuple[float, float]]] = {
-    "pm25": [(0.0, 9.0), (9.1, 35.4), (35.5, 55.4), (55.5, 125.4), (125.5, 225.4), (225.5, 325.4)],
-    "pm10": [(0, 54), (55, 154), (155, 254), (255, 354), (355, 424), (425, 604)],
-    "o3":   [(0, 54), (55, 70), (71, 85), (86, 105), (106, 200), (201, 604)],
-    "co":   [(0.0, 4.4), (4.5, 9.4), (9.5, 12.4), (12.5, 15.4), (15.5, 30.4), (30.5, 50.4)],
-    "so2":  [(0, 35), (36, 75), (76, 185), (186, 304), (305, 604), (605, 1004)],
-    "no2":  [(0, 53), (54, 100), (101, 360), (361, 649), (650, 1249), (1250, 2049)],
+    "pm25": [(0, 30), (31, 60), (61, 90), (91, 120), (121, 250)],
+    "pm10": [(0, 50), (51, 100), (101, 250), (251, 350), (351, 430)],
+    "no2":  [(0, 40), (41, 80), (81, 180), (181, 280), (281, 400)],
+    "o3":   [(0, 50), (51, 100), (101, 168), (169, 208), (209, 748)],
+    "co":   [(0.0, 1.0), (1.1, 2.0), (2.1, 10.0), (10.1, 17.0), (17.1, 34.0)],
+    "so2":  [(0, 40), (41, 80), (81, 380), (381, 800), (801, 1600)],
 }
-AQI_BANDS = [(0, 50), (51, 100), (101, 150), (151, 200), (201, 300), (301, 500)]
+AQI_BANDS = [(0, 50), (51, 100), (101, 200), (201, 300), (301, 400), (401, 500)]
 CATEGORIES = [
     {"key": "good", "label": "Good", "color": "#3dfc9e"},
-    {"key": "moderate", "label": "Moderate", "color": "#ffc247"},
-    {"key": "poor", "label": "Poor", "color": "#ff9640"},
-    {"key": "unhealthy", "label": "Unhealthy", "color": "#ff5c85"},
-    {"key": "severe", "label": "Severe", "color": "#ef4fc0"},
-    {"key": "hazardous", "label": "Hazardous", "color": "#c93a5a"},
+    {"key": "satisfactory", "label": "Satisfactory", "color": "#ffc247"},
+    {"key": "moderate", "label": "Moderately polluted", "color": "#ff9640"},
+    {"key": "poor", "label": "Poor", "color": "#ff5c85"},
+    {"key": "very_poor", "label": "Very poor", "color": "#ef4fc0"},
+    {"key": "severe", "label": "Severe", "color": "#c93a5a"},
 ]
+MIN_POLLUTANTS = 3  # CPCB: at least three, one of them PM2.5 or PM10
 _MW = {"no2": 46.006, "so2": 64.066, "o3": 48.0, "co": 28.01}
-# EPA truncation: decimals kept per parameter (in EPA units)
-_TRUNC = {"pm25": 1, "pm10": 0, "o3": 0, "so2": 0, "no2": 0, "co": 1}
+# decimals the table is printed to
+_DECIMALS = {"pm25": 0, "pm10": 0, "o3": 0, "so2": 0, "no2": 0, "co": 1}
 # How the processed archive stores each parameter
 ARCHIVE_UNITS = {"pm25": "ugm3", "pm10": "ugm3", "no2": "ugm3",
                  "o3": "ugm3", "so2": "ugm3", "co": "mgm3"}
@@ -52,41 +53,42 @@ def unit_label(code: str) -> str:
     return UNIT_LABELS.get((code or "").lower(), code)
 
 
-def to_epa_unit(parameter: str, value: float, unit: str = "ugm3") -> float | None:
-    """Convert a concentration to the EPA unit for its parameter (25 C, 1 atm)."""
+def to_cpcb_unit(parameter: str, value: float, unit: str = "ugm3") -> float | None:
+    """Convert to the table's unit: ug/m3, or mg/m3 for CO (25 C, 1 atm)."""
     unit = _UNIT_ALIASES.get(unit)
     if unit is None or parameter not in BREAKPOINTS:
         return None
     if parameter in ("pm25", "pm10"):
         return float(value)  # ug/m3 across all our sources
-    if unit == "ppb":
-        ppb = float(value)
-    elif unit == "ppm":
-        ppb = float(value) * 1000.0
-    elif unit == "ugm3":
-        ppb = float(value) * 24.45 / _MW[parameter]
-    else:  # mgm3
-        ppb = float(value) * 1000.0 * 24.45 / _MW[parameter]
-    return ppb / 1000.0 if parameter == "co" else ppb
+    if unit == "ugm3":
+        ugm3 = float(value)
+    elif unit == "mgm3":
+        ugm3 = float(value) * 1000.0
+    else:  # ppb or ppm
+        ppb = float(value) * (1000.0 if unit == "ppm" else 1.0)
+        ugm3 = ppb * _MW[parameter] / 24.45
+    return ugm3 / 1000.0 if parameter == "co" else ugm3
 
 
-def _truncate(parameter: str, value: float) -> float:
-    q = 10 ** _TRUNC[parameter]
-    return math.floor(value * q) / q
+def _round(parameter: str, value: float) -> float:
+    q = 10 ** _DECIMALS[parameter]
+    return math.floor(value * q + 0.5) / q
 
 
 def pollutant_aqi(parameter: str, value: float, unit: str = "ugm3") -> int | None:
     if value is None or value < 0:
         return None
-    conc = to_epa_unit(parameter, value, unit)
+    conc = to_cpcb_unit(parameter, value, unit)
     if conc is None:
         return None
-    conc = _truncate(parameter, conc)
+    conc = _round(parameter, conc)
     table = BREAKPOINTS[parameter]
     for (c_lo, c_hi), (i_lo, i_hi) in zip(table, AQI_BANDS):
-        if c_lo <= conc <= c_hi:
+        if conc <= c_hi:
             return round((i_hi - i_lo) / (c_hi - c_lo) * (conc - c_lo) + i_lo)
-    return 500  # above the top breakpoint
+    # Severe has no printed upper bound: carry the Very poor slope on, up to 500
+    c_lo, c_hi = table[-1]
+    return min(500, max(401, round(400 + (conc - c_hi) * 100 / (c_hi - c_lo))))
 
 
 def overall_aqi(concs: dict[str, float], units: dict[str, str]) -> tuple[int, str, dict[str, int]]:
@@ -95,8 +97,8 @@ def overall_aqi(concs: dict[str, float], units: dict[str, str]) -> tuple[int, st
         a = pollutant_aqi(p, v, units.get(p, "ugm3"))
         if a is not None:
             subs[p] = a
-    if not subs:
-        raise ValueError("no computable pollutants")
+    if len(subs) < MIN_POLLUTANTS or not ({"pm25", "pm10"} & set(subs)):
+        raise ValueError("too few pollutants for an index")
     dominant = max(subs, key=subs.get)
     return subs[dominant], dominant, subs
 
