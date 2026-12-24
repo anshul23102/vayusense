@@ -128,3 +128,25 @@ def test_the_agent_gets_one_live_source_when_the_feed_covers_the_city(feed, monk
         "concs": {"pm25": {"value": 254.0, "unit": "µg/m³"}}, "last_updated": datetime.now(IST).isoformat(), "stations": 1})
     snap = json.loads(tools.get_city_snapshot("Delhi"))
     assert "live" not in snap and snap["live_index"]["category"] == "Poor"
+
+
+def test_a_half_published_hour_does_not_drop_stations_already_read(feed, monkeypatch):
+    feed(rows("Delhi", "A", hours_old=2, pm25=200, no2=40, o3=20) + rows("Mumbai", "B", hours_old=2, pm25=80, no2=20, o3=10))
+    assert cpcb_feed.get_city("Mumbai")
+    newer = rows("Delhi", "A", hours_old=1, pm25=300, no2=None, o3=30)
+    monkeypatch.setattr(cpcb_feed, "_download", lambda key: newer)
+    cpcb_feed._next_try = 0.0
+    delhi = cpcb_feed.get_city("Delhi")
+    assert cpcb_feed.get_city("Mumbai")["subs"]["pm25"] == 80
+    assert delhi["subs"] == {"pm25": 300, "no2": 40, "o3": 30}
+    # the time shown is that of the oldest value used
+    assert delhi["last_updated"] < (datetime.now(IST) - timedelta(minutes=90)).isoformat()
+
+
+def test_readings_past_the_age_limit_are_forgotten(feed, monkeypatch):
+    feed(rows("Delhi", "A", hours_old=10, pm25=200, no2=40, o3=20))
+    cpcb_feed.get_city("Delhi")
+    monkeypatch.setattr(cpcb_feed, "_download", lambda key: [])
+    cpcb_feed._next_try = 0.0
+    cpcb_feed.get_city("Delhi")
+    assert cpcb_feed._rows == []
