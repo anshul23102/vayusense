@@ -24,15 +24,20 @@ def _isolated(monkeypatch):
 # ---- fake ADK runner -------------------------------------------------------
 
 class _Event:
-    def __init__(self, author, text=None, calls=(), partial=False):
+    def __init__(self, author, text=None, calls=(), partial=False, results=()):
         self.author = author
         self.partial = partial
         self._calls = calls
+        self._results = results
         self.content = (SimpleNamespace(parts=[SimpleNamespace(text=text)])
                         if text is not None else None)
 
     def get_function_calls(self):
         return [SimpleNamespace(name=n, args=a) for n, a in self._calls]
+
+
+    def get_function_responses(self):
+        return [SimpleNamespace(response={"result": r}) for r in self._results]
 
 
 def _fake_runner(monkeypatch, events=None, boom=None):
@@ -212,6 +217,17 @@ def test_ask_returns_answer_trace_and_session(monkeypatch):
     assert body["session_id"]
 
 
+def test_ask_reports_figures_no_tool_returned(monkeypatch):
+    _fake_runner(monkeypatch, [
+        _Event("data_analyst", results=['{"daily_mean": 92.4}']),
+        _Event("health_advisor", text="PM2.5 is 92, up from 55."),
+    ])
+    body = client.post("/api/ask", json={"question": "How is Delhi?"}).json()
+    assert body["check"] == {"checked": 2, "unsupported": ["55"]}
+    stream = client.post("/api/ask/stream", json={"question": "How is Delhi?"}).text
+    assert '"type": "check", "checked": 2, "unsupported": ["55"]' in stream
+
+
 def test_ask_reuses_the_session_id(monkeypatch):
     _fake_runner(monkeypatch, [_Event("health_advisor", text="ok")])
     first = client.post("/api/ask", json={"question": "hi"}).json()["session_id"]
@@ -290,10 +306,10 @@ def test_stream_emits_session_tools_deltas_done_and_dedupes_tool_calls(monkeypat
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/event-stream")
     frames = _sse(r)
-    assert [f["type"] for f in frames] == ["session", "tool", "delta", "delta", "done"]
+    assert [f["type"] for f in frames] == ["session", "tool", "delta", "delta", "check", "done"]
     assert frames[1]["tool"] == "get_forecast"
     assert all("internal analysis" not in json.dumps(f) for f in frames)   # analyst text never streamed
-    assert frames[-2] == {"type": "delta", "text": "Likely to worsen.", "partial": False}
+    assert frames[-3] == {"type": "delta", "text": "Likely to worsen.", "partial": False}
 
 
 def test_stream_reports_an_error_frame_instead_of_dropping_the_connection(monkeypatch):

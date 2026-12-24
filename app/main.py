@@ -37,6 +37,7 @@ from pydantic import BaseModel
 
 from agents.advisory import generate_advisory, generate_advisory_batch
 from agents.alerts import get_active_alerts
+from agents import checker
 from agents.agent import root_agent
 from agents import tools as data_tools
 from agents.aqi import (ARCHIVE_UNITS, category as aqi_category, overall_aqi,
@@ -682,6 +683,13 @@ def _validate_ask(body: AskBody, request: Request) -> str | None:
     return None
 
 
+async def _check_figures(session_id: str, question: str, answer: str, run_events: list) -> dict:
+    """Which figures in the answer no tool returned, over the whole conversation."""
+    session = await runner.session_service.get_session(app_name="vayusense", user_id="web", session_id=session_id)
+    events = list(session.events if session else []) + run_events
+    return checker.check(answer, checker.evidence(events) + [question])
+
+
 @app.post("/api/ask")
 async def ask(body: AskBody, request: Request):
     question = body.question.strip()
@@ -700,7 +708,7 @@ async def ask(body: AskBody, request: Request):
                 app_name="vayusense", user_id="web", session_id=session_id
             )
         content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
-        answer, analysis, trace = "", "", []
+        answer, analysis, trace, run_events = "", "", [], []
         async for event in runner.run_async(
             user_id="web", session_id=session.id, new_message=content
         ):
@@ -709,6 +717,7 @@ async def ask(body: AskBody, request: Request):
             # that the answer is grounded, a literal list of the real function
             # calls (name + args) that produced it, so a user can see this
             # wasn't free-form generation over the question alone.
+            run_events.append(event)
             for call in event.get_function_calls():
                 trace.append({"agent": event.author, "tool": call.name, "args": dict(call.args or {})})
             if event.content and event.content.parts and event.content.parts[0].text:
@@ -721,7 +730,8 @@ async def ask(body: AskBody, request: Request):
                 {"error": "The agent didn't return an answer. Please try rephrasing your question."},
                 status_code=502,
             )
-        return {"answer": answer or analysis, "analysis": analysis, "session_id": session.id, "trace": trace}
+        return {"answer": answer or analysis, "analysis": analysis, "session_id": session.id, "trace": trace,
+                "check": await _check_figures(session.id, question, answer or analysis, run_events)}
     except Exception as e:
         log.exception("ask() failed for question=%r", question)
         return JSONResponse({"error": _friendly_llm_error(e)}, status_code=503)
@@ -753,7 +763,7 @@ async def ask_stream(body: AskBody, request: Request):
                 )
             yield sse({"type": "session", "session_id": session.id})
             content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
-            got_answer = False
+            got_answer, final_text, run_events = False, "", []
             # Under StreamingMode.SSE, ADK's aggregator re-emits the same
             # accumulated event as a turn assembles (the same mechanism that
             # sends a text delta as partial=True chunks then one final
@@ -768,6 +778,7 @@ async def ask_stream(body: AskBody, request: Request):
                 user_id="web", session_id=session.id, new_message=content,
                 run_config=RunConfig(streaming_mode=StreamingMode.SSE),
             ):
+                run_events.append(event)
                 for call in event.get_function_calls():
                     args = dict(call.args or {})
                     key = (event.author, call.name, json.dumps(args, sort_keys=True, default=str))
@@ -781,11 +792,15 @@ async def ask_stream(body: AskBody, request: Request):
                 if event.author != "data_analyst" and event.content and event.content.parts \
                         and event.content.parts[0].text:
                     got_answer = True
+                    part = event.content.parts[0].text
+                    final_text = final_text + part if event.partial else part
                     yield sse({"type": "delta", "text": event.content.parts[0].text,
                                "partial": bool(event.partial)})
             if not got_answer:
                 yield sse({"type": "error",
                            "error": "The agent didn't return an answer. Please try rephrasing your question."})
+            else:
+                yield sse({"type": "check", **await _check_figures(session.id, question, final_text, run_events)})
             yield sse({"type": "done"})
         except Exception as e:
             log.exception("ask_stream() failed for question=%r", question)

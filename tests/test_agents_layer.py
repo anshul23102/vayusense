@@ -1,13 +1,12 @@
 """Agent layer: ADK wiring, RAG retrieval, and the advisory
 generator. Gemini is never called; embeddings and the genai client are faked."""
 import json
-import zlib
 from types import SimpleNamespace
 
-import numpy as np
 import pytest
 
 from agents import advisory, agent, rag, tools
+from vayurag import store, tables
 
 
 # ---- ADK wiring --------------------------------------------------------------
@@ -20,7 +19,7 @@ def test_analyst_has_exactly_the_data_tools_and_hands_off_via_state():
     analyst = agent.data_analyst_agent
     assert {t.__name__ for t in analyst.tools} == {
         "get_city_snapshot", "get_trend", "get_worst_stations", "get_human_impact",
-        "get_forecast", "get_year_over_year", "list_cities", "get_active_alerts_tool"}
+        "get_forecast", "get_year_over_year", "list_cities", "get_active_alerts_tool", "get_analysis"}
     assert analyst.output_key == "analysis"
     assert "Do NOT give lifestyle advice" in analyst.instruction
 
@@ -46,55 +45,43 @@ def test_model_comes_from_the_environment_with_a_sane_default():
 
 # ---- RAG ----------------------------------------------------------------------
 
-def _hash_embed(texts, task_type):
-    """Deterministic bag-of-words vectors, so similarity ranking is testable."""
-    out = np.zeros((len(texts), 256))
-    for i, t in enumerate(texts):
-        for w in "".join(c.lower() if c.isalnum() else " " for c in t).split():
-            out[i, zlib.crc32(w.encode()) % 256] += 1
-    return out
-
-
 @pytest.fixture
-def fake_embeddings(monkeypatch):
-    monkeypatch.setattr(rag, "_embed", _hash_embed)
-    rag._corpus_embeddings.cache_clear()
-    yield
-    rag._corpus_embeddings.cache_clear()
+def keyword_only(monkeypatch):
+    """The real committed corpus, with the embedding call failing."""
+    def no_network(_):
+        raise RuntimeError("offline")
+    monkeypatch.setattr(store.index(), "embed", no_network)
 
 
-def test_a_query_identical_to_a_passage_retrieves_that_passage_first(fake_embeddings):
-    for entry in rag.CORPUS:
-        top = rag.retrieve_guidelines(entry["text"], top_k=1)
-        assert entry["text"] in top and entry["source"] in top
+def test_retrieved_passages_name_their_source_and_page(keyword_only):
+    out = rag.retrieve_guidelines("vehicle restrictions extended to Sonipat", top_k=1)
+    assert "Sonipat" in out
+    assert "(source: CAQM revised Graded Response Action Plan" in out and ", page 1)" in out
 
 
-def test_results_are_ordered_by_descending_similarity(fake_embeddings):
-    query = "WHO ozone guideline 100 8-hour"
-    lines = rag.retrieve_guidelines(query, top_k=5).splitlines()
-    q = _hash_embed([query], "q")[0]
-    sims = []
-    for line in lines:
-        text = next(c["text"] for c in rag.CORPUS if c["text"] in line)
-        v = _hash_embed([text], "d")[0]
-        sims.append(float(v @ q / (np.linalg.norm(v) * np.linalg.norm(q))))
-    assert sims == sorted(sims, reverse=True)
-    assert len(lines) == 5
+def test_retrieval_respects_top_k(keyword_only):
+    assert len(rag.retrieve_guidelines("ozone", top_k=2).splitlines()) == 2
+    assert len(rag.retrieve_guidelines("ozone", top_k=99).splitlines()) == rag.MAX_PASSAGES
 
 
-def test_retrieval_respects_top_k(fake_embeddings):
-    assert len(rag.retrieve_guidelines("ozone", top_k=1).splitlines()) == 1
+def test_retrieval_says_so_when_nothing_matches(keyword_only):
+    assert rag.retrieve_guidelines("zzzz qqqq") == "No matching passage found."
+
+
+def test_every_passage_has_a_vector():
+    index = store.index()
+    assert index.vectors is not None and len(index.vectors) == len(index.docs) > 400
 
 
 def test_corpus_is_well_formed():
-    ids = [c["id"] for c in rag.CORPUS]
+    ids = [c["id"] for c in tables.CORPUS]
     assert len(ids) == len(set(ids))
-    assert all(c["source"] and c["text"] for c in rag.CORPUS)
+    assert all(c["source"] and c["text"] for c in tables.CORPUS)
 
 
 def test_corpus_figures_agree_with_the_constants_the_app_uses():
     # The WHO 24-hour passage and the tool constants must not drift apart.
-    who24 = next(c["text"] for c in rag.CORPUS if c["id"] == "who_24h")
+    who24 = next(c["text"] for c in tables.CORPUS if c["id"] == "who_24h")
     for key, value in tools.WHO_24H.items():
         if key != "co":
             assert str(int(value)) in who24

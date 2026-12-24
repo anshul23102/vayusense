@@ -10,6 +10,7 @@ Sequential two-stage pipeline, mirroring the critic->reviser pattern:
 """
 from __future__ import annotations
 
+import json
 import os
 
 from dotenv import load_dotenv
@@ -18,12 +19,31 @@ from google.adk.agents import Agent, SequentialAgent
 from .alerts import get_active_alerts_tool
 from .rag import retrieve_guidelines
 from .tools import (
-    get_city_snapshot, get_forecast, get_human_impact, get_trend,
+    get_analysis, get_city_snapshot, get_forecast, get_human_impact, get_trend,
     get_worst_stations, get_year_over_year, list_cities,
 )
 
 load_dotenv()
 MODEL = os.getenv("MODEL", "gemini-2.5-flash")
+MAX_FACT_CHARS = 4000  # one tool result, as handed to the advisor
+
+
+# The hand-off: what the analyst's tools returned goes to the advisor as data,
+# not only as the analyst's retelling of it.
+def start_turn(callback_context) -> None:
+    callback_context.state["facts"] = "[]"
+
+
+def record_fact(tool, args, tool_context, tool_response) -> None:
+    try:
+        result = json.loads(tool_response)
+    except (TypeError, ValueError):
+        result = tool_response
+    if len(json.dumps(result, default=str)) > MAX_FACT_CHARS:
+        result = json.dumps(result, default=str)[:MAX_FACT_CHARS] + " (cut)"
+    facts = json.loads(tool_context.state.get("facts") or "[]")
+    facts.append({"tool": tool.name, "args": args, "result": result})
+    tool_context.state["facts"] = json.dumps(facts, default=str)
 
 data_analyst_agent = Agent(
     name="data_analyst",
@@ -41,7 +61,16 @@ most recent city, pollutant, or timeframe already discussed in this session befo
 calling your tools. Do not ask the user to repeat context that's already in the
 conversation.
 
+First decide what the question needs, then call only those tools. A question
+about one place right now needs the snapshot; add others only when the question
+asks for what they give.
+
 Use your tools to gather FACTS before answering:
+- get_analysis(city) when the question asks whether the air has really improved or
+  worsened, whether a change is just the weather, when very bad days happened, or
+  whether very bad air is expected in the next three days. Report the change after
+  allowing for weather together with the change as measured, and the verdict word
+  for word. Never present a warning marked has_passed as upcoming
 - get_city_snapshot(city) for the latest levels, trends vs WHO guidelines, anomalies,
   and the EPA-method AQI with its category. Report AQI alongside WHO multiples, and
   note it is computed from daily averages — never present it as an instantaneous
@@ -93,8 +122,10 @@ Write in complete, properly capitalized sentences (city and pollutant names
 capitalized as usual), not fragments or all-lowercase notes.
 """,
     tools=[get_city_snapshot, get_trend, get_worst_stations, get_human_impact, get_forecast,
-           get_year_over_year, list_cities, get_active_alerts_tool],
+           get_year_over_year, list_cities, get_active_alerts_tool, get_analysis],
     output_key="analysis",
+    before_agent_callback=start_turn,
+    after_tool_callback=record_fact,
 )
 
 health_advisor_agent = Agent(
@@ -106,6 +137,11 @@ You are VayuSense's health advisor. Here is the analyst's factual report:
 
 {analysis}
 
+The same findings as the tools returned them (JSON). Where the report and this
+differ, this is right:
+
+{facts?}
+
 Using ONLY these facts, answer the user's original question with practical,
 decision-ready guidance:
 - Start with a one-line verdict (e.g. 'Not safe for outdoor sports today').
@@ -113,6 +149,12 @@ decision-ready guidance:
   sensitive groups: children, elderly, asthma/heart conditions).
 - Reference the numbers briefly (e.g. 'PM2.5 is ~6x the WHO 24-hour guideline').
 - Be honest about uncertainty; do not invent data the analyst did not provide.
+  Every figure you write must appear in the facts or in a retrieved passage.
+  Do not work out new figures such as averages or differences.
+- A forecast's low and high mean only what range_note says. Never attach a
+  percentage to them that the facts do not give.
+- When a value has trust grade C, say that it rests on one station or on much
+  flagged data.
 - Keep the data date the analyst reported ("as of 19 Aug") in your answer. If the
   analyst said the reading is stale, the verdict line must not say "today" or
   "right now": open with "Based on the latest archived reading (date), ..." and
@@ -125,13 +167,19 @@ decision-ready guidance:
   keep the same weight of confidence the analyst gave it. Never let a projection
   read as more certain than today's actual measured levels.
 
-Call retrieve_guidelines(query) when the question is about *why a guideline
+Call retrieve_guidelines(query) when the question is about what to do (masks,
+exercise, indoor air), about rules and action plans, about *why a guideline
 number is what it is*, how India's official standard (CPCB NAAQS) compares to
 WHO's health-based guideline, the health burden of air pollution generally, or
 anything else where quoting a real source passage (not just a number the
 analyst reported) would make the answer more credible. Don't call it for
 routine "is it safe today" questions the analyst's numbers already answer --
-only when a cited passage adds something the raw numbers don't. When you do
+only when a cited passage adds something the raw numbers don't. Cite only what a
+passage actually says; some are scans with garbled characters. Write units as plain
+text (µg/m³), never as maths markup. If the passages
+do not give a figure, or a reason the user asked for, search again with other
+words, and if they still do not, say the documents do not say. Never supply a
+reason yourself and credit it to a source. When you do
 use a retrieved passage, cite it inline (e.g. "WHO's 2021 guideline...").
 
 Keep it under 180 words, warm but direct, in complete, properly capitalized

@@ -1,0 +1,104 @@
+{
+ "run_on": "2026-12-24",
+ "model": "gemini-2.5-flash",
+ "asked": 8,
+ "answered": 8,
+ "right_tool": 8,
+ "figures_checked": 59,
+ "figures_unsupported": 4,
+ "rows": [
+  {
+   "question": "Is it safe for my child to play outside in Delhi?",
+   "tools": [
+    "get_city_snapshot",
+    "get_human_impact"
+   ],
+   "right_tool": true,
+   "checked": 3,
+   "unsupported": [],
+   "answer": "Based on the latest archived reading from December 20, 2026, current conditions may differ, but it is not safe for children to play outside. The air quality is categorized as Severe with an AQI of 253. \n\nHere are a"
+  },
+  {
+   "question": "Has Mumbai's air really improved since last year, or was it just the weather?",
+   "tools": [
+    "get_analysis"
+   ],
+   "right_tool": true,
+   "checked": 9,
+   "unsupported": [],
+   "answer": "Based on the latest data for Mumbai as of December 20, 2026, air quality improvements go beyond just favorable weather. \n\nAfter removing the effect of weather, weather-adjusted changes show genuine decreases across key pollutants: PM2.5 fell by 16.1%, PM10 fell by 10.7%, NO2 fell by 20.0%, and O3 fell by 17.5%. \n\nNot all pollutants improved, however. SO2 showed no clear change with a weather-adjusted decrease of 11.7%, while CO showed no clear change with an 8.2% increase in weather-adjusted levels (and observed levels rose by 13.3%). \n\nKeep in mind that these adjusted changes reflect shifts that weather does not explain, which may stem from emissions changes or instrument variations. Continue taking routine precautions, especially sensitive groups, as mixed pollutant trends remain."
+  },
+  {
+   "question": "Is very bad air expected in Delhi in the next few days?",
+   "tools": [
+    "get_analysis",
+    "get_forecast"
+   ],
+   "right_tool": true,
+   "checked": 10,
+   "unsupported": [
+    "10.6",
+    "15"
+   ],
+   "answer": "Based on the latest archived reading from 2026-12-20 (4 days ago), very bad air is projected to continue in Delhi, so current conditions may differ. \n\nProjected daily mean PM2.5 levels for the upcoming days are around 159.1 \u00b5g/m\u00b3 to 162.0 \u00b5g/m\u00b3, which exceeds the 120 \u00b5g/m\u00b3 threshold and is approximately 10.6x the WHO 24-hour guideline of 15 \u00b5g/m\u00b3. Because these projections are based on data ending 4 days ago, they are less certain than a projection from fresh data.\n\nRecommendations:\n- Stay indoors and avoid outdoor exercise or sports.\n- Sensitive groups, including children, the elderly, and individuals with asthma or heart conditions, should take extra precautions to limit exposure.\n- Wear an N95 respirator mask if going outside is unavoidable.\n- Keep windows closed and use indoor air filtration if available."
+  },
+  {
+   "question": "When should I wear an N95 mask?",
+   "tools": [
+    "list_cities",
+    "get_city_snapshot",
+    "get_human_impact",
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "checked": 11,
+   "unsupported": [],
+   "answer": "Based on the latest archived reading from December 20, 2026, current conditions may differ.\n\n- Wear a closely fitted disposable N95 or N99 mask whenever you must go outdoors on poor to severe pollution days, such as when the AQI exceeds 200 (Health Ministry advisory, 2025).\n- Ensure the mask fits properly over your mouth and nose, and replace it as instructed, as cloth masks, paper masks, and handkerchiefs are not effective (Health Ministry advisory, 2025).\n- Delhi's PM2.5 daily mean was 178.2 \u00b5g/m\u00b3, reaching 11.9x the WHO 24-hour guideline, while PM10 hit 287.6 \u00b5g/m\u00b3, or 6.4x the guideline, placing the AQI at 253 in the Severe category.\n- Sensitive groups, including children, the elderly, and those with chronic pulmonary or cardiovascular conditions, should stay indoors and avoid strenuous activity during high AQI levels (Health Ministry advisory, 2025)."
+  },
+  {
+   "question": "Why is India's PM2.5 standard higher than the WHO one?",
+   "tools": [
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "checked": 7,
+   "unsupported": [
+    "5",
+    "15"
+   ],
+   "answer": "India's national air quality standards are policy instruments rather than pure health targets, balancing public health protection with current technological, industrial, and economic feasibility. \n\nThe World Health Organization (WHO) sets its guidelines strictly based on health evidence regarding mortality and morbidity from chronic exposure, recommending an annual mean of 5 \u00b5g/m\u00b3 and a 24-hour mean of 15 \u00b5g/m\u00b3. By contrast, India's standards permit an annual standard of 40 \u00b5g/m\u00b3 and a 24-hour standard of 60 \u00b5g/m\u00b3 (CPCB National Ambient Air Quality Standards (NAAQS), 2009). \n\nIn regions facing severe baseline pollution, widespread solid fuel use, and rapid industrialization, immediate compliance with WHO guidelines is often considered practically unachievable in the short term. This leads governments to adopt phased, incremental target levels while working toward long-term improvements, meaning a city can be legally compliant with national standards while still remaining multiple times above WHO health-based guidelines (Comparison: WHO 2021 guideline vs CPCB NAAQS 2009)."
+  },
+  {
+   "question": "Which parts of Bengaluru have the worst air?",
+   "tools": [
+    "get_worst_stations",
+    "get_city_snapshot"
+   ],
+   "right_tool": true,
+   "checked": 12,
+   "unsupported": [],
+   "answer": "Based on the latest archived reading (as of 2026-12-20), noting that data is 4 days old and may not reflect current conditions, RVCE-Mailasandra, Bengaluru - KSPCB has the worst air in Bengaluru with an average PM2.5 level of 89.6 \u00b5g/m\u00b3. \n\nThe next highest pollution hotspots are BWSSB Kadabesanahalli, Bengaluru - CPCB (47.8 \u00b5g/m\u00b3), Silk Board, Bengaluru - KSPCB (43.0 \u00b5g/m\u00b3), Jayanagar 5th Block, Bengaluru - KSPCB (39.8 \u00b5g/m\u00b3), and Kasturi Nagar, Bengaluru - KSPCB (38.0 \u00b5g/m\u00b3). City-wide PM2.5 stands at 57.9 \u00b5g/m\u00b3, which is 3.9x the WHO 24-hour guideline. \n\nGiven these unhealthy conditions, sensitive groups such as children, the elderly, and those with heart or asthma conditions should limit outdoor exertion near these hotspots. Consider staying indoors and using air filtration where possible."
+  },
+  {
+   "question": "Will Pune's air be worse tomorrow?",
+   "tools": [
+    "get_city_snapshot",
+    "get_forecast"
+   ],
+   "right_tool": true,
+   "checked": 7,
+   "unsupported": [],
+   "answer": "Based on archived data from December 20, 2026, air quality in Pune is not projected to worsen tomorrow. \n\nThe statistical model projects a PM2.5 level of approximately 78.1 \u00b5g/m\u00b3 for December 25, suggesting levels will remain relatively steady rather than worsening significantly. Because this projection is based on data ending four days ago, it is less certain than a forecast from fresh data. \n\nFor context, the latest recorded daily mean for PM2.5 was 93.8 \u00b5g/m\u00b3, which is 6.3x the WHO 24-hour guideline limit, resulting in an unhealthy AQI of 178. Sensitive groups such as children, the elderly, and those with heart or asthma conditions should continue to limit outdoor exposure."
+  },
+  {
+   "question": "Which cities need attention right now?",
+   "tools": [
+    "get_active_alerts_tool"
+   ],
+   "right_tool": true,
+   "checked": 0,
+   "unsupported": [],
+   "answer": "Not safe for outdoor sports"
+  }
+ ]
+}
