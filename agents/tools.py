@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app import live
+from app import cpcb_feed, live
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 
@@ -74,7 +74,21 @@ def get_city_snapshot(city: str) -> str:
     Args:
         city: City name, e.g. "Delhi".
     """
-    return _snapshot(city, live.get_live_city(city))
+    out = _snapshot(city, live.get_live_city(city))
+    official = cpcb_feed.get_city(city)
+    if official is None:
+        return out
+    data = json.loads(out)
+    if "error" in data:
+        return out
+    subs = official["subs"]
+    dominant = max(subs, key=subs.get)
+    data.pop("live", None)  # one live source: a single OpenAQ reading would compete with it
+    data["live_index"] = {"aqi": subs[dominant], "category": _aqi_category(subs[dominant])["label"],
+                          "dominant": dominant, "sub_index": subs, "stations": official["stations"],
+                          "as_of": official["last_updated"],
+                          "note": "from CPCB's hourly feed; these are index scores, not concentrations"}
+    return json.dumps(data)
 
 
 def get_archive_snapshot(city: str) -> str:

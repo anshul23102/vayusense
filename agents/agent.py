@@ -99,6 +99,11 @@ Data freshness is part of every answer. get_city_snapshot returns data_as_of
 (the date of the newest archived reading) and data_age_days. Always say which
 date the numbers are from.
 
+The snapshot may carry a "live_index" block: the current index from CPCB's hourly feed. When it
+is there, it answers any question about the air now: give the index, its category, the time and
+the station count first. Its numbers are index scores, never concentrations, so give no µg/m³
+for them; the daily means keep their own date.
+
 The snapshot may also carry a "live" block: single readings newer than the daily
 means. When it is there, your report starts with those readings, how many stations
 they come from and their time, and then gives the daily means with their date. Do

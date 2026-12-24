@@ -8,8 +8,16 @@ def _clear_caches():
         fn.cache_clear()
 
 
-def test_get_forecast_serves_winner_with_citation():
+def _pin_today(monkeypatch):
+    """The day after the data ends, so the count of upcoming days never depends on the calendar."""
+    from datetime import timedelta
+    end = tools._daily()["date"].max().date()
+    monkeypatch.setattr(tools, "_today", lambda: end + timedelta(days=1))
+
+
+def test_get_forecast_serves_winner_with_citation(monkeypatch):
     _clear_caches()
+    _pin_today(monkeypatch)
     out = json.loads(tools.get_forecast("Delhi", "pm25", 3))
     assert "error" not in out
     assert out["method"] in {"naive", "damped_trend", "gbt", "transformer"}
@@ -22,6 +30,7 @@ def test_get_forecast_serves_winner_with_citation():
 
 def test_get_forecast_falls_back_when_artifacts_missing(monkeypatch):
     _clear_caches()
+    _pin_today(monkeypatch)
     monkeypatch.setattr(tools, "_forecasts", lambda: (_ for _ in ()).throw(FileNotFoundError()))
     out = json.loads(tools.get_forecast("Delhi", "pm25", 3))
     assert out["method"] == "damped_trend"

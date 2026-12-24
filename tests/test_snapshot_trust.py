@@ -33,7 +33,7 @@ def test_a_live_value_does_not_carry_the_archive_trust_grade(monkeypatch):
     monkeypatch.setattr(main.data_tools, "get_city_snapshot", lambda city: json.dumps(snap))
     monkeypatch.setattr(main.live, "get_live_city",
                         lambda city: {"concs": {"pm25": {"value": 80.0, "unit": "µg/m³"}}})
-    monkeypatch.setattr(main, "_city_aqi", lambda city, **kw: {"source": "live"})
+    monkeypatch.setattr(main, "_city_aqi", lambda city, **kw: {"source": "live", "provider": "openaq"})
     out = main.snapshot("Delhi")["pollutants"]
     assert not {"trust", "stations", "stations_available"} & set(out["pm25"])
     assert out["o3"]["trust"] == "B"

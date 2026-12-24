@@ -1147,14 +1147,15 @@ async function refresh(){
         $('pollBasis').textContent=`Sub-AQI per pollutant · ${a.basis}`;
         $('pollGrid').innerHTML=Object.entries(a.sub_aqi).map(([p,sub],i)=>{
           const b=bandOf(sub); const sv=s.pollutants[p]||{};
-          const conc=a.concs&&a.concs[p]!==undefined?a.concs[p]:(sv.daily_mean!==undefined?sv.daily_mean:'–');
-          const unit=unitLabel((a.units&&a.units[p])||POLL_UNITS[p]||'µg/m³');
+          const scoreOnly=a.provider==='cpcb';
+          const conc=scoreOnly?sub:(a.concs&&a.concs[p]!==undefined?a.concs[p]:(sv.daily_mean!==undefined?sv.daily_mean:'–'));
+          const unit=scoreOnly?'sub-index':unitLabel((a.units&&a.units[p])||POLL_UNITS[p]||'µg/m³');
           return `<div class="s4"><button type="button" class="objCard cardIn" style="animation-delay:${i*40}ms;border-left:3px solid ${b.color};width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit"
             onclick="$('paramSel').value='${p}';$('paramSel').dispatchEvent(new Event('change'));$('trend').scrollIntoView({behavior:'smooth'})">
             <div class="cardIcon" style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:${b.color}1f;color:${b.color}"><svg style="width:20px;height:20px"><use href="#${POLL_ICON[p]||'ic-pm25'}"/></svg></div>
             <div style="color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.8px">${POLL_NAMES[p]||p}</div>
             <div class="num" style="font-size:26px;font-weight:600;margin:4px 0">${conc}<span style="font-size:13px;color:var(--dim);font-family:'Onest'"> ${unit}</span></div>
-            <div style="font-size:12px"><span style="color:${textSafeColor(b.key,b.color)}">● ${b.label}</span> · AQI ${sub}${sv.times_who_limit!=null?` · ${sv.times_who_limit}× WHO (daily)`:''}</div>
+            <div style="font-size:12px"><span style="color:${textSafeColor(b.key,b.color)}">● ${b.label}</span> ${scoreOnly?'':` · AQI ${sub}${sv.times_who_limit!=null?` · ${sv.times_who_limit}× WHO (daily)`:''}`}</div>
           </button></div>`}).join('');
       }
     }catch(e){}
@@ -1199,7 +1200,9 @@ async function renderTrust(){
     if(myToken!==refreshToken)return;
     if(!res.ok){box.style.display='none';return;}
     box.style.display='';
-    $('trustLive').textContent=(t.live
+    $('trustLive').textContent=(t.live&&t.live.provider==='cpcb'
+      ?`The headline figure comes from CPCB's hourly feed, ${t.live.stations} station${t.live.stations===1?'':'s'}. `
+      :t.live
       ?`The headline figure comes from single latest readings at ${t.live.stations} station${t.live.stations===1?'':'s'}. `
       :'No live reading right now, so the headline figure comes from the archive. ')
       +'Below are the latest full daily means, and how much stands behind each.';

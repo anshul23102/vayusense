@@ -8,3 +8,4 @@ import pytest
 @pytest.fixture(autouse=True)
 def _no_live_network(monkeypatch):
     monkeypatch.delenv("OPENAQ_API_KEY", raising=False)
+    monkeypatch.delenv("DATA_GOV_IN_API_KEY", raising=False)
