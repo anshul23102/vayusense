@@ -84,6 +84,15 @@ def get_city_snapshot(city: str) -> str:
     Args:
         city: City name, e.g. "Delhi".
     """
+    return _snapshot(city, live.get_live_city(city))
+
+
+def get_archive_snapshot(city: str) -> str:
+    """The same snapshot without asking OpenAQ, for work that loops over every city."""
+    return _snapshot(city, None)
+
+
+def _snapshot(city: str, reading: dict | None) -> str:
     df = _daily()
     d = df[df["city"].str.lower() == city.lower()]
     if d.empty:
@@ -132,7 +141,6 @@ def get_city_snapshot(city: str) -> str:
         out["aqi_basis"] = "CPCB National AQI method applied to daily averages"
     except ValueError:
         pass
-    reading = live.get_live_city(city)
     if reading:
         out["live"] = {
             "as_of": reading["last_updated"], "stations": reading["stations"],

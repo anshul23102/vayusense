@@ -8,7 +8,6 @@ import os
 import time
 import uuid
 from collections import defaultdict, deque
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -464,8 +463,9 @@ def city_aqi(city: str = "Delhi"):
     # that actually produced its "aqi" — no city can show a live hero number
     # while its own ranking row silently used a different (stale) basis.
     others = [c for c in json.loads(data_tools.list_cities()) if c.lower() != city.lower()]
-    with ThreadPoolExecutor(max_workers=max(len(others), 1)) as pool:
-        results = list(pool.map(lambda c: _city_aqi(c, allow_fetch=True), others))
+    # Never fetch 35 cities inside one request: OpenAQ allows 60 calls a minute.
+    live.refresh_in_background(others)
+    results = [_city_aqi(c, allow_fetch=False) for c in others]
     ranking = [{"city": main_out["city"], "aqi": main_out["aqi"],
                 "category": main_out["category"]["label"], "key": main_out["category"]["key"],
                 "dominant": main_out["dominant"], "source": main_out["source"]}]
@@ -477,6 +477,9 @@ def city_aqi(city: str = "Delhi"):
     ranking.sort(key=lambda x: -x["aqi"])
     main_out["ranking"] = ranking
     main_out["ranking_basis"] = "live measurements where available (cached up to 45 min), CPCB-method archive fallback otherwise"
+    waiting = live.pending(others)
+    if waiting:
+        main_out["ranking_basis"] += f". Live readings for {waiting} more cities are still arriving: reload in a few minutes"
     main_out["of"] = len(ranking)
     main_out["rank"] = next((i + 1 for i, r in enumerate(ranking)
                              if r["city"].lower() == city.lower()), None)

@@ -5,7 +5,7 @@ and "identify patterns, trends, and anomalies".
 
 Deliberately built on statistics the pipeline already computes and already
 trusts elsewhere: category() and times_who_limit are exactly what
-get_city_snapshot() already returns per pollutant; the rolling z-score is
+get_archive_snapshot() already returns per pollutant; the rolling z-score is
 the same column the ingestion pipeline uses to silently drop sensor-fault
 city-days (see benchmark/extend_2026.py's run_pipeline docstring). This
 module adds no new statistics, only a new lens on ones already tested.
@@ -16,7 +16,7 @@ import json
 from datetime import date
 
 from .aqi import CATEGORIES, category, pollutant_label
-from .tools import _daily, _today, get_city_snapshot, list_cities
+from .tools import _daily, _today, get_archive_snapshot, list_cities
 
 CATEGORY_BREACH = {"moderate", "poor", "very_poor", "severe"}  # AQI 101 and up
 WHO_BREACH_MULTIPLE = 2.0
@@ -124,7 +124,7 @@ def get_active_alerts() -> list[dict]:
     alerts: list[dict] = []
     for city in cities:
         try:
-            snap = json.loads(get_city_snapshot(city))
+            snap = json.loads(get_archive_snapshot(city))
         except Exception:
             continue
         if "error" in snap:

@@ -15,7 +15,7 @@ def _snap(data_date: str, age: int):
 def _wire(monkeypatch, data_date: str, today: date):
     age = (today - date.fromisoformat(data_date)).days
     monkeypatch.setattr(alerts, "list_cities", lambda: json.dumps(["Imphal"]))
-    monkeypatch.setattr(alerts, "get_city_snapshot", lambda city: _snap(data_date, age))
+    monkeypatch.setattr(alerts, "get_archive_snapshot", lambda city: _snap(data_date, age))
     monkeypatch.setattr(alerts, "_today", lambda: today)
     monkeypatch.setattr(alerts, "_anomaly_alerts", lambda city: [])
 
@@ -36,7 +36,7 @@ def test_an_old_pollutant_in_a_current_city_is_left_out(monkeypatch):
     _wire(monkeypatch, "2026-12-20", date(2026, 12, 24))
     snap = json.loads(_snap("2026-12-20", 4))
     snap["pollutants"]["so2"]["latest_date"] = "2025-07-27"
-    monkeypatch.setattr(alerts, "get_city_snapshot", lambda city: json.dumps(snap))
+    monkeypatch.setattr(alerts, "get_archive_snapshot", lambda city: json.dumps(snap))
     assert [a["type"] for a in alerts.get_active_alerts()] == ["category_breach"]
 
 
