@@ -26,8 +26,7 @@ class UnknownSeriesError(Exception):
     CONTEXT_DAYS, or a horizon beyond what the model was trained for is
     asked of it -- e.g. a city added to the archive after the last training
     run. Callers (ml/bench.py) catch this specifically and skip the
-    transformer for that series, the same way a series with no arima_plus
-    match is already skipped today."""
+    transformer for that series."""
 
 
 @lru_cache(maxsize=1)

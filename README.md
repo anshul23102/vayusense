@@ -61,7 +61,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
 | 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
-| 📈 **Forecasts that compete in public** | Five forecasting methods (plus BigQuery ML ARIMA_PLUS when a current run exists), backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
+| 📈 **Forecasts that compete in public** | Five forecasting methods, backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
 
@@ -90,7 +90,7 @@ flowchart TD
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
     D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
-    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting (BigQuery ML ARIMA_PLUS when a current run exists)"] --> F
+    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting"] --> F
     F["FastAPI application (app/main.py)\nlanding + dashboard + city pages + REST API + chat SSE"] --> G
     G["Docker container\ndeployed on Render"]
 ```
@@ -159,7 +159,6 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 | 3 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 37 |
 | 4 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 27 |
 | 5 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 13 |
-| - | **BigQuery ML ARIMA_PLUS** | SQL-trained time-series models. Scored only when a BigQuery run covers the same period as the backtest; the last run (data to July 2026) is currently too old | not scored |
 
 The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the best-scoring method that has stored forecasts** for each series and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the weather-aware model has a mean error of 7.28, against 8.27 for naive persistence.
 
@@ -239,10 +238,9 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 <table>
 <tr><td valign="top">
 
-**Google Cloud**
+**Google**
 - Gemini 2.5 Flash: both agents
 - Google ADK: sequential multi-agent orchestration + session memory
-- BigQuery ML: ARIMA_PLUS forecasting (optional, scored only when a current run exists)
 
 </td><td valign="top">
 
@@ -290,8 +288,8 @@ agents/           ADK agent definitions (analyst, advisor), tools, alerts
 app/              FastAPI application: routes, Jinja2 templates, static assets
 data/             Processed datasets (parquet)
 deploy/           Dockerfile and data refresh notes
-docs/             Pitch deck, architecture diagrams, design specs, README assets
-ml/               Forecast training, backtesting, BigQuery ML integration
+docs/             Design specs and README assets
+ml/               Forecast training and backtesting
 tests/            pytest suite (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint for the web service
 ```
@@ -310,15 +308,13 @@ vayusense/
 ├── app/
 │   ├── main.py             # FastAPI routes + REST API
 │   ├── weather.py          # Open-Meteo current-weather fetcher
-│   ├── data_sync.py        # cache invalidation on data refresh
 │   └── templates/
 │       ├── landing.html    # public landing page
 │       ├── summary.html    # /dashboard
 │       └── index.html      # /city/<slug> instrument panel
 ├── ml/
 │   ├── bench.py            # local forecaster training + backtest
-│   ├── backtest.py         # rolling-origin backtest harness
-│   └── bq_arima.py         # BigQuery ML ARIMA_PLUS integration
+│   └── backtest.py         # rolling-origin backtest harness
 ├── vayudata/               # data build: units, stations, quality flags, fault detector
 ├── ingest/                 # station list for live readings
 ├── benchmark/              # GPU benchmark notebook + recorded results
@@ -444,7 +440,7 @@ Stated up front because they are the first things worth asking about.
 - **Health advice is stricter than the index where WHO's guidelines call for it.** It steps up when a pollutant passes 1, 2, 3.5, 8 or 15 times its WHO 24-hour guideline, and is never milder than the CPCB category.
 - **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). OpenAQ allows 60 requests a minute, so the other cities in the ranking are read in the background and fill in over a few minutes. The archive lags real time by several days.
 - **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model uses weather, and it is only as good as the weather forecast it is given.
-- **The bench has two honest limits.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic. And BigQuery ML ARIMA_PLUS is only included when its run covers the same period as the backtest: scores from a run on older data were measured on a different window and are not comparable (comparing them once made it appear to win 104 series). Re-running it needs a Google Cloud project with billing.
+- **The bench has an honest limit.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
 - **Hosting is a free instance.** It sleeps when idle, so the first visit after a quiet spell is slow.
 

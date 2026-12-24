@@ -147,7 +147,7 @@ def test_every_series_is_served_by_its_best_method_that_has_stored_forecasts():
 def test_a_method_without_stored_forecasts_is_skipped_when_choosing_what_to_serve():
     import pandas as pd
     stored = pd.DataFrame({"method": ["naive", "gbt"]})
-    mae = {"arima_plus": 0.1, "naive": 3.0, "gbt": 2.0, "transformer": 1.0}   # best two are not stored
+    mae = {"weather_model": 0.1, "naive": 3.0, "gbt": 2.0, "transformer": 1.0}   # best two are not stored
     assert tools._served_method(stored, mae) == "gbt"
     assert tools._served_method(pd.DataFrame({"method": []}), mae) is None
 

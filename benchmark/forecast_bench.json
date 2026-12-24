@@ -10,13 +10,10 @@
   "naive": "Naive persistence",
   "damped_trend": "Damped trend",
   "gbt": "Gradient boosting",
-  "arima_plus": "BigQuery ML ARIMA_PLUS",
   "transformer": "Transformer (global, multi-city)",
   "weather_model": "Weather-aware gradient boosting"
  },
- "excluded_methods": {
-  "arima_plus": "its BigQuery run is too old to compare with the current backtest window"
- },
+ "excluded_methods": {},
  "series": [
   {
    "city": "Agartala",
