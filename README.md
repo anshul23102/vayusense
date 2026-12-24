@@ -227,10 +227,28 @@ sequenceDiagram
     HA-->>U: one-line verdict + 2–4 concrete, safety-first recommendations
 ```
 
-1. **`data_analyst_agent`** gathers facts before saying anything, using eight tools: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_human_impact`, `get_forecast`, `get_year_over_year`, `list_cities`, and `get_active_alerts_tool`. It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
-2. **`health_advisor_agent`** receives that report through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to pull a real, citable passage (WHO's health-based guideline, India's CPCB NAAQS standard) when explaining *why* a threshold is what it is, reserved for questions where a cited source adds something the raw numbers don't, not routine "is it safe today" checks.
+1. **`data_analyst_agent`** gathers facts before saying anything, using nine tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_human_impact`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool` and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
+2. **`health_advisor_agent`** receives that report, and the tools' own results as JSON, through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to quote an official document on what to do, on rules and action plans, or on why a threshold is what it is.
 
-This facts-first, advice-second separation keeps every recommendation auditable and sharply reduces the risk of an LLM inventing a statistic.
+This facts-first, advice-second separation keeps every recommendation auditable.
+
+**Every figure is checked.** After the answer, `agents/checker.py` looks for each number in the tool results behind it and the page lists any it cannot find. It is plain code, not another model call. It shows that a figure was not made up, not that it is used correctly, and it cannot catch an invented explanation.
+
+### The documents it quotes
+
+`vayurag/` holds 519 passages: WHO's 2021 air quality guidelines and summary, the Pollution Board's 2019 air quality report, the Health Ministry's 2025 advisory (a scan, so some characters are garbled), the National Clean Air Programme, CAQM's September 2026 action plan announcement, US EPA's AQI guides, and hand-checked standard values (guideline tables do not survive text extraction). Each passage keeps its source and page. The WHO text is CC BY-NC-SA 3.0 IGO.
+
+Finding the right passage, measured on 30 questions written by the author (`python -m vayurag.evaluate`), 15 used to choose the method and 15 kept back. "Found" means an answering passage is in the top three:
+
+| Method | Found, tuning half | Found, kept-back half |
+|---|---|---|
+| Keywords (BM25) | 53% | 60% |
+| Embeddings (used) | 80% | 80% |
+| Both, fused | 67% | 93% |
+
+Embeddings were chosen on the tuning half. With 15 questions a half, one question is 7 points, so this does not settle embeddings against fusion. A second-pass reranker was tried and did not help. Keywords are the fallback when the embedding service is unavailable.
+
+On eight questions put to the live agents (`python -m agents.evaluate`, Gemini 2.5 Flash), all eight called a tool the question needed, and 55 of 59 figures were found in the data. The other four were WHO limits quoted from memory and a ratio the model worked out itself. Results vary from run to run.
 
 Each browser session keeps a stable `session_id` shared by both agents across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
 
@@ -412,7 +430,7 @@ data/             Processed datasets (parquet)
 deploy/           Dockerfile and deployment configuration
 docs/             Pitch deck, architecture diagrams, design specs, README assets
 ml/               Forecast training, backtesting, BigQuery ML integration
-tests/            355 tests, pytest (run in CI by .github/workflows/tests.yml)
+tests/            379 tests, pytest (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint, written but never used for the live deployment
 ```
 
@@ -423,7 +441,7 @@ render.yaml       Render blueprint, written but never used for the live deployme
 vayusense/
 ├── agents/
 │   ├── agent.py          # ADK sequential pipeline definition
-│   ├── tools.py           # data_analyst_agent's 8 tools
+│   ├── tools.py           # data_analyst_agent's 9 tools
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
 │   ├── aqi.py              # EPA-method AQI computation, category bands
 │   └── ...
@@ -448,7 +466,7 @@ vayusense/
 │   ├── deck/                # hackathon submission deck
 │   ├── superpowers/specs/   # every feature's design spec, written before code
 │   └── readme/              # README banner + assets
-├── tests/                  # 355 tests
+├── tests/                  # 379 tests
 ├── deploy/Dockerfile
 └── render.yaml
 ```
@@ -526,11 +544,11 @@ vayusense/
 
 ## ✅ Testing
 
-**355 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
+**379 tests** covering the data build (units, quality flags, aggregation, fault detector), the AQI computation, the weather-aware forecaster, the agent tools and ADK wiring, RAG retrieval, forecasting, alerts, live-data overlay, the data-sync safeguards and the HTTP layer (with Gemini faked so nothing needs the network or a key).
 
 ```bash
 pytest -q
-# 355 passed
+# 379 passed
 ```
 
 ## 🚀 Running locally

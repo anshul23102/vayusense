@@ -1,0 +1,39 @@
+{
+ "passages": 519,
+ "dev": {
+  "keyword": {
+   "hit_at_3": 0.533,
+   "mrr": 0.399,
+   "n": 15
+  },
+  "dense": {
+   "hit_at_3": 0.8,
+   "mrr": 0.786,
+   "n": 15
+  },
+  "hybrid": {
+   "hit_at_3": 0.667,
+   "mrr": 0.55,
+   "n": 15
+  }
+ },
+ "test": {
+  "keyword": {
+   "hit_at_3": 0.6,
+   "mrr": 0.545,
+   "n": 15
+  },
+  "dense": {
+   "hit_at_3": 0.8,
+   "mrr": 0.732,
+   "n": 15
+  },
+  "hybrid": {
+   "hit_at_3": 0.933,
+   "mrr": 0.744,
+   "n": 15
+  }
+ },
+ "answerable_from_the_old_18_passages": 5,
+ "questions": 30
+}

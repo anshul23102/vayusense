@@ -213,6 +213,13 @@ def _damped_fallback(city: str, parameter: str, days: int, d: pd.DataFrame) -> s
     })
 
 
+def range_note(method: str) -> str:
+    """What the low and high around a forecast mean; it differs by method."""
+    if method == "weather_model":
+        return "low to high should contain the actual value about 4 times in 5"
+    return "low to high is a rough spread from past errors, not a confidence interval with a known probability"
+
+
 def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
     """The method actually served for a series: the lowest-error method whose
     forecasts are stored. The scoreboard can crown BigQuery ML ARIMA_PLUS, but
@@ -343,7 +350,11 @@ def get_forecast(city: str, parameter: str, days: int = 3) -> str:
     """
     days = max(1, min(int(days), 7))
     raw = json.loads(_get_forecast_unanchored(city, parameter, 7))
-    return json.dumps(raw if "error" in raw else _annotate_forecast(raw, days, upcoming_only=True))
+    if "error" in raw:
+        return json.dumps(raw)
+    out = _annotate_forecast(raw, days, upcoming_only=True)
+    out["range_note"] = range_note(out["method"])
+    return json.dumps(out)
 
 
 def get_forecast_bench(city: str, parameter: str) -> str:
@@ -502,4 +513,39 @@ def get_human_impact(city: str) -> str:
             "sustained above the WHO annual guideline of 5 ug/m3). Illustrative estimate, not a "
             "medical or actuarial diagnosis."
         ),
+    })
+
+
+ANALYSIS_PATH = Path(__file__).resolve().parents[1] / "benchmark" / "analysis.json"
+
+
+def get_analysis(city: str) -> str:
+    """What changed and what may be coming for a city: the change since last year
+    after allowing for weather (with the change as measured), very poor PM2.5
+    warnings one to three days ahead with their track record, and recent spells.
+
+    Args:
+        city: City name, e.g. "Delhi".
+    """
+    if not ANALYSIS_PATH.exists():
+        return json.dumps({"error": "analysis not built"})
+    report = json.loads(ANALYSIS_PATH.read_text())
+    mine = lambda rows: [r for r in rows if r["city"].lower() == city.lower()]
+    changes, warnings = mine(report["trends"]), mine(report["warnings"]["ahead"])
+    spells = mine(report["episodes"]["list"])
+    if not (changes or warnings or spells):
+        return json.dumps({"error": f"no analysis for city '{city}'"})
+    today = str(_today())
+    keep = ("parameter", "years", "observed_pct", "adjusted_pct", "low_pct", "high_pct", "stations", "verdict")
+    return json.dumps({
+        "city": city, "data_until": report["data_until"], "today": today,
+        "changes": [{k: r[k] for k in keep if k in r} for r in changes],
+        "changes_note": "adjusted_pct is the change weather does not explain; it may come from emissions "
+                        "or instruments",
+        "very_poor_means_pm25_above": report["episodes"]["threshold_pm25"],
+        "warnings": [{"date": w["date"], "probability": round(w["probability"], 2), "warn": w["warn"],
+                      "issued_from_data_of": w["issued"], "has_passed": w["date"] < today} for w in warnings],
+        "warning_record_one_day_ahead": report["warnings"]["scores_by_days_ahead"]["1"]["model"],
+        "very_poor_spells_on_record": len(spells),
+        "latest_very_poor_spells": spells[-3:],
     })

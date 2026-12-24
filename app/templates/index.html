@@ -215,6 +215,8 @@
   .bot.thinking i{display:inline-block;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.2}}
   .bot.error{background:rgba(255,138,163,.08);border-color:rgba(255,138,163,.35)}
+  .checkLine{font-size:11px;color:var(--dim);margin-top:8px}
+  .checkLine.bad{color:#ffb86b}
   .traceRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .traceLabel{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);font-weight:700;margin-right:2px}
   .traceChip{font-size:10.5px;font-family:'SF Mono',ui-monospace,monospace;color:var(--blueSolid);
@@ -2042,6 +2044,12 @@ async function ask(){
         const msg=JSON.parse(line.slice(6));
         if(msg.type==='session'&&msg.session_id)SESSION_ID=msg.session_id;
         else if(msg.type==='tool')addChip(msg);
+        else if(msg.type==='check'&&msg.checked){
+          const bad=msg.unsupported;
+          ansEl.insertAdjacentHTML('afterend',`<div class="checkLine${bad.length?' bad':''}">${bad.length
+            ?`Not found in the data used: ${esc(bad.join(', '))}. Treat ${bad.length>1?'these figures':'this figure'} with care.`
+            :`${msg.checked} figure${msg.checked>1?'s':''} checked against the data used.`}</div>`);
+        }
         else if(msg.type==='delta'){
           const firstDelta=!gotAny;
           gotAny=true;
