@@ -1,0 +1,11 @@
+{
+ "commit": "14e828e3ad35f131a001ae3088f902b640a289d7",
+ "files": {
+  "data/processed/daily_city.parquet": "d4fdc8cfafd0013ba17ef6ba8ad39f4a95539cb57e205f309e33c104a0cfa996",
+  "data/processed/station_league.parquet": "2f5f5fc536f25418cf20558e677af3c02b378cb927ba8dc86bfdf826ed3779a8",
+  "data/processed/forecasts.parquet": "5e24b5e4d7007c3b8b920d943b8b89c700c97e01f6d625be47fe00b1a6fbc2ea",
+  "data/processed/weather_days.parquet": "bf00c414fe4d246e81ad821e8301bf843cdd5591beab51389f9e060ea56d7522",
+  "benchmark/forecast_bench.json": "b4324541ec9a28cb12cf204cc9dd0726292f6daa7ff3f10605c25be2ca827acb",
+  "benchmark/analysis.json": "428af3b1f377fc8c4efedee8d347b710145bba101f6f41ee06909895b33d4a64"
+ }
+}
