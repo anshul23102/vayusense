@@ -429,7 +429,7 @@ VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user,
 - Render deploys each push to `main`. Add `[skip render]` to the commit message to push without deploying.
 - Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `DATA_GOV_IN_API_KEY` and `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
 - The server installs `requirements.txt` only. Training and tests also need `ml/requirements-ml.txt`.
-- Data does not refresh by itself. See `deploy/nightly-refresh.md` for how it is rebuilt.
+- Live readings update by themselves. The archive is rebuilt weekly and published after review: see `deploy/nightly-refresh.md`.
 
 An earlier deployment ran on Google Cloud Run until its free-trial credit ended. The GPU benchmark runs separately, offline, on a Colab T4.
 
