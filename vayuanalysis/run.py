@@ -2,7 +2,7 @@
 
     python -m vayuanalysis.run
 
-Needs the weather of `python -m vayucast.weather` and `vayucast.weather.fetch_observed`.
+Needs the weather of `python -m vayucast.weather`.
 """
 from __future__ import annotations
 

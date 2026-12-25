@@ -7,3 +7,7 @@ pytest==9.1.1
 torch==2.13.0
 # the fault detector's review pictures (vayudata.evaluate)
 matplotlib==3.11.1
+# the pretrained half of the blended forecast (vayucast/pretrained.py); the server only reads
+# its stored forecasts
+chronos-forecasting==3.0.0
+transformers==5.27.1

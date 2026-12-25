@@ -253,19 +253,45 @@ def _damped_fallback(city: str, parameter: str, days: int, d: pd.DataFrame) -> s
 
 def range_note(method: str) -> str:
     """What the low and high around a forecast mean; it differs by method."""
-    if method == "weather_model":
+    if method in ("weather_model", PREFERRED_METHOD):
         return "low to high should contain the actual value about 4 times in 5"
     return "low to high is a rough spread from past errors, not a confidence interval with a known probability"
 
 
+# Served wherever it is stored and scored. The bench's 24 days are too few to pick a winner per
+# series: over a year this blend removed more error (17%) than picking winners did (13%).
+PREFERRED_METHOD = "blend"
+
+
 def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
-    """The method actually served for a series: the lowest-error method whose
-    forecasts are stored. A method can score best without having stored forecasts
+    """The method actually served for a series: the blend, or without one the
+    lowest-error method whose forecasts are stored. A method can score best without having stored forecasts
     for a series; serving the best one that exists, and saying so, beats silently
     substituting a generic fallback that has no measured error."""
     available = set(series_rows["method"])
     candidates = {m: v for m, v in mae.items() if m in available}
+    if PREFERRED_METHOD in candidates:
+        return PREFERRED_METHOD
     return min(candidates, key=candidates.get) if candidates else None
+
+
+def _why_served(served: str, winner: str, entry: dict, bench: dict) -> str:
+    label, mae = bench["methods"][served], entry["mae"][served]
+    if served == PREFERRED_METHOD:
+        text = (f"Served by {label}, chosen because it had the lowest error of the methods compared "
+                f"in a year-long test across all cities and pollutants. On this series' latest "
+                f"held-out days its MAE was {mae} ug/m3 ({bench['fold_scheme']['note']}). ")
+        if served != winner:
+            text += (f"{bench['methods'][winner]} scored lower on those few days "
+                     f"(MAE {entry['mae'][winner]} ug/m3), too few to prefer it. ")
+        return text
+    if served == winner:
+        return (f"Served by {label}, which beat {len(entry['mae']) - 1} competing methods "
+                f"on held-out backtests of real data (MAE {mae} ug/m3; "
+                f"{bench['fold_scheme']['note']}). ")
+    return (f"Served by {label}, the best-scoring method with stored forecasts "
+            f"(MAE {mae} ug/m3). {bench['methods'][winner]} scored lower, but no "
+            "forecast from it is stored for this series. ")
 
 
 def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
@@ -307,13 +333,7 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
                 for r in rows.itertuples()
             ],
             "methodology": (
-                (f"Served by {label}, which beat {len(entry['mae']) - 1} competing methods "
-                 f"on held-out backtests of real data (MAE {mae_val} ug/m3; "
-                 f"{bench['fold_scheme']['note']}). "
-                 if served == winner else
-                 f"Served by {label}, the best-scoring method with stored forecasts "
-                 f"(MAE {mae_val} ug/m3). {bench['methods'][winner]} scored lower, but no "
-                 "forecast from it is stored for this series. ")
+                _why_served(served, winner, entry, bench)
                 + "A short-term statistical projection, "
                 "not a meteorological forecast; reliability drops beyond 3-5 days."
             ),
@@ -368,10 +388,10 @@ def get_forecast_for_chart(city: str, parameter: str, days: int = 3) -> str:
 
 
 def get_forecast(city: str, parameter: str, days: int = 3) -> str:
-    """Project the next few days of a pollutant's daily mean. Serves the best-scoring of
-    six benchmarked methods (naive persistence, damped trend, gradient boosting,
-    global Transformer, a weather-aware gradient boosting model; stored) that has stored forecasts for this city+pollutant, and cites that method's
-    measured historical error. A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
+    """Project the next few days of a pollutant's daily mean. Serves a blend of
+    a weather-aware model and the pretrained Chronos-3, the best of the methods in a year-long
+    test, or the best-scoring other method where the blend is not available, and cites that
+    method's measured historical error. A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
 
     Rows are counted from TODAY: days=1 is tomorrow. Every row has days_from_today.
     If forecast_is_stale is true the projection starts from old data and CANNOT answer a

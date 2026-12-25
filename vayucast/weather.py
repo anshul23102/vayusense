@@ -192,4 +192,7 @@ def fetch_all(store: Path = STORE, today: date | None = None, log=print) -> None
 if __name__ == "__main__":
     say = lambda m: print(m, flush=True)
     fetch_all(log=say)
+    # not a command of its own: with every file already saved it ended within half a second,
+    # and Python crashed while closing on GitHub
+    fetch_observed(log=say)
     fetch_latest(log=say)

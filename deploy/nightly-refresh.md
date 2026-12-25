@@ -17,7 +17,6 @@ pip install -r requirements.txt -r ml/requirements-ml.txt
 python -m ml.train_transformer   # retrain the Transformer
 python -m vayucast.weather        # past and upcoming weather forecasts, CAMS (into data/external/)
 python -m ml.bench               # regenerate the forecasts and their scores
-python -c "from vayucast import weather; weather.fetch_observed()"
 python -m vayuanalysis.run       # changes, bad spells, early warnings
 python -m ml.freshness           # exits 1 if anything is stale
 ```

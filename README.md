@@ -90,7 +90,7 @@ flowchart TD
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
     D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
-    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting"] --> F
+    E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting, blend with Chronos-3"] --> F
     F["FastAPI application (app/main.py)\nlanding + dashboard + city pages + REST API + chat SSE"] --> G
     G["Docker container\ndeployed on Render"]
 ```
@@ -154,13 +154,14 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 
 | # | Method | How it works | Series won |
 |---|---|---|---|
-| 1 | **Weather-aware gradient boosting** | One model for all cities and pollutants. Predicts the change from today from recent history, the season and the weather forecast for the target day, with a calibrated 80% range | **79** |
-| 2 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | 57 |
-| 3 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 37 |
-| 4 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 27 |
-| 5 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 13 |
+| 1 | **Weather-aware blend with Chronos-3** | The average of the weather-aware model below and [Chronos-3 mini](https://huggingface.co/amazon/chronos-3-mini), a pretrained forecasting model given the last 180 days and the same weather forecast | **84** |
+| 2 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | 46 |
+| 3 | **Weather-aware gradient boosting** | One model for all cities and pollutants. Predicts the change from today from recent history, the season and the weather forecast for the target day, with a calibrated 80% range | 24 |
+| 4 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 28 |
+| 5 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 21 |
+| 6 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 10 |
 
-The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the best-scoring method that has stored forecasts** for each series and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the weather-aware model has a mean error of 7.28, against 8.27 for naive persistence.
+The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the blend** wherever it could be scored (181 series) and the best-scoring stored method for the other 32, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the blend has a mean error of 6.89 and the weather-aware model 7.28, against 8.27 for naive persistence.
 
 ### A full year, not 24 days
 
@@ -176,6 +177,21 @@ The local methods are scored on identical held-out days (8 windows of 3 days ove
 | NO2 | 11% | 80% |
 
 It helps more the further ahead it looks: 7% one day ahead, 21% seven days ahead. It also had a lower error than the CAMS global model for every pollutant, even after scaling CAMS by its last 30 days of local error. CAMS is a much coarser model than a city's own stations, so that is a modest bar. Details are in `benchmark/weather_forecast.json`.
+
+### Why the blend is served
+
+A second year-long test compared the methods on the same 82,309 forecasts: every fifth day, 1 to 7 days ahead, December 2025 to December 2026, with settings chosen on earlier months. Chronos-3's training data ends in January 2025, so it had not seen this period.
+
+| Method | Error removed compared with "no change" |
+|---|---|
+| **Blend** | **17.4%** |
+| Chronos-3 mini with weather | 16.8% |
+| Weather-aware gradient boosting | 13.9% |
+| Picking the best recent method for each series | 13.5% |
+| Damped trend | -3.9% |
+| Gradient boosting per series | -27.2% |
+
+The blend beat the weather-aware model in all 13 months; its error is about 4% smaller. Its 80% range held the actual value 83% of the time. Picking a winner per series from a few recent days did worse than using one good model everywhere, so the app no longer does that where the blend is available. Per-series gradient boosting was refitted monthly here rather than for every forecast, which counts against it, and the Transformer is left out because it was trained on part of this period. The test is `python -m benchmark.fair_test`.
 
 Three limits. The backtest assumes the data for a day is available that day, while the public archive runs a few days late. Satellite fire counts (NASA FIRMS, 2018 to 2025) were tried and added nothing measurable. A trial that trained only on 2025 onwards did clearly worse (5% mean error removed against 13%), so this model also learns from older years.
 
@@ -365,7 +381,7 @@ vayusense/
 
 | Route | Method | Description |
 |---|---|---|
-| `/api/forecast?city=&parameter=&days=` | GET | Short-term projection from the bench-winning method, with cited error |
+| `/api/forecast?city=&parameter=&days=` | GET | Short-term projection from the served method, with cited error |
 | `/api/forecast_bench?city=&parameter=` | GET | Full backtest scoreboard across all methods |
 | `/api/analysis?city=` | GET | Weather-adjusted change since last year, very poor spells, early warnings |
 | `/api/benchmark` | GET | Recorded GPU-vs-CPU benchmark results (live-served, never hardcoded) |
@@ -440,8 +456,8 @@ Stated up front because they are the first things worth asking about.
 - **The index is India's CPCB National AQI** (Good, Satisfactory, Moderately polluted, Poor, Very poor, Severe), with the breakpoints from the government's [launch release](https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654). It is applied to daily averages, or to single live readings, while CPCB defines it on 24-hour values (8-hour for ozone and carbon monoxide). As CPCB requires, there is no index without three pollutants, one of them PM2.5 or PM10. The 2023 and 2024 archive holds PM2.5 alone, so those years have no index.
 - **Health advice is stricter than the index where WHO's guidelines call for it.** It steps up when a pollutant passes 1, 2, 3.5, 8 or 15 times its WHO 24-hour guideline, and is never milder than the CPCB category.
 - **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). OpenAQ allows 60 requests a minute, so the other cities in the ranking are read in the background and fill in over a few minutes. The archive lags real time by several days.
-- **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model uses weather, and it is only as good as the weather forecast it is given.
-- **The bench has an honest limit.** Picking the best of five methods on the same folds it was scored on makes the winner's error slightly optimistic.
+- **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model and the blend use weather, and they are only as good as the weather forecast they are given.
+- **The bench has an honest limit.** The error shown for one series comes from its latest 24 days, a small sample. Where the blend is not available, picking the best method on the same folds it was scored on makes that error slightly optimistic.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
 - **Hosting is a free instance.** It sleeps when idle, so the first visit after a quiet spell is slow.
 
