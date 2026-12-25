@@ -1,0 +1,58 @@
+{
+ "runs": {
+  "polars": [
+   {
+    "seconds": 72.6725564590015,
+    "peak_gb": 1.62643968
+   },
+   {
+    "seconds": 70.83532141699106,
+    "peak_gb": 1.67288832
+   },
+   {
+    "seconds": 72.47317449998809,
+    "peak_gb": 1.59858688
+   }
+  ],
+  "pandas": [
+   {
+    "seconds": 589.2091190830106,
+    "peak_gb": 1.838022656
+   }
+  ]
+ },
+ "machine": "macOS-27.3-arm64-arm-64bit",
+ "differences": {
+  "daily_city": [
+   "max_8h: 50165 rows"
+  ],
+  "daily_station": [
+   "max_8h: 492714 rows"
+  ],
+  "station_league": []
+ },
+ "flags": {
+  "pandas": {
+   "impossible": 66864,
+   "stuck": 577362,
+   "spike": 30662,
+   "all_zero": 129932,
+   "pm_order": 108580,
+   "at_limit": 28636,
+   "neighbour": 164075,
+   "hours": 28109576
+  },
+  "polars": {
+   "impossible": 66864,
+   "stuck": 577362,
+   "spike": 30662,
+   "all_zero": 129932,
+   "pm_order": 108580,
+   "at_limit": 28636,
+   "neighbour": 164075,
+   "hours": 28109576
+  }
+ },
+ "reports_identical": false,
+ "speedup": 8.184177907291327
+}

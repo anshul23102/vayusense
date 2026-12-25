@@ -223,6 +223,10 @@ A notebook compares the clean, aggregate, trend and anomaly steps in pandas on a
 
 The app and the data build (`vayudata/`) run on CPU with pandas. The GPU is used only in this benchmark.
 
+### The same build, faster on a CPU
+
+`benchmark/cpu_pipeline.py` is today's data build rewritten in [Polars](https://pola.rs). On an 8-core Apple M2 laptop with 86,015,010 raw readings it took 72 s (mean of 3 runs), against 589 s for pandas (1 run): **8.2×**. Part of the gain comes from replacing one slow percentile step, not from Polars itself. The tables matched except for one column, daily 8-hour maxima, where the comparison exposed a bug in the pandas version that has since been fixed. The nightly refresh still uses the pandas build. Run it with `python -m benchmark.cpu_benchmark`; the timings are in `benchmark/cpu_benchmark_results.json`.
+
 ---
 
 ## 🎨 The immersive design system
