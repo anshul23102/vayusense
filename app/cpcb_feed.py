@@ -21,7 +21,9 @@ URL = "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
 NAMES = {"PM2.5": "pm25", "PM10": "pm10", "NO2": "no2", "OZONE": "o3", "CO": "co", "SO2": "so2"}
 IST = timezone(timedelta(hours=5, minutes=30))
 TTL_SECONDS, RETRY_SECONDS, MAX_AGE_HOURS = 600, 300, 6
+WAIT_WITH_READINGS, WAIT_WITHOUT = 3, 12     # seconds a request waits for a download
 _lock = threading.Lock()
+_worker: threading.Thread | None = None
 _rows: list[dict] = []
 _next_try = 0.0
 
@@ -58,20 +60,33 @@ def _merge(old: list[dict], new: list[dict]) -> list[dict]:
     return list(kept.values())
 
 
-def _load(allow_fetch: bool) -> list[dict]:
+def _refresh(key: str) -> None:
     global _rows, _next_try
+    try:
+        _rows = _merge(_rows, _download(key))
+        _next_try = time.time() + TTL_SECONDS
+    except Exception as e:  # the message can carry the URL, and so the key
+        log.warning("government feed unavailable (%s)", type(e).__name__)
+        _next_try = time.time() + RETRY_SECONDS
+
+
+def _load(allow_fetch: bool) -> list[dict]:
+    """The download runs beside the request, which waits only so long for it: the feed
+    sometimes stalls, and readings already held are at most a few hours old."""
+    global _worker
     key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
     if not key:
         return []
     if allow_fetch:
         with _lock:
-            if time.time() >= _next_try:
-                try:
-                    _rows = _merge(_rows, _download(key))
-                    _next_try = time.time() + TTL_SECONDS
-                except Exception as e:  # the message can carry the URL, and so the key
-                    log.warning("government feed unavailable (%s)", type(e).__name__)
-                    _next_try = time.time() + RETRY_SECONDS
+            running = _worker is not None and _worker.is_alive()
+            if not running and time.time() >= _next_try:
+                _worker = threading.Thread(target=_refresh, args=(key,), daemon=True)
+                _worker.start()
+                running = True
+            worker = _worker
+        if running:
+            worker.join(WAIT_WITH_READINGS if _rows else WAIT_WITHOUT)
     return _rows
 
 

@@ -150,3 +150,31 @@ def test_readings_past_the_age_limit_are_forgotten(feed, monkeypatch):
     cpcb_feed._next_try = 0.0
     cpcb_feed.get_city("Delhi")
     assert cpcb_feed._rows == []
+
+
+@pytest.mark.parametrize("already_read", [True, False])
+def test_a_stalled_feed_does_not_keep_the_page_waiting(feed, monkeypatch, already_read):
+    import threading
+    import time
+    feed(rows("Delhi", "A", pm25=200, no2=40, o3=20))
+    if already_read:
+        assert cpcb_feed.get_city("Delhi")
+    release, started = threading.Event(), []
+    newer = rows("Delhi", "A", hours_old=0, pm25=300, no2=50, o3=30)
+
+    def stalled(key):
+        started.append(1)
+        release.wait(10)
+        return newer
+    monkeypatch.setattr(cpcb_feed, "_download", stalled)
+    monkeypatch.setattr(cpcb_feed, "WAIT_WITH_READINGS", 0.1)
+    monkeypatch.setattr(cpcb_feed, "WAIT_WITHOUT", 0.1)
+    cpcb_feed._next_try = 0.0
+    began = time.time()
+    got = cpcb_feed.get_city("Delhi")
+    cpcb_feed.get_city("Delhi")
+    assert time.time() - began < 2 and len(started) == 1     # one download, shared by all visitors
+    assert (got["subs"]["pm25"] == 200) if already_read else got is None
+    release.set()
+    cpcb_feed._worker.join(5)
+    assert cpcb_feed.get_city("Delhi")["subs"]["pm25"] == 300   # the late answer is still used
