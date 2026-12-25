@@ -1,6 +1,6 @@
 import pandas as pd
 
-from vayudata.aggregate import city_daily, station_daily
+from vayudata.aggregate import FLAG_COLUMNS, city_daily, station_daily
 
 DAY = pd.Timestamp("2026-01-05")
 
@@ -55,3 +55,14 @@ def test_eight_hour_maximum():
     frame = _hours(1, 1.0, parameter="co")
     frame.loc[8:15, "value"] = 5.0
     assert station_daily(frame).iloc[0].max_8h == 5.0
+
+
+def test_eight_hour_maximum_stays_with_its_pollutant_when_a_station_lacks_one():
+    """The first station has no CO; the second one's CO must not take another's average."""
+    hours = pd.date_range("2025-01-01", periods=24, freq="h")
+    frame = pd.concat([pd.DataFrame({
+        "station_id": station, "city": "Delhi", "parameter": parameter, "hour": hours,
+        "value": value, "valid": True, **{f: False for f in FLAG_COLUMNS}})
+        for station, parameter, value in [(1, "pm25", 50.0), (2, "co", 1.0), (2, "pm25", 80.0)]])
+    out = station_daily(frame).set_index(["station_id", "parameter"])["max_8h"]
+    assert out.to_dict() == {(1, "pm25"): 50.0, (2, "co"): 1.0, (2, "pm25"): 80.0}

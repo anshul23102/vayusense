@@ -14,8 +14,10 @@ def station_daily(flagged: pd.DataFrame) -> pd.DataFrame:
     d = flagged.drop_duplicates(KEYS + ["hour"]).sort_values(KEYS + ["hour"])
     d = d.assign(date=d["hour"].dt.floor("D"), ok=d["value"].where(d["valid"]),
                  flagged=d[FLAG_COLUMNS].any(axis=1))
-    # 8-hour running mean (at least 6 of the 8 hours), for CO and ozone
-    d["eight"] = (d.set_index("hour").groupby(KEYS, sort=False, observed=True)["ok"]
+    # 8-hour running mean (at least 6 of the 8 hours), for CO and ozone. The result is matched
+    # by position, so the groups must be sorted as `d` is: unsorted, pandas orders each key by
+    # first appearance, which differs when one station lacks a pollutant that another has.
+    d["eight"] = (d.set_index("hour").groupby(KEYS, sort=True, observed=True)["ok"]
                   .rolling("8h", min_periods=6).mean().to_numpy())
     out = d.groupby(KEYS + ["date"], as_index=False, observed=True).agg(
         mean=("ok", "mean"), max=("ok", "max"), count=("ok", "count"),
