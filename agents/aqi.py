@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
+import pandas as pd
+
 # (low, high) concentration for Good .. Very poor. ug/m3, except CO in mg/m3.
 BREAKPOINTS: dict[str, list[tuple[float, float]]] = {
     "pm25": [(0, 30), (31, 60), (61, 90), (91, 120), (121, 250)],
@@ -119,3 +122,28 @@ def category(aqi: int) -> dict:
         if lo <= aqi <= hi:
             return dict(cat)
     return dict(CATEGORIES[-1])
+
+
+def daily_index(daily: pd.DataFrame) -> pd.DataFrame:
+    """The index of every city and day in the archive: columns city, date, aqi. The same
+    numbers as overall_aqi day by day, worked out by column because the live server is slow."""
+    parts = []
+    for p, his in ((p, [hi for _, hi in t]) for p, t in BREAKPOINTS.items()):
+        rows = daily[(daily["parameter"] == p) & (daily["mean"] >= 0)]
+        conc = rows["mean"].to_numpy(float)
+        if ARCHIVE_UNITS[p] == "mgm3":
+            conc = conc * 1000.0 / 1000.0  # the round trip to_cpcb_unit makes
+        q = 10 ** _DECIMALS[p]
+        conc = np.floor(conc * q + 0.5) / q
+        band = np.searchsorted(his, conc)
+        lo, hi = np.array(BREAKPOINTS[p]).T
+        i_lo, i_hi = np.array(AQI_BANDS[:len(his)]).T
+        b = np.minimum(band, len(his) - 1)
+        sub = np.rint((i_hi[b] - i_lo[b]) / (hi[b] - lo[b]) * (conc - lo[b]) + i_lo[b])
+        severe = np.clip(np.rint(400 + (conc - hi[-1]) * 100 / (hi[-1] - lo[-1])), 401, 500)
+        parts.append(pd.DataFrame({"city": rows["city"].to_numpy(), "date": rows["date"].to_numpy(),
+                                   "aqi": np.where(band < len(his), sub, severe).astype(int),
+                                   "pm": p in ("pm25", "pm10")}))
+    days = pd.concat(parts).groupby(["city", "date"], sort=True).agg(
+        aqi=("aqi", "max"), n=("aqi", "size"), pm=("pm", "any")).reset_index()
+    return days[(days["n"] >= MIN_POLLUTANTS) & days["pm"]][["city", "date", "aqi"]].reset_index(drop=True)

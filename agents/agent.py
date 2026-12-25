@@ -10,6 +10,8 @@ Sequential two-stage pipeline, mirroring the critic->reviser pattern:
 """
 from __future__ import annotations
 
+import asyncio
+import functools
 import json
 import os
 
@@ -44,6 +46,16 @@ def record_fact(tool, args, tool_context, tool_response) -> None:
     facts = json.loads(tool_context.state.get("facts") or "[]")
     facts.append({"tool": tool.name, "args": args, "result": result})
     tool_context.state["facts"] = json.dumps(facts, default=str)
+
+
+def off_loop(tool):
+    """Run a tool in a thread. ADK calls plain functions on the server's only event loop, so
+    one slow tool would freeze the site for every visitor."""
+    @functools.wraps(tool)
+    async def run(*args, **kwargs):
+        return await asyncio.to_thread(tool, *args, **kwargs)
+    return run
+
 
 data_analyst_agent = Agent(
     name="data_analyst",
@@ -135,9 +147,10 @@ upcoming days. Do NOT give lifestyle advice — that is the advisor's job. Facts
 Write in complete, properly capitalized sentences (city and pollutant names
 capitalized as usual), not fragments or all-lowercase notes.
 """,
-    tools=[get_city_snapshot, get_trend, get_worst_stations, get_forecast,
-           get_year_over_year, list_cities, get_active_alerts_tool, get_analysis,
-           get_live_ranking],
+    tools=[off_loop(t) for t in (
+        get_city_snapshot, get_trend, get_worst_stations, get_forecast,
+        get_year_over_year, list_cities, get_active_alerts_tool, get_analysis,
+        get_live_ranking)],
     output_key="analysis",
     before_agent_callback=start_turn,
     after_tool_callback=record_fact,
@@ -208,7 +221,7 @@ use a retrieved passage, cite it inline (e.g. "WHO's 2021 guideline...").
 Keep it under 180 words, warm but direct, in complete, properly capitalized
 sentences.
 """,
-    tools=[retrieve_guidelines],
+    tools=[off_loop(retrieve_guidelines)],
 )
 
 root_agent = SequentialAgent(

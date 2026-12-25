@@ -5,6 +5,7 @@ services:
     dockerfilePath: ./deploy/Dockerfile
     dockerContext: .
     plan: free
+    healthCheckPath: /healthz
     envVars:
       - key: GOOGLE_GENAI_USE_VERTEXAI
         value: "FALSE"

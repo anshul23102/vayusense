@@ -193,7 +193,7 @@
 <div id="cmdPalette" class="cmdPalette" role="dialog" aria-modal="true" aria-label="Quick navigation" style="display:none">
   <div class="cmdBackdrop" onclick="closeCmdPalette()"></div>
   <div class="cmdBox">
-    <input id="cmdInput" class="cmdInput" placeholder="Search a city or action…" autocomplete="off"
+    <input id="cmdInput" aria-label="Search a city or action" class="cmdInput" placeholder="Search a city or action…" autocomplete="off"
       oninput="filterCmdPalette(this.value)" onkeydown="cmdPaletteKeydown(event)">
     <div id="cmdList" class="cmdList" role="listbox"></div>
   </div>

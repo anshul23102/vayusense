@@ -28,7 +28,7 @@ def test_both_agents_are_wired_to_the_hand_off():
     assert analyst.before_agent_callback is agent.start_turn
     assert analyst.after_tool_callback is agent.record_fact
     assert "{facts?}" in agent.health_advisor_agent.instruction
-    assert tools.get_analysis in analyst.tools
+    assert tools.get_analysis in [t.__wrapped__ for t in analyst.tools]
 
 
 def test_analysis_tool_gives_the_weather_adjusted_change_and_the_record():

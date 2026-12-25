@@ -90,11 +90,26 @@ def _load(allow_fetch: bool) -> list[dict]:
     return _rows
 
 
+_grouped: tuple[list, dict] = ([], {})
+
+
+def _rows_for(city: str, records: list[dict]) -> list[dict]:
+    """A page asks for all 36 cities, so sort the 4,000 rows by city once per download."""
+    global _grouped
+    grouped = _grouped
+    if grouped[0] is not records:
+        by_city: dict[str, list[dict]] = {}
+        for row in records:
+            by_city.setdefault(str(row.get("city", "")).lower(), []).append(row)
+        grouped = _grouped = (records, by_city)
+    return grouped[1].get(city.lower(), [])
+
+
 def _stations(city: str, records: list[dict]) -> dict[str, tuple[datetime, dict[str, float]]]:
     cutoff = datetime.now(IST) - timedelta(hours=MAX_AGE_HOURS)
     found: dict[str, tuple[datetime, dict[str, float]]] = {}
-    for row in records:
-        if row.get("city", "").lower() != city.lower() or row.get("pollutant_id") not in NAMES:
+    for row in _rows_for(city, records):
+        if row.get("pollutant_id") not in NAMES:
             continue
         try:
             value = float(row["avg_value"])

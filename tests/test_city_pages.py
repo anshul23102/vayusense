@@ -26,7 +26,7 @@ def test_city_page_different_city():
 def test_city_page_unknown_slug_404s():
     r = client.get("/city/atlantis")
     assert r.status_code == 404
-    assert "error" in r.json()
+    assert "No data for atlantis" in r.text
 
 
 def test_dashboard_route_serves_summary_not_full_depth():

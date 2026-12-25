@@ -188,6 +188,8 @@ def _refresh(city: str, per_minute: int) -> dict | None:
 
 
 def get_live_city(city: str) -> dict | None:
+    if city not in _locations():
+        return None  # nothing to ask, and nothing to remember for a name a visitor made up
     try:
         return _refresh(city, PER_MINUTE)
     except RateLimited:
