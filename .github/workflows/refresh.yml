@@ -52,7 +52,6 @@ jobs:
         if: steps.new.outputs.refresh == 'true'
         run: |
           python -m vayucast.weather
-          python -c "from vayucast import weather; weather.fetch_observed()"
           python -m ml.bench
           python -m vayuanalysis.run
 

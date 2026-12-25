@@ -31,11 +31,11 @@ def test_advisor_reads_the_analysis_and_only_has_retrieval():
     assert "Using ONLY these facts" in advisor.instruction
 
 
-def test_agent_text_matches_the_five_method_bench():
-    # Regression: the prompt and tool docs used to say "four" methods and call
-    # the archive "GPU-processed" after both stopped being true.
-    assert "five" in agent.data_analyst_agent.instruction
-    assert "Transformer" in tools.get_forecast.__doc__
+def test_agent_text_matches_what_is_served():
+    # Regression: the prompt and tool docs used to describe an older set of methods and
+    # call the archive "GPU-processed" after both stopped being true.
+    for text in (agent.data_analyst_agent.instruction, tools.get_forecast.__doc__):
+        assert "blend" in text and "Chronos-3" in text
     assert "GPU-processed" not in agent.data_analyst_agent.description
 
 
@@ -127,7 +127,7 @@ def _bench_and_stored():
     return bench, fc
 
 
-def test_every_series_is_served_by_its_best_method_that_has_stored_forecasts():
+def test_every_series_is_served_by_the_blend_or_else_its_best_stored_method():
     bench, fc = _bench_and_stored()
     # 36 cities x 6 pollutants, less Imphal PM2.5, PM10 and O3: its one station reads zero half
     # the time, and without those hours it has too little history to be scored
@@ -137,9 +137,10 @@ def test_every_series_is_served_by_its_best_method_that_has_stored_forecasts():
         out = json.loads(tools.get_forecast(s["city"], s["parameter"], 3))
         assert "error" not in out, (s["city"], s["parameter"])
         assert out["method"] in stored
-        best_stored = min((m for m in s["mae"] if m in stored), key=lambda m: s["mae"][m])
-        assert out["method"] == best_stored
-        assert out["backtest_mae"] == s["mae"][best_stored]
+        usable = [m for m in s["mae"] if m in stored]
+        expected = "blend" if "blend" in usable else min(usable, key=lambda m: s["mae"][m])
+        assert out["method"] == expected
+        assert out["backtest_mae"] == s["mae"][expected]
         assert not out.get("fallback")
         assert out["scoreboard_winner"] == s["winner"]
 

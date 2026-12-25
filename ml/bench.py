@@ -21,6 +21,7 @@ METHOD_LABELS = {
     "gbt": "Gradient boosting",
     "transformer": "Transformer (global, multi-city)",
     "weather_model": "Weather-aware gradient boosting",
+    "blend": "Weather-aware blend with Chronos-3",
 }
 
 
@@ -68,8 +69,13 @@ def _final_forecast_rows(series: pd.DataFrame, city: str, parameter: str) -> lis
 
 def run_bench(daily: pd.DataFrame,
               extra: dict | None = None) -> tuple[dict, pd.DataFrame]:
-    """`extra` is a method computed outside: its scores on the same held-out days and its
-    forecasts (see vayucast/serve.py)."""
+    """`extra` is the weather model, computed outside: its scores on the same held-out days and
+    its forecasts, and the same for its blend under "blend" (see vayucast/serve.py)."""
+    outside = {}
+    if extra:
+        outside["weather_model"] = extra
+        if extra.get("blend"):
+            outside["blend"] = extra["blend"]
     daily = daily.copy()
     daily["date"] = pd.to_datetime(daily["date"])
     series_out, forecast_rows = [], []
@@ -94,22 +100,23 @@ def run_bench(daily: pd.DataFrame,
             # trained model artifact present in this environment yet -- the
             # transformer is simply absent from this series' comparison.
             pass
-        if extra and (city, parameter) in extra["scores"]:
-            scores["weather_model"] = extra["scores"][(city, parameter)]
+        for name, model in outside.items():
+            if (city, parameter) in model["scores"]:
+                scores[name] = model["scores"][(city, parameter)]
         series_out.append({
             "city": city, "parameter": parameter,
             "winner": min(scores, key=scores.get),
             "mae": {k: round(v, 2) for k, v in scores.items()},
         })
         forecast_rows += _final_forecast_rows(grp, city, parameter)
-        if extra:
-            f = extra["forecasts"]
+        for model in outside.values():
+            f = model["forecasts"]
             forecast_rows += f[(f["city"] == city) & (f["parameter"] == parameter)].to_dict("records")
     bench = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "fold_scheme": {
             "n_folds": N_FOLDS, "horizon_days": HORIZON, "min_history_days": MIN_HISTORY,
-            "note": "identical rolling-origin folds for naive/damped_trend/gbt/transformer/weather_model",
+            "note": "identical rolling-origin folds for naive/damped_trend/gbt/transformer/weather_model/blend",
         },
         "methods": METHOD_LABELS,
         "excluded_methods": {},
@@ -120,12 +127,13 @@ def run_bench(daily: pd.DataFrame,
 
 def _weather_model(archive: pd.DataFrame) -> dict | None:
     """The weather-aware model, if its weather has been fetched (`python -m vayucast.weather`)."""
-    from vayucast import run, serve, weather
+    from vayucast import pretrained, run, serve, weather
 
     if not any((weather.STORE / "forecast_runs").glob("*.parquet")):
         print("no weather data: the weather model is left out")
         return None
-    return serve.build(archive[["city", "parameter", "date", "mean"]], run.load_weather())
+    return serve.build(archive[["city", "parameter", "date", "mean"]], run.load_weather(),
+                       second=pretrained.second_model())
 
 
 def main() -> None:

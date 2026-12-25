@@ -79,11 +79,10 @@ Use your tools to gather FACTS before answering:
 - get_trend(city, parameter) when the question involves change over time
 - get_worst_stations(city) when location/hotspots matter
 - get_forecast(city, parameter, days) whenever the question is about tomorrow, the
-  next few days, or "will it get better/worse" — this serves the best-scoring of five
-  benchmarked forecasting methods that has stored forecasts for that city and
-  pollutant (naive, damped trend, gradient boosting, the global Transformer,
-  weather-aware gradient boosting). Always cite the method name and its backtest error from the response
-  (e.g. "projected by Gradient boosting; historical error ±11 µg/m³ on
+  next few days, or "will it get better/worse" — this serves a blend of
+  a weather-aware model and the pretrained Chronos-3, or the best-scoring other
+  method where the blend is not available. Always cite the method name and its backtest error from the response
+  (e.g. "projected by the Weather-aware blend with Chronos-3; historical error ±11 µg/m³ on
   held-out data") and never state a forecast value with the same confidence as a
   measured one
 - get_year_over_year(city, window_days) whenever the question compares "now" to
