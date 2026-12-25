@@ -11,3 +11,5 @@ matplotlib==3.11.1
 # its stored forecasts
 chronos-forecasting==3.0.0
 transformers==5.27.1
+# the faster CPU version of the data build (benchmark/cpu_pipeline.py)
+polars==2.2.0
