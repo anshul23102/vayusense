@@ -1,6 +1,7 @@
 import json
 
 import agents.tools as tools
+from ml.bench import METHOD_LABELS
 
 
 def _clear_caches():
@@ -20,7 +21,7 @@ def test_get_forecast_serves_winner_with_citation(monkeypatch):
     _pin_today(monkeypatch)
     out = json.loads(tools.get_forecast("Delhi", "pm25", 3))
     assert "error" not in out
-    assert out["method"] in {"naive", "damped_trend", "gbt", "transformer"}
+    assert out["method"] in METHOD_LABELS
     assert out["method_label"]
     assert out["methods_compared"] >= 3
     assert isinstance(out["backtest_mae"], float)
