@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T09:21:22.387366+00:00",
- "data_until": "2026-12-20",
+ "generated_at": "2026-12-25T16:04:21.911713+00:00",
+ "data_until": "2026-12-21",
  "trends": [
   {
    "city": "Agartala",
@@ -12,13 +12,13 @@
    "stations": 1,
    "days": [
     257,
-    247
+    248
    ],
-   "observed_pct": 155.6,
-   "adjusted_pct": 162.6,
-   "weather_pct": -2.7,
+   "observed_pct": 155.9,
+   "adjusted_pct": 162.9,
+   "weather_pct": -2.6,
    "low_pct": 110.1,
-   "high_pct": 227.7,
+   "high_pct": 228.2,
    "r2": 0.65,
    "verdict": "too few stations"
   },
@@ -32,13 +32,13 @@
    "stations": 1,
    "days": [
     243,
-    257
+    258
    ],
-   "observed_pct": 241.2,
-   "adjusted_pct": 268.3,
-   "weather_pct": -7.3,
-   "low_pct": 182.1,
-   "high_pct": 389.5,
+   "observed_pct": 242.1,
+   "adjusted_pct": 268.6,
+   "weather_pct": -7.2,
+   "low_pct": 181.7,
+   "high_pct": 389.7,
    "r2": 0.67,
    "verdict": "too few stations"
   },
@@ -52,13 +52,13 @@
    "stations": 1,
    "days": [
     275,
-    273
+    274
    ],
-   "observed_pct": 376.1,
-   "adjusted_pct": 333.6,
-   "weather_pct": 9.8,
-   "low_pct": 139.1,
-   "high_pct": 813.1,
+   "observed_pct": 375.7,
+   "adjusted_pct": 333.5,
+   "weather_pct": 9.7,
+   "low_pct": 139.0,
+   "high_pct": 811.9,
    "r2": 0.54,
    "verdict": "too few stations"
   },
@@ -72,11 +72,11 @@
    "stations": 1,
    "days": [
     275,
-    273
+    274
    ],
-   "observed_pct": -61.1,
-   "adjusted_pct": -59.9,
-   "weather_pct": -3.0,
+   "observed_pct": -60.9,
+   "adjusted_pct": -59.8,
+   "weather_pct": -2.7,
    "low_pct": -71.9,
    "high_pct": -43.5,
    "r2": 0.64,
@@ -92,13 +92,13 @@
    "stations": 1,
    "days": [
     264,
-    266
+    267
    ],
-   "observed_pct": -57.1,
+   "observed_pct": -57.3,
    "adjusted_pct": -52.9,
-   "weather_pct": -9.0,
+   "weather_pct": -9.3,
    "low_pct": -71.7,
-   "high_pct": -26.2,
+   "high_pct": -26.3,
    "r2": 0.56,
    "verdict": "too few stations"
   },
@@ -111,12 +111,12 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 7.8,
-   "adjusted_pct": -3.4,
-   "weather_pct": 11.6,
+   "observed_pct": 7.7,
+   "adjusted_pct": -3.3,
+   "weather_pct": 11.4,
    "low_pct": -14.3,
    "high_pct": 8.2,
    "r2": 0.7,
@@ -131,14 +131,14 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 31.7,
-   "adjusted_pct": 19.0,
+   "observed_pct": 31.5,
+   "adjusted_pct": 18.8,
    "weather_pct": 10.7,
-   "low_pct": 7.0,
-   "high_pct": 30.6,
+   "low_pct": 7.1,
+   "high_pct": 30.3,
    "r2": 0.75,
    "verdict": "rose"
   },
@@ -151,12 +151,12 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 6.8,
-   "adjusted_pct": 2.6,
-   "weather_pct": 4.1,
+   "adjusted_pct": 2.7,
+   "weather_pct": 4.0,
    "low_pct": -5.5,
    "high_pct": 11.4,
    "r2": 0.67,
@@ -171,14 +171,14 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 0.8,
-   "adjusted_pct": -7.3,
-   "weather_pct": 8.8,
-   "low_pct": -20.2,
-   "high_pct": 6.9,
+   "observed_pct": 1.1,
+   "adjusted_pct": -7.0,
+   "weather_pct": 8.7,
+   "low_pct": -20.1,
+   "high_pct": 7.0,
    "r2": 0.49,
    "verdict": "no clear change"
   },
@@ -191,14 +191,14 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -8.4,
-   "adjusted_pct": -11.5,
+   "observed_pct": -8.5,
+   "adjusted_pct": -11.6,
    "weather_pct": 3.5,
-   "low_pct": -21.9,
-   "high_pct": -0.9,
+   "low_pct": -22.0,
+   "high_pct": -1.2,
    "r2": 0.72,
    "verdict": "fell"
   },
@@ -211,13 +211,13 @@
    ],
    "stations": 11,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 12.3,
+   "observed_pct": 12.2,
    "adjusted_pct": 12.2,
-   "weather_pct": 0.1,
-   "low_pct": 6.5,
+   "weather_pct": 0.0,
+   "low_pct": 6.4,
    "high_pct": 18.6,
    "r2": 0.38,
    "verdict": "rose"
@@ -231,15 +231,15 @@
    ],
    "stations": 1,
    "days": [
-    248,
-    257
+    249,
+    258
    ],
-   "observed_pct": 413.2,
-   "adjusted_pct": 491.7,
-   "weather_pct": -13.3,
-   "low_pct": 290.1,
-   "high_pct": 773.8,
-   "r2": 0.77,
+   "observed_pct": 413.4,
+   "adjusted_pct": 487.8,
+   "weather_pct": -12.7,
+   "low_pct": 287.4,
+   "high_pct": 768.2,
+   "r2": 0.76,
    "verdict": "too few stations"
   },
   {
@@ -251,14 +251,14 @@
    ],
    "stations": 1,
    "days": [
-    213,
-    257
+    214,
+    258
    ],
-   "observed_pct": 90.4,
-   "adjusted_pct": 103.2,
-   "weather_pct": -6.3,
-   "low_pct": 44.3,
-   "high_pct": 190.9,
+   "observed_pct": 89.4,
+   "adjusted_pct": 102.7,
+   "weather_pct": -6.5,
+   "low_pct": 43.9,
+   "high_pct": 189.7,
    "r2": 0.48,
    "verdict": "too few stations"
   },
@@ -271,14 +271,14 @@
    ],
    "stations": 1,
    "days": [
-    232,
-    211
+    233,
+    212
    ],
-   "observed_pct": 66.1,
-   "adjusted_pct": 66.6,
+   "observed_pct": 66.5,
+   "adjusted_pct": 66.9,
    "weather_pct": -0.3,
-   "low_pct": 37.8,
-   "high_pct": 117.1,
+   "low_pct": 38.1,
+   "high_pct": 117.6,
    "r2": 0.56,
    "verdict": "too few stations"
   },
@@ -291,14 +291,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
    "observed_pct": -12.3,
    "adjusted_pct": -20.0,
    "weather_pct": 9.6,
-   "low_pct": -27.5,
-   "high_pct": -12.1,
+   "low_pct": -27.3,
+   "high_pct": -12.2,
    "r2": 0.69,
    "verdict": "fell"
   },
@@ -311,14 +311,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
    "observed_pct": -10.0,
    "adjusted_pct": -14.6,
    "weather_pct": 5.4,
    "low_pct": -21.3,
-   "high_pct": -7.3,
+   "high_pct": -7.4,
    "r2": 0.6,
    "verdict": "fell"
   },
@@ -331,14 +331,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -42.7,
-   "adjusted_pct": -44.7,
-   "weather_pct": 3.6,
-   "low_pct": -50.3,
-   "high_pct": -37.0,
+   "observed_pct": -42.5,
+   "adjusted_pct": -44.4,
+   "weather_pct": 3.3,
+   "low_pct": -50.1,
+   "high_pct": -36.5,
    "r2": 0.68,
    "verdict": "fell"
   },
@@ -351,14 +351,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -21.6,
-   "adjusted_pct": -22.2,
-   "weather_pct": 0.9,
-   "low_pct": -32.7,
-   "high_pct": -10.9,
+   "observed_pct": -21.7,
+   "adjusted_pct": -22.4,
+   "weather_pct": 0.8,
+   "low_pct": -32.8,
+   "high_pct": -11.4,
    "r2": 0.44,
    "verdict": "fell"
   },
@@ -371,14 +371,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": -17.3,
-   "adjusted_pct": -15.3,
+   "observed_pct": -17.2,
+   "adjusted_pct": -15.2,
    "weather_pct": -2.3,
-   "low_pct": -22.4,
-   "high_pct": -8.5,
+   "low_pct": -22.3,
+   "high_pct": -8.4,
    "r2": 0.74,
    "verdict": "fell"
   },
@@ -391,14 +391,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -7.4,
-   "adjusted_pct": -8.6,
-   "weather_pct": 1.4,
-   "low_pct": -20.3,
-   "high_pct": 3.7,
+   "observed_pct": -7.6,
+   "adjusted_pct": -9.0,
+   "weather_pct": 1.5,
+   "low_pct": -20.7,
+   "high_pct": 3.4,
    "r2": 0.13,
    "verdict": "no clear change"
   },
@@ -411,14 +411,14 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 45.9,
-   "adjusted_pct": 21.3,
-   "weather_pct": 20.4,
+   "observed_pct": 45.5,
+   "adjusted_pct": 21.1,
+   "weather_pct": 20.2,
    "low_pct": 10.2,
-   "high_pct": 33.2,
+   "high_pct": 33.0,
    "r2": 0.76,
    "verdict": "rose"
   },
@@ -431,13 +431,13 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 37.6,
-   "adjusted_pct": 13.1,
-   "weather_pct": 21.7,
-   "low_pct": 4.2,
+   "observed_pct": 37.3,
+   "adjusted_pct": 13.0,
+   "weather_pct": 21.5,
+   "low_pct": 4.1,
    "high_pct": 22.1,
    "r2": 0.78,
    "verdict": "rose"
@@ -451,14 +451,14 @@
    ],
    "stations": 4,
    "days": [
-    291,
-    316
+    292,
+    317
    ],
-   "observed_pct": 76.1,
+   "observed_pct": 76.2,
    "adjusted_pct": 58.2,
    "weather_pct": 11.3,
    "low_pct": 42.9,
-   "high_pct": 83.1,
+   "high_pct": 83.0,
    "r2": 0.77,
    "verdict": "rose"
   },
@@ -471,13 +471,13 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 46.9,
+   "observed_pct": 47.1,
    "adjusted_pct": 31.9,
-   "weather_pct": 11.4,
-   "low_pct": 22.4,
+   "weather_pct": 11.5,
+   "low_pct": 22.5,
    "high_pct": 45.3,
    "r2": 0.47,
    "verdict": "rose"
@@ -491,8 +491,8 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 71.5,
    "adjusted_pct": 53.9,
@@ -511,12 +511,12 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 3.7,
+   "observed_pct": 3.6,
    "adjusted_pct": 0.2,
-   "weather_pct": 3.5,
+   "weather_pct": 3.4,
    "low_pct": -5.0,
    "high_pct": 7.1,
    "r2": 0.53,
@@ -531,14 +531,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 11.1,
-   "adjusted_pct": 2.8,
-   "weather_pct": 8.0,
-   "low_pct": -8.0,
-   "high_pct": 11.9,
+   "observed_pct": 10.8,
+   "adjusted_pct": 2.7,
+   "weather_pct": 7.9,
+   "low_pct": -8.1,
+   "high_pct": 11.7,
    "r2": 0.76,
    "verdict": "no clear change"
   },
@@ -551,14 +551,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 12.0,
-   "adjusted_pct": 1.1,
-   "weather_pct": 10.8,
+   "observed_pct": 11.8,
+   "adjusted_pct": 1.0,
+   "weather_pct": 10.7,
    "low_pct": -7.8,
-   "high_pct": 9.9,
+   "high_pct": 9.6,
    "r2": 0.77,
    "verdict": "no clear change"
   },
@@ -571,14 +571,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -6.6,
-   "adjusted_pct": -10.6,
+   "observed_pct": -6.8,
+   "adjusted_pct": -10.8,
    "weather_pct": 4.5,
-   "low_pct": -15.6,
-   "high_pct": -5.8,
+   "low_pct": -15.7,
+   "high_pct": -6.0,
    "r2": 0.86,
    "verdict": "fell"
   },
@@ -591,14 +591,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -5.6,
-   "adjusted_pct": -7.9,
+   "observed_pct": -5.7,
+   "adjusted_pct": -8.0,
    "weather_pct": 2.5,
    "low_pct": -24.7,
-   "high_pct": 11.2,
+   "high_pct": 10.9,
    "r2": 0.34,
    "verdict": "no clear change"
   },
@@ -611,15 +611,15 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
-   "observed_pct": -12.6,
-   "adjusted_pct": -16.3,
+   "observed_pct": -12.4,
+   "adjusted_pct": -16.2,
    "weather_pct": 4.5,
-   "low_pct": -22.2,
+   "low_pct": -22.0,
    "high_pct": -10.5,
-   "r2": 0.73,
+   "r2": 0.72,
    "verdict": "fell"
   },
   {
@@ -631,13 +631,13 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -8.0,
-   "adjusted_pct": -10.9,
-   "weather_pct": 3.3,
-   "low_pct": -17.6,
+   "observed_pct": -7.9,
+   "adjusted_pct": -10.8,
+   "weather_pct": 3.2,
+   "low_pct": -17.5,
    "high_pct": -4.2,
    "r2": 0.69,
    "verdict": "fell"
@@ -651,15 +651,15 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
-   "observed_pct": -1.5,
-   "adjusted_pct": -7.1,
+   "observed_pct": -1.7,
+   "adjusted_pct": -7.3,
    "weather_pct": 6.0,
    "low_pct": -24.7,
-   "high_pct": 9.5,
-   "r2": 0.68,
+   "high_pct": 9.2,
+   "r2": 0.69,
    "verdict": "no clear change"
   },
   {
@@ -671,13 +671,13 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": 1.9,
-   "adjusted_pct": -2.8,
+   "observed_pct": 1.6,
+   "adjusted_pct": -3.0,
    "weather_pct": 4.8,
-   "low_pct": -16.5,
+   "low_pct": -16.7,
    "high_pct": 10.8,
    "r2": 0.71,
    "verdict": "no clear change"
@@ -691,13 +691,13 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    318
+    293,
+    319
    ],
-   "observed_pct": -10.1,
-   "adjusted_pct": -8.5,
-   "weather_pct": -1.7,
-   "low_pct": -17.1,
+   "observed_pct": -10.0,
+   "adjusted_pct": -8.4,
+   "weather_pct": -1.8,
+   "low_pct": -16.9,
    "high_pct": 0.4,
    "r2": 0.77,
    "verdict": "no clear change"
@@ -711,14 +711,14 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    318
+    293,
+    319
    ],
-   "observed_pct": 38.5,
-   "adjusted_pct": 39.6,
+   "observed_pct": 38.3,
+   "adjusted_pct": 39.5,
    "weather_pct": -0.8,
-   "low_pct": 25.1,
-   "high_pct": 58.0,
+   "low_pct": 24.8,
+   "high_pct": 57.1,
    "r2": 0.51,
    "verdict": "rose"
   },
@@ -731,14 +731,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": 29.5,
-   "adjusted_pct": 28.9,
-   "weather_pct": 0.4,
-   "low_pct": 11.0,
-   "high_pct": 43.9,
+   "observed_pct": 29.1,
+   "adjusted_pct": 28.5,
+   "weather_pct": 0.5,
+   "low_pct": 10.6,
+   "high_pct": 43.7,
    "r2": 0.57,
    "verdict": "rose"
   },
@@ -751,13 +751,13 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    318
+    293,
+    319
    ],
-   "observed_pct": 1.9,
-   "adjusted_pct": 3.3,
+   "observed_pct": 1.7,
+   "adjusted_pct": 3.1,
    "weather_pct": -1.4,
-   "low_pct": -9.6,
+   "low_pct": -9.8,
    "high_pct": 18.4,
    "r2": 0.37,
    "verdict": "no clear change"
@@ -771,14 +771,14 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 2.6,
-   "adjusted_pct": -5.8,
-   "weather_pct": 8.9,
-   "low_pct": -18.8,
-   "high_pct": 9.5,
+   "observed_pct": 2.3,
+   "adjusted_pct": -5.9,
+   "weather_pct": 8.7,
+   "low_pct": -19.0,
+   "high_pct": 9.3,
    "r2": 0.45,
    "verdict": "no clear change"
   },
@@ -791,14 +791,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 6.7,
-   "adjusted_pct": -0.2,
+   "observed_pct": 6.5,
+   "adjusted_pct": -0.3,
    "weather_pct": 6.8,
    "low_pct": -8.7,
-   "high_pct": 8.5,
+   "high_pct": 8.2,
    "r2": 0.49,
    "verdict": "no clear change"
   },
@@ -811,12 +811,12 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 12.0,
+   "observed_pct": 12.1,
    "adjusted_pct": 11.2,
-   "weather_pct": 0.7,
+   "weather_pct": 0.8,
    "low_pct": -3.5,
    "high_pct": 25.1,
    "r2": 0.3,
@@ -831,14 +831,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -21.2,
-   "adjusted_pct": -25.1,
+   "observed_pct": -21.3,
+   "adjusted_pct": -25.2,
    "weather_pct": 5.3,
    "low_pct": -30.7,
-   "high_pct": -18.0,
+   "high_pct": -18.1,
    "r2": 0.31,
    "verdict": "fell"
   },
@@ -851,13 +851,13 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": -14.9,
    "adjusted_pct": -15.2,
-   "weather_pct": 0.4,
-   "low_pct": -27.5,
+   "weather_pct": 0.3,
+   "low_pct": -27.4,
    "high_pct": -0.6,
    "r2": 0.38,
    "verdict": "fell"
@@ -871,13 +871,13 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 14.5,
+   "observed_pct": 14.4,
    "adjusted_pct": 12.0,
    "weather_pct": 2.2,
-   "low_pct": 4.9,
+   "low_pct": 4.8,
    "high_pct": 20.6,
    "r2": 0.37,
    "verdict": "rose"
@@ -891,12 +891,12 @@
    ],
    "stations": 1,
    "days": [
-    270,
-    238
+    271,
+    239
    ],
-   "observed_pct": 23.0,
-   "adjusted_pct": 10.7,
-   "weather_pct": 11.1,
+   "observed_pct": 23.3,
+   "adjusted_pct": 10.8,
+   "weather_pct": 11.3,
    "low_pct": -18.5,
    "high_pct": 54.5,
    "r2": 0.39,
@@ -911,15 +911,15 @@
    ],
    "stations": 1,
    "days": [
-    270,
-    248
+    271,
+    249
    ],
-   "observed_pct": 17.4,
-   "adjusted_pct": 18.9,
+   "observed_pct": 17.1,
+   "adjusted_pct": 18.7,
    "weather_pct": -1.3,
-   "low_pct": 12.5,
-   "high_pct": 24.9,
-   "r2": 0.68,
+   "low_pct": 11.9,
+   "high_pct": 24.8,
+   "r2": 0.66,
    "verdict": "too few stations"
   },
   {
@@ -931,15 +931,15 @@
    ],
    "stations": 1,
    "days": [
-    272,
-    253
+    273,
+    254
    ],
-   "observed_pct": 58.1,
-   "adjusted_pct": 20.1,
-   "weather_pct": 31.6,
-   "low_pct": -2.1,
-   "high_pct": 58.3,
-   "r2": 0.44,
+   "observed_pct": 57.4,
+   "adjusted_pct": 19.7,
+   "weather_pct": 31.5,
+   "low_pct": -3.0,
+   "high_pct": 58.5,
+   "r2": 0.43,
    "verdict": "too few stations"
   },
   {
@@ -951,14 +951,14 @@
    ],
    "stations": 1,
    "days": [
-    263,
-    253
+    264,
+    254
    ],
-   "observed_pct": -7.6,
-   "adjusted_pct": -7.3,
-   "weather_pct": -0.3,
-   "low_pct": -29.9,
-   "high_pct": 17.5,
+   "observed_pct": -8.2,
+   "adjusted_pct": -7.8,
+   "weather_pct": -0.5,
+   "low_pct": -30.1,
+   "high_pct": 16.6,
    "r2": 0.16,
    "verdict": "too few stations"
   },
@@ -971,14 +971,14 @@
    ],
    "stations": 1,
    "days": [
-    279,
-    282
+    280,
+    283
    ],
-   "observed_pct": 31.1,
-   "adjusted_pct": 17.8,
-   "weather_pct": 11.3,
+   "observed_pct": 30.9,
+   "adjusted_pct": 17.7,
+   "weather_pct": 11.2,
    "low_pct": -0.8,
-   "high_pct": 38.3,
+   "high_pct": 38.1,
    "r2": 0.67,
    "verdict": "too few stations"
   },
@@ -991,14 +991,14 @@
    ],
    "stations": 1,
    "days": [
-    280,
-    287
+    281,
+    288
    ],
-   "observed_pct": 43.0,
-   "adjusted_pct": 31.4,
+   "observed_pct": 42.9,
+   "adjusted_pct": 31.3,
    "weather_pct": 8.8,
-   "low_pct": 5.0,
-   "high_pct": 64.6,
+   "low_pct": 5.1,
+   "high_pct": 64.4,
    "r2": 0.59,
    "verdict": "too few stations"
   },
@@ -1011,15 +1011,15 @@
    ],
    "stations": 1,
    "days": [
-    280,
-    292
+    281,
+    293
    ],
-   "observed_pct": 77.9,
-   "adjusted_pct": 76.2,
+   "observed_pct": 79.0,
+   "adjusted_pct": 77.3,
    "weather_pct": 1.0,
-   "low_pct": 36.1,
-   "high_pct": 133.1,
-   "r2": 0.58,
+   "low_pct": 36.7,
+   "high_pct": 135.6,
+   "r2": 0.59,
    "verdict": "too few stations"
   },
   {
@@ -1031,14 +1031,14 @@
    ],
    "stations": 1,
    "days": [
-    280,
-    289
+    281,
+    290
    ],
    "observed_pct": 66.8,
-   "adjusted_pct": 57.9,
-   "weather_pct": 5.6,
-   "low_pct": 27.0,
-   "high_pct": 95.6,
+   "adjusted_pct": 57.7,
+   "weather_pct": 5.8,
+   "low_pct": 26.7,
+   "high_pct": 95.1,
    "r2": 0.56,
    "verdict": "too few stations"
   },
@@ -1051,14 +1051,14 @@
    ],
    "stations": 1,
    "days": [
-    280,
-    299
+    281,
+    300
    ],
    "observed_pct": -32.7,
    "adjusted_pct": -31.4,
    "weather_pct": -1.9,
    "low_pct": -41.7,
-   "high_pct": -22.3,
+   "high_pct": -22.4,
    "r2": 0.75,
    "verdict": "too few stations"
   },
@@ -1071,14 +1071,14 @@
    ],
    "stations": 1,
    "days": [
-    267,
-    288
+    268,
+    289
    ],
-   "observed_pct": 9.9,
-   "adjusted_pct": 15.1,
-   "weather_pct": -4.5,
-   "low_pct": -16.9,
-   "high_pct": 69.0,
+   "observed_pct": 9.8,
+   "adjusted_pct": 14.4,
+   "weather_pct": -4.0,
+   "low_pct": -17.2,
+   "high_pct": 68.2,
    "r2": 0.27,
    "verdict": "too few stations"
   },
@@ -1091,14 +1091,14 @@
    ],
    "stations": 42,
    "days": [
-    350,
-    351
+    351,
+    352
    ],
-   "observed_pct": -3.6,
-   "adjusted_pct": -3.4,
+   "observed_pct": -3.7,
+   "adjusted_pct": -3.6,
    "weather_pct": -0.2,
-   "low_pct": -12.3,
-   "high_pct": 5.5,
+   "low_pct": -12.4,
+   "high_pct": 5.2,
    "r2": 0.83,
    "verdict": "no clear change"
   },
@@ -1111,14 +1111,14 @@
    ],
    "stations": 41,
    "days": [
-    297,
-    321
+    298,
+    322
    ],
-   "observed_pct": 6.2,
-   "adjusted_pct": 6.2,
-   "weather_pct": 0.0,
-   "low_pct": -4.1,
-   "high_pct": 14.4,
+   "observed_pct": 6.1,
+   "adjusted_pct": 6.0,
+   "weather_pct": 0.1,
+   "low_pct": -4.2,
+   "high_pct": 14.2,
    "r2": 0.78,
    "verdict": "no clear change"
   },
@@ -1131,14 +1131,14 @@
    ],
    "stations": 40,
    "days": [
-    297,
-    321
+    298,
+    322
    ],
-   "observed_pct": -3.7,
+   "observed_pct": -3.6,
    "adjusted_pct": -3.9,
    "weather_pct": 0.2,
    "low_pct": -9.3,
-   "high_pct": 0.9,
+   "high_pct": 1.0,
    "r2": 0.85,
    "verdict": "no clear change"
   },
@@ -1151,14 +1151,14 @@
    ],
    "stations": 34,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
    "observed_pct": 9.1,
-   "adjusted_pct": 12.4,
-   "weather_pct": -2.9,
+   "adjusted_pct": 12.3,
+   "weather_pct": -2.8,
    "low_pct": 7.2,
-   "high_pct": 16.7,
+   "high_pct": 16.5,
    "r2": 0.75,
    "verdict": "rose"
   },
@@ -1171,14 +1171,14 @@
    ],
    "stations": 40,
    "days": [
-    297,
-    321
+    298,
+    322
    ],
-   "observed_pct": -27.0,
-   "adjusted_pct": -23.8,
+   "observed_pct": -26.9,
+   "adjusted_pct": -23.7,
    "weather_pct": -4.2,
-   "low_pct": -30.4,
-   "high_pct": -17.2,
+   "low_pct": -30.2,
+   "high_pct": -17.0,
    "r2": 0.68,
    "verdict": "fell"
   },
@@ -1191,16 +1191,16 @@
    ],
    "stations": 40,
    "days": [
-    297,
-    321
+    298,
+    322
    ],
-   "observed_pct": 4.8,
-   "adjusted_pct": 4.6,
+   "observed_pct": 4.9,
+   "adjusted_pct": 4.7,
    "weather_pct": 0.2,
-   "low_pct": -0.1,
-   "high_pct": 8.9,
+   "low_pct": 0.3,
+   "high_pct": 9.1,
    "r2": 0.81,
-   "verdict": "no clear change"
+   "verdict": "rose"
   },
   {
    "city": "Dhanbad",
@@ -1211,14 +1211,14 @@
    ],
    "stations": 1,
    "days": [
-    261,
-    266
+    262,
+    267
    ],
-   "observed_pct": -4.9,
-   "adjusted_pct": -0.7,
-   "weather_pct": -4.2,
-   "low_pct": -12.3,
-   "high_pct": 13.9,
+   "observed_pct": -4.5,
+   "adjusted_pct": -0.4,
+   "weather_pct": -4.1,
+   "low_pct": -12.2,
+   "high_pct": 14.3,
    "r2": 0.3,
    "verdict": "too few stations"
   },
@@ -1231,13 +1231,13 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": 6.4,
-   "adjusted_pct": 1.7,
+   "observed_pct": 6.3,
+   "adjusted_pct": 1.6,
    "weather_pct": 4.6,
-   "low_pct": -10.9,
+   "low_pct": -11.0,
    "high_pct": 11.9,
    "r2": 0.79,
    "verdict": "no clear change"
@@ -1251,14 +1251,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    320
+    294,
+    321
    ],
-   "observed_pct": 9.8,
-   "adjusted_pct": 7.6,
+   "observed_pct": 9.6,
+   "adjusted_pct": 7.4,
    "weather_pct": 2.0,
-   "low_pct": -5.6,
-   "high_pct": 19.1,
+   "low_pct": -5.8,
+   "high_pct": 18.9,
    "r2": 0.69,
    "verdict": "no clear change"
   },
@@ -1271,15 +1271,15 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": -29.3,
-   "adjusted_pct": -31.8,
-   "weather_pct": 3.8,
-   "low_pct": -36.2,
-   "high_pct": -27.5,
-   "r2": 0.76,
+   "observed_pct": -29.1,
+   "adjusted_pct": -31.6,
+   "weather_pct": 3.7,
+   "low_pct": -36.0,
+   "high_pct": -27.1,
+   "r2": 0.75,
    "verdict": "fell"
   },
   {
@@ -1291,13 +1291,13 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": -18.1,
-   "adjusted_pct": -16.0,
-   "weather_pct": -2.6,
-   "low_pct": -26.1,
+   "observed_pct": -18.0,
+   "adjusted_pct": -15.9,
+   "weather_pct": -2.5,
+   "low_pct": -26.0,
    "high_pct": -4.4,
    "r2": 0.57,
    "verdict": "fell"
@@ -1311,14 +1311,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": -5.3,
-   "adjusted_pct": 2.6,
+   "observed_pct": -5.0,
+   "adjusted_pct": 2.9,
    "weather_pct": -7.7,
-   "low_pct": -6.0,
-   "high_pct": 11.9,
+   "low_pct": -5.6,
+   "high_pct": 12.5,
    "r2": 0.58,
    "verdict": "no clear change"
   },
@@ -1331,13 +1331,13 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
    "observed_pct": -19.9,
-   "adjusted_pct": -21.6,
+   "adjusted_pct": -21.5,
    "weather_pct": 2.1,
-   "low_pct": -29.0,
+   "low_pct": -28.7,
    "high_pct": -15.3,
    "r2": 0.58,
    "verdict": "fell"
@@ -1471,14 +1471,14 @@
    ],
    "stations": 2,
    "days": [
-    288,
-    313
+    289,
+    314
    ],
-   "observed_pct": 0.2,
-   "adjusted_pct": -2.9,
+   "observed_pct": -0.0,
+   "adjusted_pct": -3.3,
    "weather_pct": 3.3,
-   "low_pct": -12.8,
-   "high_pct": 8.3,
+   "low_pct": -13.2,
+   "high_pct": 7.7,
    "r2": 0.53,
    "verdict": "too few stations"
   },
@@ -1491,15 +1491,15 @@
    ],
    "stations": 2,
    "days": [
-    287,
-    311
+    288,
+    312
    ],
-   "observed_pct": -11.4,
-   "adjusted_pct": -15.2,
-   "weather_pct": 4.5,
-   "low_pct": -23.9,
-   "high_pct": -3.9,
-   "r2": 0.74,
+   "observed_pct": -11.7,
+   "adjusted_pct": -15.5,
+   "weather_pct": 4.6,
+   "low_pct": -24.0,
+   "high_pct": -4.4,
+   "r2": 0.73,
    "verdict": "too few stations"
   },
   {
@@ -1511,10 +1511,10 @@
    ],
    "stations": 2,
    "days": [
-    288,
-    315
+    289,
+    316
    ],
-   "observed_pct": -14.7,
+   "observed_pct": -14.8,
    "adjusted_pct": -16.4,
    "weather_pct": 2.0,
    "low_pct": -28.5,
@@ -1531,15 +1531,15 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -0.7,
-   "adjusted_pct": -0.6,
-   "weather_pct": -0.1,
-   "low_pct": -12.7,
+   "observed_pct": -0.6,
+   "adjusted_pct": -0.3,
+   "weather_pct": -0.3,
+   "low_pct": -12.4,
    "high_pct": 14.0,
-   "r2": 0.48,
+   "r2": 0.47,
    "verdict": "no clear change"
   },
   {
@@ -1551,15 +1551,15 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
-   "observed_pct": -6.1,
-   "adjusted_pct": -5.5,
-   "weather_pct": -0.7,
-   "low_pct": -12.2,
-   "high_pct": 1.2,
-   "r2": 0.14,
+   "observed_pct": -6.2,
+   "adjusted_pct": -5.7,
+   "weather_pct": -0.6,
+   "low_pct": -12.3,
+   "high_pct": 0.8,
+   "r2": 0.13,
    "verdict": "no clear change"
   },
   {
@@ -1571,14 +1571,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -21.0,
-   "adjusted_pct": -22.8,
-   "weather_pct": 2.4,
-   "low_pct": -29.7,
-   "high_pct": -15.3,
+   "observed_pct": -20.9,
+   "adjusted_pct": -22.7,
+   "weather_pct": 2.3,
+   "low_pct": -29.5,
+   "high_pct": -15.2,
    "r2": 0.37,
    "verdict": "fell"
   },
@@ -1591,15 +1591,15 @@
    ],
    "stations": 9,
    "days": [
-    294,
-    319
+    295,
+    320
    ],
-   "observed_pct": -9.4,
+   "observed_pct": -9.5,
    "adjusted_pct": -12.9,
    "weather_pct": 3.9,
    "low_pct": -18.9,
    "high_pct": -6.8,
-   "r2": 0.57,
+   "r2": 0.58,
    "verdict": "fell"
   },
   {
@@ -1611,14 +1611,14 @@
    ],
    "stations": 7,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -12.9,
    "adjusted_pct": -14.5,
    "weather_pct": 1.9,
    "low_pct": -20.9,
-   "high_pct": -8.2,
+   "high_pct": -8.1,
    "r2": 0.56,
    "verdict": "fell"
   },
@@ -1631,14 +1631,14 @@
    ],
    "stations": 9,
    "days": [
-    294,
-    319
+    295,
+    320
    ],
-   "observed_pct": -12.5,
-   "adjusted_pct": -14.9,
+   "observed_pct": -12.6,
+   "adjusted_pct": -15.0,
    "weather_pct": 2.8,
-   "low_pct": -18.9,
-   "high_pct": -10.2,
+   "low_pct": -19.0,
+   "high_pct": -10.3,
    "r2": 0.46,
    "verdict": "fell"
   },
@@ -1651,12 +1651,12 @@
    ],
    "stations": 9,
    "days": [
-    294,
-    319
+    295,
+    320
    ],
-   "observed_pct": -5.0,
-   "adjusted_pct": -7.8,
-   "weather_pct": 3.1,
+   "observed_pct": -5.1,
+   "adjusted_pct": -7.9,
+   "weather_pct": 3.0,
    "low_pct": -15.2,
    "high_pct": 0.3,
    "r2": 0.25,
@@ -1671,15 +1671,15 @@
    ],
    "stations": 8,
    "days": [
-    294,
-    319
+    295,
+    320
    ],
    "observed_pct": -8.9,
    "adjusted_pct": -9.7,
    "weather_pct": 0.9,
-   "low_pct": -13.4,
-   "high_pct": -5.7,
-   "r2": 0.24,
+   "low_pct": -13.3,
+   "high_pct": -5.6,
+   "r2": 0.23,
    "verdict": "fell"
   },
   {
@@ -1691,13 +1691,13 @@
    ],
    "stations": 9,
    "days": [
-    294,
-    319
+    295,
+    320
    ],
-   "observed_pct": 6.7,
-   "adjusted_pct": 3.2,
+   "observed_pct": 6.6,
+   "adjusted_pct": 3.1,
    "weather_pct": 3.4,
-   "low_pct": -4.1,
+   "low_pct": -4.2,
    "high_pct": 12.9,
    "r2": 0.51,
    "verdict": "no clear change"
@@ -1711,14 +1711,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 34.8,
-   "adjusted_pct": 20.7,
-   "weather_pct": 11.7,
-   "low_pct": 4.5,
-   "high_pct": 34.3,
+   "observed_pct": 34.4,
+   "adjusted_pct": 20.4,
+   "weather_pct": 11.6,
+   "low_pct": 4.7,
+   "high_pct": 34.1,
    "r2": 0.65,
    "verdict": "rose"
   },
@@ -1731,13 +1731,13 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 20.7,
-   "adjusted_pct": 7.9,
-   "weather_pct": 11.9,
-   "low_pct": -5.7,
+   "observed_pct": 20.5,
+   "adjusted_pct": 7.8,
+   "weather_pct": 11.8,
+   "low_pct": -5.6,
    "high_pct": 18.8,
    "r2": 0.65,
    "verdict": "no clear change"
@@ -1751,13 +1751,13 @@
    ],
    "stations": 2,
    "days": [
-    285,
-    314
+    286,
+    315
    ],
    "observed_pct": -9.0,
-   "adjusted_pct": -11.4,
-   "weather_pct": 2.7,
-   "low_pct": -35.2,
+   "adjusted_pct": -11.3,
+   "weather_pct": 2.6,
+   "low_pct": -34.9,
    "high_pct": 10.8,
    "r2": 0.29,
    "verdict": "too few stations"
@@ -1771,14 +1771,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -44.4,
    "adjusted_pct": -43.3,
-   "weather_pct": -2.1,
-   "low_pct": -53.6,
-   "high_pct": -29.1,
+   "weather_pct": -2.0,
+   "low_pct": -53.5,
+   "high_pct": -29.3,
    "r2": 0.45,
    "verdict": "fell"
   },
@@ -1791,14 +1791,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -28.5,
    "adjusted_pct": -30.9,
    "weather_pct": 3.4,
    "low_pct": -38.9,
-   "high_pct": -23.0,
+   "high_pct": -23.1,
    "r2": 0.43,
    "verdict": "fell"
   },
@@ -1811,14 +1811,14 @@
    ],
    "stations": 2,
    "days": [
-    291,
-    318
+    292,
+    319
    ],
    "observed_pct": 12.4,
    "adjusted_pct": 8.9,
    "weather_pct": 3.2,
-   "low_pct": -12.5,
-   "high_pct": 35.9,
+   "low_pct": -12.4,
+   "high_pct": 35.8,
    "r2": 0.24,
    "verdict": "too few stations"
   },
@@ -1831,14 +1831,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": 7.9,
+   "observed_pct": 7.8,
    "adjusted_pct": 0.9,
    "weather_pct": 6.9,
    "low_pct": -8.2,
-   "high_pct": 7.7,
+   "high_pct": 7.6,
    "r2": 0.67,
    "verdict": "no clear change"
   },
@@ -1851,13 +1851,13 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": 5.7,
-   "adjusted_pct": -1.7,
+   "observed_pct": 5.6,
+   "adjusted_pct": -1.8,
    "weather_pct": 7.5,
-   "low_pct": -9.7,
+   "low_pct": -9.8,
    "high_pct": 4.2,
    "r2": 0.68,
    "verdict": "no clear change"
@@ -1871,12 +1871,12 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": -4.2,
-   "adjusted_pct": -8.5,
-   "weather_pct": 4.7,
+   "adjusted_pct": -8.6,
+   "weather_pct": 4.8,
    "low_pct": -16.7,
    "high_pct": -1.2,
    "r2": 0.77,
@@ -1891,14 +1891,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
-   "observed_pct": 10.7,
-   "adjusted_pct": 5.7,
-   "weather_pct": 4.7,
-   "low_pct": -8.0,
-   "high_pct": 21.7,
+   "observed_pct": 10.5,
+   "adjusted_pct": 5.4,
+   "weather_pct": 4.8,
+   "low_pct": -8.1,
+   "high_pct": 21.1,
    "r2": 0.34,
    "verdict": "no clear change"
   },
@@ -1911,14 +1911,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": 16.2,
    "adjusted_pct": 17.4,
-   "weather_pct": -1.1,
+   "weather_pct": -1.0,
    "low_pct": 8.2,
-   "high_pct": 28.5,
+   "high_pct": 28.4,
    "r2": 0.67,
    "verdict": "rose"
   },
@@ -1931,12 +1931,12 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": 3.2,
    "adjusted_pct": 2.0,
-   "weather_pct": 1.2,
+   "weather_pct": 1.3,
    "low_pct": -6.0,
    "high_pct": 10.0,
    "r2": 0.54,
@@ -1951,15 +1951,15 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    319
+    293,
+    320
    ],
-   "observed_pct": -0.3,
-   "adjusted_pct": -3.9,
-   "weather_pct": 3.7,
+   "observed_pct": -0.4,
+   "adjusted_pct": -4.0,
+   "weather_pct": 3.8,
    "low_pct": -12.3,
-   "high_pct": 3.6,
-   "r2": 0.62,
+   "high_pct": 3.5,
+   "r2": 0.63,
    "verdict": "no clear change"
   },
   {
@@ -1971,14 +1971,14 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    319
+    293,
+    320
    ],
-   "observed_pct": 3.3,
-   "adjusted_pct": -1.9,
-   "weather_pct": 5.3,
+   "observed_pct": 3.2,
+   "adjusted_pct": -2.0,
+   "weather_pct": 5.4,
    "low_pct": -11.1,
-   "high_pct": 6.9,
+   "high_pct": 6.8,
    "r2": 0.7,
    "verdict": "no clear change"
   },
@@ -1991,14 +1991,14 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    319
+    293,
+    320
    ],
-   "observed_pct": 41.5,
+   "observed_pct": 41.6,
    "adjusted_pct": 42.9,
-   "weather_pct": -1.0,
-   "low_pct": 29.3,
-   "high_pct": 55.7,
+   "weather_pct": -0.9,
+   "low_pct": 29.4,
+   "high_pct": 55.6,
    "r2": 0.5,
    "verdict": "rose"
   },
@@ -2011,14 +2011,14 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    319
+    293,
+    320
    ],
    "observed_pct": 0.8,
-   "adjusted_pct": 0.2,
-   "weather_pct": 0.6,
-   "low_pct": -13.7,
-   "high_pct": 13.7,
+   "adjusted_pct": 0.1,
+   "weather_pct": 0.7,
+   "low_pct": -13.8,
+   "high_pct": 13.5,
    "r2": 0.11,
    "verdict": "no clear change"
   },
@@ -2031,14 +2031,14 @@
    ],
    "stations": 2,
    "days": [
-    292,
-    317
+    293,
+    318
    ],
-   "observed_pct": -25.2,
-   "adjusted_pct": -23.8,
-   "weather_pct": -1.8,
-   "low_pct": -28.0,
-   "high_pct": -20.4,
+   "observed_pct": -25.5,
+   "adjusted_pct": -24.2,
+   "weather_pct": -1.7,
+   "low_pct": -28.4,
+   "high_pct": -20.7,
    "r2": 0.53,
    "verdict": "too few stations"
   },
@@ -2051,8 +2051,8 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    319
+    293,
+    320
    ],
    "observed_pct": -1.0,
    "adjusted_pct": -3.7,
@@ -2071,14 +2071,14 @@
    ],
    "stations": 1,
    "days": [
-    270,
-    304
+    271,
+    305
    ],
-   "observed_pct": -34.8,
+   "observed_pct": -34.7,
    "adjusted_pct": -34.2,
-   "weather_pct": -0.8,
+   "weather_pct": -0.7,
    "low_pct": -51.3,
-   "high_pct": -9.2,
+   "high_pct": -9.1,
    "r2": 0.29,
    "verdict": "too few stations"
   },
@@ -2091,14 +2091,14 @@
    ],
    "stations": 1,
    "days": [
-    258,
-    287
+    259,
+    288
    ],
-   "observed_pct": -42.2,
-   "adjusted_pct": -45.3,
-   "weather_pct": 5.7,
+   "observed_pct": -42.1,
+   "adjusted_pct": -45.2,
+   "weather_pct": 5.6,
    "low_pct": -51.4,
-   "high_pct": -38.4,
+   "high_pct": -38.2,
    "r2": 0.7,
    "verdict": "too few stations"
   },
@@ -2131,14 +2131,14 @@
    ],
    "stations": 1,
    "days": [
-    277,
-    304
+    278,
+    305
    ],
-   "observed_pct": -28.8,
+   "observed_pct": -28.7,
    "adjusted_pct": -28.5,
    "weather_pct": -0.3,
    "low_pct": -38.8,
-   "high_pct": -18.7,
+   "high_pct": -18.6,
    "r2": 0.58,
    "verdict": "too few stations"
   },
@@ -2151,13 +2151,13 @@
    ],
    "stations": 1,
    "days": [
-    276,
-    304
+    277,
+    305
    ],
    "observed_pct": -33.4,
-   "adjusted_pct": -39.2,
-   "weather_pct": 9.5,
-   "low_pct": -43.8,
+   "adjusted_pct": -39.1,
+   "weather_pct": 9.4,
+   "low_pct": -43.7,
    "high_pct": -33.9,
    "r2": 0.72,
    "verdict": "too few stations"
@@ -2171,14 +2171,14 @@
    ],
    "stations": 12,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 5.0,
-   "adjusted_pct": 7.2,
-   "weather_pct": -2.1,
-   "low_pct": -1.9,
-   "high_pct": 16.0,
+   "observed_pct": 4.8,
+   "adjusted_pct": 6.9,
+   "weather_pct": -1.9,
+   "low_pct": -2.2,
+   "high_pct": 15.7,
    "r2": 0.83,
    "verdict": "no clear change"
   },
@@ -2191,14 +2191,14 @@
    ],
    "stations": 12,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 2.0,
-   "adjusted_pct": 3.6,
-   "weather_pct": -1.5,
-   "low_pct": -5.6,
-   "high_pct": 12.9,
+   "observed_pct": 1.9,
+   "adjusted_pct": 3.3,
+   "weather_pct": -1.4,
+   "low_pct": -5.7,
+   "high_pct": 12.5,
    "r2": 0.83,
    "verdict": "no clear change"
   },
@@ -2211,14 +2211,14 @@
    ],
    "stations": 12,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 12.4,
-   "adjusted_pct": 11.9,
-   "weather_pct": 0.5,
-   "low_pct": 2.9,
-   "high_pct": 21.0,
+   "observed_pct": 12.5,
+   "adjusted_pct": 12.0,
+   "weather_pct": 0.4,
+   "low_pct": 3.1,
+   "high_pct": 21.3,
    "r2": 0.66,
    "verdict": "rose"
   },
@@ -2231,15 +2231,15 @@
    ],
    "stations": 13,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 3.4,
-   "adjusted_pct": 3.6,
+   "observed_pct": 3.5,
+   "adjusted_pct": 3.7,
    "weather_pct": -0.2,
    "low_pct": -2.4,
    "high_pct": 10.6,
-   "r2": 0.65,
+   "r2": 0.64,
    "verdict": "no clear change"
   },
   {
@@ -2251,14 +2251,14 @@
    ],
    "stations": 13,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -10.9,
-   "adjusted_pct": -9.4,
+   "observed_pct": -10.8,
+   "adjusted_pct": -9.2,
    "weather_pct": -1.7,
-   "low_pct": -16.4,
-   "high_pct": -1.8,
+   "low_pct": -16.2,
+   "high_pct": -1.6,
    "r2": 0.48,
    "verdict": "fell"
   },
@@ -2271,14 +2271,14 @@
    ],
    "stations": 13,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 4.8,
-   "adjusted_pct": 3.7,
-   "weather_pct": 1.0,
-   "low_pct": -2.1,
-   "high_pct": 9.8,
+   "observed_pct": 4.9,
+   "adjusted_pct": 3.8,
+   "weather_pct": 1.1,
+   "low_pct": -2.0,
+   "high_pct": 9.9,
    "r2": 0.82,
    "verdict": "no clear change"
   },
@@ -2291,14 +2291,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -5.5,
-   "adjusted_pct": -7.5,
-   "weather_pct": 2.2,
-   "low_pct": -14.6,
-   "high_pct": -1.8,
+   "observed_pct": -5.4,
+   "adjusted_pct": -7.4,
+   "weather_pct": 2.1,
+   "low_pct": -14.4,
+   "high_pct": -1.6,
    "r2": 0.77,
    "verdict": "fell"
   },
@@ -2311,13 +2311,13 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -7.0,
-   "adjusted_pct": -7.9,
+   "observed_pct": -6.9,
+   "adjusted_pct": -7.8,
    "weather_pct": 1.0,
-   "low_pct": -16.6,
+   "low_pct": -16.4,
    "high_pct": -2.2,
    "r2": 0.79,
    "verdict": "fell"
@@ -2331,14 +2331,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -9.5,
-   "adjusted_pct": -11.1,
+   "adjusted_pct": -11.0,
    "weather_pct": 1.7,
-   "low_pct": -16.7,
-   "high_pct": -5.0,
+   "low_pct": -16.6,
+   "high_pct": -4.9,
    "r2": 0.42,
    "verdict": "fell"
   },
@@ -2351,14 +2351,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -0.2,
-   "adjusted_pct": 1.1,
-   "weather_pct": -1.2,
-   "low_pct": -6.7,
-   "high_pct": 8.7,
+   "observed_pct": -0.0,
+   "adjusted_pct": 1.3,
+   "weather_pct": -1.3,
+   "low_pct": -6.6,
+   "high_pct": 9.0,
    "r2": 0.24,
    "verdict": "no clear change"
   },
@@ -2371,14 +2371,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 0.2,
-   "adjusted_pct": 3.6,
+   "observed_pct": 0.3,
+   "adjusted_pct": 3.7,
    "weather_pct": -3.3,
    "low_pct": -1.6,
-   "high_pct": 9.5,
+   "high_pct": 9.6,
    "r2": 0.63,
    "verdict": "no clear change"
   },
@@ -2391,14 +2391,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -10.1,
-   "adjusted_pct": -10.8,
-   "weather_pct": 0.9,
-   "low_pct": -16.8,
-   "high_pct": -4.7,
+   "adjusted_pct": -10.9,
+   "weather_pct": 0.8,
+   "low_pct": -16.9,
+   "high_pct": -4.9,
    "r2": 0.21,
    "verdict": "fell"
   },
@@ -2411,12 +2411,12 @@
    ],
    "stations": 1,
    "days": [
-    284,
-    286
+    285,
+    287
    ],
    "observed_pct": 4.7,
-   "adjusted_pct": 0.2,
-   "weather_pct": 4.5,
+   "adjusted_pct": 0.3,
+   "weather_pct": 4.4,
    "low_pct": -9.5,
    "high_pct": 10.0,
    "r2": 0.48,
@@ -2431,13 +2431,13 @@
    ],
    "stations": 1,
    "days": [
-    284,
-    286
+    285,
+    287
    ],
    "observed_pct": 1.8,
    "adjusted_pct": -2.9,
-   "weather_pct": 4.9,
-   "low_pct": -10.7,
+   "weather_pct": 4.8,
+   "low_pct": -10.6,
    "high_pct": 5.1,
    "r2": 0.52,
    "verdict": "too few stations"
@@ -2451,14 +2451,14 @@
    ],
    "stations": 1,
    "days": [
-    286,
-    286
+    287,
+    287
    ],
-   "observed_pct": 11.0,
-   "adjusted_pct": 7.2,
-   "weather_pct": 3.6,
-   "low_pct": -7.2,
-   "high_pct": 20.3,
+   "observed_pct": 11.2,
+   "adjusted_pct": 7.5,
+   "weather_pct": 3.4,
+   "low_pct": -6.8,
+   "high_pct": 20.8,
    "r2": 0.32,
    "verdict": "too few stations"
   },
@@ -2471,14 +2471,14 @@
    ],
    "stations": 1,
    "days": [
-    286,
-    284
+    287,
+    285
    ],
    "observed_pct": 49.1,
-   "adjusted_pct": 55.3,
-   "weather_pct": -4.0,
-   "low_pct": 31.0,
-   "high_pct": 86.5,
+   "adjusted_pct": 55.1,
+   "weather_pct": -3.9,
+   "low_pct": 30.9,
+   "high_pct": 86.0,
    "r2": 0.59,
    "verdict": "too few stations"
   },
@@ -2491,13 +2491,13 @@
    ],
    "stations": 1,
    "days": [
-    253,
-    287
+    254,
+    288
    ],
-   "observed_pct": -13.7,
-   "adjusted_pct": -17.0,
-   "weather_pct": 3.9,
-   "low_pct": -25.9,
+   "observed_pct": -13.6,
+   "adjusted_pct": -16.8,
+   "weather_pct": 3.7,
+   "low_pct": -25.6,
    "high_pct": -6.5,
    "r2": 0.45,
    "verdict": "too few stations"
@@ -2511,14 +2511,14 @@
    ],
    "stations": 25,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": -1.3,
+   "observed_pct": -1.2,
    "adjusted_pct": -16.1,
    "weather_pct": 17.7,
-   "low_pct": -23.4,
-   "high_pct": -5.9,
+   "low_pct": -23.3,
+   "high_pct": -5.8,
    "r2": 0.83,
    "verdict": "fell"
   },
@@ -2531,14 +2531,14 @@
    ],
    "stations": 25,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": 3.6,
+   "observed_pct": 3.7,
    "adjusted_pct": -10.7,
    "weather_pct": 16.1,
-   "low_pct": -17.9,
-   "high_pct": -1.3,
+   "low_pct": -17.8,
+   "high_pct": -1.2,
    "r2": 0.82,
    "verdict": "fell"
   },
@@ -2551,15 +2551,15 @@
    ],
    "stations": 26,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
    "observed_pct": -11.1,
    "adjusted_pct": -20.0,
    "weather_pct": 11.1,
    "low_pct": -25.8,
    "high_pct": -12.6,
-   "r2": 0.87,
+   "r2": 0.88,
    "verdict": "fell"
   },
   {
@@ -2571,14 +2571,14 @@
    ],
    "stations": 23,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": -4.8,
-   "adjusted_pct": -11.7,
-   "weather_pct": 7.8,
-   "low_pct": -20.7,
-   "high_pct": 0.4,
+   "observed_pct": -5.0,
+   "adjusted_pct": -11.8,
+   "weather_pct": 7.7,
+   "low_pct": -20.8,
+   "high_pct": 0.3,
    "r2": 0.65,
    "verdict": "no clear change"
   },
@@ -2591,15 +2591,15 @@
    ],
    "stations": 20,
    "days": [
-    293,
-    320
+    294,
+    321
    ],
-   "observed_pct": -7.1,
+   "observed_pct": -7.2,
    "adjusted_pct": -17.5,
    "weather_pct": 12.5,
-   "low_pct": -23.0,
-   "high_pct": -8.9,
-   "r2": 0.74,
+   "low_pct": -22.9,
+   "high_pct": -9.0,
+   "r2": 0.73,
    "verdict": "fell"
   },
   {
@@ -2611,8 +2611,8 @@
    ],
    "stations": 19,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
    "observed_pct": 13.3,
    "adjusted_pct": 8.2,
@@ -2631,14 +2631,14 @@
    ],
    "stations": 4,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
-   "observed_pct": 13.9,
-   "adjusted_pct": -0.9,
+   "observed_pct": 13.8,
+   "adjusted_pct": -1.0,
    "weather_pct": 15.0,
-   "low_pct": -9.3,
-   "high_pct": 7.6,
+   "low_pct": -9.4,
+   "high_pct": 7.5,
    "r2": 0.8,
    "verdict": "no clear change"
   },
@@ -2651,14 +2651,14 @@
    ],
    "stations": 4,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
-   "observed_pct": 16.9,
-   "adjusted_pct": -1.1,
+   "observed_pct": 16.8,
+   "adjusted_pct": -1.2,
    "weather_pct": 18.2,
    "low_pct": -8.3,
-   "high_pct": 5.9,
+   "high_pct": 5.6,
    "r2": 0.83,
    "verdict": "no clear change"
   },
@@ -2671,14 +2671,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    321
+    294,
+    322
    ],
-   "observed_pct": 7.1,
+   "observed_pct": 7.0,
    "adjusted_pct": -1.1,
    "weather_pct": 8.2,
-   "low_pct": -7.2,
-   "high_pct": 4.4,
+   "low_pct": -7.3,
+   "high_pct": 4.2,
    "r2": 0.85,
    "verdict": "no clear change"
   },
@@ -2691,8 +2691,8 @@
    ],
    "stations": 4,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
    "observed_pct": 2.2,
    "adjusted_pct": -12.8,
@@ -2711,14 +2711,14 @@
    ],
    "stations": 4,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
-   "observed_pct": 19.4,
-   "adjusted_pct": 4.3,
-   "weather_pct": 14.4,
+   "observed_pct": 19.3,
+   "adjusted_pct": 4.2,
+   "weather_pct": 14.5,
    "low_pct": -6.6,
-   "high_pct": 16.7,
+   "high_pct": 16.6,
    "r2": 0.85,
    "verdict": "no clear change"
   },
@@ -2731,13 +2731,13 @@
    ],
    "stations": 4,
    "days": [
-    294,
-    321
+    295,
+    322
    ],
-   "observed_pct": 10.8,
-   "adjusted_pct": 5.4,
-   "weather_pct": 5.2,
-   "low_pct": -1.0,
+   "observed_pct": 10.9,
+   "adjusted_pct": 5.5,
+   "weather_pct": 5.1,
+   "low_pct": -0.9,
    "high_pct": 11.9,
    "r2": 0.69,
    "verdict": "no clear change"
@@ -2751,14 +2751,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": -0.3,
    "adjusted_pct": -9.0,
    "weather_pct": 9.5,
-   "low_pct": -18.0,
-   "high_pct": -0.2,
+   "low_pct": -17.9,
+   "high_pct": -0.1,
    "r2": 0.74,
    "verdict": "fell"
   },
@@ -2771,14 +2771,14 @@
    ],
    "stations": 4,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 1.5,
    "adjusted_pct": -11.1,
    "weather_pct": 14.2,
-   "low_pct": -19.3,
-   "high_pct": -1.6,
+   "low_pct": -19.2,
+   "high_pct": -1.5,
    "r2": 0.79,
    "verdict": "fell"
   },
@@ -2791,15 +2791,15 @@
    ],
    "stations": 2,
    "days": [
-    292,
-    313
+    293,
+    314
    ],
-   "observed_pct": -30.3,
-   "adjusted_pct": -34.5,
-   "weather_pct": 6.4,
-   "low_pct": -47.0,
-   "high_pct": -18.5,
-   "r2": 0.62,
+   "observed_pct": -29.8,
+   "adjusted_pct": -34.2,
+   "weather_pct": 6.6,
+   "low_pct": -46.9,
+   "high_pct": -17.6,
+   "r2": 0.6,
    "verdict": "too few stations"
   },
   {
@@ -2811,12 +2811,12 @@
    ],
    "stations": 2,
    "days": [
-    292,
-    313
+    293,
+    314
    ],
-   "observed_pct": -19.9,
-   "adjusted_pct": -25.1,
-   "weather_pct": 7.0,
+   "observed_pct": -20.0,
+   "adjusted_pct": -25.2,
+   "weather_pct": 6.9,
    "low_pct": -37.8,
    "high_pct": -10.9,
    "r2": 0.59,
@@ -2831,15 +2831,15 @@
    ],
    "stations": 2,
    "days": [
-    292,
-    315
+    293,
+    316
    ],
-   "observed_pct": -7.8,
-   "adjusted_pct": -14.2,
-   "weather_pct": 7.4,
-   "low_pct": -20.5,
-   "high_pct": -6.5,
-   "r2": 0.76,
+   "observed_pct": -7.6,
+   "adjusted_pct": -14.1,
+   "weather_pct": 7.5,
+   "low_pct": -20.3,
+   "high_pct": -6.2,
+   "r2": 0.75,
    "verdict": "too few stations"
   },
   {
@@ -2851,14 +2851,14 @@
    ],
    "stations": 2,
    "days": [
-    291,
-    315
+    292,
+    316
    ],
-   "observed_pct": 43.1,
-   "adjusted_pct": 36.2,
-   "weather_pct": 5.1,
-   "low_pct": 20.7,
-   "high_pct": 50.3,
+   "observed_pct": 43.2,
+   "adjusted_pct": 36.4,
+   "weather_pct": 5.0,
+   "low_pct": 21.2,
+   "high_pct": 50.5,
    "r2": 0.64,
    "verdict": "too few stations"
   },
@@ -2871,14 +2871,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -4.0,
    "adjusted_pct": -6.2,
-   "weather_pct": 2.4,
+   "weather_pct": 2.3,
    "low_pct": -15.1,
-   "high_pct": 1.5,
+   "high_pct": 1.4,
    "r2": 0.79,
    "verdict": "no clear change"
   },
@@ -2891,13 +2891,13 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 6.2,
+   "observed_pct": 6.3,
    "adjusted_pct": 5.8,
    "weather_pct": 0.5,
-   "low_pct": -4.8,
+   "low_pct": -4.7,
    "high_pct": 15.8,
    "r2": 0.81,
    "verdict": "no clear change"
@@ -2911,15 +2911,15 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -20.1,
-   "adjusted_pct": -18.7,
-   "weather_pct": -1.7,
-   "low_pct": -24.0,
-   "high_pct": -12.0,
-   "r2": 0.46,
+   "adjusted_pct": -18.5,
+   "weather_pct": -1.9,
+   "low_pct": -23.7,
+   "high_pct": -11.7,
+   "r2": 0.45,
    "verdict": "fell"
   },
   {
@@ -2931,16 +2931,16 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 6.8,
-   "adjusted_pct": 7.4,
+   "observed_pct": 6.9,
+   "adjusted_pct": 7.5,
    "weather_pct": -0.6,
-   "low_pct": -0.0,
-   "high_pct": 15.4,
-   "r2": 0.42,
-   "verdict": "no clear change"
+   "low_pct": 0.1,
+   "high_pct": 15.5,
+   "r2": 0.43,
+   "verdict": "rose"
   },
   {
    "city": "Patna",
@@ -2951,14 +2951,14 @@
    ],
    "stations": 7,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": 25.4,
-   "adjusted_pct": 29.6,
+   "observed_pct": 25.2,
+   "adjusted_pct": 29.2,
    "weather_pct": -3.2,
-   "low_pct": 17.3,
-   "high_pct": 44.3,
+   "low_pct": 17.2,
+   "high_pct": 43.9,
    "r2": 0.53,
    "verdict": "rose"
   },
@@ -2971,14 +2971,14 @@
    ],
    "stations": 6,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -2.2,
-   "adjusted_pct": -5.5,
-   "weather_pct": 3.5,
-   "low_pct": -12.5,
-   "high_pct": 0.4,
+   "observed_pct": -2.1,
+   "adjusted_pct": -5.3,
+   "weather_pct": 3.3,
+   "low_pct": -12.4,
+   "high_pct": 0.5,
    "r2": 0.57,
    "verdict": "no clear change"
   },
@@ -2991,13 +2991,13 @@
    ],
    "stations": 10,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 8.3,
    "adjusted_pct": -8.1,
    "weather_pct": 17.8,
-   "low_pct": -15.8,
+   "low_pct": -15.7,
    "high_pct": -0.3,
    "r2": 0.88,
    "verdict": "fell"
@@ -3011,14 +3011,14 @@
    ],
    "stations": 10,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 12.1,
-   "adjusted_pct": -2.8,
+   "adjusted_pct": -2.7,
    "weather_pct": 15.3,
-   "low_pct": -9.3,
-   "high_pct": 4.1,
+   "low_pct": -9.2,
+   "high_pct": 4.2,
    "r2": 0.87,
    "verdict": "no clear change"
   },
@@ -3031,8 +3031,8 @@
    ],
    "stations": 10,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": 11.8,
    "adjusted_pct": 2.0,
@@ -3051,14 +3051,14 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -19.6,
+   "observed_pct": -19.7,
    "adjusted_pct": -32.4,
-   "weather_pct": 19.0,
-   "low_pct": -41.3,
-   "high_pct": -19.3,
+   "weather_pct": 18.8,
+   "low_pct": -41.4,
+   "high_pct": -19.5,
    "r2": 0.44,
    "verdict": "fell"
   },
@@ -3071,14 +3071,14 @@
    ],
    "stations": 10,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
    "observed_pct": -12.0,
    "adjusted_pct": -20.7,
    "weather_pct": 11.0,
    "low_pct": -29.8,
-   "high_pct": -11.1,
+   "high_pct": -11.2,
    "r2": 0.73,
    "verdict": "fell"
   },
@@ -3091,14 +3091,14 @@
    ],
    "stations": 10,
    "days": [
-    293,
-    319
+    294,
+    320
    ],
-   "observed_pct": -10.0,
-   "adjusted_pct": -13.9,
-   "weather_pct": 4.5,
-   "low_pct": -17.9,
-   "high_pct": -9.6,
+   "observed_pct": -9.8,
+   "adjusted_pct": -13.8,
+   "weather_pct": 4.6,
+   "low_pct": -17.8,
+   "high_pct": -9.4,
    "r2": 0.69,
    "verdict": "fell"
   },
@@ -3111,14 +3111,14 @@
    ],
    "stations": 5,
    "days": [
-    292,
-    318
+    293,
+    319
    ],
-   "observed_pct": 12.3,
+   "observed_pct": 12.1,
    "adjusted_pct": -0.2,
-   "weather_pct": 12.4,
+   "weather_pct": 12.3,
    "low_pct": -12.1,
-   "high_pct": 14.9,
+   "high_pct": 14.8,
    "r2": 0.71,
    "verdict": "no clear change"
   },
@@ -3131,11 +3131,11 @@
    ],
    "stations": 5,
    "days": [
-    293,
-    318
+    294,
+    319
    ],
    "observed_pct": 1.3,
-   "adjusted_pct": -9.4,
+   "adjusted_pct": -9.3,
    "weather_pct": 11.8,
    "low_pct": -15.9,
    "high_pct": -0.1,
@@ -3151,14 +3151,14 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    316
+    294,
+    317
    ],
    "observed_pct": -27.0,
    "adjusted_pct": -34.4,
    "weather_pct": 11.3,
-   "low_pct": -47.5,
-   "high_pct": -20.5,
+   "low_pct": -47.4,
+   "high_pct": -20.6,
    "r2": 0.73,
    "verdict": "fell"
   },
@@ -3171,12 +3171,12 @@
    ],
    "stations": 3,
    "days": [
-    293,
-    317
+    294,
+    318
    ],
    "observed_pct": -23.1,
    "adjusted_pct": -31.0,
-   "weather_pct": 11.5,
+   "weather_pct": 11.4,
    "low_pct": -38.6,
    "high_pct": -22.0,
    "r2": 0.5,
@@ -3191,14 +3191,14 @@
    ],
    "stations": 3,
    "days": [
-    292,
-    316
+    293,
+    317
    ],
-   "observed_pct": -14.2,
-   "adjusted_pct": -14.6,
-   "weather_pct": 0.5,
-   "low_pct": -27.1,
-   "high_pct": -1.1,
+   "observed_pct": -13.7,
+   "adjusted_pct": -14.1,
+   "weather_pct": 0.4,
+   "low_pct": -26.9,
+   "high_pct": -0.1,
    "r2": 0.55,
    "verdict": "fell"
   },
@@ -3211,14 +3211,14 @@
    ],
    "stations": 2,
    "days": [
-    282,
-    313
+    283,
+    314
    ],
-   "observed_pct": -1.5,
-   "adjusted_pct": -8.8,
+   "observed_pct": -1.7,
+   "adjusted_pct": -8.9,
    "weather_pct": 7.9,
    "low_pct": -14.6,
-   "high_pct": -2.2,
+   "high_pct": -2.3,
    "r2": 0.81,
    "verdict": "too few stations"
   },
@@ -3231,15 +3231,15 @@
    ],
    "stations": 1,
    "days": [
-    260,
-    270
+    261,
+    271
    ],
-   "observed_pct": -13.5,
-   "adjusted_pct": -15.1,
-   "weather_pct": 1.9,
-   "low_pct": -23.1,
-   "high_pct": -4.5,
-   "r2": 0.31,
+   "observed_pct": -13.1,
+   "adjusted_pct": -15.0,
+   "weather_pct": 2.3,
+   "low_pct": -23.0,
+   "high_pct": -4.3,
+   "r2": 0.32,
    "verdict": "too few stations"
   },
   {
@@ -3251,14 +3251,14 @@
    ],
    "stations": 1,
    "days": [
-    256,
-    284
+    257,
+    285
    ],
-   "observed_pct": 107.2,
-   "adjusted_pct": 117.0,
+   "observed_pct": 106.7,
+   "adjusted_pct": 116.5,
    "weather_pct": -4.5,
-   "low_pct": 100.7,
-   "high_pct": 132.9,
+   "low_pct": 99.8,
+   "high_pct": 132.7,
    "r2": 0.87,
    "verdict": "too few stations"
   },
@@ -3271,14 +3271,14 @@
    ],
    "stations": 1,
    "days": [
-    202,
-    284
+    203,
+    285
    ],
-   "observed_pct": 193.2,
-   "adjusted_pct": 204.6,
+   "observed_pct": 194.9,
+   "adjusted_pct": 206.1,
    "weather_pct": -3.7,
-   "low_pct": 105.0,
-   "high_pct": 383.1,
+   "low_pct": 105.8,
+   "high_pct": 387.2,
    "r2": 0.55,
    "verdict": "too few stations"
   },
@@ -3291,15 +3291,15 @@
    ],
    "stations": 1,
    "days": [
-    257,
-    282
+    258,
+    283
    ],
-   "observed_pct": 110.0,
-   "adjusted_pct": 96.5,
-   "weather_pct": 6.9,
-   "low_pct": 59.6,
-   "high_pct": 144.3,
-   "r2": 0.59,
+   "observed_pct": 110.8,
+   "adjusted_pct": 97.1,
+   "weather_pct": 7.0,
+   "low_pct": 60.2,
+   "high_pct": 145.4,
+   "r2": 0.6,
    "verdict": "too few stations"
   },
   {
@@ -3311,14 +3311,14 @@
    ],
    "stations": 1,
    "days": [
-    252,
-    283
+    253,
+    284
    ],
-   "observed_pct": 43.0,
-   "adjusted_pct": 42.7,
-   "weather_pct": 0.2,
-   "low_pct": 1.6,
-   "high_pct": 86.1,
+   "observed_pct": 43.3,
+   "adjusted_pct": 43.2,
+   "weather_pct": 0.1,
+   "low_pct": 2.0,
+   "high_pct": 86.4,
    "r2": 0.34,
    "verdict": "too few stations"
   },
@@ -3331,14 +3331,14 @@
    ],
    "stations": 1,
    "days": [
-    243,
-    278
+    244,
+    279
    ],
-   "observed_pct": 24.0,
-   "adjusted_pct": 21.9,
+   "observed_pct": 24.2,
+   "adjusted_pct": 22.2,
    "weather_pct": 1.7,
-   "low_pct": -3.9,
-   "high_pct": 54.9,
+   "low_pct": -3.1,
+   "high_pct": 55.0,
    "r2": 0.51,
    "verdict": "too few stations"
   },
@@ -3351,15 +3351,15 @@
    ],
    "stations": 1,
    "days": [
-    251,
-    283
+    252,
+    284
    ],
-   "observed_pct": -39.9,
-   "adjusted_pct": -43.4,
-   "weather_pct": 6.1,
-   "low_pct": -56.7,
-   "high_pct": -23.7,
-   "r2": 0.52,
+   "observed_pct": -39.5,
+   "adjusted_pct": -42.9,
+   "weather_pct": 5.9,
+   "low_pct": -56.2,
+   "high_pct": -22.7,
+   "r2": 0.51,
    "verdict": "too few stations"
   },
   {
@@ -3371,13 +3371,13 @@
    ],
    "stations": 1,
    "days": [
-    252,
-    290
+    253,
+    291
    ],
-   "observed_pct": -37.1,
-   "adjusted_pct": -39.4,
+   "observed_pct": -37.0,
+   "adjusted_pct": -39.3,
    "weather_pct": 3.8,
-   "low_pct": -46.5,
+   "low_pct": -46.4,
    "high_pct": -30.9,
    "r2": 0.77,
    "verdict": "too few stations"
@@ -3391,14 +3391,14 @@
    ],
    "stations": 1,
    "days": [
-    242,
-    283
+    243,
+    284
    ],
-   "observed_pct": 34.0,
-   "adjusted_pct": 32.0,
-   "weather_pct": 1.5,
+   "observed_pct": 34.3,
+   "adjusted_pct": 32.5,
+   "weather_pct": 1.4,
    "low_pct": 17.6,
-   "high_pct": 49.9,
+   "high_pct": 50.6,
    "r2": 0.61,
    "verdict": "too few stations"
   },
@@ -3411,15 +3411,15 @@
    ],
    "stations": 1,
    "days": [
-    273,
-    293
+    274,
+    294
    ],
-   "observed_pct": -13.4,
-   "adjusted_pct": -21.5,
+   "observed_pct": -13.5,
+   "adjusted_pct": -21.6,
    "weather_pct": 10.3,
    "low_pct": -33.6,
-   "high_pct": -10.0,
-   "r2": 0.57,
+   "high_pct": -10.2,
+   "r2": 0.58,
    "verdict": "too few stations"
   },
   {
@@ -3431,14 +3431,14 @@
    ],
    "stations": 1,
    "days": [
-    270,
-    294
+    271,
+    295
    ],
-   "observed_pct": 7.6,
-   "adjusted_pct": -2.9,
+   "observed_pct": 7.4,
+   "adjusted_pct": -3.1,
    "weather_pct": 10.9,
-   "low_pct": -15.5,
-   "high_pct": 8.6,
+   "low_pct": -15.7,
+   "high_pct": 8.4,
    "r2": 0.5,
    "verdict": "too few stations"
   },
@@ -3451,14 +3451,14 @@
    ],
    "stations": 1,
    "days": [
-    271,
-    300
+    272,
+    301
    ],
    "observed_pct": 7.8,
    "adjusted_pct": 2.6,
    "weather_pct": 5.0,
-   "low_pct": -8.2,
-   "high_pct": 18.7,
+   "low_pct": -8.1,
+   "high_pct": 18.4,
    "r2": 0.52,
    "verdict": "too few stations"
   },
@@ -3471,14 +3471,14 @@
    ],
    "stations": 1,
    "days": [
-    271,
-    297
+    272,
+    298
    ],
-   "observed_pct": 25.4,
-   "adjusted_pct": 19.6,
-   "weather_pct": 4.9,
-   "low_pct": -1.0,
-   "high_pct": 53.7,
+   "observed_pct": 25.6,
+   "adjusted_pct": 19.9,
+   "weather_pct": 4.8,
+   "low_pct": -0.3,
+   "high_pct": 53.9,
    "r2": 0.36,
    "verdict": "too few stations"
   },
@@ -3491,14 +3491,14 @@
    ],
    "stations": 1,
    "days": [
-    271,
-    289
+    272,
+    290
    ],
    "observed_pct": 4.6,
-   "adjusted_pct": 6.3,
-   "weather_pct": -1.6,
-   "low_pct": -7.4,
-   "high_pct": 20.7,
+   "adjusted_pct": 6.4,
+   "weather_pct": -1.7,
+   "low_pct": -7.2,
+   "high_pct": 21.0,
    "r2": 0.65,
    "verdict": "too few stations"
   },
@@ -3511,15 +3511,15 @@
    ],
    "stations": 1,
    "days": [
-    269,
-    279
+    270,
+    280
    ],
-   "observed_pct": -14.4,
-   "adjusted_pct": -17.0,
-   "weather_pct": 3.1,
-   "low_pct": -27.2,
-   "high_pct": -6.6,
-   "r2": 0.29,
+   "observed_pct": -14.3,
+   "adjusted_pct": -17.1,
+   "weather_pct": 3.3,
+   "low_pct": -27.3,
+   "high_pct": -7.1,
+   "r2": 0.3,
    "verdict": "too few stations"
   }
  ],
@@ -4137,9 +4137,9 @@
    {
     "city": "Delhi",
     "start": "2026-12-16",
-    "end": "2026-12-20",
-    "days": 4,
-    "peak": 178.2,
+    "end": "2026-12-21",
+    "days": 5,
+    "peak": 214.5,
     "severe_days": 0
    },
    {
@@ -5881,96 +5881,96 @@
   ]
  },
  "warnings": {
-  "threshold": 0.43,
+  "threshold": 0.51,
   "selected_on": [
    "2025-06-01",
    "2025-11-30"
   ],
   "tested_on": [
    "2025-12-01",
-   "2026-12-19"
+   "2026-12-20"
   ],
   "scores_by_days_ahead": {
    "1": {
     "model": {
-     "precision": 0.671,
-     "recall": 0.707,
-     "onset_precision": 0.403,
-     "onset_recall": 0.325,
-     "events": 239,
-     "onsets": 77,
-     "warnings": 252,
-     "n": 10451
+     "precision": 0.699,
+     "recall": 0.664,
+     "onset_precision": 0.44,
+     "onset_recall": 0.282,
+     "events": 241,
+     "onsets": 78,
+     "warnings": 229,
+     "n": 10482
     },
     "persistence": {
-     "precision": 0.678,
-     "recall": 0.678,
+     "precision": 0.679,
+     "recall": 0.676,
      "onset_precision": 0.0,
      "onset_recall": 0.0,
-     "events": 239,
-     "onsets": 77,
-     "warnings": 239,
-     "n": 10451
+     "events": 241,
+     "onsets": 78,
+     "warnings": 240,
+     "n": 10482
     }
    },
    "2": {
     "model": {
-     "precision": 0.631,
-     "recall": 0.691,
-     "onset_precision": 0.413,
-     "onset_recall": 0.341,
-     "events": 233,
-     "onsets": 91,
-     "warnings": 255,
-     "n": 10132
+     "precision": 0.646,
+     "recall": 0.621,
+     "onset_precision": 0.417,
+     "onset_recall": 0.272,
+     "events": 235,
+     "onsets": 92,
+     "warnings": 226,
+     "n": 10164
     },
     "persistence": {
-     "precision": 0.602,
+     "precision": 0.603,
      "recall": 0.609,
      "onset_precision": 0.0,
      "onset_recall": 0.0,
-     "events": 233,
-     "onsets": 91,
-     "warnings": 236,
-     "n": 10132
+     "events": 235,
+     "onsets": 92,
+     "warnings": 237,
+     "n": 10164
     }
    },
    "3": {
     "model": {
-     "precision": 0.614,
-     "recall": 0.681,
-     "onset_precision": 0.413,
-     "onset_recall": 0.33,
-     "events": 229,
-     "onsets": 94,
-     "warnings": 254,
-     "n": 9937
+     "precision": 0.627,
+     "recall": 0.619,
+     "onset_precision": 0.443,
+     "onset_recall": 0.281,
+     "events": 231,
+     "onsets": 96,
+     "warnings": 228,
+     "n": 9968
     },
     "persistence": {
      "precision": 0.582,
-     "recall": 0.59,
+     "recall": 0.584,
      "onset_precision": 0.0,
      "onset_recall": 0.0,
-     "events": 229,
-     "onsets": 94,
+     "events": 231,
+     "onsets": 96,
      "warnings": 232,
-     "n": 9937
+     "n": 9968
     }
    }
   },
   "ahead": [
    {
     "city": "Agartala",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Ahmedabad",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
@@ -5985,104 +5985,104 @@
    },
    {
     "city": "Baddi",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.15,
+    "probability": 0.13,
     "warn": false
    },
    {
     "city": "Bengaluru",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Bhopal",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Bhubaneswar",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Chennai",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
-    "city": "Chennai",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
-    "days_ahead": 1,
-    "probability": 0.01,
-    "warn": false
-   },
-   {
     "city": "Coimbatore",
-    "date": "2026-12-20",
-    "issued": "2026-12-19",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.01,
+    "probability": 0.0,
     "warn": false
    },
    {
     "city": "Dehradun",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Delhi",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.95,
+    "probability": 0.93,
     "warn": true
    },
    {
     "city": "Dhanbad",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Faridabad",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.17,
+    "probability": 0.33,
     "warn": false
    },
    {
     "city": "Gangtok",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Guwahati",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Hyderabad",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
@@ -6097,34 +6097,34 @@
    },
    {
     "city": "Indore",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Itanagar",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Jaipur",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Kanpur",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.03,
+    "probability": 0.13,
     "warn": false
    },
    {
@@ -6137,80 +6137,80 @@
    },
    {
     "city": "Kohima",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Kolkata",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.03,
+    "probability": 0.01,
     "warn": false
    },
    {
     "city": "Lucknow",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.11,
+    "probability": 0.18,
     "warn": false
    },
    {
     "city": "Ludhiana",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.02,
+    "probability": 0.04,
     "warn": false
    },
    {
     "city": "Mumbai",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Nagpur",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.03,
+    "probability": 0.04,
     "warn": false
    },
    {
     "city": "Nashik",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Patna",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.01,
+    "probability": 0.13,
     "warn": false
    },
    {
     "city": "Pune",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.02,
+    "probability": 0.03,
     "warn": false
    },
    {
     "city": "Raipur",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
@@ -6225,40 +6225,40 @@
    },
    {
     "city": "Surat",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.01,
+    "probability": 0.03,
     "warn": false
    },
    {
     "city": "Vadodara",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Visakhapatnam",
-    "date": "2026-12-21",
-    "issued": "2026-12-20",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
     "days_ahead": 1,
-    "probability": 0.12,
+    "probability": 0.02,
     "warn": false
    },
    {
     "city": "Agartala",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Ahmedabad",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
@@ -6273,104 +6273,104 @@
    },
    {
     "city": "Baddi",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.13,
+    "probability": 0.17,
     "warn": false
    },
    {
     "city": "Bengaluru",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Bhopal",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.01,
+    "probability": 0.02,
     "warn": false
    },
    {
     "city": "Bhubaneswar",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
-    "days_ahead": 2,
-    "probability": 0.0,
-    "warn": false
-   },
-   {
-    "city": "Chennai",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
-    "days_ahead": 2,
-    "probability": 0.0,
-    "warn": false
-   },
-   {
-    "city": "Coimbatore",
-    "date": "2026-12-21",
-    "issued": "2026-12-19",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
+    "city": "Chennai",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Coimbatore",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
     "city": "Dehradun",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Delhi",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.88,
+    "probability": 0.81,
     "warn": true
    },
    {
     "city": "Dhanbad",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Faridabad",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.17,
+    "probability": 0.19,
     "warn": false
    },
    {
     "city": "Gangtok",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Guwahati",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Hyderabad",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
@@ -6385,34 +6385,34 @@
    },
    {
     "city": "Indore",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Itanagar",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Jaipur",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.02,
+    "probability": 0.01,
     "warn": false
    },
    {
     "city": "Kanpur",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.04,
+    "probability": 0.11,
     "warn": false
    },
    {
@@ -6425,80 +6425,80 @@
    },
    {
     "city": "Kohima",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Kolkata",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
-    "days_ahead": 2,
-    "probability": 0.03,
-    "warn": false
-   },
-   {
-    "city": "Lucknow",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
-    "days_ahead": 2,
-    "probability": 0.12,
-    "warn": false
-   },
-   {
-    "city": "Ludhiana",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.02,
     "warn": false
    },
    {
+    "city": "Lucknow",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.18,
+    "warn": false
+   },
+   {
+    "city": "Ludhiana",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.03,
+    "warn": false
+   },
+   {
     "city": "Mumbai",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Nagpur",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.04,
     "warn": false
    },
    {
     "city": "Nashik",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
-    "days_ahead": 2,
-    "probability": 0.0,
-    "warn": false
-   },
-   {
-    "city": "Patna",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.01,
     "warn": false
    },
    {
-    "city": "Pune",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "city": "Patna",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.03,
+    "probability": 0.09,
+    "warn": false
+   },
+   {
+    "city": "Pune",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.05,
     "warn": false
    },
    {
     "city": "Raipur",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
@@ -6513,40 +6513,40 @@
    },
    {
     "city": "Surat",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.01,
+    "probability": 0.03,
     "warn": false
    },
    {
     "city": "Vadodara",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Visakhapatnam",
-    "date": "2026-12-22",
-    "issued": "2026-12-20",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
     "days_ahead": 2,
-    "probability": 0.16,
+    "probability": 0.03,
     "warn": false
    },
    {
     "city": "Agartala",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Ahmedabad",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
@@ -6561,104 +6561,104 @@
    },
    {
     "city": "Baddi",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.16,
     "warn": false
    },
    {
     "city": "Bengaluru",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Bhopal",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Bhubaneswar",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
-    "city": "Bhubaneswar",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "city": "Chennai",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
-    "city": "Chennai",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
-    "days_ahead": 3,
-    "probability": 0.01,
-    "warn": false
-   },
-   {
     "city": "Coimbatore",
-    "date": "2026-12-22",
-    "issued": "2026-12-19",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.01,
+    "probability": 0.0,
     "warn": false
    },
    {
     "city": "Dehradun",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Delhi",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.77,
+    "probability": 0.89,
     "warn": true
    },
    {
     "city": "Dhanbad",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Faridabad",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.08,
+    "probability": 0.25,
     "warn": false
    },
    {
     "city": "Gangtok",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Guwahati",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.02,
+    "probability": 0.01,
     "warn": false
    },
    {
     "city": "Hyderabad",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
@@ -6673,34 +6673,34 @@
    },
    {
     "city": "Indore",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Itanagar",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Jaipur",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Kanpur",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.04,
+    "probability": 0.14,
     "warn": false
    },
    {
@@ -6713,80 +6713,80 @@
    },
    {
     "city": "Kohima",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
    },
    {
     "city": "Kolkata",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Lucknow",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.17,
+    "warn": false
+   },
+   {
+    "city": "Ludhiana",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.04,
     "warn": false
    },
    {
-    "city": "Lucknow",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
-    "days_ahead": 3,
-    "probability": 0.12,
-    "warn": false
-   },
-   {
-    "city": "Ludhiana",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
-    "days_ahead": 3,
-    "probability": 0.01,
-    "warn": false
-   },
-   {
     "city": "Mumbai",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
     "city": "Nagpur",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.04,
+    "probability": 0.02,
     "warn": false
    },
    {
     "city": "Nashik",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
-    "days_ahead": 3,
-    "probability": 0.0,
-    "warn": false
-   },
-   {
-    "city": "Patna",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
-    "city": "Pune",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "city": "Patna",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.03,
+    "probability": 0.07,
+    "warn": false
+   },
+   {
+    "city": "Pune",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.06,
     "warn": false
    },
    {
     "city": "Raipur",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.0,
     "warn": false
@@ -6801,26 +6801,26 @@
    },
    {
     "city": "Surat",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.03,
+    "warn": false
+   },
+   {
+    "city": "Vadodara",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
     "probability": 0.01,
     "warn": false
    },
    {
-    "city": "Vadodara",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
-    "days_ahead": 3,
-    "probability": 0.0,
-    "warn": false
-   },
-   {
     "city": "Visakhapatnam",
-    "date": "2026-12-23",
-    "issued": "2026-12-20",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
     "days_ahead": 3,
-    "probability": 0.13,
+    "probability": 0.02,
     "warn": false
    }
   ]
