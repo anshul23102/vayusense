@@ -24,7 +24,8 @@ QUESTIONS = [
     ("Why is India's PM2.5 standard higher than the WHO one?", {"retrieve_guidelines"}),
     ("Which parts of Bengaluru have the worst air?", {"get_worst_stations"}),
     ("Will Pune's air be worse tomorrow?", {"get_forecast"}),
-    ("Which cities need attention right now?", {"get_active_alerts_tool"}),
+    ("Which cities need attention right now?", {"get_active_alerts_tool", "get_live_ranking"}),
+    ("Which city has the worst air right now?", {"get_live_ranking"}),
 ]
 
 

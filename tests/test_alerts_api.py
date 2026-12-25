@@ -1,4 +1,13 @@
+import pytest
+
+from app import main
 from app.main import alerts_api
+
+
+@pytest.fixture
+def two_cities(monkeypatch):
+    """Clean or late data can leave no alert at all, so the filter gets its own."""
+    monkeypatch.setattr(main, "get_active_alerts", lambda: [{"city": "Delhi"}, {"city": "Pune"}])
 
 
 def test_alerts_api_shape():
@@ -7,7 +16,7 @@ def test_alerts_api_shape():
     assert out["count"] == len(out["alerts"])
 
 
-def test_alerts_api_city_filter():
+def test_alerts_api_city_filter(two_cities):
     all_alerts = alerts_api()
     some_city = all_alerts["alerts"][0]["city"]
     filtered = alerts_api(city=some_city)
@@ -15,7 +24,7 @@ def test_alerts_api_city_filter():
     assert all(a["city"] == some_city for a in filtered["alerts"])
 
 
-def test_alerts_api_city_filter_case_insensitive():
+def test_alerts_api_city_filter_case_insensitive(two_cities):
     all_alerts = alerts_api()
     some_city = all_alerts["alerts"][0]["city"]
     filtered = alerts_api(city=some_city.upper())

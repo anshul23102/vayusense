@@ -5,6 +5,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+# the newest data is not in main's history; the build fails, and the running version stays up,
+# if the pinned files cannot be fetched or do not match their checksums
+RUN python -m vayudata.published fetch
 
 # Run as a non-root user: if a future dependency vulnerability or bug ever
 # lets an attacker execute code inside this container, they land as an

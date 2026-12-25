@@ -91,6 +91,33 @@ def get_city_snapshot(city: str) -> str:
     return json.dumps(data)
 
 
+def get_live_ranking(top_n: int = 5, cleanest: bool = False) -> str:
+    """Rank cities by their current index from CPCB's hourly feed. Use this for which city
+    is worst or best NOW. The values are index scores, never concentrations.
+
+    Args:
+        top_n: How many cities to return (default 5).
+        cleanest: True to start from the cleanest city instead of the worst.
+    """
+    rows, missing = [], []
+    for city in json.loads(list_cities()):
+        got = cpcb_feed.get_city(city)
+        if got is None:
+            missing.append(city)
+            continue
+        dominant = max(got["subs"], key=got["subs"].get)
+        aqi = got["subs"][dominant]
+        rows.append({"city": city, "aqi": aqi, "category": _aqi_category(aqi)["label"],
+                     "dominant": dominant, "stations": got["stations"], "as_of": got["last_updated"]})
+    if not rows:
+        return json.dumps({"error": "the hourly feed is unavailable; get_active_alerts_tool covers "
+                                    "every city from the latest daily means, which are days old"})
+    rows.sort(key=lambda r: r["aqi"], reverse=not cleanest)
+    return json.dumps({"ranking": rows[:max(1, int(top_n))], "cities_with_live_index": len(rows),
+                       "cities_without_live_index": len(missing), "no_live_index": missing,
+                       "note": "from CPCB's hourly feed; these are index scores, not concentrations"})
+
+
 def get_archive_snapshot(city: str) -> str:
     """The same snapshot without asking OpenAQ, for work that loops over every city."""
     return _snapshot(city, None)

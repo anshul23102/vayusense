@@ -35,12 +35,24 @@ python -m vayucast.run test
 
 To search for new stations first: `python -m vayudata.stations`.
 
-## The weekly refresh
+## The daily refresh
 
-`.github/workflows/refresh.yml` runs these steps every Monday at 02:00 India time, or by hand
-from the Actions tab. When the archive has newer days and the tests pass, it puts the new tables
-on the `data-refresh` branch and opens a pull request (or an issue with a link, if the
-repository does not let Actions open pull requests). Nothing is published until it is merged.
+`.github/workflows/refresh.yml` runs these steps every night at 02:00 India time, or by hand from
+the Actions tab (with "force" it publishes even without a newer day). When the archive has newer days, it publishes them without a review, but only if:
+
+- no city and no more than 1% of the rows went missing (`vayudata.refresh_check`),
+- the forecasts are complete and reach 7 days past the data (`vayudata.published check`),
+- the whole test suite passes on the new data.
+
+If anything fails, nothing is published, the live site keeps its last good data, and GitHub emails
+the owner. The archive runs about four days late, so a few failed nights in a row leave the site
+without a forecast for tomorrow; the app says so when that happens.
+
+The files are about 10 MB, too much to add to `main` every day. They go to the `data` branch as a
+single commit that replaces the last one, and `main` gets a small commit that pins it in
+`data/published.json`, which makes Render deploy. The image downloads the pinned files and checks
+them against their checksums. To publish different data by hand, delete `data/published.json` and
+commit the new files to `main`.
 
 It does not retrain the Transformer. Run `python -m ml.train_transformer` by hand when the run's
 summary says the model is stale.

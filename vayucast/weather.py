@@ -148,7 +148,16 @@ def _jobs(store: Path, end: date):
             partial(to_daily, city=city, leads=(0,)))
 
 
-def fetch_latest(store: Path = STORE, get=get_json, log=print) -> None:
+DAYS_FILE = Path("data/processed/weather_days.parquet")
+
+
+def write_days(store: Path = STORE, days_file: Path = DAYS_FILE) -> None:
+    """The same forecasts in one small table: the app's stand-in when live weather is refused."""
+    frames = [pd.read_parquet(p) for p in sorted((store / "forecast_latest").glob("*.parquet"))]
+    pd.concat(frames, ignore_index=True).drop(columns=["lead", "rain"]).to_parquet(days_file, index=False)
+
+
+def fetch_latest(store: Path = STORE, get=get_json, log=print, days_file: Path = DAYS_FILE) -> None:
     """The newest forecast for each city, marked lead -1. It fills the days ahead of us."""
     for city in sorted(CITY_QUERIES):
         payload = get(FORECAST, {**_where(city), "hourly": ",".join(VARIABLES),
@@ -156,6 +165,7 @@ def fetch_latest(store: Path = STORE, get=get_json, log=print) -> None:
         path = store / "forecast_latest" / f"{city}.parquet"
         path.parent.mkdir(parents=True, exist_ok=True)
         to_daily(payload, city, (-1,)).to_parquet(path, index=False)
+    write_days(store, days_file)
     log("latest forecasts fetched")
 
 

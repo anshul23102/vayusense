@@ -1,16 +1,26 @@
-name: weekly data refresh
+name: daily data refresh
 
-# Rebuilds the archive tables and forecasts and proposes them on the data-refresh
-# branch. It never changes main: merging the pull request is what publishes.
+# Rebuilds the archive tables and forecasts. When the data is newer and every check and test
+# passes, it publishes them: the files go to the `data` branch as one commit that replaces the
+# last, and main gets a small commit pinning it, which makes Render deploy. If anything fails,
+# nothing is published and GitHub emails the failure.
 on:
   schedule:
-    - cron: "30 20 * * 0"   # Sunday 20:30 UTC, Monday 02:00 in India
+    - cron: "30 20 * * *"   # 20:30 UTC, 02:00 in India
   workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild and publish even when the archive has no newer day
+        type: boolean
+        default: false
 
 permissions:
   contents: write
-  pull-requests: write
-  issues: write
+
+# naming bash turns on pipefail: a failed check must fail the run, not vanish into a pipe
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: data-refresh
@@ -41,12 +51,13 @@ jobs:
 
       - name: Rebuild from the archive
         run: |
+          python -m vayudata.published fetch
           cp data/processed/daily_city.parquet "$RUNNER_TEMP/old.parquet"
           python -m vayudata.build
 
       - name: Is there newer data?
         id: new
-        run: python -m vayudata.refresh_check "$RUNNER_TEMP/old.parquet" data/processed/daily_city.parquet | tee -a "$GITHUB_OUTPUT"
+        run: python -m vayudata.refresh_check "$RUNNER_TEMP/old.parquet" data/processed/daily_city.parquet | sed "s/=false/=${{ inputs.force || false }}/" | tee -a "$GITHUB_OUTPUT"
 
       - name: Weather, forecasts and analysis
         if: steps.new.outputs.refresh == 'true'
@@ -70,27 +81,34 @@ jobs:
             data/external
           key: downloads-${{ github.run_id }}
 
-      - name: Run the test suite
+      - name: Check and test the new data
         if: steps.new.outputs.refresh == 'true'
-        run: python -m pytest -q
+        run: |
+          python -m vayudata.published check
+          python -m pytest -q
 
-      - name: Propose the new data
+      - name: Publish the new data
         if: steps.new.outputs.refresh == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           day=$(python -c "import pandas as pd; print(pd.read_parquet('data/processed/daily_city.parquet')['date'].max().date())")
+          files=$(python -c "from vayudata.published import FILES; print(*FILES)")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed benchmark/forecast_bench.json benchmark/analysis.json
-          git commit -m "Refresh data through $day"
-          git push -f origin HEAD:data-refresh
-          title="Refresh data through $day"
-          body="Built and tested by the weekly refresh. Merging publishes it to the live site."
-          open=$(gh pr list --head data-refresh --state open --json number -q '.[0].number')
-          if [ -n "$open" ]; then
-            gh pr edit "$open" --title "$title"
-          elif ! gh pr create --base main --head data-refresh --title "$title" --body "$body"; then
-            # the repository does not let Actions open pull requests, so ask by issue
-            gh issue create --title "$title" --body "$body Review and open the pull request: ${{ github.server_url }}/${{ github.repository }}/compare/main...data-refresh?expand=1"
-          fi
+          # a commit with no parent, built beside the real index
+          export GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
+          git add -f $files
+          commit=$(git commit-tree "$(git write-tree)" -m "Data through $day")
+          unset GIT_INDEX_FILE
+          git push -f origin "$commit:refs/heads/data"
+          python -m vayudata.published pin "$commit"
+          cp data/published.json "$RUNNER_TEMP/published.json"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -q -f -B publish origin/main
+            cp "$RUNNER_TEMP/published.json" data/published.json
+            git add data/published.json
+            git commit -q -m "Publish data through $day"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

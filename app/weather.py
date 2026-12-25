@@ -1,17 +1,25 @@
 """Request-time current-weather fetcher (Open-Meteo, free, no API key) with a
-per-city TTL cache. Returns None on any failure; callers must never error
+per-city TTL cache. When it fails (Open-Meteo often refuses shared servers), the day's
+forecast stored by the data refresh stands in. Returns None without either; callers must never error
 because the weather API is unavailable -- weather is a supporting context
 signal, not the app's core data."""
 from __future__ import annotations
 
 import logging
+import math
 import time
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 
 import httpx
+import pandas as pd
 
 log = logging.getLogger("vayusense.weather")
 API = "https://api.open-meteo.com/v1/forecast"
 TTL_SECONDS = 1800          # 30 min
+STORED = Path(__file__).resolve().parent.parent / "data" / "processed" / "weather_days.parquet"
+IST = timezone(timedelta(hours=5, minutes=30))
 _cache: dict[str, tuple[float, dict | None]] = {}
 
 # Same city-center coordinates already used for OpenAQ station discovery
@@ -89,6 +97,34 @@ def _fetch(city: str) -> dict | None:
         "wind_deg": cur.get("wind_direction_10m"),
         "uv_index": cur.get("uv_index"),
         "observed_at": cur.get("time"),
+        "source": "live",
+    }
+
+
+def _today() -> date:
+    return datetime.now(IST).date()
+
+
+@lru_cache(maxsize=1)
+def _stored_table() -> pd.DataFrame:
+    return pd.read_parquet(STORED)
+
+
+def _stored(city: str) -> dict | None:
+    """Today's average from the last stored forecast, or None when it does not cover today."""
+    if not STORED.exists():
+        return None
+    table = _stored_table()
+    rows = table[(table["city"] == city) & (table["date"].dt.date == _today())]
+    if rows.empty:
+        return None
+    r = rows.iloc[0]
+    return {
+        "temp_c": round(float(r["temp"]), 1), "humidity_pct": round(float(r["rh"]), 1),
+        "wind_kmh": round(float(r["wind"]), 1),
+        # u and v say where the wind blows to; a direction names where it comes from
+        "wind_deg": round(math.degrees(math.atan2(-r["wind_u"], -r["wind_v"])) % 360),
+        "uv_index": None, "observed_at": str(_today()), "source": "forecast",
     }
 
 
@@ -101,5 +137,10 @@ def get_weather(city: str) -> dict | None:
     except Exception as e:
         log.warning("get_weather(%s) failed: %s", city, e)
         result = None
+    if result is None:
+        try:
+            result = _stored(city)
+        except Exception as e:
+            log.warning("stored weather for %s failed: %s", city, e)
     _cache[city] = (_now(), result)
     return result
