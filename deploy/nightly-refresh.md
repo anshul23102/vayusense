@@ -36,8 +36,12 @@ python -m vayucast.run test
 
 To search for new stations first: `python -m vayudata.stations`.
 
-## The old Cloud Run job
+## The weekly refresh
 
-A nightly Cloud Run Job used to run an incremental refresh script. That script and the cloud
-trial that ran it are gone, so nothing refreshes by itself at present. Scheduling the build
-again belongs with hosting.
+`.github/workflows/refresh.yml` runs these steps every Monday at 02:00 India time, or by hand
+from the Actions tab. When the archive has newer days and the tests pass, it puts the new tables
+on the `data-refresh` branch and opens a pull request (or an issue with a link, if the
+repository does not let Actions open pull requests). Nothing is published until it is merged.
+
+It does not retrain the Transformer. Run `python -m ml.train_transformer` by hand when the run's
+summary says the model is stale.
