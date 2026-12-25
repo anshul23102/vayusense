@@ -20,7 +20,8 @@ def test_get_weather_uses_cache(monkeypatch):
     assert calls["n"] == 1
 
 
-def test_get_weather_caches_failure_without_hammering(monkeypatch):
+def test_get_weather_caches_failure_without_hammering(monkeypatch, tmp_path):
+    monkeypatch.setattr(weather, "STORED", tmp_path / "none.parquet")
     calls = {"n": 0}
 
     def fake_fetch(city):

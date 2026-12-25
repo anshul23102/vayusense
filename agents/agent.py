@@ -19,7 +19,7 @@ from google.adk.agents import Agent, SequentialAgent
 from .alerts import get_active_alerts_tool
 from .rag import retrieve_guidelines
 from .tools import (
-    get_analysis, get_city_snapshot, get_forecast, get_trend,
+    get_analysis, get_city_snapshot, get_forecast, get_live_ranking, get_trend,
     get_worst_stations, get_year_over_year, list_cities,
 )
 
@@ -90,6 +90,9 @@ Use your tools to gather FACTS before answering:
   for historical context — this compares the trailing window's average AQI to the
   same calendar window exactly one year earlier, from real archived data
 - list_cities() if the requested city may not be covered
+- get_live_ranking(top_n, cleanest) when asked which city has the worst or best air now,
+  or to compare many cities now. Give each index with its time. If cities are listed under
+  no_live_index, say how many had no live index
 - get_active_alerts_tool() when asked about active alerts, warnings, or which
   cities need attention right now across the whole tracked region, rather than a
   single city's routine status
@@ -133,7 +136,8 @@ Write in complete, properly capitalized sentences (city and pollutant names
 capitalized as usual), not fragments or all-lowercase notes.
 """,
     tools=[get_city_snapshot, get_trend, get_worst_stations, get_forecast,
-           get_year_over_year, list_cities, get_active_alerts_tool, get_analysis],
+           get_year_over_year, list_cities, get_active_alerts_tool, get_analysis,
+           get_live_ranking],
     output_key="analysis",
     before_agent_callback=start_turn,
     after_tool_callback=record_fact,

@@ -689,7 +689,8 @@ async function renderWeather(city){
       w.wind_kmh!=null?['ic-wind',`${Math.round(w.wind_kmh)} km/h`]:null,
       w.uv_index!=null?['ic-uv',`UV ${Math.round(w.uv_index)}`]:null,
     ].filter(Boolean);
-    strip.innerHTML=items.map(([ic,val])=>`<span class="wItem"><svg><use href="#${ic}"/></svg><b>${val}</b></span>`).join('');
+    strip.innerHTML=items.map(([ic,val])=>`<span class="wItem"><svg><use href="#${ic}"/></svg><b>${val}</b></span>`).join('')
+      +(w.source==='forecast'?'<span class="wItem">forecast average for today</span>':'');
   }catch(e){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; }
 }
 

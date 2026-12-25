@@ -61,7 +61,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
 | 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
-| 📈 **Forecasts that compete in public** | Five forecasting methods, backtested identically, and the app serves the best-scoring one that has stored forecasts for each city/pollutant series |
+| 📈 **Forecasts that compete in public** | Six forecasting methods, backtested identically. The app serves the blend that did best over a year, or the best-scoring other method where the blend could not be scored |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
 
@@ -86,7 +86,7 @@ The chat shows each tool call as it happens, then says how many figures in the a
 ```mermaid
 flowchart TD
     A["OpenAQ public archive (AWS S3)\n57.1M+ raw sensor readings, 36 cities, 6 pollutants"] --> B
-    B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas in the data build; the cuDF/RAPIDS version of the same logic\nbenchmarked on a T4 at 48.39× faster, mean of 8 runs)"] --> C
+    B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas on CPU; an earlier version of these steps was benchmarked\nwith cuDF/RAPIDS on a T4, 48.39× faster, mean of 8 runs)"] --> C
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
     D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
@@ -114,7 +114,7 @@ sequenceDiagram
     HA-->>U: one-line verdict + 2–4 concrete, safety-first recommendations
 ```
 
-1. **`data_analyst_agent`** gathers facts before saying anything, using eight tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool` and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
+1. **`data_analyst_agent`** gathers facts before saying anything, using nine tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool`, `get_live_ranking` (cities ranked by CPCB's hourly feed) and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
 2. **`health_advisor_agent`** receives that report, and the tools' own results as JSON, through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to quote an official document on what to do, on rules and action plans, or on why a threshold is what it is.
 
 This facts-first, advice-second separation keeps every recommendation auditable.
@@ -298,7 +298,7 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 ## 📁 Repository layout
 
 ```
-ingest/           OpenAQ archive discovery and bulk download scripts
+ingest/           Station list for live readings
 benchmark/        cuDF vs pandas GPU benchmark notebook, results, forecast bench
 agents/           ADK agent definitions (analyst, advisor), tools, alerts
 app/              FastAPI application: routes, Jinja2 templates, static assets
@@ -317,13 +317,13 @@ render.yaml       Render blueprint for the web service
 vayusense/
 ├── agents/
 │   ├── agent.py          # ADK sequential pipeline definition
-│   ├── tools.py           # data_analyst_agent's 8 tools
+│   ├── tools.py           # data_analyst_agent's 9 tools
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
 │   ├── aqi.py              # India's CPCB AQI, category bands
 │   └── ...
 ├── app/
 │   ├── main.py             # FastAPI routes + REST API
-│   ├── weather.py          # Open-Meteo current-weather fetcher
+│   ├── weather.py          # Open-Meteo current weather, or the day's stored forecast
 │   └── templates/
 │       ├── landing.html    # public landing page
 │       ├── summary.html    # /dashboard
@@ -445,7 +445,8 @@ VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user,
 - Render deploys each push to `main`. Add `[skip render]` to the commit message to push without deploying.
 - Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `DATA_GOV_IN_API_KEY` and `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
 - The server installs `requirements.txt` only. Training and tests also need `ml/requirements-ml.txt`.
-- Live readings update by themselves. The archive is rebuilt weekly and published after review: see `deploy/nightly-refresh.md`.
+- Live readings update by themselves. The archive and forecasts are rebuilt every night on GitHub and published when the checks and tests pass: see `deploy/nightly-refresh.md`.
+- The data in `main` is a snapshot. `python -m vayudata.published fetch` replaces it with the copy the live site uses.
 
 An earlier deployment ran on Google Cloud Run until its free-trial credit ended. The GPU benchmark runs separately, offline, on a Colab T4.
 

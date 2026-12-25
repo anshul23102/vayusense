@@ -45,12 +45,17 @@ def test_sort_order_worst_first():
 
 
 def test_real_data_has_at_least_one_alert(monkeypatch):
-    # Not a tautology about the implementation -- a live check that the
-    # archive genuinely contains alert-worthy conditions right now, so this
-    # test would actually fail if the feature silently stopped finding them.
-    # "now" is the archive's last day, so the test does not expire as the data ages
-    from agents import alerts as module
-    monkeypatch.setattr(module, "_today", lambda: module._daily()["date"].max().date())
+    # Real readings from a day in the smog season: this fails if the feature silently
+    # stops finding alerts, and not because the newest day happens to be clean
+    import pandas as pd
+
+    from agents import alerts as module, tools
+    day = pd.Timestamp("2025-11-20")
+    daily = tools._daily()
+    daily = daily[daily["date"] <= day]
+    for where in (module, tools):
+        monkeypatch.setattr(where, "_daily", lambda: daily)
+        monkeypatch.setattr(where, "_today", lambda: day.date())
     alerts = get_active_alerts()
     assert len(alerts) > 0
 
