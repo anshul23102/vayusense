@@ -77,7 +77,7 @@ The raw data to answer these questions already exists in public sensor networks,
 
 The headline index is an estimate from the single latest readings when a city has live data, and is labelled as one: the index itself is defined on 24-hour averages. When there is no live data the page uses the latest archived daily means and gives their date.
 
-The chat shows each tool call as it happens, then says how many figures in the answer were found in the data it used.
+The chat shows what it is reading as it works, draws cards from the tools' own results (forecast, comparison, best hours, history), names the official documents it used, and says how many figures in the answer were found in the data. Advice can be asked for a child, an older adult, someone with asthma and so on, in any language, by typing or by voice where the browser supports it. An answer can be stopped, copied or asked again, and the conversation survives a reload in the same tab.
 
 ---
 
@@ -89,7 +89,7 @@ flowchart TD
     B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas on CPU; an earlier version of these steps was benchmarked\nwith cuDF/RAPIDS on a T4, 48.39× faster, mean of 8 runs)"] --> C
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
-    D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst_agent → health_advisor_agent"] --> F
+    D["Google ADK agent pipeline (Gemini 2.5 Flash)\ndata_analyst → health_advisor → fact_checker"] --> F
     E["Forecast Bench (offline)\nnaive, damped trend, gradient boosting, Transformer,\nweather-aware gradient boosting, blend with Chronos-3"] --> F
     F["FastAPI application (app/main.py)\nlanding + dashboard + city pages + REST API + chat SSE"] --> G
     G["Docker container\ndeployed on Render"]
@@ -97,29 +97,36 @@ flowchart TD
 
 ## 🤝 Multi-agent design (Google ADK + Gemini)
 
-VayuSense uses a **sequential two-agent pipeline** (`agents/agent.py`) that mirrors a human analyst-then-advisor workflow:
+VayuSense uses a **sequential pipeline** (`agents/agent.py`): an analyst, an advisor, and a fact checker that only calls the model when a figure has no source:
 
 ```mermaid
 sequenceDiagram
     participant U as User
     participant DA as data_analyst_agent
     participant HA as health_advisor_agent
-    participant T as Tools (agents/tools.py)
+    participant FC as fact_checker
+    participant T as Tools
 
     U->>DA: "Is it safe for outdoor sports in Delhi?"
     DA->>T: get_city_snapshot / get_trend / get_forecast / ...
     T-->>DA: real numbers only, no invented data
     DA-->>DA: writes a facts-only analysis (no advice yet)
     DA->>HA: analysis (via ADK session state, output_key="analysis")
-    HA-->>U: one-line verdict + 2–4 concrete, safety-first recommendations
+    HA->>FC: draft answer
+    FC->>FC: plain code looks for every figure in the tool results
+    FC-->>U: the draft as it is, or a corrected one if a figure had no source
 ```
 
-1. **`data_analyst_agent`** gathers facts before saying anything, using nine tools, choosing by what the question needs: `get_city_snapshot`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool`, `get_live_ranking` (cities ranked by CPCB's hourly feed) and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
+1. **`data_analyst_agent`** gathers facts before saying anything, using fourteen tools, choosing by what the question needs: `get_city_snapshot`, `get_outlook` (the index for the coming days and why), `get_best_time` (which hours are usually cleanest), `compare_cities`, `get_history` (any past day or period), `get_track_record`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool`, `get_live_ranking` (cities ranked by CPCB's hourly feed) and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
 2. **`health_advisor_agent`** receives that report, and the tools' own results as JSON, through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to quote an official document on what to do, on rules and action plans, or on why a threshold is what it is.
 
 This facts-first, advice-second separation keeps every recommendation auditable.
 
-**Every figure is checked.** After the answer, `agents/checker.py` looks for each number in the tool results behind it and the page lists any it cannot find. It is plain code, not another model call. It shows that a figure was not made up, not that it is used correctly, and it cannot catch an invented explanation.
+3. **`fact_checker`** runs `agents/checker.py` on the draft. If every figure is in the tool results, it costs nothing. If one is not, the model is asked once to correct the answer from the data, and the page replaces the first version.
+
+**When Gemini is busy**, `agents/model.py` sends the same request to a second model, so a "high demand" error, an empty reply or a 20 second silence does not reach the visitor.
+
+**Every figure is checked.** The final answer is checked again and the page lists any figure it cannot find. The check is plain code, not another model call. It shows that a figure was not made up, not that it is used correctly, and it cannot catch an invented explanation.
 
 ### The documents it quotes
 
@@ -135,7 +142,7 @@ Finding the right passage, measured on 30 questions written by the author (`pyth
 
 Embeddings were chosen on the tuning half. With 15 questions a half, one question is 7 points, so this does not settle embeddings against fusion. A second-pass reranker was tried and did not help. Keywords are the fallback when the embedding service is unavailable.
 
-On eight questions put to the live agents (`python -m agents.evaluate`, Gemini 2.5 Flash), all eight called a tool the question needed, and 55 of 59 figures were found in the data. The other four were WHO limits quoted from memory and a ratio the model worked out itself. Results vary from run to run.
+On sixteen questions put to the live agents (`python -m agents.evaluate`, Gemini 2.5 Flash, 26 December 2026), covering advice, comparisons, history, forecasts, documents, Hindi, small talk, an attempt to override the instructions and a city with no data, fifteen were answered, all using the right tools. The sixteenth met the free tier's rate limit on both the main and the stand-in model. Of 115 figures, 112 were found in the data; the other three were the digits in the Hindi spellings of PM2.5 and N95, which the checker has since learned to ignore. The prompts were improved with most of these questions in view, so this is a check, not an independent test, and results vary from run to run.
 
 Each browser session keeps a stable `session_id` shared by both agents across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
 
@@ -162,6 +169,18 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 | 6 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 10 |
 
 The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the blend** wherever it could be scored (181 series) and the best-scoring stored method for the other 32, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the blend has a mean error of 6.89 and the weather-aware model 7.28, against 8.27 for naive persistence.
+
+### Brought up to date by today's reading
+
+The archive runs about four days late, so "tomorrow" is really a forecast about five days ahead. The government's hourly feed knows today. `vayucast/live_correction.py` learns how much of today's miss carries over to the coming days and moves the stored forecast by that share. Learned on June to November 2025 and tested on December 2025 to December 2026, with the feed rebuilt from station hours, it cut tomorrow's error by 13% for PM2.5, 13% for PM10, 10% for NO2, 5% for SO2 when the archive is four days behind.
+
+On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 67% for assuming no change. The full table is in `benchmark/live_correction.json`.
+
+**Why it says so.** Each blended forecast carries exact Shapley values of its weather model for wind, rain, temperature and humidity, and recent levels, measured against usual weather for that city and season (`vayucast/drivers.py`). They explain the weather-aware half of the blend, not Chronos-3, and they describe the model, not proven causes.
+
+**A public track record.** Forecasts are stored on the day they are published and scored once the day has passed (`vayucast/ledger.py`). It says "too few to judge" until ten days of issue have been scored.
+
+**Best hours.** `vayudata/hours.py` finds when PM2.5 is usually lowest in each city and month. With hours chosen on 2025, the best three-hour window was 16% below the day's mean on 2026 days, and 8 to 11 pm was 15% above it.
 
 ### A full year, not 24 days
 
@@ -321,7 +340,11 @@ render.yaml       Render blueprint for the web service
 vayusense/
 ├── agents/
 │   ├── agent.py          # ADK sequential pipeline definition
-│   ├── tools.py           # data_analyst_agent's 9 tools
+│   ├── tools.py           # data tools
+│   ├── more_tools.py       # best hours, comparisons, history
+│   ├── nowcast.py          # moves the forecast by today's live reading
+│   ├── checker.py          # finds figures without a source
+│   ├── model.py            # Gemini with a stand-in when busy
 │   ├── alerts.py           # early-warning system (category/WHO/anomaly)
 │   ├── aqi.py              # India's CPCB AQI, category bands
 │   └── ...
@@ -386,6 +409,8 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/api/forecast?city=&parameter=&days=` | GET | Short-term projection from the served method, with cited error |
+| `/api/outlook?city=&days=` | GET | Index forecast for the coming days, with range and reasons |
+| `/api/track_record?city=` | GET | How published forecasts turned out |
 | `/api/forecast_bench?city=&parameter=` | GET | Full backtest scoreboard across all methods |
 | `/api/analysis?city=` | GET | Weather-adjusted change since last year, very poor spells, early warnings |
 | `/api/benchmark` | GET | Recorded GPU-vs-CPU benchmark results (live-served, never hardcoded) |

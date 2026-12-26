@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from app import cpcb_feed, live
+from vayucast import ledger
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 
@@ -35,7 +36,8 @@ STALE_AFTER_DAYS = 3
 # after midnight in India is told it is still yesterday.
 IST = timezone(timedelta(hours=5, minutes=30))
 
-from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, concentration_for, daily_index, overall_aqi as _overall_aqi
+from . import nowcast
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, concentration_for, daily_index, overall_aqi as _overall_aqi, pollutant_aqi
 
 
 @lru_cache(maxsize=1)
@@ -360,6 +362,7 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
             "city": city, "parameter": parameter,
             "last_date": str(last_row["date"].date()),
             "last_value": round(float(last_row["roll7"]), 1),
+            "last_daily_mean": round(float(last_row["mean"]), 1),
             "method": served, "method_label": label,
             "scoreboard_winner": winner,
             "backtest_mae": float(mae_val),
@@ -415,12 +418,25 @@ def _annotate_forecast(payload: dict, days: int | None, upcoming_only: bool) -> 
     return payload
 
 
-def get_forecast_for_chart(city: str, parameter: str, days: int = 3) -> str:
-    """Same rows the chart has always drawn (continuing from the last data point),
-    plus the days-from-today annotations. Not an agent tool."""
-    days = max(1, min(int(days), 7))
+def _live_forecast(city: str, parameter: str) -> dict:
+    """The stored seven days, moved by today's government reading where there is one."""
     raw = json.loads(_get_forecast_unanchored(city, parameter, 7))
-    return json.dumps(raw if "error" in raw else _annotate_forecast(raw, days, upcoming_only=False))
+    if raw.get("method") == PREFERRED_METHOD:
+        raw["live_update"] = nowcast.bring_up_to_date(raw["city"], parameter, raw["forecast"], raw["last_daily_mean"])
+    return raw
+
+
+def get_forecast_for_chart(city: str, parameter: str, days: int = 3) -> str:
+    """The rows from the last measured day up to `days` days after today, so the line on the
+    chart reaches the future however late the archive runs. Not an agent tool."""
+    days = max(1, min(int(days), 7))
+    raw = _live_forecast(city_name(city) or city, parameter)
+    if "error" in raw:
+        return json.dumps(raw)
+    out = _annotate_forecast(raw, None, upcoming_only=False)
+    if not out["forecast_is_stale"]:
+        out["forecast"] = [r for r in out["forecast"] if r["days_from_today"] <= days]
+    return json.dumps(out)
 
 
 def get_forecast(city: str, parameter: str, days: int = 3) -> str:
@@ -439,12 +455,100 @@ def get_forecast(city: str, parameter: str, days: int = 3) -> str:
         days: How many days ahead to project (default 3, max 7).
     """
     days = max(1, min(int(days), 7))
-    raw = json.loads(_get_forecast_unanchored(city, parameter, 7))
+    city = city_name(city) or city
+    raw = _live_forecast(city, parameter)
     if "error" in raw:
         return json.dumps(raw)
     out = _annotate_forecast(raw, days, upcoming_only=True)
     out["range_note"] = range_note(out["method"])
+    if out.get("live_update"):
+        out["live_update"]["note"] = ("today's government feed was used to move these days; "
+                                      "forecast_had_expected is what the older data led us to expect for now")
+    if out["method"] == PREFERRED_METHOD:
+        reasons = {r["date"]: r for r in _drivers()
+                   if (r["city"], r["parameter"], r["made_from"]) == (out["city"], parameter, raw["last_date"])}
+        for row in out["forecast"]:
+            if row["date"] in reasons:
+                row["why"] = {k: v for k, v in reasons[row["date"]].items() if k not in ("city", "parameter", "date", "made_from")}
+        out["why_note"] = ("effect_pct is how much each input raises (+) or lowers (-) the level compared with "
+                           "ordinary weather for the season and a flat recent level, in the weather-aware half of the blend")
     return json.dumps(out)
+
+
+OUTLOOK_PARAMETERS = ("pm25", "pm10", "no2", "so2", "o3", "co")
+
+
+def get_outlook(city: str, days: int = 3) -> str:
+    """Forecast India's CPCB air quality index and its category for the coming days, with the
+    pollutant behind it and the main reasons. Use this for "will the air be good / bad / safe
+    tomorrow or this week" and for the best or worst of the coming days. Use get_forecast for
+    the level of one pollutant.
+
+    Args:
+        city: City name, e.g. "Delhi".
+        days: How many days ahead (default 3, max 7).
+    """
+    known = city_name(city)
+    if known is None:
+        return json.dumps({"error": f"no data for city '{city}'"})
+    days = max(1, min(int(days), 7))
+    by_date: dict[str, dict[str, dict]] = {}
+    updated = None
+    for parameter in OUTLOOK_PARAMETERS:
+        got = json.loads(get_forecast(known, parameter, days))
+        if "error" in got or got.get("forecast_is_stale"):
+            continue
+        updated = updated or got.get("live_update")
+        for row in got["forecast"]:
+            by_date.setdefault(row["date"], {})[parameter] = row
+    out = []
+    for day, rows in sorted(by_date.items())[:days]:
+        try:
+            aqi, dominant, _ = _overall_aqi({p: r["value"] for p, r in rows.items()}, ARCHIVE_UNITS)
+        except ValueError:
+            continue
+        lead = rows[dominant]
+        ends = [pollutant_aqi(dominant, lead[k], ARCHIVE_UNITS[dominant]) for k in ("low", "high")]
+        out.append({"date": day, "days_from_today": lead["days_from_today"], "aqi": aqi,
+                    "category": _aqi_category(aqi)["label"], "main_pollutant": dominant,
+                    "aqi_low": ends[0], "aqi_high": ends[1], "why": lead.get("why")})
+    if not out:
+        return json.dumps({"error": f"no forecast that reaches past today for {known}"})
+    tested = nowcast.index_test()
+    return json.dumps({
+        "city": known, "today": str(_today()), "outlook": out,
+        "live_update": updated, "track_record_in_test": tested,
+        "note": "a projection of the daily index. aqi_low to aqi_high follows the main pollutant's range, which should "
+                "hold about 4 times in 5"})
+
+
+@lru_cache(maxsize=1)
+def _drivers() -> list[dict]:
+    path = Path(__file__).resolve().parents[1] / "benchmark" / "forecast_drivers.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def get_track_record(city: str = "") -> str:
+    """How the forecasts this app actually published turned out once the days were measured.
+    Use this when asked how accurate or trustworthy the forecasts have been.
+
+    Args:
+        city: A city name, or empty for all cities together.
+    """
+    path = DATA_DIR / "forecast_ledger.parquet"
+    if not path.exists():
+        return json.dumps({"error": "no published forecasts on record yet"})
+    out = ledger.summary(_ledger(), city_name(city) if city else None)
+    out["note"] = ("error_removed_pct is measured against assuming the air stays as it was on the day of issue. "
+                   "These are the stored forecasts, before any correction with today's live reading")
+    if not out["enough"]:
+        out["caution"] = "too few forecasts have been checked so far to draw a conclusion"
+    return json.dumps({"year_long_test": nowcast.index_test(), "published": out})
+
+
+@lru_cache(maxsize=1)
+def _ledger() -> pd.DataFrame:
+    return pd.read_parquet(DATA_DIR / "forecast_ledger.parquet")
 
 
 def get_forecast_bench(city: str, parameter: str) -> str:

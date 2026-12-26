@@ -136,6 +136,15 @@ def _weather_model(archive: pd.DataFrame) -> dict | None:
                        second=pretrained.second_model())
 
 
+def _record(archive: pd.DataFrame, forecasts: pd.DataFrame) -> None:
+    """Adds these forecasts to the track record and fills in the days measured since."""
+    from vayucast import ledger
+
+    path = ROOT / ledger.LEDGER
+    before = pd.read_parquet(path) if path.exists() else None
+    ledger.update(before, forecasts, archive).to_parquet(path, index=False)
+
+
 def main() -> None:
     archive = pd.read_parquet(ROOT / "data" / "processed" / "daily_city.parquet")
     daily = recent(archive)
@@ -143,6 +152,9 @@ def main() -> None:
     bench, forecasts = run_bench(daily, extra=extra)
     (ROOT / "benchmark" / "forecast_bench.json").write_text(json.dumps(bench, indent=1))
     forecasts.to_parquet(ROOT / "data" / "processed" / "forecasts.parquet", index=False)
+    if extra:
+        (ROOT / "benchmark" / "forecast_drivers.json").write_text(json.dumps(extra["drivers"], indent=0))
+        _record(archive, forecasts)
     print(f"bench: {len(bench['series'])} series, {len(forecasts)} forecast rows, "
           f"weather model={'in' if extra else 'absent'}")
 

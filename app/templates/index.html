@@ -192,7 +192,7 @@
   .who.bad{color:var(--bad)} .who.ok{color:var(--ok)}
 
 
-  #chat{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding-right:4px}
+  #chat{display:flex;flex-direction:column;gap:10px;max-height:min(620px,70vh);overflow-y:auto;padding-right:4px}
   #chat::-webkit-scrollbar{width:6px} #chat::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
   .msg{padding:12px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:14px;line-height:1.55;
     animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -217,6 +217,27 @@
   .thinkingLine{transition:opacity .3s ease}
   .thinkingLine.done{opacity:0}
   .askrow{display:flex;gap:10px;margin-top:14px}
+  .askrow .askMic{background:transparent;border:1px solid var(--line);color:var(--dim);box-shadow:none;font-weight:500}
+  .askrow .askMic.on{color:var(--txt);border-color:var(--blueSolid)}
+  .askrow input{min-width:0}
+  @media(max-width:620px){#ask .askrow{flex-wrap:wrap}#ask .askrow input{flex:1 0 100%}#ask .askrow button{flex:1;min-height:44px}#chat .msg{max-width:94%}}
+  .askFor{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;font-size:12px;color:var(--dim)}
+  .askFor select{font:inherit;color:var(--txt);background:#1c2540;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+  .msg .data{white-space:normal;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .msg .data h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--dim)}
+  .dayRow{display:flex;gap:8px;flex-wrap:wrap}
+  .dayBox{flex:1;min-width:92px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.045)}
+  .dayBox .d{font-size:11.5px;color:var(--dim)} .dayBox .n{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+  .dayBox .c{font-size:11.5px} .dayBox .r{font-size:11px;color:var(--dim)}
+  .cmpWrap{overflow-x:auto} .cmpTable{border-collapse:collapse;font-size:12.5px;width:100%}
+  .cmpTable th,.cmpTable td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .cmpTable th{color:var(--dim);font-weight:500}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:56px} .bars i{flex:1;min-width:3px;border-radius:2px 2px 0 0;display:block}
+  .srcLine{white-space:normal;font-size:12px;color:var(--dim);margin-top:10px}
+  .msgTools{display:flex;gap:6px;margin-top:10px}
+  .msgTools button{font:inherit;font-size:11.5px;color:var(--dim);background:transparent;border:0;padding:4px 6px;cursor:pointer;border-radius:6px}
+  .msgTools button:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+  .msgTools button:focus-visible,.askMic:focus-visible,.askFor select:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
   .askrow input{flex:1;background:rgba(255,255,255,.055);color:var(--txt);border:1px solid var(--line);border-radius:14px;
     padding:13px 16px;font-size:14.5px;font-family:inherit;outline:none;transition:border .2s}
   .askrow input:focus{border-color:rgba(157,193,255,.5)}
@@ -568,6 +589,7 @@
   <div class="s12">
       <div class="eyebrow">90-day pollution trend <span class="tag">daily mean · 7-day rolling</span></div>
       <div id="trendChart" class="chartGlow" style="height:320px"></div>
+      <div id="outlook" style="display:none;margin-top:14px"></div>
       <details class="impactNote" id="forecastNote" style="display:none;margin-top:12px">
         <summary style="cursor:pointer;color:var(--dim)">Dotted line = short-term statistical projection (not a measurement), with a widening uncertainty band. Methodology ▾</summary>
         <p id="forecastMethod" style="margin-top:6px"></p>
@@ -620,7 +642,7 @@
   <div class="s12">
     <div class="card" id="askCard">
       <div class="eyebrow"><svg class="ic-i"><use href="#ic-chip"/></svg> Ask VayuSense <span class="tag">ADK multi-agent</span><span class="tag">analyst → advisor</span><button type="button" id="newChatBtn" onclick="resetChat()" style="margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:4px 12px;font-size:11px;cursor:pointer;font-family:inherit">New chat</button></div>
-      <div id="chat">
+      <div id="chat" role="log" aria-live="polite" aria-label="Conversation">
         <div class="msg bot">Namaste! I analyze millions of readings before I answer. Try a suggestion below, or ask anything.</div>
       </div>
       <div class="sugg" id="askSugg">
@@ -629,9 +651,18 @@
         <button type="button" onclick="preset(this)">Which are the worst pollution hotspots in Delhi?</button>
       </div>
       <div class="askrow">
-        <input id="q" aria-label="Ask a question about air quality" placeholder="Ask about air quality, health risk, timing…" onkeydown="if(event.key==='Enter')ask()">
-        <button id="askBtn" onclick="ask()">Ask →</button>
+        <input id="q" aria-label="Ask a question about air quality" maxlength="500" placeholder="Ask about air quality, health risk, timing…" onkeydown="if(event.key==='Enter'&&!event.isComposing)ask()">
+        <button type="button" class="askMic" id="askMic" onclick="toggleMic()" aria-pressed="false" hidden>Speak</button>
+        <button type="button" id="askBtn" onclick="askBusy?stopAsk():ask()">Ask →</button>
       </div>
+      <div class="askFor"><label for="askProfile">Advice for</label>
+        <select id="askProfile" onchange="saveChat()">
+          <option value="">anyone</option><option value="me">a healthy adult</option><option value="child">a child</option>
+          <option value="older">an older adult</option><option value="asthma">someone with asthma</option>
+          <option value="heart">someone with a heart condition</option><option value="pregnant">someone pregnant</option>
+          <option value="runner">someone who exercises outdoors</option><option value="school">a school</option>
+        </select>
+        <span>Ask in any language. General guidance, not medical advice.</span></div>
     </div>
   </div>
 </div>
@@ -1055,7 +1086,7 @@ async function refresh(){
     ];
     let forecastMethod='';
     try{
-      const f=await (await fetch(`/api/forecast?city=${CITY}&parameter=${p}&days=4`)).json();
+      const f=await (await fetch(`/api/forecast?city=${CITY}&parameter=${p}&days=3`)).json();
       if(f.forecast&&t.series.length){
         forecastMethod=f.methodology||'';
         const last=t.series[t.series.length-1];
@@ -1082,6 +1113,7 @@ async function refresh(){
       transition:{duration:250,easing:'cubic-in-out'}},
       {displayModeBar:false,scrollZoom:false});
     PLOT_HOVER_HOOK('trendChart');
+    renderOutlook();
     const note=$('forecastNote');
     if(traces.length>2){
       note.style.display='';
@@ -1424,14 +1456,16 @@ function preset(el){if(askBusy)return;$('q').value=el.textContent;ask()}
 // pick from a small template bank, not a new LLM call -- skips anything
 // this turn's own tool calls already answered.
 function computeFollowups(usedTools){
+  const other=CITY==='Mumbai'?'Delhi':'Mumbai';
   const bank=[
-    {tool:'get_forecast',text:"What's the forecast for the next few days?"},
+    {tool:'get_outlook',text:`What will ${CITY}'s air be like tomorrow, and why?`},
+    {tool:'get_best_time',text:`What time of day is ${CITY}'s air usually cleanest?`},
+    {tool:'compare_cities',text:`Compare ${CITY} with ${other}`},
+    {tool:'get_history',text:`How was ${CITY}'s air last month?`},
+    {tool:'get_track_record',text:'How accurate are your forecasts?'},
     {tool:'get_worst_stations',text:`Which areas in ${CITY} have the worst air?`},
-    {tool:'get_year_over_year',text:`Is ${CITY}'s air better or worse than last year?`},
   ];
-  const out=bank.filter(b=>!usedTools.has(b.tool)).map(b=>b.text).slice(0,2);
-  out.push(`Compare ${CITY} with ${other}`);
-  return out.slice(0,3);
+  return bank.filter(b=>!usedTools.has(b.tool)).map(b=>b.text).slice(0,3);
 }
 // Opening suggestions for the Ask panel, before any turn has happened.
 // is filled in from CITY), so switching city
@@ -1451,24 +1485,98 @@ function renderAskSuggestions(){
   sugg.innerHTML=computeInitialSuggestions().map(q=>
     `<button type="button" onclick="preset(this)">${esc(q)}</button>`).join('');
 }
+const CHAT_HELLO='<div class="msg bot">Namaste! Ask me about the air now, the coming days, the best hours to go out, or any day since 2018. I show the data behind each answer.</div>';
 function resetChat(){
   if(askBusy)return;
-  SESSION_ID=crypto.randomUUID();
-  $('chat').innerHTML='<div class="msg bot">Namaste! I analyze millions of readings before I answer. Try a suggestion below, or ask anything.</div>';
+  SESSION_ID=crypto.randomUUID();CHAT_LOG=[];saveChat();
+  $('chat').innerHTML=CHAT_HELLO;
+}
+// The conversation is kept in this tab only, so a reload or another city page does not lose it.
+let CHAT_LOG=[];
+function saveChat(){
+  try{sessionStorage.setItem('vayuChat',JSON.stringify({id:SESSION_ID,log:CHAT_LOG.slice(-20),profile:$('askProfile').value}))}catch(e){}
+}
+function restoreChat(){
+  $('chat').innerHTML=CHAT_HELLO;
+  try{
+    const kept=JSON.parse(sessionStorage.getItem('vayuChat')||'null');
+    if(!kept)return;
+    SESSION_ID=kept.id;CHAT_LOG=kept.log||[];$('askProfile').value=kept.profile||'';
+    for(const m of CHAT_LOG){
+      $('chat').insertAdjacentHTML('beforeend','<div class="msg me"></div>');$('chat').lastElementChild.textContent=m.q;
+      $('chat').insertAdjacentHTML('beforeend',`<div class="msg bot"><div class="ans">${mdToHtml(m.a)}</div>${(m.extras||[]).map(renderExtra).join('')}</div>`);
+    }
+    $('chat').scrollTop=$('chat').scrollHeight;
+  }catch(e){CHAT_LOG=[]}
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function mdToHtml(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^\s*\*\s+/gm,'• ')}
+function mdToHtml(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^#{1,4}\s+(.+)$/gm,'<strong>$1</strong>').replace(/^\s*[*-]\s+/gm,'• ')}
 // "Explainable AI" made concrete: not a claim the answer is grounded, a
 // literal list of the real tool calls (name + args) the agents made to
 // produce it, straight from the ADK event stream -- see /api/ask in
 // app/main.py. Escaped via esc() since args come from live model output.
-function renderTrace(trace){
-  if(!trace || !trace.length)return'';
-  const chips=trace.filter(t=>t.tool).map(t=>{
-    const args=Object.values(t.args||{}).map(String).join(', ');
-    return `<span class="traceChip">${esc(t.tool)}${args?`(${esc(args)})`:''}</span>`;
-  }).join('');
-  return chips?`<div class="traceRow"><span class="traceLabel">Data used</span>${chips}</div>`:'';
+const TOOL_WORDS={get_city_snapshot:'latest readings',get_outlook:'forecast for the coming days',get_forecast:'pollutant forecast',
+  get_best_time:'hours of the day',compare_cities:'cities side by side',get_history:'archive',get_trend:'recent trend',
+  get_worst_stations:'monitoring stations',get_year_over_year:'same week last year',get_live_ranking:'live city ranking',
+  get_active_alerts_tool:'active alerts',get_analysis:'weather-adjusted change',get_track_record:'forecast track record',
+  retrieve_guidelines:'official health documents',list_cities:'list of cities'};
+const toolWords=t=>TOOL_WORDS[t]||t.replace(/_/g,' ');
+const dayName=d=>{   // the year only when it is not this one
+  const day=new Date(d+'T00:00'),old=day.getFullYear()!==new Date().getFullYear();
+  return day.toLocaleDateString('en-IN',old?{day:'numeric',month:'short',year:'numeric'}:{weekday:'short',day:'numeric',month:'short'});
+};
+const whyWords=w=>{   // the one or two strongest reasons, only when they are worth mentioning
+  if(!w||!w.effect_pct)return '';
+  return Object.entries(w.effect_pct).filter(([,v])=>Math.abs(v)>=5).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2)
+    .map(([k,v])=>`${k} ${v>0?'+':'−'}${Math.abs(v)}%`).join(', ');
+};
+const catStyle=n=>{const b=bandOf(n);return `color:${textSafeColor(b.key,b.color)}`};
+function outlookHtml(o){
+  return `<div class="dayRow">${o.outlook.map(d=>`<div class="dayBox"><div class="d">${dayName(d.date)}</div>
+    <div class="n" style="${catStyle(d.aqi)}">${d.aqi}</div><div class="c">${esc(d.category)}</div>
+    <div class="r">likely ${d.aqi_low} to ${d.aqi_high}</div>${whyWords(d.why)?`<div class="r">${esc(whyWords(d.why))}</div>`:''}</div>`).join('')}</div>`;
+}
+// What a tool returned, drawn from its own data and not from the model's words.
+function renderExtra(x){
+  try{
+    if(x.type==='sources')return `<div class="srcLine">Sources: ${x.sources.map(s=>esc(s.title)+(s.page?`, page ${Number(s.page)}`:'')).join('; ')}</div>`;
+    const d=x.data;let title='',body='';
+    if(x.kind==='outlook'){title=`Index forecast for ${d.city}`;body=outlookHtml(d)}
+    else if(x.kind==='best_time'){
+      const box=(name,w)=>`<div class="dayBox"><div class="d">${name}</div><div class="c">${esc(w.from)} to ${esc(w.to)}</div><div class="r">${Math.abs(w.pct_vs_day_average)}% ${w.pct_vs_day_average<0?'below':'above'} the day's average</div></div>`;
+      title=`PM2.5 through a usual ${d.month} day in ${d.city}`;body=`<div class="dayRow">${box('Usually cleanest',d.usually_cleanest)}${box('Usually worst',d.usually_worst)}</div>`;
+    }else if(x.kind==='compare'){
+      const cell=v=>v?`<span style="${catStyle(v.aqi)}">${v.aqi}</span> ${esc(v.category||'')}`:'no data';
+      title='Side by side (air quality index)';
+      body=`<div class="cmpWrap"><table class="cmpTable"><tr><th>City</th><th>Now</th><th>Tomorrow</th><th>Against last year</th></tr>${d.cities.map(c=>
+        `<tr><td>${esc(c.city)}</td><td>${cell(c.index_now)}</td><td>${cell(c.tomorrow)}</td><td>${c.pct_change_vs_last_year==null?'no data':(c.pct_change_vs_last_year>0?'+':'')+c.pct_change_vs_last_year+'%'}</td></tr>`).join('')}</table></div>`;
+    }else if(x.kind==='history'){
+      const one=v=>`${dayName(v.date)}: ${v.aqi}`;
+      title=`${d.city}, ${dayName(d.from)}${d.to!==d.from?` to ${dayName(d.to)}`:''}`;
+      const total=d.days_with_index;
+      body=(d.days&&d.days.length>1?`<div class="bars" role="img" aria-label="Daily index">${d.days.map(v=>`<i style="height:${Math.max(4,v.aqi/5)}%;background:${bandOf(v.aqi).color}" title="${one(v)}"></i>`).join('')}</div>`:'')
+        +`<div class="r">Average ${d.average_aqi} over ${total} day${total>1?'s':''}${total>1?`. Worst ${one(d.worst_day)}. Best ${one(d.best_day)}`:''}.</div>`;
+    }else return '';
+    return `<div class="data"><h4>${esc(title)}</h4>${body}</div>`;
+  }catch(e){return ''}
+}
+function publishedLine(p){
+  if(!p||!p.scored)return '';
+  return ` Forecasts already published are scored once their day has passed: ${p.scored.toLocaleString()} so far`+
+    (p.enough?`, with ${p.inside_range_pct}% inside their range.`:', over too few days to judge yet.');
+}
+async function renderOutlook(){
+  const box=$('outlook'),mine=refreshToken;
+  try{
+    const [o,kept]=await Promise.all([fetch(`/api/outlook?city=${encodeURIComponent(CITY)}&days=3`).then(r=>r.json()),
+      fetch('/api/track_record').then(r=>r.json()).catch(()=>({}))]);
+    if(mine!==refreshToken)return;
+    if(o.error){box.style.display='none';return}
+    const t=o.track_record_in_test,u=o.live_update;
+    box.innerHTML=`<div class="eyebrow">Coming days: air quality index</div>${outlookHtml(o)}
+      <p class="impactNote">${u?`Moved by today's reading from ${u.stations} government stations, because the archive runs ${u.days_since_archive} day${u.days_since_archive>1?'s':''} behind. `:''}${t?`In a test over ${t.cases.toLocaleString()} past cases, tomorrow's category was right ${t.tomorrow_right_category_pct}% of the time and within one category ${t.tomorrow_within_one_category_pct}%; assuming no change was right ${t.assuming_no_change_right_category_pct}%.`:''}${publishedLine(kept.published)} The causes show how far each one moves the day's main pollutant, compared with usual weather for the season.</p>`;
+    box.style.display='';
+  }catch(e){box.style.display='none'}
 }
 function alertBadgeColor(a){
   if(a.type==='category_breach')return RAMP[a.severity]||RAMP.severe;
@@ -1497,11 +1605,27 @@ async function renderAlerts(){
     list.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>';
   }
 }
+let ASK_ABORT=null;
+function stopAsk(){if(ASK_ABORT)ASK_ABORT.abort()}
+// Speech is turned into text by the browser itself; nothing is recorded here.
+let MIC=null;
+function toggleMic(){
+  if(MIC){MIC.stop();return}
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  MIC=new Speech();MIC.lang=navigator.language||'en-IN';MIC.interimResults=true;
+  const b=$('askMic');const off=()=>{MIC=null;b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='Speak'};
+  MIC.onresult=e=>{$('q').value=[...e.results].map(r=>r[0].transcript).join('')};
+  MIC.onend=()=>{off();$('q').focus()};MIC.onerror=off;
+  b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent='Listening';MIC.start();
+}
+if(window.SpeechRecognition||window.webkitSpeechRecognition)$('askMic').hidden=false;
+function msgTool(label,run){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>run(b);return b}
 async function ask(){
   if(askBusy)return;
   const q=$('q').value.trim();if(!q)return;
   askBusy=true;
-  $('q').value='';$('askBtn').disabled=true;$('q').disabled=true;
+  $('q').value='';$('askBtn').textContent='Stop';ASK_ABORT=new AbortController();
+  const extras=[];
   const chat=$('chat');
   chat.insertAdjacentHTML('beforeend',`<div class="msg me"></div>`);chat.lastElementChild.textContent=q;
   const id=++ASK_MSG_ID;
@@ -1510,7 +1634,7 @@ async function ask(){
   // replay -- see docs/superpowers/specs/2026-07-28-live-reasoning-trace-design.md.
   chat.insertAdjacentHTML('beforeend',
     `<div class="msg bot thinking">`+
-    `<span class="thinkingLine" id="think-${id}">Analyst crunching data <i>●</i><i>●</i><i>●</i></span>`+
+    `<span class="thinkingLine" id="think-${id}"><span class="what">Working out what to look up</span> <i>●</i><i>●</i><i>●</i></span>`+
     `<div class="ans" id="ans-${id}"></div>`+
     `<div class="traceRow" id="trace-${id}" style="display:none"><span class="traceLabel">Data used</span></div>`+
     `</div>`);
@@ -1521,10 +1645,11 @@ async function ask(){
   const usedTools=new Set();
   const addChip=(t)=>{
     usedTools.add(t.tool);
+    thinkEl.querySelector('.what').textContent=`Reading the ${toolWords(t.tool)}`;
     const args=Object.values(t.args||{}).map(String).join(', ');
     if(chipCount===0)traceEl.style.display='flex';
     traceEl.insertAdjacentHTML('beforeend',
-      `<span class="traceChip chipIn">${esc(t.tool)}${args?`(${esc(args)})`:''}</span>`);
+      `<span class="traceChip chipIn">${esc(toolWords(t.tool))}${args?`: ${esc(args)}`:''}</span>`);
     chipCount++;
     chat.scrollTop=chat.scrollHeight;
   };
@@ -1543,8 +1668,11 @@ async function ask(){
     if(chipCount>0){traceEl.classList.add('settled');setTimeout(()=>traceEl.classList.remove('settled'),820)}
   };
   try{
-    const resp=await fetch('/api/ask/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,session_id:SESSION_ID})});
-    if(!resp.ok || !resp.body)throw new Error('stream failed');
+    const resp=await fetch('/api/ask/stream',{method:'POST',headers:{'Content-Type':'application/json'},signal:ASK_ABORT.signal,body:JSON.stringify({question:q,session_id:SESSION_ID,city:CITY,profile:$('askProfile').value||null})});
+    if(!resp.ok || !resp.body){
+      let why='';try{why=(await resp.json()).error}catch(e){}
+      const err=new Error('stream failed');err.shown=why;throw err;
+    }
     const reader=resp.body.getReader();const decoder=new TextDecoder();let buf='';
     while(true){
       const {done,value}=await reader.read();
@@ -1559,6 +1687,8 @@ async function ask(){
         const msg=JSON.parse(line.slice(6));
         if(msg.type==='session'&&msg.session_id)SESSION_ID=msg.session_id;
         else if(msg.type==='tool')addChip(msg);
+        else if(msg.type==='card'||msg.type==='sources')extras.push(msg);
+        else if(msg.type==='revise')full='';
         else if(msg.type==='check'&&msg.checked){
           const bad=msg.unsupported;
           ansEl.insertAdjacentHTML('afterend',`<div class="checkLine${bad.length?' bad':''}">${bad.length
@@ -1584,17 +1714,31 @@ async function ask(){
       full='The agent didn\'t return an answer. Please try rephrasing your question.';showAnswer();
     }
     if(gotAny && !bubble.classList.contains('error')){
+      traceEl.insertAdjacentHTML('beforebegin',extras.map(renderExtra).join(''));
+      CHAT_LOG.push({q,a:full,extras});saveChat();
+      const bar=document.createElement('div');bar.className='msgTools';
+      if(navigator.clipboard)bar.append(msgTool('Copy',async b=>{await navigator.clipboard.writeText(full);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}));
+      bar.append(msgTool('Ask again',()=>again(q)));
+      bubble.append(bar);
       const followups=computeFollowups(usedTools);
-      if(followups.length){
-        bubble.insertAdjacentHTML('beforeend',
-          `<div class="sugg">${followups.map(f=>`<button type="button" onclick="preset(this)">${esc(f)}</button>`).join('')}</div>`);
-        chat.scrollTop=chat.scrollHeight;
-      }
+      if(followups.length)bubble.insertAdjacentHTML('beforeend',
+        `<div class="sugg">${followups.map(f=>`<button type="button" onclick="preset(this)">${esc(f)}</button>`).join('')}</div>`);
     }
-  }catch(e){settleTrace();bubble.classList.add('error');ansEl.textContent='Connection error. Please try again.'}
-  askBusy=false;$('askBtn').disabled=false;$('q').disabled=false;chat.scrollTop=chat.scrollHeight;
+  }catch(e){
+    settleTrace();
+    const stopped=e.name==='AbortError';
+    if(stopped){ansEl.insertAdjacentHTML('beforeend','<div class="srcLine">Stopped.</div>')}
+    else if(!gotAny){bubble.classList.add('error');ansEl.textContent=e.shown||'The connection dropped. Please try again.'}
+    else{ansEl.insertAdjacentHTML('beforeend','<div class="srcLine">The connection dropped before the answer was finished.</div>')}
+  }
+  if(bubble.classList.contains('error')||!bubble.querySelector('.msgTools')){
+    const bar=document.createElement('div');bar.className='msgTools';bar.append(msgTool('Try again',()=>again(q)));bubble.append(bar);
+  }
+  ASK_ABORT=null;askBusy=false;$('askBtn').textContent='Ask →';chat.scrollTop=chat.scrollHeight;
 }
+function again(q){if(askBusy)return;$('q').value=q;ask()}
 
+restoreChat();
 loadCities().then(()=>{refresh();renderCalendar()});loadHealthGuidance();
 </script>
 </body>

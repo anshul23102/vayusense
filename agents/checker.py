@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 CLOCK = re.compile(r"(?<!\d)\d{1,2}:\d{2}(?!\d)")
-NUMBER = re.compile(r"(?<![A-Za-z\d.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![A-Za-z\d.])\d+(?:\.\d+)?")
+NUMBER = re.compile(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])\d+(?:\.\d+)?")
 
 
 def _value(token: str) -> float:
@@ -18,6 +18,7 @@ def _claims(answer: str) -> list[str]:
     text = re.sub(r"(?m)^\s*\d+[.)]\s", "", answer)           # list markers
     text = re.sub(r"\b(1|8|24)(?=[- ]?hour)", "", text)        # averaging periods
     text = re.sub(r"\^\{?-?\d+\}?", "", text)                  # exponents in units
+    text = re.sub(r"(?i)(PM|पीएम)\s*(2\.5|10)\b|(N|एन)[\s-]?9[59]\b", "", text)   # names, not figures
     return NUMBER.findall(text)
 
 

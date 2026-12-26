@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from ml.backtest import HORIZON, N_FOLDS, make_folds, mae
-from vayucast import model, panel
+from vayucast import drivers, model, panel
 
 METHOD = "weather_model"
 BLEND = "blend"
@@ -51,7 +51,9 @@ def build(daily: pd.DataFrame, weather: pd.DataFrame, fit=model.fit, second=None
 
     out = {"scores": {s: float(np.mean([mae(p, actual) for _, _, p, actual in tested]))
                       for s, tested in folds.items()},
-           "forecasts": _table(METHOD, ahead), "blend": None}
+           "forecasts": _table(METHOD, ahead), "blend": None,
+           "drivers": drivers.table(full, rows, rows.loc[[(*k, h) for k in ahead for h in panel.HORIZONS]])
+           if ahead and hasattr(full, "models") else []}
     if second is None:
         return out
 
