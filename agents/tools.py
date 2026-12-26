@@ -515,8 +515,16 @@ def get_outlook(city: str, days: int = 3) -> str:
     if not out:
         return json.dumps({"error": f"no forecast that reaches past today for {known}"})
     tested = nowcast.index_test()
+    if updated:         # levels of one pollutant, which a reader would compare with the index
+        updated = {k: v for k, v in updated.items() if k not in ("now_24h_estimate", "forecast_had_expected", "note")}
+    now = json.loads(get_city_snapshot(known)).get("live_index")
+    if now:
+        now = {k: now[k] for k in ("aqi", "category", "dominant", "as_of", "stations")}
+        for day in out:
+            gap = day["aqi"] - now["aqi"]
+            day["compared_with_now"] = "about the same" if abs(gap) < 10 else "better" if gap < 0 else "worse"
     return json.dumps({
-        "city": known, "today": str(_today()), "outlook": out,
+        "city": known, "today": str(_today()), "index_now": now, "outlook": out,
         "live_update": updated, "track_record_in_test": tested,
         "note": "a projection of the daily index. aqi_low to aqi_high follows the main pollutant's range, which should "
                 "hold about 4 times in 5"})
