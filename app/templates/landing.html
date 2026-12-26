@@ -292,7 +292,7 @@
   <div class="cards">
     <div class="card tilt reveal"><div class="ic"><svg><use href="#ic-signal"/></svg></div><h3 id="trustStations">Stations</h3><p>Every daily figure carries a grade. A means several stations agree. C means one station, or many readings flagged as faulty.</p></div>
     <div class="card tilt reveal d1"><div class="ic"><svg><use href="#ic-hourglass"/></svg></div><h3 id="trustAge">Age</h3><p>A daily figure is shown with its date. An old reading is never described as today's air.</p></div>
-    <div class="card tilt reveal d2"><div class="ic"><svg><use href="#ic-chart"/></svg></div><h3 id="trustError">Past error</h3><p>Forecasts come with a low and a high, taken from past misses. It is a rough spread, not a probability.</p></div>
+    <div class="card tilt reveal d2"><div class="ic"><svg><use href="#ic-chart"/></svg></div><h3 id="trustError">Past error</h3><p>Forecasts come with a low and a high, set from past misses. In tests on a later year, they held the actual value about 4 times in 5.</p></div>
   </div>
 </section>
 
@@ -537,11 +537,13 @@ function closeSearchDrop(){
   document.getElementById('citySearch').setAttribute('aria-activedescendant','');
   SEARCH_HI=-1;
 }
+const OTHER_NAMES={Delhi:'new delhi dilli',Mumbai:'bombay',Bengaluru:'bangalore',Kolkata:'calcutta',Chennai:'madras',Visakhapatnam:'vizag',Vadodara:'baroda',Kochi:'cochin',Pune:'poona',Guwahati:'gauhati'};
+const cityMatches=(c,q)=>c.toLowerCase().includes(q)||(OTHER_NAMES[c]||'').includes(q);
 function filterSearch(q){
   const drop=document.getElementById('searchDrop');
   const input=document.getElementById('citySearch');
   q=(q||'').trim().toLowerCase();
-  const matches=q?LANDING_DATA.cities.filter(c=>c.toLowerCase().includes(q)):LANDING_DATA.cities;
+  const matches=q?LANDING_DATA.cities.filter(c=>cityMatches(c,q)):LANDING_DATA.cities;
   SEARCH_HI=-1;
   input.setAttribute('aria-activedescendant','');
   if(!matches.length){ drop.classList.remove('on'); drop.innerHTML=''; input.setAttribute('aria-expanded','false'); return; }

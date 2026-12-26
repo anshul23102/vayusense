@@ -563,10 +563,12 @@ function closeNavSearchDrop(){
   $('navSearch').setAttribute('aria-activedescendant','');
   SEARCH_HI=-1;
 }
+const OTHER_NAMES={Delhi:'new delhi dilli',Mumbai:'bombay',Bengaluru:'bangalore',Kolkata:'calcutta',Chennai:'madras',Visakhapatnam:'vizag',Vadodara:'baroda',Kochi:'cochin',Pune:'poona',Guwahati:'gauhati'};
+const cityMatches=(c,q)=>c.toLowerCase().includes(q)||(OTHER_NAMES[c]||'').includes(q);
 function filterNavSearch(q){
   const drop=$('navSearchDrop');
   q=(q||'').trim().toLowerCase();
-  const matches=q?CITIES.filter(c=>c.toLowerCase().includes(q)):CITIES;
+  const matches=q?CITIES.filter(c=>cityMatches(c,q)):CITIES;
   SEARCH_HI=-1;
   $('navSearch').setAttribute('aria-activedescendant','');
   if(!matches.length){ drop.classList.remove('on'); drop.innerHTML=''; $('navSearch').setAttribute('aria-expanded','false'); return; }

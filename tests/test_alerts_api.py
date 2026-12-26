@@ -31,7 +31,6 @@ def test_alerts_api_city_filter_case_insensitive(two_cities):
     assert filtered["count"] >= 1
 
 
-def test_alerts_api_unknown_city_returns_empty_not_error():
-    out = alerts_api(city="Not A Real City")
-    assert out["count"] == 0
-    assert out["alerts"] == []
+def test_alerts_api_unknown_city_is_an_error_not_an_all_clear():
+    # an empty list would read as "nothing wrong there" for a city that is not measured
+    assert main.alerts_api(city="Nowhereville").status_code == 404
