@@ -1,0 +1,6828 @@
+{
+ "generated_at": "2026-12-26T14:05:03.875217+00:00",
+ "data_until": "2026-12-22",
+ "trends": [
+  {
+   "city": "Agartala",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    257,
+    248
+   ],
+   "observed_pct": 155.9,
+   "adjusted_pct": 162.9,
+   "weather_pct": -2.6,
+   "low_pct": 110.1,
+   "high_pct": 228.2,
+   "r2": 0.65,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Agartala",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    243,
+    258
+   ],
+   "observed_pct": 242.1,
+   "adjusted_pct": 268.6,
+   "weather_pct": -7.2,
+   "low_pct": 181.7,
+   "high_pct": 389.7,
+   "r2": 0.67,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Agartala",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    275,
+    274
+   ],
+   "observed_pct": 375.7,
+   "adjusted_pct": 333.5,
+   "weather_pct": 9.7,
+   "low_pct": 139.0,
+   "high_pct": 811.9,
+   "r2": 0.54,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Agartala",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    275,
+    274
+   ],
+   "observed_pct": -60.9,
+   "adjusted_pct": -59.8,
+   "weather_pct": -2.7,
+   "low_pct": -71.9,
+   "high_pct": -43.5,
+   "r2": 0.64,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Agartala",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    264,
+    267
+   ],
+   "observed_pct": -57.3,
+   "adjusted_pct": -52.9,
+   "weather_pct": -9.3,
+   "low_pct": -71.7,
+   "high_pct": -26.3,
+   "r2": 0.56,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 7.6,
+   "adjusted_pct": -3.2,
+   "weather_pct": 11.2,
+   "low_pct": -14.1,
+   "high_pct": 8.3,
+   "r2": 0.7,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 31.2,
+   "adjusted_pct": 18.8,
+   "weather_pct": 10.5,
+   "low_pct": 7.1,
+   "high_pct": 30.3,
+   "r2": 0.75,
+   "verdict": "rose"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 6.6,
+   "adjusted_pct": 2.7,
+   "weather_pct": 3.8,
+   "low_pct": -5.4,
+   "high_pct": 11.4,
+   "r2": 0.67,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 1.0,
+   "adjusted_pct": -7.0,
+   "weather_pct": 8.5,
+   "low_pct": -19.8,
+   "high_pct": 7.1,
+   "r2": 0.49,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -8.6,
+   "adjusted_pct": -11.6,
+   "weather_pct": 3.4,
+   "low_pct": -22.0,
+   "high_pct": -1.4,
+   "r2": 0.72,
+   "verdict": "fell"
+  },
+  {
+   "city": "Ahmedabad",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 11,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 12.1,
+   "adjusted_pct": 12.1,
+   "weather_pct": -0.0,
+   "low_pct": 6.3,
+   "high_pct": 18.6,
+   "r2": 0.38,
+   "verdict": "rose"
+  },
+  {
+   "city": "Aizawl",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    250,
+    258
+   ],
+   "observed_pct": 412.4,
+   "adjusted_pct": 484.5,
+   "weather_pct": -12.3,
+   "low_pct": 284.3,
+   "high_pct": 763.1,
+   "r2": 0.76,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Aizawl",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    215,
+    258
+   ],
+   "observed_pct": 88.8,
+   "adjusted_pct": 102.2,
+   "weather_pct": -6.6,
+   "low_pct": 43.7,
+   "high_pct": 188.9,
+   "r2": 0.48,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Aizawl",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    233,
+    212
+   ],
+   "observed_pct": 66.5,
+   "adjusted_pct": 66.9,
+   "weather_pct": -0.3,
+   "low_pct": 38.1,
+   "high_pct": 117.6,
+   "r2": 0.56,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -12.6,
+   "adjusted_pct": -20.0,
+   "weather_pct": 9.2,
+   "low_pct": -27.2,
+   "high_pct": -12.1,
+   "r2": 0.69,
+   "verdict": "fell"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -10.2,
+   "adjusted_pct": -14.6,
+   "weather_pct": 5.2,
+   "low_pct": -21.3,
+   "high_pct": -7.4,
+   "r2": 0.6,
+   "verdict": "fell"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -42.6,
+   "adjusted_pct": -44.2,
+   "weather_pct": 3.0,
+   "low_pct": -50.1,
+   "high_pct": -36.3,
+   "r2": 0.68,
+   "verdict": "fell"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -21.8,
+   "adjusted_pct": -22.4,
+   "weather_pct": 0.7,
+   "low_pct": -32.8,
+   "high_pct": -11.6,
+   "r2": 0.44,
+   "verdict": "fell"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": -17.2,
+   "adjusted_pct": -15.3,
+   "weather_pct": -2.2,
+   "low_pct": -22.3,
+   "high_pct": -8.6,
+   "r2": 0.74,
+   "verdict": "fell"
+  },
+  {
+   "city": "Baddi",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -7.8,
+   "adjusted_pct": -9.2,
+   "weather_pct": 1.6,
+   "low_pct": -21.0,
+   "high_pct": 3.2,
+   "r2": 0.13,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 45.0,
+   "adjusted_pct": 21.1,
+   "weather_pct": 19.8,
+   "low_pct": 10.1,
+   "high_pct": 33.0,
+   "r2": 0.76,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 36.9,
+   "adjusted_pct": 12.9,
+   "weather_pct": 21.2,
+   "low_pct": 4.1,
+   "high_pct": 22.1,
+   "r2": 0.78,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    293,
+    317
+   ],
+   "observed_pct": 76.0,
+   "adjusted_pct": 58.2,
+   "weather_pct": 11.2,
+   "low_pct": 42.9,
+   "high_pct": 83.0,
+   "r2": 0.77,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 47.2,
+   "adjusted_pct": 31.9,
+   "weather_pct": 11.6,
+   "low_pct": 22.4,
+   "high_pct": 45.3,
+   "r2": 0.47,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 71.3,
+   "adjusted_pct": 53.9,
+   "weather_pct": 11.3,
+   "low_pct": 38.9,
+   "high_pct": 71.3,
+   "r2": 0.73,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bengaluru",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 3.5,
+   "adjusted_pct": 0.2,
+   "weather_pct": 3.3,
+   "low_pct": -5.0,
+   "high_pct": 7.1,
+   "r2": 0.53,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 10.5,
+   "adjusted_pct": 2.7,
+   "weather_pct": 7.6,
+   "low_pct": -8.1,
+   "high_pct": 11.7,
+   "r2": 0.76,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 11.6,
+   "adjusted_pct": 1.0,
+   "weather_pct": 10.5,
+   "low_pct": -7.8,
+   "high_pct": 9.6,
+   "r2": 0.77,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -7.1,
+   "adjusted_pct": -10.9,
+   "weather_pct": 4.3,
+   "low_pct": -15.9,
+   "high_pct": -6.2,
+   "r2": 0.86,
+   "verdict": "fell"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -5.7,
+   "adjusted_pct": -7.9,
+   "weather_pct": 2.5,
+   "low_pct": -24.7,
+   "high_pct": 10.8,
+   "r2": 0.34,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -12.4,
+   "adjusted_pct": -16.1,
+   "weather_pct": 4.4,
+   "low_pct": -22.0,
+   "high_pct": -10.3,
+   "r2": 0.72,
+   "verdict": "fell"
+  },
+  {
+   "city": "Bhopal",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -8.0,
+   "adjusted_pct": -10.7,
+   "weather_pct": 3.0,
+   "low_pct": -17.4,
+   "high_pct": -4.1,
+   "r2": 0.69,
+   "verdict": "fell"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -2.2,
+   "adjusted_pct": -7.4,
+   "weather_pct": 5.6,
+   "low_pct": -24.7,
+   "high_pct": 8.9,
+   "r2": 0.69,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 1.2,
+   "adjusted_pct": -3.1,
+   "weather_pct": 4.4,
+   "low_pct": -16.7,
+   "high_pct": 10.7,
+   "r2": 0.72,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    319
+   ],
+   "observed_pct": -10.4,
+   "adjusted_pct": -8.5,
+   "weather_pct": -2.1,
+   "low_pct": -17.0,
+   "high_pct": 0.4,
+   "r2": 0.77,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    319
+   ],
+   "observed_pct": 37.8,
+   "adjusted_pct": 39.0,
+   "weather_pct": -0.9,
+   "low_pct": 24.3,
+   "high_pct": 56.8,
+   "r2": 0.51,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 28.8,
+   "adjusted_pct": 28.3,
+   "weather_pct": 0.4,
+   "low_pct": 10.6,
+   "high_pct": 43.6,
+   "r2": 0.57,
+   "verdict": "rose"
+  },
+  {
+   "city": "Bhubaneswar",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    319
+   ],
+   "observed_pct": 1.4,
+   "adjusted_pct": 2.9,
+   "weather_pct": -1.4,
+   "low_pct": -10.0,
+   "high_pct": 18.4,
+   "r2": 0.37,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 2.0,
+   "adjusted_pct": -5.8,
+   "weather_pct": 8.3,
+   "low_pct": -18.9,
+   "high_pct": 9.4,
+   "r2": 0.45,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 6.3,
+   "adjusted_pct": -0.2,
+   "weather_pct": 6.5,
+   "low_pct": -8.6,
+   "high_pct": 8.4,
+   "r2": 0.49,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 12.1,
+   "adjusted_pct": 11.2,
+   "weather_pct": 0.8,
+   "low_pct": -3.5,
+   "high_pct": 25.1,
+   "r2": 0.3,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -21.4,
+   "adjusted_pct": -25.3,
+   "weather_pct": 5.3,
+   "low_pct": -30.9,
+   "high_pct": -18.2,
+   "r2": 0.31,
+   "verdict": "fell"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": -14.8,
+   "adjusted_pct": -15.0,
+   "weather_pct": 0.3,
+   "low_pct": -27.2,
+   "high_pct": -0.5,
+   "r2": 0.38,
+   "verdict": "fell"
+  },
+  {
+   "city": "Chennai",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 14.3,
+   "adjusted_pct": 11.9,
+   "weather_pct": 2.1,
+   "low_pct": 4.8,
+   "high_pct": 20.5,
+   "r2": 0.37,
+   "verdict": "rose"
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    272,
+    239
+   ],
+   "observed_pct": 23.0,
+   "adjusted_pct": 10.6,
+   "weather_pct": 11.2,
+   "low_pct": -18.5,
+   "high_pct": 54.3,
+   "r2": 0.39,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    271,
+    249
+   ],
+   "observed_pct": 17.1,
+   "adjusted_pct": 18.7,
+   "weather_pct": -1.3,
+   "low_pct": 11.9,
+   "high_pct": 24.8,
+   "r2": 0.66,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    274,
+    254
+   ],
+   "observed_pct": 56.7,
+   "adjusted_pct": 19.4,
+   "weather_pct": 31.3,
+   "low_pct": -3.5,
+   "high_pct": 58.0,
+   "r2": 0.43,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Coimbatore",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    265,
+    254
+   ],
+   "observed_pct": -8.4,
+   "adjusted_pct": -7.9,
+   "weather_pct": -0.6,
+   "low_pct": -30.1,
+   "high_pct": 16.5,
+   "r2": 0.16,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    281,
+    283
+   ],
+   "observed_pct": 30.5,
+   "adjusted_pct": 17.7,
+   "weather_pct": 10.9,
+   "low_pct": -0.7,
+   "high_pct": 38.1,
+   "r2": 0.68,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    282,
+    288
+   ],
+   "observed_pct": 42.5,
+   "adjusted_pct": 31.3,
+   "weather_pct": 8.5,
+   "low_pct": 5.3,
+   "high_pct": 64.4,
+   "r2": 0.59,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    282,
+    293
+   ],
+   "observed_pct": 78.7,
+   "adjusted_pct": 77.5,
+   "weather_pct": 0.7,
+   "low_pct": 36.8,
+   "high_pct": 135.9,
+   "r2": 0.59,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    282,
+    290
+   ],
+   "observed_pct": 66.2,
+   "adjusted_pct": 57.7,
+   "weather_pct": 5.4,
+   "low_pct": 26.8,
+   "high_pct": 94.9,
+   "r2": 0.56,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    282,
+    300
+   ],
+   "observed_pct": -32.8,
+   "adjusted_pct": -31.5,
+   "weather_pct": -1.9,
+   "low_pct": -41.7,
+   "high_pct": -22.4,
+   "r2": 0.75,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Dehradun",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    269,
+    289
+   ],
+   "observed_pct": 9.6,
+   "adjusted_pct": 14.1,
+   "weather_pct": -4.0,
+   "low_pct": -17.4,
+   "high_pct": 66.9,
+   "r2": 0.27,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 42,
+   "days": [
+    352,
+    352
+   ],
+   "observed_pct": -4.1,
+   "adjusted_pct": -3.6,
+   "weather_pct": -0.5,
+   "low_pct": -12.5,
+   "high_pct": 5.1,
+   "r2": 0.83,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 41,
+   "days": [
+    299,
+    322
+   ],
+   "observed_pct": 5.7,
+   "adjusted_pct": 5.7,
+   "weather_pct": -0.0,
+   "low_pct": -4.6,
+   "high_pct": 14.1,
+   "r2": 0.78,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 40,
+   "days": [
+    299,
+    322
+   ],
+   "observed_pct": -3.8,
+   "adjusted_pct": -3.9,
+   "weather_pct": 0.1,
+   "low_pct": -9.3,
+   "high_pct": 1.0,
+   "r2": 0.85,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 34,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 9.1,
+   "adjusted_pct": 12.1,
+   "weather_pct": -2.7,
+   "low_pct": 7.0,
+   "high_pct": 16.4,
+   "r2": 0.75,
+   "verdict": "rose"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 40,
+   "days": [
+    299,
+    322
+   ],
+   "observed_pct": -26.8,
+   "adjusted_pct": -23.7,
+   "weather_pct": -4.1,
+   "low_pct": -30.2,
+   "high_pct": -17.0,
+   "r2": 0.68,
+   "verdict": "fell"
+  },
+  {
+   "city": "Delhi",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 40,
+   "days": [
+    299,
+    322
+   ],
+   "observed_pct": 4.7,
+   "adjusted_pct": 4.7,
+   "weather_pct": -0.0,
+   "low_pct": 0.2,
+   "high_pct": 9.0,
+   "r2": 0.81,
+   "verdict": "rose"
+  },
+  {
+   "city": "Dhanbad",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    263,
+    267
+   ],
+   "observed_pct": -4.2,
+   "adjusted_pct": -0.2,
+   "weather_pct": -4.1,
+   "low_pct": -12.1,
+   "high_pct": 14.4,
+   "r2": 0.3,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": 5.8,
+   "adjusted_pct": 1.6,
+   "weather_pct": 4.2,
+   "low_pct": -11.2,
+   "high_pct": 11.9,
+   "r2": 0.79,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    321
+   ],
+   "observed_pct": 9.3,
+   "adjusted_pct": 7.2,
+   "weather_pct": 1.9,
+   "low_pct": -6.0,
+   "high_pct": 18.7,
+   "r2": 0.69,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -29.1,
+   "adjusted_pct": -31.5,
+   "weather_pct": 3.5,
+   "low_pct": -36.0,
+   "high_pct": -27.1,
+   "r2": 0.75,
+   "verdict": "fell"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -17.9,
+   "adjusted_pct": -15.8,
+   "weather_pct": -2.5,
+   "low_pct": -25.8,
+   "high_pct": -4.3,
+   "r2": 0.57,
+   "verdict": "fell"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -4.7,
+   "adjusted_pct": 3.1,
+   "weather_pct": -7.6,
+   "low_pct": -5.5,
+   "high_pct": 12.9,
+   "r2": 0.58,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Faridabad",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -20.0,
+   "adjusted_pct": -21.5,
+   "weather_pct": 1.9,
+   "low_pct": -28.6,
+   "high_pct": -15.3,
+   "r2": 0.58,
+   "verdict": "fell"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    210,
+    242
+   ],
+   "observed_pct": 35.7,
+   "adjusted_pct": 8.4,
+   "weather_pct": 25.1,
+   "low_pct": -15.4,
+   "high_pct": 34.6,
+   "r2": 0.61,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    220,
+    243
+   ],
+   "observed_pct": 21.9,
+   "adjusted_pct": -2.8,
+   "weather_pct": 25.5,
+   "low_pct": -21.4,
+   "high_pct": 21.3,
+   "r2": 0.6,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    215,
+    281
+   ],
+   "observed_pct": 450.8,
+   "adjusted_pct": 437.1,
+   "weather_pct": 2.6,
+   "low_pct": 228.3,
+   "high_pct": 784.8,
+   "r2": 0.67,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    201,
+    277
+   ],
+   "observed_pct": 63.2,
+   "adjusted_pct": 70.4,
+   "weather_pct": -4.3,
+   "low_pct": 67.3,
+   "high_pct": 74.3,
+   "r2": 0.98,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    231,
+    281
+   ],
+   "observed_pct": -79.4,
+   "adjusted_pct": -79.5,
+   "weather_pct": 0.6,
+   "low_pct": -88.0,
+   "high_pct": -66.8,
+   "r2": 0.67,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Gangtok",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    227,
+    279
+   ],
+   "observed_pct": -8.7,
+   "adjusted_pct": -23.9,
+   "weather_pct": 19.9,
+   "low_pct": -40.3,
+   "high_pct": -3.0,
+   "r2": 0.62,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    290,
+    314
+   ],
+   "observed_pct": -0.2,
+   "adjusted_pct": -3.2,
+   "weather_pct": 3.1,
+   "low_pct": -13.1,
+   "high_pct": 7.8,
+   "r2": 0.53,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    289,
+    312
+   ],
+   "observed_pct": -11.8,
+   "adjusted_pct": -15.5,
+   "weather_pct": 4.3,
+   "low_pct": -24.0,
+   "high_pct": -4.3,
+   "r2": 0.74,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    290,
+    316
+   ],
+   "observed_pct": -14.8,
+   "adjusted_pct": -16.4,
+   "weather_pct": 2.0,
+   "low_pct": -28.4,
+   "high_pct": -1.9,
+   "r2": 0.09,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -0.6,
+   "adjusted_pct": -0.2,
+   "weather_pct": -0.4,
+   "low_pct": -12.3,
+   "high_pct": 14.0,
+   "r2": 0.47,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -6.2,
+   "adjusted_pct": -5.7,
+   "weather_pct": -0.5,
+   "low_pct": -12.3,
+   "high_pct": 0.8,
+   "r2": 0.13,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Guwahati",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -21.0,
+   "adjusted_pct": -22.6,
+   "weather_pct": 2.1,
+   "low_pct": -29.4,
+   "high_pct": -15.1,
+   "r2": 0.37,
+   "verdict": "fell"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 9,
+   "days": [
+    296,
+    320
+   ],
+   "observed_pct": -9.5,
+   "adjusted_pct": -12.8,
+   "weather_pct": 3.8,
+   "low_pct": -18.7,
+   "high_pct": -6.7,
+   "r2": 0.58,
+   "verdict": "fell"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 7,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -12.9,
+   "adjusted_pct": -14.5,
+   "weather_pct": 1.8,
+   "low_pct": -20.9,
+   "high_pct": -8.1,
+   "r2": 0.56,
+   "verdict": "fell"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 9,
+   "days": [
+    296,
+    320
+   ],
+   "observed_pct": -12.7,
+   "adjusted_pct": -15.0,
+   "weather_pct": 2.8,
+   "low_pct": -19.0,
+   "high_pct": -10.4,
+   "r2": 0.46,
+   "verdict": "fell"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 9,
+   "days": [
+    296,
+    320
+   ],
+   "observed_pct": -5.2,
+   "adjusted_pct": -7.8,
+   "weather_pct": 2.9,
+   "low_pct": -15.1,
+   "high_pct": 0.3,
+   "r2": 0.25,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 8,
+   "days": [
+    296,
+    320
+   ],
+   "observed_pct": -8.9,
+   "adjusted_pct": -9.7,
+   "weather_pct": 0.9,
+   "low_pct": -13.3,
+   "high_pct": -5.7,
+   "r2": 0.23,
+   "verdict": "fell"
+  },
+  {
+   "city": "Hyderabad",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 9,
+   "days": [
+    296,
+    320
+   ],
+   "observed_pct": 6.5,
+   "adjusted_pct": 3.1,
+   "weather_pct": 3.3,
+   "low_pct": -4.2,
+   "high_pct": 12.9,
+   "r2": 0.51,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Indore",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 34.3,
+   "adjusted_pct": 20.7,
+   "weather_pct": 11.3,
+   "low_pct": 4.9,
+   "high_pct": 34.4,
+   "r2": 0.64,
+   "verdict": "rose"
+  },
+  {
+   "city": "Indore",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 20.4,
+   "adjusted_pct": 8.0,
+   "weather_pct": 11.5,
+   "low_pct": -5.4,
+   "high_pct": 18.8,
+   "r2": 0.65,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Indore",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    287,
+    315
+   ],
+   "observed_pct": -9.1,
+   "adjusted_pct": -11.3,
+   "weather_pct": 2.5,
+   "low_pct": -34.7,
+   "high_pct": 10.8,
+   "r2": 0.29,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Indore",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -44.4,
+   "adjusted_pct": -43.3,
+   "weather_pct": -1.9,
+   "low_pct": -53.5,
+   "high_pct": -29.4,
+   "r2": 0.45,
+   "verdict": "fell"
+  },
+  {
+   "city": "Indore",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -28.5,
+   "adjusted_pct": -30.8,
+   "weather_pct": 3.3,
+   "low_pct": -38.9,
+   "high_pct": -22.9,
+   "r2": 0.43,
+   "verdict": "fell"
+  },
+  {
+   "city": "Indore",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    293,
+    319
+   ],
+   "observed_pct": 12.3,
+   "adjusted_pct": 8.9,
+   "weather_pct": 3.1,
+   "low_pct": -12.3,
+   "high_pct": 35.7,
+   "r2": 0.24,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 7.6,
+   "adjusted_pct": 0.9,
+   "weather_pct": 6.6,
+   "low_pct": -8.1,
+   "high_pct": 7.6,
+   "r2": 0.67,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 5.4,
+   "adjusted_pct": -1.8,
+   "weather_pct": 7.4,
+   "low_pct": -9.8,
+   "high_pct": 4.2,
+   "r2": 0.68,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": -4.3,
+   "adjusted_pct": -8.6,
+   "weather_pct": 4.6,
+   "low_pct": -16.7,
+   "high_pct": -1.2,
+   "r2": 0.77,
+   "verdict": "fell"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 10.5,
+   "adjusted_pct": 5.4,
+   "weather_pct": 4.8,
+   "low_pct": -8.2,
+   "high_pct": 21.1,
+   "r2": 0.34,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 16.2,
+   "adjusted_pct": 17.4,
+   "weather_pct": -1.0,
+   "low_pct": 8.3,
+   "high_pct": 28.4,
+   "r2": 0.67,
+   "verdict": "rose"
+  },
+  {
+   "city": "Jaipur",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 3.0,
+   "adjusted_pct": 1.9,
+   "weather_pct": 1.1,
+   "low_pct": -6.1,
+   "high_pct": 9.9,
+   "r2": 0.54,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    320
+   ],
+   "observed_pct": -0.6,
+   "adjusted_pct": -4.1,
+   "weather_pct": 3.6,
+   "low_pct": -12.3,
+   "high_pct": 3.3,
+   "r2": 0.63,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    320
+   ],
+   "observed_pct": 3.0,
+   "adjusted_pct": -2.1,
+   "weather_pct": 5.2,
+   "low_pct": -11.2,
+   "high_pct": 6.6,
+   "r2": 0.7,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    320
+   ],
+   "observed_pct": 41.5,
+   "adjusted_pct": 42.8,
+   "weather_pct": -0.9,
+   "low_pct": 29.3,
+   "high_pct": 55.5,
+   "r2": 0.5,
+   "verdict": "rose"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    320
+   ],
+   "observed_pct": 0.8,
+   "adjusted_pct": 0.1,
+   "weather_pct": 0.7,
+   "low_pct": -13.8,
+   "high_pct": 13.4,
+   "r2": 0.11,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    294,
+    318
+   ],
+   "observed_pct": -25.5,
+   "adjusted_pct": -24.2,
+   "weather_pct": -1.6,
+   "low_pct": -28.4,
+   "high_pct": -20.8,
+   "r2": 0.53,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kanpur",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    320
+   ],
+   "observed_pct": -1.2,
+   "adjusted_pct": -3.8,
+   "weather_pct": 2.7,
+   "low_pct": -11.1,
+   "high_pct": 4.0,
+   "r2": 0.42,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kohima",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    271,
+    305
+   ],
+   "observed_pct": -34.7,
+   "adjusted_pct": -34.2,
+   "weather_pct": -0.7,
+   "low_pct": -51.3,
+   "high_pct": -9.1,
+   "r2": 0.29,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kohima",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    259,
+    288
+   ],
+   "observed_pct": -42.1,
+   "adjusted_pct": -45.2,
+   "weather_pct": 5.6,
+   "low_pct": -51.4,
+   "high_pct": -38.2,
+   "r2": 0.7,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kohima",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    274,
+    236
+   ],
+   "observed_pct": 0.5,
+   "adjusted_pct": 0.5,
+   "weather_pct": -0.1,
+   "low_pct": -0.3,
+   "high_pct": 1.3,
+   "r2": 0.08,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kohima",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    278,
+    305
+   ],
+   "observed_pct": -28.7,
+   "adjusted_pct": -28.5,
+   "weather_pct": -0.3,
+   "low_pct": -38.8,
+   "high_pct": -18.6,
+   "r2": 0.58,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kohima",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    277,
+    305
+   ],
+   "observed_pct": -33.4,
+   "adjusted_pct": -39.1,
+   "weather_pct": 9.4,
+   "low_pct": -43.7,
+   "high_pct": -33.9,
+   "r2": 0.72,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 12,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 4.4,
+   "adjusted_pct": 6.8,
+   "weather_pct": -2.2,
+   "low_pct": -2.3,
+   "high_pct": 15.7,
+   "r2": 0.83,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 12,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 1.6,
+   "adjusted_pct": 3.2,
+   "weather_pct": -1.6,
+   "low_pct": -5.7,
+   "high_pct": 12.5,
+   "r2": 0.83,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 12,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 12.3,
+   "adjusted_pct": 11.9,
+   "weather_pct": 0.3,
+   "low_pct": 3.0,
+   "high_pct": 21.0,
+   "r2": 0.66,
+   "verdict": "rose"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 13,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 3.4,
+   "adjusted_pct": 3.7,
+   "weather_pct": -0.3,
+   "low_pct": -2.4,
+   "high_pct": 10.7,
+   "r2": 0.64,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 13,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -10.7,
+   "adjusted_pct": -9.1,
+   "weather_pct": -1.8,
+   "low_pct": -16.2,
+   "high_pct": -1.5,
+   "r2": 0.48,
+   "verdict": "fell"
+  },
+  {
+   "city": "Kolkata",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 13,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 4.6,
+   "adjusted_pct": 3.7,
+   "weather_pct": 0.9,
+   "low_pct": -2.0,
+   "high_pct": 9.8,
+   "r2": 0.82,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -5.6,
+   "adjusted_pct": -7.4,
+   "weather_pct": 1.9,
+   "low_pct": -14.4,
+   "high_pct": -1.8,
+   "r2": 0.78,
+   "verdict": "fell"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -7.1,
+   "adjusted_pct": -7.9,
+   "weather_pct": 0.8,
+   "low_pct": -16.4,
+   "high_pct": -2.2,
+   "r2": 0.79,
+   "verdict": "fell"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -9.5,
+   "adjusted_pct": -11.0,
+   "weather_pct": 1.6,
+   "low_pct": -16.6,
+   "high_pct": -4.9,
+   "r2": 0.42,
+   "verdict": "fell"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 0.0,
+   "adjusted_pct": 1.3,
+   "weather_pct": -1.2,
+   "low_pct": -6.5,
+   "high_pct": 9.0,
+   "r2": 0.24,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 0.3,
+   "adjusted_pct": 3.7,
+   "weather_pct": -3.2,
+   "low_pct": -1.5,
+   "high_pct": 9.5,
+   "r2": 0.63,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Lucknow",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -10.1,
+   "adjusted_pct": -10.9,
+   "weather_pct": 0.8,
+   "low_pct": -16.8,
+   "high_pct": -4.9,
+   "r2": 0.21,
+   "verdict": "fell"
+  },
+  {
+   "city": "Ludhiana",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    286,
+    287
+   ],
+   "observed_pct": 4.6,
+   "adjusted_pct": 0.4,
+   "weather_pct": 4.2,
+   "low_pct": -9.5,
+   "high_pct": 10.0,
+   "r2": 0.48,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Ludhiana",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    286,
+    287
+   ],
+   "observed_pct": 1.6,
+   "adjusted_pct": -2.9,
+   "weather_pct": 4.6,
+   "low_pct": -10.6,
+   "high_pct": 5.1,
+   "r2": 0.52,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Ludhiana",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    288,
+    287
+   ],
+   "observed_pct": 11.3,
+   "adjusted_pct": 7.9,
+   "weather_pct": 3.1,
+   "low_pct": -6.8,
+   "high_pct": 21.1,
+   "r2": 0.31,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Ludhiana",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    288,
+    285
+   ],
+   "observed_pct": 49.0,
+   "adjusted_pct": 54.8,
+   "weather_pct": -3.7,
+   "low_pct": 30.5,
+   "high_pct": 85.4,
+   "r2": 0.59,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Ludhiana",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    255,
+    288
+   ],
+   "observed_pct": -13.7,
+   "adjusted_pct": -16.6,
+   "weather_pct": 3.5,
+   "low_pct": -25.4,
+   "high_pct": -6.4,
+   "r2": 0.45,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 26,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -0.9,
+   "adjusted_pct": -15.7,
+   "weather_pct": 17.5,
+   "low_pct": -23.0,
+   "high_pct": -5.2,
+   "r2": 0.83,
+   "verdict": "fell"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 25,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": 3.5,
+   "adjusted_pct": -10.6,
+   "weather_pct": 15.8,
+   "low_pct": -17.8,
+   "high_pct": -1.2,
+   "r2": 0.82,
+   "verdict": "fell"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 26,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -11.3,
+   "adjusted_pct": -19.9,
+   "weather_pct": 10.7,
+   "low_pct": -25.8,
+   "high_pct": -12.5,
+   "r2": 0.88,
+   "verdict": "fell"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 24,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": -3.0,
+   "adjusted_pct": -10.5,
+   "weather_pct": 8.4,
+   "low_pct": -18.2,
+   "high_pct": -0.5,
+   "r2": 0.69,
+   "verdict": "fell"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 20,
+   "days": [
+    295,
+    321
+   ],
+   "observed_pct": -7.3,
+   "adjusted_pct": -17.4,
+   "weather_pct": 12.3,
+   "low_pct": -22.8,
+   "high_pct": -9.0,
+   "r2": 0.73,
+   "verdict": "fell"
+  },
+  {
+   "city": "Mumbai",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 19,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": 13.1,
+   "adjusted_pct": 8.2,
+   "weather_pct": 4.5,
+   "low_pct": -1.1,
+   "high_pct": 20.5,
+   "r2": 0.65,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 13.5,
+   "adjusted_pct": -1.0,
+   "weather_pct": 14.7,
+   "low_pct": -9.4,
+   "high_pct": 7.6,
+   "r2": 0.8,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 16.5,
+   "adjusted_pct": -1.2,
+   "weather_pct": 17.9,
+   "low_pct": -8.3,
+   "high_pct": 5.6,
+   "r2": 0.83,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    322
+   ],
+   "observed_pct": 6.7,
+   "adjusted_pct": -1.3,
+   "weather_pct": 8.0,
+   "low_pct": -7.4,
+   "high_pct": 4.2,
+   "r2": 0.85,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 1.8,
+   "adjusted_pct": -12.9,
+   "weather_pct": 17.0,
+   "low_pct": -20.5,
+   "high_pct": -3.3,
+   "r2": 0.76,
+   "verdict": "fell"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 19.2,
+   "adjusted_pct": 4.2,
+   "weather_pct": 14.3,
+   "low_pct": -6.6,
+   "high_pct": 16.6,
+   "r2": 0.85,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nagpur",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    296,
+    322
+   ],
+   "observed_pct": 10.7,
+   "adjusted_pct": 5.4,
+   "weather_pct": 5.0,
+   "low_pct": -1.0,
+   "high_pct": 11.8,
+   "r2": 0.69,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": -0.5,
+   "adjusted_pct": -9.0,
+   "weather_pct": 9.3,
+   "low_pct": -17.8,
+   "high_pct": -0.1,
+   "r2": 0.74,
+   "verdict": "fell"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 4,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 1.4,
+   "adjusted_pct": -11.0,
+   "weather_pct": 13.9,
+   "low_pct": -19.2,
+   "high_pct": -1.5,
+   "r2": 0.79,
+   "verdict": "fell"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    294,
+    314
+   ],
+   "observed_pct": -29.6,
+   "adjusted_pct": -33.9,
+   "weather_pct": 6.5,
+   "low_pct": -46.9,
+   "high_pct": -17.4,
+   "r2": 0.59,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    294,
+    314
+   ],
+   "observed_pct": -20.3,
+   "adjusted_pct": -25.2,
+   "weather_pct": 6.6,
+   "low_pct": -37.7,
+   "high_pct": -10.9,
+   "r2": 0.59,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    294,
+    316
+   ],
+   "observed_pct": -7.6,
+   "adjusted_pct": -14.0,
+   "weather_pct": 7.4,
+   "low_pct": -20.3,
+   "high_pct": -5.9,
+   "r2": 0.75,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Nashik",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    293,
+    316
+   ],
+   "observed_pct": 42.9,
+   "adjusted_pct": 36.3,
+   "weather_pct": 4.8,
+   "low_pct": 21.1,
+   "high_pct": 50.3,
+   "r2": 0.64,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Patna",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -4.2,
+   "adjusted_pct": -6.3,
+   "weather_pct": 2.2,
+   "low_pct": -15.1,
+   "high_pct": 1.3,
+   "r2": 0.79,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Patna",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 6.1,
+   "adjusted_pct": 5.6,
+   "weather_pct": 0.5,
+   "low_pct": -4.9,
+   "high_pct": 15.7,
+   "r2": 0.81,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Patna",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -20.0,
+   "adjusted_pct": -18.5,
+   "weather_pct": -1.9,
+   "low_pct": -23.7,
+   "high_pct": -11.8,
+   "r2": 0.45,
+   "verdict": "fell"
+  },
+  {
+   "city": "Patna",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 6.8,
+   "adjusted_pct": 7.5,
+   "weather_pct": -0.6,
+   "low_pct": 0.1,
+   "high_pct": 15.5,
+   "r2": 0.43,
+   "verdict": "rose"
+  },
+  {
+   "city": "Patna",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 7,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 25.2,
+   "adjusted_pct": 29.1,
+   "weather_pct": -3.0,
+   "low_pct": 17.2,
+   "high_pct": 43.7,
+   "r2": 0.53,
+   "verdict": "rose"
+  },
+  {
+   "city": "Patna",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 6,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -2.3,
+   "adjusted_pct": -5.4,
+   "weather_pct": 3.2,
+   "low_pct": -12.5,
+   "high_pct": 0.3,
+   "r2": 0.57,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Pune",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 10,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 7.9,
+   "adjusted_pct": -8.0,
+   "weather_pct": 17.4,
+   "low_pct": -15.7,
+   "high_pct": -0.3,
+   "r2": 0.89,
+   "verdict": "fell"
+  },
+  {
+   "city": "Pune",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 10,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 11.9,
+   "adjusted_pct": -2.7,
+   "weather_pct": 14.9,
+   "low_pct": -9.1,
+   "high_pct": 4.3,
+   "r2": 0.87,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Pune",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 10,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": 11.5,
+   "adjusted_pct": 2.0,
+   "weather_pct": 9.3,
+   "low_pct": -12.0,
+   "high_pct": 17.7,
+   "r2": 0.83,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Pune",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -19.8,
+   "adjusted_pct": -32.4,
+   "weather_pct": 18.7,
+   "low_pct": -41.4,
+   "high_pct": -19.5,
+   "r2": 0.44,
+   "verdict": "fell"
+  },
+  {
+   "city": "Pune",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 10,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -12.0,
+   "adjusted_pct": -20.7,
+   "weather_pct": 11.0,
+   "low_pct": -29.8,
+   "high_pct": -11.1,
+   "r2": 0.73,
+   "verdict": "fell"
+  },
+  {
+   "city": "Pune",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 10,
+   "days": [
+    295,
+    320
+   ],
+   "observed_pct": -10.0,
+   "adjusted_pct": -13.8,
+   "weather_pct": 4.4,
+   "low_pct": -17.8,
+   "high_pct": -9.5,
+   "r2": 0.69,
+   "verdict": "fell"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    294,
+    319
+   ],
+   "observed_pct": 12.0,
+   "adjusted_pct": -0.0,
+   "weather_pct": 12.1,
+   "low_pct": -12.0,
+   "high_pct": 14.8,
+   "r2": 0.71,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 5,
+   "days": [
+    295,
+    319
+   ],
+   "observed_pct": 1.2,
+   "adjusted_pct": -9.2,
+   "weather_pct": 11.5,
+   "low_pct": -15.9,
+   "high_pct": 0.1,
+   "r2": 0.75,
+   "verdict": "no clear change"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    317
+   ],
+   "observed_pct": -27.1,
+   "adjusted_pct": -34.3,
+   "weather_pct": 11.0,
+   "low_pct": -47.4,
+   "high_pct": -20.5,
+   "r2": 0.73,
+   "verdict": "fell"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    295,
+    318
+   ],
+   "observed_pct": -23.1,
+   "adjusted_pct": -31.0,
+   "weather_pct": 11.5,
+   "low_pct": -38.6,
+   "high_pct": -22.0,
+   "r2": 0.5,
+   "verdict": "fell"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 3,
+   "days": [
+    294,
+    317
+   ],
+   "observed_pct": -13.5,
+   "adjusted_pct": -14.2,
+   "weather_pct": 0.8,
+   "low_pct": -26.9,
+   "high_pct": -0.2,
+   "r2": 0.55,
+   "verdict": "fell"
+  },
+  {
+   "city": "Raipur",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 2,
+   "days": [
+    284,
+    314
+   ],
+   "observed_pct": -2.1,
+   "adjusted_pct": -9.0,
+   "weather_pct": 7.6,
+   "low_pct": -14.6,
+   "high_pct": -2.6,
+   "r2": 0.81,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Shillong",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    262,
+    271
+   ],
+   "observed_pct": -12.9,
+   "adjusted_pct": -14.9,
+   "weather_pct": 2.3,
+   "low_pct": -22.9,
+   "high_pct": -4.0,
+   "r2": 0.32,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Shillong",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    258,
+    285
+   ],
+   "observed_pct": 106.5,
+   "adjusted_pct": 116.2,
+   "weather_pct": -4.5,
+   "low_pct": 99.7,
+   "high_pct": 132.5,
+   "r2": 0.87,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Shillong",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    204,
+    285
+   ],
+   "observed_pct": 195.8,
+   "adjusted_pct": 206.9,
+   "weather_pct": -3.6,
+   "low_pct": 106.4,
+   "high_pct": 386.9,
+   "r2": 0.55,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Shillong",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    259,
+    283
+   ],
+   "observed_pct": 111.3,
+   "adjusted_pct": 97.7,
+   "weather_pct": 6.9,
+   "low_pct": 60.6,
+   "high_pct": 146.2,
+   "r2": 0.6,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Surat",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    254,
+    284
+   ],
+   "observed_pct": 42.8,
+   "adjusted_pct": 43.1,
+   "weather_pct": -0.2,
+   "low_pct": 2.0,
+   "high_pct": 86.1,
+   "r2": 0.34,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Surat",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    245,
+    279
+   ],
+   "observed_pct": 23.6,
+   "adjusted_pct": 22.0,
+   "weather_pct": 1.4,
+   "low_pct": -3.4,
+   "high_pct": 54.7,
+   "r2": 0.52,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Surat",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    253,
+    284
+   ],
+   "observed_pct": -39.4,
+   "adjusted_pct": -42.7,
+   "weather_pct": 5.9,
+   "low_pct": -56.1,
+   "high_pct": -22.6,
+   "r2": 0.51,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Surat",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    254,
+    291
+   ],
+   "observed_pct": -37.0,
+   "adjusted_pct": -39.2,
+   "weather_pct": 3.7,
+   "low_pct": -46.4,
+   "high_pct": -30.9,
+   "r2": 0.77,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Surat",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    244,
+    284
+   ],
+   "observed_pct": 34.3,
+   "adjusted_pct": 32.6,
+   "weather_pct": 1.3,
+   "low_pct": 17.6,
+   "high_pct": 50.7,
+   "r2": 0.61,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "pm25",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    275,
+    294
+   ],
+   "observed_pct": -13.9,
+   "adjusted_pct": -21.6,
+   "weather_pct": 9.9,
+   "low_pct": -33.6,
+   "high_pct": -10.3,
+   "r2": 0.58,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "pm10",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    272,
+    295
+   ],
+   "observed_pct": 7.2,
+   "adjusted_pct": -3.2,
+   "weather_pct": 10.7,
+   "low_pct": -15.8,
+   "high_pct": 8.3,
+   "r2": 0.5,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "no2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    273,
+    301
+   ],
+   "observed_pct": 7.7,
+   "adjusted_pct": 2.7,
+   "weather_pct": 4.9,
+   "low_pct": -7.9,
+   "high_pct": 18.4,
+   "r2": 0.52,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "so2",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    273,
+    298
+   ],
+   "observed_pct": 25.6,
+   "adjusted_pct": 20.0,
+   "weather_pct": 4.7,
+   "low_pct": -0.2,
+   "high_pct": 53.6,
+   "r2": 0.36,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "o3",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    273,
+    290
+   ],
+   "observed_pct": 4.3,
+   "adjusted_pct": 6.4,
+   "weather_pct": -2.1,
+   "low_pct": -7.2,
+   "high_pct": 20.8,
+   "r2": 0.65,
+   "verdict": "too few stations"
+  },
+  {
+   "city": "Visakhapatnam",
+   "parameter": "co",
+   "years": [
+    2025,
+    2026
+   ],
+   "stations": 1,
+   "days": [
+    271,
+    280
+   ],
+   "observed_pct": -14.6,
+   "adjusted_pct": -17.3,
+   "weather_pct": 3.2,
+   "low_pct": -27.4,
+   "high_pct": -7.4,
+   "r2": 0.3,
+   "verdict": "too few stations"
+  }
+ ],
+ "episodes": {
+  "threshold_pm25": 120,
+  "list": [
+   {
+    "city": "Ahmedabad",
+    "start": "2018-10-08",
+    "end": "2018-10-10",
+    "days": 3,
+    "peak": 160.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Baddi",
+    "start": "2025-12-17",
+    "end": "2025-12-20",
+    "days": 3,
+    "peak": 144.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Baddi",
+    "start": "2025-12-25",
+    "end": "2025-12-31",
+    "days": 7,
+    "peak": 162.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhopal",
+    "start": "2018-11-07",
+    "end": "2018-11-12",
+    "days": 6,
+    "peak": 170.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhopal",
+    "start": "2025-11-17",
+    "end": "2025-11-24",
+    "days": 8,
+    "peak": 184.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhubaneswar",
+    "start": "2025-11-24",
+    "end": "2025-11-26",
+    "days": 3,
+    "peak": 160.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhubaneswar",
+    "start": "2025-12-02",
+    "end": "2025-12-04",
+    "days": 3,
+    "peak": 136.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhubaneswar",
+    "start": "2025-12-17",
+    "end": "2025-12-18",
+    "days": 2,
+    "peak": 128.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Bhubaneswar",
+    "start": "2025-12-29",
+    "end": "2026-01-03",
+    "days": 6,
+    "peak": 150.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Chennai",
+    "start": "2018-05-25",
+    "end": "2018-05-31",
+    "days": 4,
+    "peak": 354.6,
+    "severe_days": 1
+   },
+   {
+    "city": "Chennai",
+    "start": "2018-12-18",
+    "end": "2018-12-19",
+    "days": 2,
+    "peak": 919.7,
+    "severe_days": 2
+   },
+   {
+    "city": "Chennai",
+    "start": "2019-07-02",
+    "end": "2019-07-05",
+    "days": 3,
+    "peak": 252.3,
+    "severe_days": 1
+   },
+   {
+    "city": "Dehradun",
+    "start": "2025-12-29",
+    "end": "2026-01-01",
+    "days": 3,
+    "peak": 169.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Dehradun",
+    "start": "2026-01-04",
+    "end": "2026-01-05",
+    "days": 2,
+    "peak": 124.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-01-01",
+    "end": "2018-02-02",
+    "days": 33,
+    "peak": 287.8,
+    "severe_days": 9
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-02-08",
+    "end": "2018-02-11",
+    "days": 4,
+    "peak": 206.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-02-16",
+    "end": "2018-02-24",
+    "days": 8,
+    "peak": 203.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-05-11",
+    "end": "2018-05-12",
+    "days": 2,
+    "peak": 137.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-05-22",
+    "end": "2018-05-25",
+    "days": 3,
+    "peak": 803.1,
+    "severe_days": 3
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-06-12",
+    "end": "2018-06-15",
+    "days": 4,
+    "peak": 243.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-10-16",
+    "end": "2018-11-23",
+    "days": 35,
+    "peak": 474.0,
+    "severe_days": 7
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-11-26",
+    "end": "2018-12-12",
+    "days": 16,
+    "peak": 249.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2018-12-17",
+    "end": "2019-01-13",
+    "days": 28,
+    "peak": 411.8,
+    "severe_days": 12
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-01-16",
+    "end": "2019-01-24",
+    "days": 7,
+    "peak": 301.9,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-01-27",
+    "end": "2019-02-06",
+    "days": 10,
+    "peak": 215.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-02-10",
+    "end": "2019-02-13",
+    "days": 3,
+    "peak": 214.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-05-08",
+    "end": "2019-05-09",
+    "days": 2,
+    "peak": 158.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-05-12",
+    "end": "2019-05-13",
+    "days": 2,
+    "peak": 227.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-06-17",
+    "end": "2019-06-18",
+    "days": 2,
+    "peak": 487.9,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-10-13",
+    "end": "2019-10-17",
+    "days": 4,
+    "peak": 146.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-10-24",
+    "end": "2019-11-16",
+    "days": 23,
+    "peak": 586.9,
+    "severe_days": 12
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-11-19",
+    "end": "2019-11-25",
+    "days": 6,
+    "peak": 226.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-12-02",
+    "end": "2019-12-12",
+    "days": 11,
+    "peak": 298.8,
+    "severe_days": 3
+   },
+   {
+    "city": "Delhi",
+    "start": "2019-12-18",
+    "end": "2020-01-07",
+    "days": 21,
+    "peak": 378.4,
+    "severe_days": 10
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-01-10",
+    "end": "2020-01-22",
+    "days": 11,
+    "peak": 230.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-01-25",
+    "end": "2020-01-27",
+    "days": 3,
+    "peak": 222.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-02-02",
+    "end": "2020-02-12",
+    "days": 10,
+    "peak": 195.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-02-16",
+    "end": "2020-02-19",
+    "days": 4,
+    "peak": 160.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-02-25",
+    "end": "2020-02-26",
+    "days": 2,
+    "peak": 145.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-10-22",
+    "end": "2020-11-15",
+    "days": 25,
+    "peak": 471.8,
+    "severe_days": 10
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-11-19",
+    "end": "2020-11-20",
+    "days": 2,
+    "peak": 140.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-11-23",
+    "end": "2020-11-25",
+    "days": 3,
+    "peak": 272.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-11-30",
+    "end": "2020-12-10",
+    "days": 11,
+    "peak": 253.7,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-12-20",
+    "end": "2020-12-27",
+    "days": 8,
+    "peak": 336.6,
+    "severe_days": 3
+   },
+   {
+    "city": "Delhi",
+    "start": "2020-12-30",
+    "end": "2021-01-02",
+    "days": 4,
+    "peak": 389.7,
+    "severe_days": 2
+   },
+   {
+    "city": "Delhi",
+    "start": "2021-01-06",
+    "end": "2021-02-03",
+    "days": 27,
+    "peak": 400.8,
+    "severe_days": 5
+   },
+   {
+    "city": "Delhi",
+    "start": "2021-02-07",
+    "end": "2021-02-18",
+    "days": 11,
+    "peak": 226.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2021-04-28",
+    "end": "2021-04-29",
+    "days": 2,
+    "peak": 172.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2021-10-28",
+    "end": "2021-12-06",
+    "days": 40,
+    "peak": 520.2,
+    "severe_days": 13
+   },
+   {
+    "city": "Delhi",
+    "start": "2021-12-09",
+    "end": "2022-01-05",
+    "days": 27,
+    "peak": 369.1,
+    "severe_days": 6
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-01-13",
+    "end": "2022-01-27",
+    "days": 13,
+    "peak": 273.4,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-01-30",
+    "end": "2022-02-06",
+    "days": 7,
+    "peak": 229.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-04-28",
+    "end": "2022-04-29",
+    "days": 2,
+    "peak": 155.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-10-24",
+    "end": "2022-11-13",
+    "days": 20,
+    "peak": 378.5,
+    "severe_days": 2
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-11-17",
+    "end": "2022-11-21",
+    "days": 5,
+    "peak": 169.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-11-25",
+    "end": "2022-12-11",
+    "days": 17,
+    "peak": 222.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2022-12-20",
+    "end": "2023-01-11",
+    "days": 23,
+    "peak": 451.9,
+    "severe_days": 9
+   },
+   {
+    "city": "Delhi",
+    "start": "2023-01-16",
+    "end": "2023-01-23",
+    "days": 6,
+    "peak": 222.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2023-01-26",
+    "end": "2023-01-29",
+    "days": 3,
+    "peak": 173.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2023-10-21",
+    "end": "2023-11-09",
+    "days": 18,
+    "peak": 360.3,
+    "severe_days": 8
+   },
+   {
+    "city": "Delhi",
+    "start": "2023-11-12",
+    "end": "2024-01-31",
+    "days": 80,
+    "peak": 464.6,
+    "severe_days": 25
+   },
+   {
+    "city": "Delhi",
+    "start": "2024-02-10",
+    "end": "2024-02-17",
+    "days": 8,
+    "peak": 229.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2024-10-20",
+    "end": "2024-10-27",
+    "days": 7,
+    "peak": 192.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2024-10-30",
+    "end": "2024-12-03",
+    "days": 34,
+    "peak": 662.8,
+    "severe_days": 9
+   },
+   {
+    "city": "Delhi",
+    "start": "2024-12-12",
+    "end": "2024-12-27",
+    "days": 15,
+    "peak": 375.0,
+    "severe_days": 7
+   },
+   {
+    "city": "Delhi",
+    "start": "2024-12-31",
+    "end": "2025-01-04",
+    "days": 5,
+    "peak": 276.3,
+    "severe_days": 2
+   },
+   {
+    "city": "Delhi",
+    "start": "2025-01-09",
+    "end": "2025-01-21",
+    "days": 13,
+    "peak": 269.2,
+    "severe_days": 3
+   },
+   {
+    "city": "Delhi",
+    "start": "2025-01-29",
+    "end": "2025-02-04",
+    "days": 6,
+    "peak": 227.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2025-02-10",
+    "end": "2025-02-11",
+    "days": 2,
+    "peak": 127.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2025-10-18",
+    "end": "2025-11-03",
+    "days": 16,
+    "peak": 372.0,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2025-11-06",
+    "end": "2026-01-23",
+    "days": 77,
+    "peak": 388.8,
+    "severe_days": 21
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-01-26",
+    "end": "2026-02-04",
+    "days": 8,
+    "peak": 203.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-02-09",
+    "end": "2026-02-11",
+    "days": 3,
+    "peak": 148.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-11-01",
+    "end": "2026-11-23",
+    "days": 20,
+    "peak": 275.1,
+    "severe_days": 1
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-11-28",
+    "end": "2026-12-06",
+    "days": 9,
+    "peak": 239.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-12-10",
+    "end": "2026-12-11",
+    "days": 2,
+    "peak": 173.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Delhi",
+    "start": "2026-12-16",
+    "end": "2026-12-22",
+    "days": 6,
+    "peak": 214.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Dhanbad",
+    "start": "2019-11-25",
+    "end": "2019-11-27",
+    "days": 3,
+    "peak": 144.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-01-01",
+    "end": "2018-01-14",
+    "days": 13,
+    "peak": 280.4,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-01-17",
+    "end": "2018-01-22",
+    "days": 6,
+    "peak": 316.0,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-01-26",
+    "end": "2018-01-31",
+    "days": 4,
+    "peak": 170.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-02-04",
+    "end": "2018-02-10",
+    "days": 5,
+    "peak": 204.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-02-19",
+    "end": "2018-02-21",
+    "days": 3,
+    "peak": 223.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-05-11",
+    "end": "2018-05-12",
+    "days": 2,
+    "peak": 161.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-10-08",
+    "end": "2018-10-09",
+    "days": 2,
+    "peak": 148.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-10-12",
+    "end": "2018-11-19",
+    "days": 36,
+    "peak": 638.4,
+    "severe_days": 9
+   },
+   {
+    "city": "Faridabad",
+    "start": "2018-12-21",
+    "end": "2018-12-27",
+    "days": 7,
+    "peak": 348.8,
+    "severe_days": 5
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-02-12",
+    "end": "2019-02-13",
+    "days": 2,
+    "peak": 228.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-10-14",
+    "end": "2019-10-16",
+    "days": 3,
+    "peak": 144.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-10-24",
+    "end": "2019-10-29",
+    "days": 5,
+    "peak": 289.1,
+    "severe_days": 2
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-11-12",
+    "end": "2019-11-16",
+    "days": 5,
+    "peak": 473.3,
+    "severe_days": 4
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-11-19",
+    "end": "2019-11-23",
+    "days": 5,
+    "peak": 253.5,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-12-02",
+    "end": "2019-12-12",
+    "days": 11,
+    "peak": 296.4,
+    "severe_days": 3
+   },
+   {
+    "city": "Faridabad",
+    "start": "2019-12-18",
+    "end": "2020-01-22",
+    "days": 32,
+    "peak": 341.7,
+    "severe_days": 10
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-01-25",
+    "end": "2020-01-27",
+    "days": 3,
+    "peak": 185.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-02-03",
+    "end": "2020-02-12",
+    "days": 9,
+    "peak": 172.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-02-17",
+    "end": "2020-02-19",
+    "days": 2,
+    "peak": 137.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-10-20",
+    "end": "2020-11-07",
+    "days": 15,
+    "peak": 329.7,
+    "severe_days": 5
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-11-10",
+    "end": "2020-11-11",
+    "days": 2,
+    "peak": 351.7,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-11-29",
+    "end": "2020-12-08",
+    "days": 7,
+    "peak": 297.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-12-24",
+    "end": "2020-12-27",
+    "days": 3,
+    "peak": 211.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2020-12-31",
+    "end": "2021-01-01",
+    "days": 2,
+    "peak": 291.5,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2021-01-12",
+    "end": "2021-01-19",
+    "days": 7,
+    "peak": 278.8,
+    "severe_days": 2
+   },
+   {
+    "city": "Faridabad",
+    "start": "2021-02-08",
+    "end": "2021-02-09",
+    "days": 2,
+    "peak": 129.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2021-10-28",
+    "end": "2021-12-06",
+    "days": 39,
+    "peak": 539.6,
+    "severe_days": 5
+   },
+   {
+    "city": "Faridabad",
+    "start": "2021-12-09",
+    "end": "2021-12-10",
+    "days": 2,
+    "peak": 124.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2021-12-13",
+    "end": "2021-12-20",
+    "days": 6,
+    "peak": 180.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2022-01-04",
+    "end": "2022-01-06",
+    "days": 3,
+    "peak": 330.7,
+    "severe_days": 1
+   },
+   {
+    "city": "Faridabad",
+    "start": "2022-01-15",
+    "end": "2022-01-18",
+    "days": 3,
+    "peak": 177.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2022-04-26",
+    "end": "2022-04-28",
+    "days": 2,
+    "peak": 150.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-10-19",
+    "end": "2025-10-22",
+    "days": 4,
+    "peak": 203.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-10-25",
+    "end": "2025-11-02",
+    "days": 7,
+    "peak": 150.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-11-07",
+    "end": "2025-11-28",
+    "days": 20,
+    "peak": 240.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-12-01",
+    "end": "2025-12-08",
+    "days": 8,
+    "peak": 169.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-12-11",
+    "end": "2025-12-23",
+    "days": 13,
+    "peak": 227.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2025-12-26",
+    "end": "2026-01-01",
+    "days": 7,
+    "peak": 203.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2026-01-06",
+    "end": "2026-01-10",
+    "days": 5,
+    "peak": 191.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2026-01-21",
+    "end": "2026-01-22",
+    "days": 2,
+    "peak": 155.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2026-11-02",
+    "end": "2026-11-16",
+    "days": 13,
+    "peak": 247.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Faridabad",
+    "start": "2026-12-02",
+    "end": "2026-12-04",
+    "days": 2,
+    "peak": 129.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2019-07-16",
+    "end": "2019-07-18",
+    "days": 2,
+    "peak": 263.4,
+    "severe_days": 1
+   },
+   {
+    "city": "Guwahati",
+    "start": "2019-10-27",
+    "end": "2019-10-28",
+    "days": 2,
+    "peak": 178.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2019-12-10",
+    "end": "2019-12-12",
+    "days": 2,
+    "peak": 135.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2019-12-16",
+    "end": "2019-12-20",
+    "days": 4,
+    "peak": 156.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2019-12-23",
+    "end": "2019-12-31",
+    "days": 7,
+    "peak": 202.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2020-01-07",
+    "end": "2020-01-18",
+    "days": 12,
+    "peak": 326.0,
+    "severe_days": 1
+   },
+   {
+    "city": "Guwahati",
+    "start": "2020-01-21",
+    "end": "2020-01-27",
+    "days": 7,
+    "peak": 186.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2020-02-03",
+    "end": "2020-02-08",
+    "days": 6,
+    "peak": 153.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2020-02-13",
+    "end": "2020-02-22",
+    "days": 8,
+    "peak": 207.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2020-03-31",
+    "end": "2020-04-02",
+    "days": 3,
+    "peak": 140.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2021-01-05",
+    "end": "2021-01-12",
+    "days": 7,
+    "peak": 170.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2021-01-15",
+    "end": "2021-01-17",
+    "days": 2,
+    "peak": 192.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2025-03-19",
+    "end": "2025-03-20",
+    "days": 2,
+    "peak": 121.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Guwahati",
+    "start": "2025-03-25",
+    "end": "2025-03-28",
+    "days": 4,
+    "peak": 139.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Hyderabad",
+    "start": "2021-12-22",
+    "end": "2021-12-25",
+    "days": 3,
+    "peak": 126.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Hyderabad",
+    "start": "2023-11-12",
+    "end": "2023-11-13",
+    "days": 2,
+    "peak": 185.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Hyderabad",
+    "start": "2023-12-22",
+    "end": "2023-12-26",
+    "days": 5,
+    "peak": 142.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Hyderabad",
+    "start": "2024-11-23",
+    "end": "2024-11-24",
+    "days": 2,
+    "peak": 130.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Itanagar",
+    "start": "2026-02-20",
+    "end": "2026-02-21",
+    "days": 2,
+    "peak": 136.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2019-10-27",
+    "end": "2019-10-29",
+    "days": 3,
+    "peak": 212.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2021-11-04",
+    "end": "2021-11-10",
+    "days": 5,
+    "peak": 193.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2021-11-13",
+    "end": "2021-11-17",
+    "days": 5,
+    "peak": 178.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2022-01-02",
+    "end": "2022-01-03",
+    "days": 2,
+    "peak": 129.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2025-10-20",
+    "end": "2025-10-21",
+    "days": 2,
+    "peak": 223.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Jaipur",
+    "start": "2025-11-21",
+    "end": "2025-11-22",
+    "days": 2,
+    "peak": 138.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2018-01-04",
+    "end": "2018-01-29",
+    "days": 24,
+    "peak": 404.9,
+    "severe_days": 11
+   },
+   {
+    "city": "Kanpur",
+    "start": "2018-02-20",
+    "end": "2018-02-21",
+    "days": 2,
+    "peak": 159.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2018-10-20",
+    "end": "2018-11-05",
+    "days": 16,
+    "peak": 334.3,
+    "severe_days": 7
+   },
+   {
+    "city": "Kanpur",
+    "start": "2018-11-14",
+    "end": "2018-11-19",
+    "days": 5,
+    "peak": 227.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-02-12",
+    "end": "2019-02-13",
+    "days": 2,
+    "peak": 203.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-10-26",
+    "end": "2019-10-29",
+    "days": 4,
+    "peak": 192.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-11-12",
+    "end": "2019-11-23",
+    "days": 11,
+    "peak": 263.4,
+    "severe_days": 1
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-11-27",
+    "end": "2019-11-28",
+    "days": 2,
+    "peak": 247.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-12-02",
+    "end": "2019-12-06",
+    "days": 5,
+    "peak": 205.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-12-10",
+    "end": "2019-12-12",
+    "days": 3,
+    "peak": 260.3,
+    "severe_days": 1
+   },
+   {
+    "city": "Kanpur",
+    "start": "2019-12-24",
+    "end": "2020-01-02",
+    "days": 10,
+    "peak": 369.8,
+    "severe_days": 6
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-01-05",
+    "end": "2020-01-17",
+    "days": 11,
+    "peak": 314.3,
+    "severe_days": 2
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-01-20",
+    "end": "2020-01-22",
+    "days": 3,
+    "peak": 171.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-01-25",
+    "end": "2020-01-29",
+    "days": 5,
+    "peak": 230.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-02-03",
+    "end": "2020-02-04",
+    "days": 2,
+    "peak": 194.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-02-08",
+    "end": "2020-02-12",
+    "days": 5,
+    "peak": 161.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-10-25",
+    "end": "2020-10-27",
+    "days": 2,
+    "peak": 157.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-11-02",
+    "end": "2020-11-03",
+    "days": 2,
+    "peak": 176.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-11-10",
+    "end": "2020-11-11",
+    "days": 2,
+    "peak": 332.6,
+    "severe_days": 1
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-12-18",
+    "end": "2020-12-20",
+    "days": 2,
+    "peak": 225.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2020-12-24",
+    "end": "2021-01-01",
+    "days": 8,
+    "peak": 226.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2021-01-11",
+    "end": "2021-01-15",
+    "days": 5,
+    "peak": 250.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Kanpur",
+    "start": "2021-01-25",
+    "end": "2021-01-26",
+    "days": 2,
+    "peak": 174.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2021-11-04",
+    "end": "2021-11-10",
+    "days": 7,
+    "peak": 320.5,
+    "severe_days": 3
+   },
+   {
+    "city": "Kanpur",
+    "start": "2021-11-17",
+    "end": "2021-11-20",
+    "days": 4,
+    "peak": 165.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2021-11-26",
+    "end": "2021-12-01",
+    "days": 5,
+    "peak": 209.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kanpur",
+    "start": "2025-10-20",
+    "end": "2025-10-21",
+    "days": 2,
+    "peak": 193.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2018-10-26",
+    "end": "2018-10-27",
+    "days": 2,
+    "peak": 124.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2018-11-07",
+    "end": "2018-11-10",
+    "days": 4,
+    "peak": 190.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2018-11-13",
+    "end": "2018-11-15",
+    "days": 3,
+    "peak": 150.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2019-10-27",
+    "end": "2019-10-28",
+    "days": 2,
+    "peak": 129.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2019-11-24",
+    "end": "2019-11-26",
+    "days": 3,
+    "peak": 148.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2019-12-21",
+    "end": "2019-12-28",
+    "days": 7,
+    "peak": 173.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2019-12-31",
+    "end": "2020-01-02",
+    "days": 3,
+    "peak": 136.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2020-01-14",
+    "end": "2020-01-16",
+    "days": 3,
+    "peak": 190.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2020-12-26",
+    "end": "2020-12-27",
+    "days": 2,
+    "peak": 154.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2021-01-04",
+    "end": "2021-01-07",
+    "days": 3,
+    "peak": 130.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2021-01-16",
+    "end": "2021-01-19",
+    "days": 3,
+    "peak": 184.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2021-01-25",
+    "end": "2021-01-26",
+    "days": 2,
+    "peak": 124.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2021-12-15",
+    "end": "2021-12-16",
+    "days": 2,
+    "peak": 122.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2022-01-06",
+    "end": "2022-01-10",
+    "days": 4,
+    "peak": 221.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2022-11-12",
+    "end": "2022-11-18",
+    "days": 7,
+    "peak": 190.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2022-11-22",
+    "end": "2022-11-28",
+    "days": 7,
+    "peak": 187.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2022-12-01",
+    "end": "2022-12-25",
+    "days": 24,
+    "peak": 256.4,
+    "severe_days": 2
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-01-04",
+    "end": "2023-01-11",
+    "days": 8,
+    "peak": 227.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-02-15",
+    "end": "2023-02-16",
+    "days": 2,
+    "peak": 169.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-11-06",
+    "end": "2023-11-12",
+    "days": 7,
+    "peak": 215.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-11-21",
+    "end": "2023-11-30",
+    "days": 8,
+    "peak": 209.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-12-10",
+    "end": "2023-12-24",
+    "days": 15,
+    "peak": 230.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2023-12-27",
+    "end": "2024-01-14",
+    "days": 19,
+    "peak": 249.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2024-01-17",
+    "end": "2024-01-29",
+    "days": 13,
+    "peak": 249.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2024-02-10",
+    "end": "2024-02-17",
+    "days": 8,
+    "peak": 182.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2024-11-14",
+    "end": "2024-11-27",
+    "days": 14,
+    "peak": 257.5,
+    "severe_days": 1
+   },
+   {
+    "city": "Kolkata",
+    "start": "2024-12-03",
+    "end": "2025-01-22",
+    "days": 49,
+    "peak": 243.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2025-01-25",
+    "end": "2025-01-29",
+    "days": 4,
+    "peak": 207.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2025-02-02",
+    "end": "2025-02-05",
+    "days": 4,
+    "peak": 160.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Kolkata",
+    "start": "2025-02-08",
+    "end": "2025-02-10",
+    "days": 3,
+    "peak": 130.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2018-01-01",
+    "end": "2018-02-07",
+    "days": 36,
+    "peak": 328.3,
+    "severe_days": 11
+   },
+   {
+    "city": "Lucknow",
+    "start": "2018-10-16",
+    "end": "2018-10-18",
+    "days": 3,
+    "peak": 137.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2018-10-23",
+    "end": "2018-11-19",
+    "days": 27,
+    "peak": 416.5,
+    "severe_days": 2
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-02-12",
+    "end": "2019-02-13",
+    "days": 2,
+    "peak": 193.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-04-28",
+    "end": "2019-05-01",
+    "days": 4,
+    "peak": 163.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-10-20",
+    "end": "2019-10-24",
+    "days": 5,
+    "peak": 143.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-10-27",
+    "end": "2019-10-29",
+    "days": 3,
+    "peak": 227.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-11-12",
+    "end": "2019-11-16",
+    "days": 5,
+    "peak": 187.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-11-20",
+    "end": "2019-11-28",
+    "days": 9,
+    "peak": 265.5,
+    "severe_days": 1
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-12-04",
+    "end": "2019-12-12",
+    "days": 9,
+    "peak": 192.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2019-12-19",
+    "end": "2020-01-02",
+    "days": 14,
+    "peak": 274.8,
+    "severe_days": 1
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-01-06",
+    "end": "2020-01-08",
+    "days": 3,
+    "peak": 164.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-01-11",
+    "end": "2020-01-15",
+    "days": 5,
+    "peak": 229.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-01-25",
+    "end": "2020-01-28",
+    "days": 4,
+    "peak": 157.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-02-03",
+    "end": "2020-02-04",
+    "days": 2,
+    "peak": 147.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-02-07",
+    "end": "2020-02-11",
+    "days": 4,
+    "peak": 167.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-10-20",
+    "end": "2020-10-21",
+    "days": 2,
+    "peak": 186.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-10-24",
+    "end": "2020-10-27",
+    "days": 3,
+    "peak": 202.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-11-02",
+    "end": "2020-11-07",
+    "days": 5,
+    "peak": 241.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-11-10",
+    "end": "2020-11-11",
+    "days": 2,
+    "peak": 197.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-12-18",
+    "end": "2020-12-20",
+    "days": 2,
+    "peak": 227.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2020-12-26",
+    "end": "2020-12-27",
+    "days": 2,
+    "peak": 157.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-01-04",
+    "end": "2021-01-06",
+    "days": 3,
+    "peak": 165.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-01-12",
+    "end": "2021-01-15",
+    "days": 4,
+    "peak": 185.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-01-19",
+    "end": "2021-01-20",
+    "days": 2,
+    "peak": 197.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-11-04",
+    "end": "2021-11-08",
+    "days": 4,
+    "peak": 297.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-11-24",
+    "end": "2021-11-29",
+    "days": 6,
+    "peak": 197.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2021-12-15",
+    "end": "2021-12-16",
+    "days": 2,
+    "peak": 134.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2022-01-03",
+    "end": "2022-01-04",
+    "days": 2,
+    "peak": 192.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Lucknow",
+    "start": "2026-11-08",
+    "end": "2026-11-09",
+    "days": 2,
+    "peak": 158.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2019-10-27",
+    "end": "2019-10-28",
+    "days": 2,
+    "peak": 187.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2021-10-31",
+    "end": "2021-11-01",
+    "days": 2,
+    "peak": 123.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2021-11-04",
+    "end": "2021-11-05",
+    "days": 2,
+    "peak": 156.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2025-07-07",
+    "end": "2025-07-08",
+    "days": 2,
+    "peak": 229.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2025-10-21",
+    "end": "2025-10-22",
+    "days": 2,
+    "peak": 139.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Ludhiana",
+    "start": "2026-11-08",
+    "end": "2026-11-12",
+    "days": 4,
+    "peak": 193.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-01-01",
+    "end": "2018-01-05",
+    "days": 4,
+    "peak": 215.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-01-09",
+    "end": "2018-01-14",
+    "days": 5,
+    "peak": 170.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-02-01",
+    "end": "2018-02-03",
+    "days": 3,
+    "peak": 157.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-02-06",
+    "end": "2018-02-08",
+    "days": 3,
+    "peak": 203.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-02-23",
+    "end": "2018-02-24",
+    "days": 2,
+    "peak": 154.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-11-08",
+    "end": "2018-11-10",
+    "days": 3,
+    "peak": 166.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2018-11-20",
+    "end": "2018-11-21",
+    "days": 2,
+    "peak": 141.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2019-01-01",
+    "end": "2019-01-06",
+    "days": 6,
+    "peak": 173.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2019-01-09",
+    "end": "2019-01-14",
+    "days": 6,
+    "peak": 166.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2019-01-18",
+    "end": "2019-01-19",
+    "days": 2,
+    "peak": 151.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2019-12-24",
+    "end": "2019-12-25",
+    "days": 2,
+    "peak": 147.8,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2021-01-02",
+    "end": "2021-01-08",
+    "days": 6,
+    "peak": 146.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2022-12-05",
+    "end": "2022-12-07",
+    "days": 3,
+    "peak": 127.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2022-12-27",
+    "end": "2022-12-28",
+    "days": 2,
+    "peak": 122.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2023-01-17",
+    "end": "2023-01-20",
+    "days": 4,
+    "peak": 188.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2023-02-04",
+    "end": "2023-02-05",
+    "days": 2,
+    "peak": 132.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2023-12-26",
+    "end": "2023-12-30",
+    "days": 4,
+    "peak": 144.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2024-02-16",
+    "end": "2024-02-17",
+    "days": 2,
+    "peak": 164.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2025-01-19",
+    "end": "2025-01-20",
+    "days": 2,
+    "peak": 134.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Mumbai",
+    "start": "2026-10-24",
+    "end": "2026-10-25",
+    "days": 2,
+    "peak": 223.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Nagpur",
+    "start": "2019-12-29",
+    "end": "2019-12-30",
+    "days": 2,
+    "peak": 377.6,
+    "severe_days": 2
+   },
+   {
+    "city": "Nagpur",
+    "start": "2020-01-12",
+    "end": "2020-01-13",
+    "days": 2,
+    "peak": 912.2,
+    "severe_days": 2
+   },
+   {
+    "city": "Nagpur",
+    "start": "2020-01-19",
+    "end": "2020-01-20",
+    "days": 2,
+    "peak": 270.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Nagpur",
+    "start": "2026-11-08",
+    "end": "2026-11-09",
+    "days": 2,
+    "peak": 160.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2018-10-24",
+    "end": "2018-10-28",
+    "days": 5,
+    "peak": 169.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2018-11-01",
+    "end": "2018-11-10",
+    "days": 9,
+    "peak": 399.7,
+    "severe_days": 2
+   },
+   {
+    "city": "Patna",
+    "start": "2018-11-13",
+    "end": "2018-11-19",
+    "days": 7,
+    "peak": 257.5,
+    "severe_days": 1
+   },
+   {
+    "city": "Patna",
+    "start": "2019-10-17",
+    "end": "2019-10-18",
+    "days": 2,
+    "peak": 145.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2019-10-21",
+    "end": "2019-10-23",
+    "days": 2,
+    "peak": 144.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2019-10-27",
+    "end": "2019-10-29",
+    "days": 3,
+    "peak": 245.1,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2019-11-12",
+    "end": "2019-12-13",
+    "days": 30,
+    "peak": 302.6,
+    "severe_days": 7
+   },
+   {
+    "city": "Patna",
+    "start": "2019-12-18",
+    "end": "2020-01-04",
+    "days": 15,
+    "peak": 294.8,
+    "severe_days": 3
+   },
+   {
+    "city": "Patna",
+    "start": "2020-01-07",
+    "end": "2020-01-08",
+    "days": 2,
+    "peak": 158.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-01-12",
+    "end": "2020-01-16",
+    "days": 5,
+    "peak": 203.0,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-01-26",
+    "end": "2020-01-30",
+    "days": 5,
+    "peak": 141.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-11-02",
+    "end": "2020-11-03",
+    "days": 2,
+    "peak": 164.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-12-05",
+    "end": "2020-12-07",
+    "days": 2,
+    "peak": 163.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-12-16",
+    "end": "2020-12-17",
+    "days": 2,
+    "peak": 157.3,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-12-24",
+    "end": "2020-12-28",
+    "days": 5,
+    "peak": 226.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2020-12-31",
+    "end": "2021-01-01",
+    "days": 2,
+    "peak": 132.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2021-01-04",
+    "end": "2021-01-06",
+    "days": 3,
+    "peak": 311.2,
+    "severe_days": 1
+   },
+   {
+    "city": "Patna",
+    "start": "2021-01-11",
+    "end": "2021-01-14",
+    "days": 4,
+    "peak": 468.3,
+    "severe_days": 1
+   },
+   {
+    "city": "Patna",
+    "start": "2021-01-25",
+    "end": "2021-01-26",
+    "days": 2,
+    "peak": 150.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2021-11-04",
+    "end": "2021-11-05",
+    "days": 2,
+    "peak": 138.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2021-11-18",
+    "end": "2021-12-04",
+    "days": 16,
+    "peak": 185.6,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2021-12-10",
+    "end": "2021-12-16",
+    "days": 7,
+    "peak": 203.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2022-01-14",
+    "end": "2022-01-18",
+    "days": 5,
+    "peak": 190.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2022-03-28",
+    "end": "2022-03-29",
+    "days": 2,
+    "peak": 135.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Patna",
+    "start": "2022-04-25",
+    "end": "2022-04-26",
+    "days": 2,
+    "peak": 140.5,
+    "severe_days": 0
+   },
+   {
+    "city": "Pune",
+    "start": "2026-11-08",
+    "end": "2026-11-09",
+    "days": 2,
+    "peak": 238.9,
+    "severe_days": 0
+   },
+   {
+    "city": "Surat",
+    "start": "2025-07-10",
+    "end": "2025-07-16",
+    "days": 7,
+    "peak": 345.5,
+    "severe_days": 3
+   },
+   {
+    "city": "Surat",
+    "start": "2025-11-06",
+    "end": "2025-11-08",
+    "days": 2,
+    "peak": 162.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Vadodara",
+    "start": "2026-01-31",
+    "end": "2026-02-01",
+    "days": 2,
+    "peak": 163.7,
+    "severe_days": 0
+   },
+   {
+    "city": "Visakhapatnam",
+    "start": "2020-12-24",
+    "end": "2020-12-28",
+    "days": 4,
+    "peak": 160.4,
+    "severe_days": 0
+   },
+   {
+    "city": "Visakhapatnam",
+    "start": "2025-11-25",
+    "end": "2025-11-26",
+    "days": 2,
+    "peak": 136.2,
+    "severe_days": 0
+   },
+   {
+    "city": "Visakhapatnam",
+    "start": "2025-12-18",
+    "end": "2026-01-01",
+    "days": 15,
+    "peak": 168.2,
+    "severe_days": 0
+   }
+  ]
+ },
+ "warnings": {
+  "threshold": 0.51,
+  "selected_on": [
+   "2025-06-01",
+   "2025-11-30"
+  ],
+  "tested_on": [
+   "2025-12-01",
+   "2026-12-21"
+  ],
+  "scores_by_days_ahead": {
+   "1": {
+    "model": {
+     "precision": 0.71,
+     "recall": 0.654,
+     "onset_precision": 0.457,
+     "onset_recall": 0.266,
+     "events": 243,
+     "onsets": 79,
+     "warnings": 224,
+     "n": 10513
+    },
+    "persistence": {
+     "precision": 0.678,
+     "recall": 0.675,
+     "onset_precision": 0.0,
+     "onset_recall": 0.0,
+     "events": 243,
+     "onsets": 79,
+     "warnings": 242,
+     "n": 10513
+    }
+   },
+   "2": {
+    "model": {
+     "precision": 0.643,
+     "recall": 0.616,
+     "onset_precision": 0.4,
+     "onset_recall": 0.258,
+     "events": 237,
+     "onsets": 93,
+     "warnings": 227,
+     "n": 10194
+    },
+    "persistence": {
+     "precision": 0.605,
+     "recall": 0.608,
+     "onset_precision": 0.0,
+     "onset_recall": 0.0,
+     "events": 237,
+     "onsets": 93,
+     "warnings": 238,
+     "n": 10194
+    }
+   },
+   "3": {
+    "model": {
+     "precision": 0.633,
+     "recall": 0.614,
+     "onset_precision": 0.441,
+     "onset_recall": 0.268,
+     "events": 233,
+     "onsets": 97,
+     "warnings": 226,
+     "n": 9999
+    },
+    "persistence": {
+     "precision": 0.584,
+     "recall": 0.584,
+     "onset_precision": 0.0,
+     "onset_recall": 0.0,
+     "events": 233,
+     "onsets": 97,
+     "warnings": 233,
+     "n": 9999
+    }
+   }
+  },
+  "ahead": [
+   {
+    "city": "Agartala",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Ahmedabad",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Aizawl",
+    "date": "2026-12-20",
+    "issued": "2026-12-19",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Baddi",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Bengaluru",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhopal",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhubaneswar",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Chennai",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Coimbatore",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Dehradun",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Delhi",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.92,
+    "warn": true
+   },
+   {
+    "city": "Dhanbad",
+    "date": "2026-12-22",
+    "issued": "2026-12-21",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Faridabad",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.27,
+    "warn": false
+   },
+   {
+    "city": "Gangtok",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Guwahati",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Hyderabad",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Imphal",
+    "date": "2025-07-28",
+    "issued": "2025-07-27",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Indore",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Itanagar",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Jaipur",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Kanpur",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.05,
+    "warn": false
+   },
+   {
+    "city": "Kochi",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kohima",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kolkata",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Lucknow",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.46,
+    "warn": false
+   },
+   {
+    "city": "Ludhiana",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Mumbai",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Nagpur",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Nashik",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Patna",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.12,
+    "warn": false
+   },
+   {
+    "city": "Pune",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.05,
+    "warn": false
+   },
+   {
+    "city": "Raipur",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Shillong",
+    "date": "2026-12-05",
+    "issued": "2026-12-04",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Surat",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Vadodara",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Visakhapatnam",
+    "date": "2026-12-23",
+    "issued": "2026-12-22",
+    "days_ahead": 1,
+    "probability": 0.03,
+    "warn": false
+   },
+   {
+    "city": "Agartala",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Ahmedabad",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Aizawl",
+    "date": "2026-12-21",
+    "issued": "2026-12-19",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Baddi",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Bengaluru",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhopal",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhubaneswar",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Chennai",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Coimbatore",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Dehradun",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Delhi",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.89,
+    "warn": true
+   },
+   {
+    "city": "Dhanbad",
+    "date": "2026-12-23",
+    "issued": "2026-12-21",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Faridabad",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.26,
+    "warn": false
+   },
+   {
+    "city": "Gangtok",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Guwahati",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Hyderabad",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Imphal",
+    "date": "2025-07-29",
+    "issued": "2025-07-27",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Indore",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Itanagar",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Jaipur",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Kanpur",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.1,
+    "warn": false
+   },
+   {
+    "city": "Kochi",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kohima",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kolkata",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Lucknow",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.41,
+    "warn": false
+   },
+   {
+    "city": "Ludhiana",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Mumbai",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Nagpur",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Nashik",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Patna",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.07,
+    "warn": false
+   },
+   {
+    "city": "Pune",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.05,
+    "warn": false
+   },
+   {
+    "city": "Raipur",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Shillong",
+    "date": "2026-12-06",
+    "issued": "2026-12-04",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Surat",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Vadodara",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Visakhapatnam",
+    "date": "2026-12-24",
+    "issued": "2026-12-22",
+    "days_ahead": 2,
+    "probability": 0.03,
+    "warn": false
+   },
+   {
+    "city": "Agartala",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Ahmedabad",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Aizawl",
+    "date": "2026-12-22",
+    "issued": "2026-12-19",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Baddi",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bengaluru",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhopal",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Bhubaneswar",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Chennai",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Coimbatore",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Dehradun",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Delhi",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.87,
+    "warn": true
+   },
+   {
+    "city": "Dhanbad",
+    "date": "2026-12-24",
+    "issued": "2026-12-21",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Faridabad",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.07,
+    "warn": false
+   },
+   {
+    "city": "Gangtok",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Guwahati",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Hyderabad",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Imphal",
+    "date": "2025-07-30",
+    "issued": "2025-07-27",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Indore",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Itanagar",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Jaipur",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Kanpur",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.04,
+    "warn": false
+   },
+   {
+    "city": "Kochi",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kohima",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Kolkata",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Lucknow",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.38,
+    "warn": false
+   },
+   {
+    "city": "Ludhiana",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Mumbai",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Nagpur",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.02,
+    "warn": false
+   },
+   {
+    "city": "Nashik",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Patna",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.12,
+    "warn": false
+   },
+   {
+    "city": "Pune",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.04,
+    "warn": false
+   },
+   {
+    "city": "Raipur",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Shillong",
+    "date": "2026-12-07",
+    "issued": "2026-12-04",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Surat",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.01,
+    "warn": false
+   },
+   {
+    "city": "Vadodara",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.0,
+    "warn": false
+   },
+   {
+    "city": "Visakhapatnam",
+    "date": "2026-12-25",
+    "issued": "2026-12-22",
+    "days_ahead": 3,
+    "probability": 0.02,
+    "warn": false
+   }
+  ]
+ }
+}
