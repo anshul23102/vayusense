@@ -83,7 +83,7 @@ def test_the_workflow_runs_daily_and_publishes_only_after_the_checks():
     minute, hour, *rest = flow[True]["schedule"][0]["cron"].split()  # YAML reads "on" as true
     assert rest == ["*", "*", "*"] and "workflow_dispatch" in flow[True]
     order = [text.index(s) for s in ("vayudata.published fetch", "vayudata.build", "refresh_check",
-                                     "vayudata.published check", "pytest -q", "refs/heads/data",
+                                     "vayudata.published check", "vayudata.smoke", "refs/heads/data",
                                      "vayudata.published pin", "HEAD:main")]
     assert order == sorted(order)
     assert flow["defaults"]["run"]["shell"] == "bash"   # pipefail, so a refused check stops the run

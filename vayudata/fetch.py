@@ -49,13 +49,13 @@ def _list_keys(prefix: str) -> list[str]:
         params = {"list-type": "2", "prefix": prefix, "max-keys": "1000"}
         if token:
             params["continuation-token"] = token
-        for attempt in range(4):
+        for attempt in range(7):
             try:
                 r = requests.get(S3, params=params, timeout=30)
                 r.raise_for_status()
                 break
             except requests.RequestException:
-                if attempt == 3:
+                if attempt == 6:
                     raise
                 time.sleep(0.5 * 2 ** attempt)
         root = ET.fromstring(r.text)
@@ -69,13 +69,13 @@ def _list_keys(prefix: str) -> list[str]:
 def _read_file(key: str) -> pd.DataFrame:
     if not hasattr(_local, "session"):
         _local.session = requests.Session()
-    for attempt in range(4):
+    for attempt in range(7):
         try:
             r = _local.session.get(f"{S3}/{key}", timeout=60)
             r.raise_for_status()
             return pd.read_csv(io.BytesIO(gzip.decompress(r.content)))
         except (requests.RequestException, OSError):
-            if attempt == 3:
+            if attempt == 6:
                 raise
             time.sleep(0.5 * 2 ** attempt)
 

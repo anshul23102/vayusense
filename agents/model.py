@@ -12,7 +12,8 @@ from google.genai import errors
 log = logging.getLogger("vayusense.model")
 
 MODEL = os.getenv("MODEL", "gemini-2.5-flash")
-FALLBACKS = [m.strip() for m in os.getenv("FALLBACK_MODELS", "gemini-3.5-flash-lite").split(",") if m.strip()]
+# the last one is a name Google keeps pointing at a current model, for when the others are retired
+FALLBACKS = [m.strip() for m in os.getenv("FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-flash-lite-latest").split(",") if m.strip()]
 BUSY = {404, 429, 500, 502, 503, 504}     # 404: Google has retired the model
 PATIENCE = 20            # seconds a model may take to start answering when another can step in
 LONGEST_WAIT = 20        # seconds worth waiting for a per-minute quota to free up

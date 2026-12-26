@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -30,10 +31,21 @@ HORIZON = 7
 MIN_SERIES, MIN_BLENDED = 190, 0.6
 
 
-def _download(url: str) -> bytes:
-    r = requests.get(url, timeout=120)
-    r.raise_for_status()
-    return r.content
+TRIES = 7                # with doubling pauses, about two minutes in all
+
+
+def _download(url: str, get=requests.get, sleep=time.sleep) -> bytes:
+    """One busy moment at GitHub must not cost a night's refresh or a deploy."""
+    for attempt in range(TRIES):
+        try:
+            r = get(url, timeout=120)
+            r.raise_for_status()
+            return r.content
+        except requests.RequestException as e:
+            code = getattr(e.response, "status_code", None)
+            if attempt == TRIES - 1 or (code and code < 500 and code != 429):
+                raise
+            sleep(2 * 2 ** attempt)
 
 
 def _sha(content: bytes) -> str:
