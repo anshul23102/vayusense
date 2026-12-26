@@ -30,6 +30,10 @@ MAX_GAP = 6
 KEYS = ["parameter", "gap", "h"]
 
 
+def _ends(column: str) -> list[str]:
+    return [f"{column}_low", f"{column}_high"]
+
+
 def expected_now(logs: list[float], gap: int, hour: float) -> float:
     """What the forecast expected the feed's last 24 hours to average, in logs. `logs` holds
     the last measured day, then each forecast day; `gap` counts days from the first to today."""
@@ -71,7 +75,7 @@ def cases(predicted: pd.DataFrame, feed: pd.DataFrame, column: str = "blend") ->
         known = known.merge(feed, on=["city", "parameter", "day"])
         known["miss_now"] = np.log1p(known["seen"]) - expected_now(
             [known[n] if n in known else None for n in range(gap + 1)], gap, known["hour"])
-        after = p[p["h"] > gap][series + ["h", "actual", column]]
+        after = p[p["h"] > gap][series + ["h", "actual", column] + [c for c in _ends(column) if c in p]]
         frames.append(known[series + ["hour", "seen", "miss_now"]].merge(after, on=series).assign(gap=gap))
     out = pd.concat(frames, ignore_index=True)
     out["miss"] = np.log1p(out["actual"]) - np.log1p(out[column])
@@ -99,6 +103,52 @@ def correct(value, offset, share, miss_now):
 def apply(rows: pd.DataFrame, table: dict, column: str = "blend") -> np.ndarray:
     pairs = np.array([table[p][f"{g}-{h}"] for p, g, h in zip(rows["parameter"], rows["gap"], rows["h"])])
     return correct(rows[column].to_numpy(), pairs[:, 0], pairs[:, 1], rows["miss_now"].to_numpy())
+
+
+# ---------- how wide the range should be once today is known ----------
+
+def _spread(rows: pd.DataFrame, corrected: np.ndarray, column: str) -> tuple[np.ndarray, ...]:
+    """In logs: the corrected middle, and how far the forecast's own range reached either side."""
+    low, middle, high = (np.log1p(rows[c].to_numpy()) for c in (f"{column}_low", column, f"{column}_high"))
+    return np.log1p(corrected), np.maximum(middle - low, 0.01), np.maximum(high - middle, 0.01)
+
+
+def fit_width(rows: pd.DataFrame, corrected: np.ndarray, column: str = "blend") -> dict:
+    """{parameter: {"gap-h": k}}: the range times k held 80% of the actual values."""
+    middle, down, up = _spread(rows, corrected, column)
+    off = np.log1p(rows["actual"].to_numpy()) - middle
+    needed = rows[KEYS].assign(k=np.where(off > 0, off / up, -off / down))
+    out: dict = {}
+    for (parameter, gap, h), k in needed.groupby(KEYS)["k"].quantile(0.8).items():
+        out.setdefault(parameter, {})[f"{gap}-{h}"] = round(float(k), 3)
+    return out
+
+
+def narrow(middle, low, high, k):
+    """The range around a corrected middle, k times as wide as it was, in logs."""
+    m = np.log1p(middle)
+    return (np.expm1(m - k * (m - np.log1p(low))), np.expm1(m + k * (np.log1p(high) - m)))
+
+
+def score_width(rows: pd.DataFrame, corrected: np.ndarray, widths: dict, column: str = "blend") -> list[dict]:
+    """How often each range held the actual value, and its mean width, by days after today."""
+    middle, down, up = _spread(rows, corrected, column)
+    k = np.array([widths[p][f"{g}-{h}"] for p, g, h in zip(rows["parameter"], rows["gap"], rows["h"])])
+    y = np.log1p(rows["actual"].to_numpy())
+    d = rows[["parameter", "gap"]].assign(after=rows["h"] - rows["gap"], winter=rows["date"].dt.month.isin([11, 12, 1, 2]))
+    for name, scale in (("before", 1.0), ("after_width", k)):
+        low, high = middle - scale * down, middle + scale * up
+        d[f"{name}_held"] = (y >= low) & (y <= high)
+        d[f"{name}_width"] = np.expm1(high) - np.expm1(low)
+    out = []
+    for (parameter, gap, after), g in d.groupby(["parameter", "gap", "after"]):
+        out.append({"parameter": parameter, "gap": int(gap), "days_after_today": int(after), "n": len(g),
+                    "held_before": round(float(g["before_held"].mean()), 3),
+                    "held": round(float(g["after_width_held"].mean()), 3),
+                    "held_in_winter": round(float(g.loc[g["winter"], "after_width_held"].mean()), 3),
+                    "width_before": round(float(g["before_width"].mean()), 2),
+                    "width": round(float(g["after_width_width"].mean()), 2)})
+    return out
 
 
 def score(rows: pd.DataFrame, corrected: np.ndarray, column: str = "blend") -> list[dict]:
@@ -169,12 +219,14 @@ def main() -> None:
     select, test = cases(predictions(work, "select"), feed), cases(held_out, feed)
     table = fit(select)
     corrected = apply(test, table)
+    widths = fit_width(select, apply(select, table))
     TABLE.write_text(json.dumps({
         "built": datetime.now().date().isoformat(),
         "learned_on": [str(select["date"].min().date()), str(select["date"].max().date())],
         "scored_on": [str(test["date"].min().date()), str(test["date"].max().date())],
         "feed": "rebuilt from station hours as rounded index scores averaged over each city",
-        "shares": table, "test": score(test, corrected),
+        "shares": table, "widths": widths, "test": score(test, corrected),
+        "width_test": score_width(test, corrected, widths),
         "index_test": index_score(held_out, test, corrected)}, indent=1) + "\n")
     t = pd.DataFrame(json.loads(TABLE.read_text())["test"])
     print(pd.DataFrame(json.loads(TABLE.read_text())["index_test"]).to_string())
@@ -182,6 +234,7 @@ def main() -> None:
     t["against_same_as_now"] = 1 - t["mae_corrected"] / t["mae_same_as_now"]
     t["plain_against_same_as_now"] = 1 - t["mae_forecast"] / t["mae_same_as_now"]
     print(t.groupby(["gap", "days_after_today"])[["cut", "against_same_as_now", "plain_against_same_as_now"]].mean().round(3).to_string())
+    print(pd.DataFrame(json.loads(TABLE.read_text())["width_test"]).query("gap == 4 and days_after_today <= 2").to_string())
     print(t[(t["gap"] == 4) & (t["days_after_today"] == 1)].round(3).to_string())
 
 

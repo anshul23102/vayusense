@@ -9,6 +9,18 @@ import re
 CLOCK = re.compile(r"(?<!\d)\d{1,2}:\d{2}(?!\d)")
 NUMBER = re.compile(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])\d+(?:\.\d+)?")
 
+ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                   "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+# only next to a unit: "three things to do" is not a figure
+IN_WORDS = re.compile(rf"\b(?:({'|'.join(TENS)})(?:[- ]({'|'.join(ONES)}))?|({'|'.join(ONES)}))"
+                      r"(?=\s*(?:%|percent|per cent|µg|ug/|micrograms?))", re.I)
+
+
+def _digits(match) -> str:
+    tens, ones, alone = (w and w.lower() for w in match.groups())
+    return str(ONES[alone] if alone else TENS[tens] + ONES.get(ones, 0))
+
 
 def _value(token: str) -> float:
     return float(token.replace(",", ""))
@@ -19,7 +31,7 @@ def _claims(answer: str) -> list[str]:
     text = re.sub(r"\b(1|8|24)(?=[- ]?hour)", "", text)        # averaging periods
     text = re.sub(r"\^\{?-?\d+\}?", "", text)                  # exponents in units
     text = re.sub(r"(?i)(PM|पीएम)\s*(2\.5|10)\b|(N|एन)[\s-]?9[59]\b", "", text)   # names, not figures
-    return NUMBER.findall(text)
+    return NUMBER.findall(IN_WORDS.sub(_digits, text))
 
 
 def check(answer: str, evidence: list[str]) -> dict:

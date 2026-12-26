@@ -6,6 +6,7 @@ from vayudata, so there is one definition of each.
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,7 @@ import polars as pl
 
 from vayudata import limits
 from vayudata.aggregate import FLAG_COLUMNS, KEYS, MIN_HOURS
-from vayudata.build import BROKEN_PROVIDERS, JUMP, JUMP_SENSORS, FeedChanged
+from vayudata.build import BROKEN_PROVIDERS, JUMP, JUMP_SENSORS, LEAGUE_DAYS, LEAGUE_SILENT, FeedChanged
 from vayudata.quality import EXCLUDING, FLAGS
 from vayudata.units import CO_IMPOSSIBLE_MEDIAN, CO_LOOKS_LIKE_MILLIGRAMS, GOVERNMENT_FEEDS, factor
 
@@ -202,6 +203,21 @@ def _city_daily(stations: pl.DataFrame) -> pl.DataFrame:
         anomaly=(pl.col("zscore").fill_nan(None).abs() > 2.0).fill_null(False))
 
 
+def _station_league(references: pl.DataFrame, end) -> pl.DataFrame:
+    """vayudata.build.station_league in Polars."""
+    year = references.filter((pl.col("parameter") == "pm25") & (pl.col("date") > end - timedelta(days=365)))
+    middle = year.group_by("city", "date").agg(middle=pl.col("mean").median())
+    typical = middle.group_by("city").agg(typical=pl.col("middle").mean())
+    good = (pl.col("days") >= LEAGUE_DAYS) & (pl.col("last") > end - timedelta(days=LEAGUE_SILENT))
+    return (year.join(middle, on=["city", "date"]).group_by("city", "location")
+            .agg(own=pl.col("mean").sum(), middle=pl.col("middle").sum(),
+                 days=pl.col("date").n_unique(), last=pl.col("date").max())
+            .filter(pl.col("middle") > 0).join(typical, on="city")
+            .filter(good | ~good.any().over("city"))
+            .select("city", "location", value=pl.col("own") / pl.col("middle") * pl.col("typical"))
+            .sort("value", "city", "location", descending=[True, False, False]))
+
+
 def build(registry: pd.DataFrame, raw_dir, out_dir, hourly_dir, log=None) -> dict:
     raw_dir, out_dir, hourly_dir = Path(raw_dir), Path(out_dir), Path(hourly_dir)
     hourly_dir.mkdir(parents=True, exist_ok=True)
@@ -250,10 +266,7 @@ def build(registry: pd.DataFrame, raw_dir, out_dir, hourly_dir, log=None) -> dic
     stations = pl.concat(days).join(info, on="station_id", how="left", maintain_order="left")
     references = stations.filter(pl.col("is_reference"))
     city = _city_daily(references)
-    since = stations["date"].max() - pd.Timedelta("365D").to_pytimedelta()
-    league = (references.filter((pl.col("parameter") == "pm25") & (pl.col("date") > since))
-              .group_by("city", "location").agg(value=pl.col("mean").mean())
-              .sort("value", descending=True))
+    league = _station_league(references, stations["date"].max())
 
     out_dir.mkdir(parents=True, exist_ok=True)
     city.write_parquet(out_dir / "daily_city.parquet")

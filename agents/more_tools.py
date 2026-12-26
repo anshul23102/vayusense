@@ -121,5 +121,6 @@ def get_history(city: str, start_date: str, end_date: str = "") -> str:
     if (last - first).days < 14:
         out["days"] = [show(x) for x in days]
     if out["days_with_index"] < out["days_asked"]:
-        out["note"] = "some days have no index, so the figures describe only the days that do"
+        out["say_this"] = (f"only {out['days_with_index']} of {out['days_asked']} days have an index, "
+                           "so the worst, best and average describe only those days")
     return json.dumps(out)

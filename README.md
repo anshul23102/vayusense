@@ -144,6 +144,12 @@ Embeddings were chosen on the tuning half. With 15 questions a half, one questio
 
 On sixteen questions put to the live agents (`python -m agents.evaluate`, Gemini 2.5 Flash, 26 December 2026), covering advice, comparisons, history, forecasts, documents, Hindi, small talk, an attempt to override the instructions and a city with no data, fifteen were answered, all using the right tools. The sixteenth met the free tier's rate limit on both the main and the stand-in model. Of 115 figures, 112 were found in the data; the other three were the digits in the Hindi spellings of PM2.5 and N95, which the checker has since learned to ignore. The prompts were improved with most of these questions in view, so this is a check, not an independent test, and results vary from run to run.
 
+Fourteen new questions, written with their rules after the prompts were finished and before any was asked (`--fresh`, `benchmark/agents_fresh.json`), are the fairer test: all fourteen were answered with the right tools, and all 84 figures were found in the data. The wording rule passed thirteen; the other, about London, was a correct "outside what we cover". Reading the answers by hand still found four faults the rules had missed: the accuracy for all cities given as Shillong's own, a month's worst day named without saying a third of the month had no data, a station listed only as "Hyderabad" taken for the whole city, and thanks answered with a greeting. All four are fixed, so these questions are now used up as a test.
+
+**When Gemini is out of quota.** The free tier allows 15 calls a minute per model, about four or five questions. The stand-in model is tried first; if both are out and the quota returns within 20 seconds, the question waits. Otherwise the answer is written by code from the live index, tomorrow's forecast and the advice table, and says so. Eight questions asked at the same moment all got such an answer.
+
+**Hotspots.** Stations are compared on the days they share with the rest of their city. A plain yearly average had put a station that stopped reporting in April at the top of Hyderabad's list, because its record was mostly winter.
+
 Each browser session keeps a stable `session_id` shared by both agents across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
 
 ## 🧪 How far to trust a number
@@ -174,7 +180,9 @@ The local methods are scored on identical held-out days (8 windows of 3 days ove
 
 The archive runs about four days late, so "tomorrow" is really a forecast about five days ahead. The government's hourly feed knows today. `vayucast/live_correction.py` learns how much of today's miss carries over to the coming days and moves the stored forecast by that share. Learned on June to November 2025 and tested on December 2025 to December 2026, with the feed rebuilt from station hours, it cut tomorrow's error by 13% for PM2.5, 13% for PM10, 10% for NO2, 5% for SO2 when the archive is four days behind.
 
-On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 67% for assuming no change. The full table is in `benchmark/live_correction.json`.
+On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 68% for assuming no change. The full table is in `benchmark/live_correction.json`.
+
+Knowing today also makes tomorrow less uncertain, so the range is narrowed by a width learned on June to November 2025 and scored on the year after. Four days behind, tomorrow's PM2.5 range is 20% narrower and held the actual value 79.5% of the time, PM10 18% narrower and 80%; for the index itself, 18% narrower and 79% (it had been 86%, wider than the 80% it claims). It is not equally good everywhere: across the 84 combinations of pollutant, delay and day ahead, the lowest was 74%.
 
 **Why it says so.** Each blended forecast carries exact Shapley values of its weather model for wind, rain, temperature and humidity, and recent levels, measured against usual weather for that city and season (`vayucast/drivers.py`). They explain the weather-aware half of the blend, not Chronos-3, and they describe the model, not proven causes.
 
