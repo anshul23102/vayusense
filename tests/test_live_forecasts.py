@@ -74,6 +74,31 @@ def test_the_stored_table_is_learned_before_it_is_scored_and_helps():
     assert all(r["mae_corrected"] < r["mae_forecast"] for r in late)
 
 
+def test_knowing_today_narrows_the_range_but_never_moves_the_middle(feed, monkeypatch):
+    feed(300)
+    wide, tight = _rows(), _rows()
+    nowcast.bring_up_to_date("Delhi", "pm25", wide, 100.0)
+    monkeypatch.setattr(nowcast, "_table", lambda: {"shares": {"pm25": SHARES}, "widths": {"pm25": {k: 0.5 for k in SHARES}}})
+    nowcast.bring_up_to_date("Delhi", "pm25", tight, 100.0)
+    a, b = wide[4], tight[4]
+    assert b["value"] == a["value"] and tight[:4] == _rows()[:4]
+    assert a["low"] < b["low"] < b["value"] < b["high"] < a["high"]
+    assert math.log1p(b["high"]) - math.log1p(b["value"]) == pytest.approx(
+        0.5 * (math.log1p(a["high"]) - math.log1p(a["value"])), abs=0.002)
+
+
+def test_the_learned_width_holds_four_in_five():
+    rng = np.random.default_rng(2)
+    n = 4000
+    rows = pd.DataFrame({"parameter": "pm25", "gap": 1, "h": 2, "date": pd.Timestamp("2026-01-05"), "blend": 50.0,
+                         "blend_low": 20.0, "blend_high": 125.0, "actual": np.expm1(np.log1p(50.0) + rng.normal(0, 0.2, n))})
+    middle = np.full(n, 50.0)
+    widths = lc.fit_width(rows, middle)
+    assert widths["pm25"]["1-2"] < 0.5
+    scored = lc.score_width(rows, middle, widths)[0]
+    assert scored["held"] == pytest.approx(0.8, abs=0.01) and scored["width"] < scored["width_before"] / 2
+
+
 def test_the_reasons_add_up_to_the_whole_difference():
     rng = np.random.default_rng(1)
     names = [f for g in drivers.GROUPS.values() for f in g]
@@ -154,3 +179,11 @@ def test_the_outlook_compares_index_with_index_and_hands_over_no_bare_levels(fou
     out = json.loads(tools.get_outlook("Delhi", 1))
     assert out["index_now"]["aqi"] == now and out["outlook"][0]["compared_with_now"] == said
     assert "now_24h_estimate" not in json.dumps(out) and "forecast_had_expected" not in json.dumps(out)
+
+
+def test_a_citys_track_record_is_its_own_and_the_yearly_test_says_whose_it_is():
+    everyone, one = (json.loads(tools.get_track_record(c)) for c in ("", "Shillong"))
+    assert 0 < one["published"]["waiting"] < everyone["published"]["waiting"]
+    assert one["published"]["covers"] == "Shillong" and everyone["published"]["covers"] == "all cities together"
+    assert "not Shillong alone" in one["year_long_test"]["covers"]
+    assert everyone["year_long_test"]["covers"] == "all cities together"

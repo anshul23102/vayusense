@@ -546,12 +546,19 @@ def get_track_record(city: str = "") -> str:
     path = DATA_DIR / "forecast_ledger.parquet"
     if not path.exists():
         return json.dumps({"error": "no published forecasts on record yet"})
-    out = ledger.summary(_ledger(), city_name(city) if city else None)
+    known = city_name(city) if city else None
+    if city and known is None:
+        return json.dumps({"error": f"no data for city '{city}'"})
+    everyone = "all cities together"
+    out = {"covers": known or everyone, **ledger.summary(_ledger(), known)}
     out["note"] = ("error_removed_pct is measured against assuming the air stays as it was on the day of issue. "
                    "These are the stored forecasts, before any correction with today's live reading")
     if not out["enough"]:
         out["caution"] = "too few forecasts have been checked so far to draw a conclusion"
-    return json.dumps({"year_long_test": nowcast.index_test(), "published": out})
+    tested = nowcast.index_test()
+    if tested:
+        tested = {"covers": f"{everyone}, not {known} alone" if known else everyone, **tested}
+    return json.dumps({"year_long_test": tested, "published": out})
 
 
 @lru_cache(maxsize=1)
@@ -589,7 +596,8 @@ def get_forecast_bench(city: str, parameter: str) -> str:
 
 
 def get_worst_stations(city: str, top_n: int = 5) -> str:
-    """Get the stations with the highest average PM2.5 in a city (pollution hotspots).
+    """Get the stations with the highest PM2.5 over the past year in a city (pollution hotspots),
+    each compared with the others on the same days.
 
     Args:
         city: City name.
@@ -602,7 +610,10 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
     d = lg[lg["city"].str.lower() == city.lower()].head(top_n)
     if d.empty:
         return json.dumps({"error": f"no station data for {city}"})
-    return json.dumps([{"station": r.location, "avg_pm25": round(float(r.value), 1)} for r in d.itertuples()])
+    # some feeds name a station only after its city, which reads as if it stood for all of it
+    name = lambda r: (f"an unnamed station in {r.city}, neighbourhood not recorded"
+                      if r.location.lower() == r.city.lower() else r.location)
+    return json.dumps([{"station": name(r), "avg_pm25": round(float(r.value), 1)} for r in d.itertuples()])
 
 
 @lru_cache(maxsize=1)

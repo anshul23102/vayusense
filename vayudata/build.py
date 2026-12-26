@@ -28,6 +28,10 @@ JUMP_SENSORS = 10  # this many sensors jumping together means the feed changed
 BROKEN_PROVIDERS = {"Clean Air Catalyst"}
 
 
+LEAGUE_DAYS = 60          # days with a reading in the past year
+LEAGUE_SILENT = 30        # days without one before a station is left out
+
+
 class FeedChanged(RuntimeError):
     """Many sensors changed scale at once: a unit or format change, not faults."""
 
@@ -42,6 +46,25 @@ def _jumps(raw: pd.DataFrame) -> pd.DataFrame:
     before = medians.groupby(["parameter", "sensor"])["median"].shift()
     ratio = medians["median"] / before
     return medians[(ratio > JUMP) | (ratio < 1 / JUMP)][["parameter", "sensor", "month"]]
+
+
+def station_league(stations: pd.DataFrame) -> pd.DataFrame:
+    """PM2.5 per station over the past year, comparable within a city. A plain average ranks a
+    station that reported only in winter as the worst, so its days are measured against the
+    city's middle station on the same days, then put back on the scale of the city's year. Stations with
+    a short record or silent for a month are left out, unless the city has no others."""
+    end = stations["date"].max()
+    r = stations[(stations["parameter"] == "pm25") & stations["is_reference"]
+                 & (stations["date"] > end - pd.Timedelta("365D"))]
+    middle = r.groupby(["city", "date"])["mean"].median().rename("middle").reset_index()
+    r = r.merge(middle, on=["city", "date"])
+    g = r.groupby(["city", "location"]).agg(
+        own=("mean", "sum"), middle=("middle", "sum"), days=("date", "nunique"), last=("date", "max")).reset_index()
+    g = g[g["middle"] > 0]
+    g["value"] = g["own"] / g["middle"] * g["city"].map(middle.groupby("city")["middle"].mean())
+    good = (g["days"] >= LEAGUE_DAYS) & (g["last"] > end - pd.Timedelta(days=LEAGUE_SILENT))
+    g = g[good | ~g["city"].isin(g.loc[good, "city"])]
+    return g.sort_values(["value", "city", "location"], ascending=[False, True, True])[["city", "location", "value"]]
 
 
 def build(registry: pd.DataFrame, raw_dir=RAW, out_dir=OUT, hourly_dir=HOURLY, log=None) -> dict:
@@ -90,10 +113,7 @@ def build(registry: pd.DataFrame, raw_dir=RAW, out_dir=OUT, hourly_dir=HOURLY, l
     stations["is_reference"] = stations["station_id"].map(reference)
 
     city = add_trend(city_daily(stations[stations["is_reference"]]))
-    recent = stations[(stations["parameter"] == "pm25") & stations["is_reference"]
-                      & (stations["date"] > stations["date"].max() - pd.Timedelta("365D"))]
-    league = (recent.groupby(["city", "location"], as_index=False)["mean"].mean()
-              .rename(columns={"mean": "value"}).sort_values("value", ascending=False))
+    league = station_league(stations)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     city.to_parquet(out_dir / "daily_city.parquet", index=False)

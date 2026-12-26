@@ -241,3 +241,85 @@ def test_follow_up_questions_can_be_built(tmp_path):
 def test_names_with_digits_are_not_figures_in_any_script():
     said = "पीएम2.5 और पीएम 10, PM 2.5, एन95 या N95 मास्क। सूचकांक 311 है, 999 नहीं।"
     assert checker.check(said, ['{"aqi": 311}']) == {"checked": 2, "unsupported": ["999"]}
+
+
+def _quota(delay, quota="GenerateRequestsPerMinutePerProjectPerModel-FreeTier"):
+    return errors.ClientError(429, {"error": {"message": "quota", "details": [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaId": quota}]},
+        {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}]}})
+
+
+def test_when_every_model_is_out_of_quota_the_soonest_is_asked_once_more(monkeypatch):
+    slept, rested = [], []
+
+    async def sleep(seconds):
+        slept.append(seconds)
+        rested.append(True)
+    monkeypatch.setattr(model, "_sleep", sleep)
+    go, tried = _steady(monkeypatch, lambda name: ["Hello"] if rested else [_quota("9s" if name == "first" else "4.2s")])
+    assert asyncio.run(go()) == ["Hello"]
+    assert tried == ["first", "second", "second"] and 4.2 <= slept[0] < 7
+
+
+@pytest.mark.parametrize("refusal", [_quota("55s"), _quota("3s", "GenerateRequestsPerDayPerProjectPerModel-FreeTier"), BUSY])
+def test_no_wait_when_waiting_would_not_help(monkeypatch, refusal):
+    async def sleep(seconds):
+        raise AssertionError("waited")
+    monkeypatch.setattr(model, "_sleep", sleep)
+    go, tried = _steady(monkeypatch, lambda name: [refusal])
+    with pytest.raises(errors.APIError):
+        asyncio.run(go())
+    assert tried == ["first", "second"]
+
+
+@pytest.fixture
+def delhi_now(monkeypatch):
+    main._ask_hits.clear()
+    monkeypatch.setattr(chat.data_tools, "get_city_snapshot", lambda city: json.dumps({"city": city, "live_index": {
+        "aqi": 313, "category": "Very poor", "dominant": "pm25", "stations": 57, "as_of": "2026-12-26T17:00:00+05:30"},
+        "advice_level": {"key": "very_poor"}, "aqi": 373, "aqi_category": "Very poor", "data_as_of": "2026-12-21"}))
+    monkeypatch.setattr(chat.data_tools, "get_outlook", lambda city, days: json.dumps({"city": city, "outlook": [
+        {"date": "2026-12-27", "days_from_today": 1, "aqi": 208, "category": "Poor", "main_pollutant": "pm25",
+         "aqi_low": 90, "aqi_high": 346, "compared_with_now": "better"}]}))
+
+
+@pytest.mark.parametrize("question,page,city", [
+    ("Is Patna safe for a run?", "Delhi", "Patna"), ("Is it safe today?", "Delhi", "Delhi")])
+def test_with_no_model_left_the_answer_comes_from_the_data(monkeypatch, delhi_now, question, page, city):
+    _fake_runner(monkeypatch, boom=_quota("55s"))
+    body = client.post("/api/ask", json={"question": question, "city": page})
+    said = body.json()["answer"]
+    assert body.status_code == 200 and body.json()["plain"] is True
+    assert city in said and "313" in said and "208" in said and "without the AI" in said
+    frames = _sse(client.post("/api/ask/stream", json={"question": question, "city": page}))
+    assert [f["type"] for f in frames] == ["session", "revise", "delta", "card", "done"]
+    assert frames[2]["text"] == said
+
+
+def test_with_no_city_or_another_fault_the_visitor_is_told(monkeypatch, delhi_now):
+    _fake_runner(monkeypatch, boom=_quota("55s"))
+    assert client.post("/api/ask", json={"question": "hello"}).status_code == 503
+    _fake_runner(monkeypatch, boom=ValueError("a bug"))
+    assert client.post("/api/ask", json={"question": "Is Delhi safe?"}).status_code == 503
+
+
+def test_a_period_with_gaps_says_how_many_days_it_rests_on():
+    got = json.loads(more_tools.get_history("Patna", "2026-01-01", "2026-01-31"))
+    assert got["days_with_index"] < 31
+    assert f"only {got['days_with_index']} of 31 days" in got["say_this"]
+
+
+def test_a_station_named_after_its_city_is_not_passed_off_as_the_whole_city():
+    first = json.loads(tools.get_worst_stations("Mumbai", 1))[0]["station"]
+    assert first == "an unnamed station in Mumbai, neighbourhood not recorded"
+
+
+def test_a_figure_in_words_does_not_slip_past_the_check():
+    said = "Kurla averages forty-four µg/m³, Deonar ninety percent more. There are three things to do."
+    assert checker.check(said, ['{"avg_pm25": 44.0}']) == {"checked": 2, "unsupported": ["90"]}
+
+
+def test_the_plain_answer_covers_every_city_named_in_the_order_asked(delhi_now):
+    said, card = chat.plain_answer("Compare Pune and Nagpur", "Delhi", None)
+    assert said.index("Pune now") < said.index("Nagpur now") and "Delhi" not in said
+    assert card is None            # one city's chart would look like the whole answer

@@ -8,7 +8,7 @@ from datetime import date, datetime
 from functools import lru_cache
 
 from app import cpcb_feed
-from vayucast.live_correction import MAX_GAP, PARAMETERS, TABLE, correct, expected_now
+from vayucast.live_correction import MAX_GAP, PARAMETERS, TABLE, correct, expected_now, narrow
 
 from .aqi import concentration_for
 
@@ -36,6 +36,7 @@ def bring_up_to_date(city: str, parameter: str, rows: list[dict], last_value: fl
     if not 1 <= gap <= min(MAX_GAP, len(rows) - 1):
         return None
     now = concentration_for(parameter, score)
+    widths = _table().get("widths", {}).get(parameter, {})
     logs = [math.log1p(v) for v in [last_value] + [r["value"] for r in rows[:gap]]]
     expected = expected_now(logs, gap, seen_at.hour + seen_at.minute / 60)
     miss = math.log1p(now) - expected
@@ -46,6 +47,8 @@ def bring_up_to_date(city: str, parameter: str, rows: list[dict], last_value: fl
             offset, share = shares[f"{gap}-{h}"]
             for key in ("value", "low", "high"):
                 row[key] = round(float(correct(row[key], offset, share, miss)), 1)
+            row["low"], row["high"] = (round(float(v), 1) for v in narrow(
+                row["value"], row["low"], row["high"], widths.get(f"{gap}-{h}", 1)))
             row["updated_with_live"] = True
     return {"feed_time": feed["last_updated"], "stations": feed["stations"], "days_since_archive": gap,
             "now_24h_estimate": round(now, 1), "forecast_had_expected": round(math.expm1(expected), 1),

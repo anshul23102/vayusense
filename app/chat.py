@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, datetime
 
 from agents import tools as data_tools
 from agents.agent import TOOLS
+from agents.health_guidance import GUIDANCE
 
 # Chosen from a list and never typed, so nothing personal is sent or can carry instructions.
 PROFILES = {
@@ -19,6 +21,9 @@ PROFILES = {
     "runner": "someone who runs or exercises outdoors",
     "school": "a school deciding for its pupils",
 }
+# The person's row in the site's own advice table; anyone without one gets the general advice.
+CONDITION_FOR = {"child": "children", "school": "children", "older": "elderly", "asthma": "asthma",
+                 "heart": "heart", "runner": "outdoor_workers"}
 CARDS = {"get_outlook": "outlook", "compare_cities": "compare", "get_best_time": "best_time",
          "get_history": "history", "get_forecast": "forecast"}
 SOURCE = re.compile(r"\(source: (.+?)(?:, page (\d+))?\)$", re.M)
@@ -27,6 +32,54 @@ SOURCE = re.compile(r"\(source: (.+?)(?:, page (\d+))?\)$", re.M)
 def state_for(profile: str | None, city: str | None) -> dict:
     return {"profile": PROFILES.get(profile or "", "nobody in particular"),
             "page_city": (data_tools.city_name(city) if city else None) or "none"}
+
+
+def plain_answer(question: str, city: str | None, profile: str | None) -> tuple[str, dict | None] | None:
+    """What the data says for the cities in the question, else the city on the page, written by
+    code and not by a model: (text, forecast card). None when there is no city or no data."""
+    asked = question.lower()
+    found = {c: re.search(rf"\b{re.escape(c.lower())}\b", asked) for c in json.loads(data_tools.list_cities())}
+    cities = sorted((c for c, at in found.items() if at), key=lambda c: found[c].start())[:3]
+    page = data_tools.city_name(city) if city else None
+    cities = cities or ([page] if page else [])
+    lines, card, advice = [], None, None
+    for name in cities:
+        now = json.loads(data_tools.get_city_snapshot(name))
+        if "error" in now:
+            continue
+        ahead = json.loads(data_tools.get_outlook(name, 3))
+        lines.append(_plain_city(name, now, ahead))
+        if ahead.get("outlook"):
+            card = {"type": "card", "kind": "outlook", "data": ahead}
+        advice = GUIDANCE[CONDITION_FOR.get(profile or "", "general")].get((now.get("advice_level") or {}).get("key"))
+    if not lines:
+        return None
+    if len(cities) > 1:
+        card = advice = None       # one city's chart or advice would look like the whole answer
+    if advice:
+        lines.append(advice["summary"] + " " + ". ".join(advice["dos"]) + ".")
+    return "\n\n".join(["The AI model is busy, so this is the data itself, without the AI.", *lines]), card
+
+
+def _plain_city(name: str, now: dict, ahead: dict) -> str:
+    live = now.get("live_index")
+    if live:
+        at = datetime.fromisoformat(live["as_of"])
+        text = (f"{name} now: air quality index {live['aqi']} ({live['category']}), from {live['stations']} "
+                f"government station{'s' if live['stations'] != 1 else ''}, {at:%H:%M} on {at.day} {at:%B}.")
+    elif "aqi" in now:
+        text = (f"{name}: air quality index {now['aqi']} ({now['aqi_category']}) on {now['data_as_of']}, "
+                "the latest day in the archive. There is no live reading at the moment.")
+    else:
+        text = f"{name}: there is no air quality index at the moment."
+    if ahead.get("outlook"):
+        day = ahead["outlook"][0]
+        change = {"better": ", better than now", "worse": ", worse than now",
+                  "about the same": ", about the same as now"}.get(day.get("compared_with_now"), "")
+        on = date.fromisoformat(day["date"])
+        text += (f"\n\nForecast for {on.day} {on:%B}: {day['aqi']} ({day['category']}){change}. "
+                 f"Likely range {day['aqi_low']} to {day['aqi_high']}.")
+    return text
 
 
 def real_calls(event) -> list:

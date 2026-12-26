@@ -38,9 +38,9 @@ def update(ledger: pd.DataFrame | None, forecasts: pd.DataFrame, daily: pd.DataF
 
 def summary(ledger: pd.DataFrame, city: str | None = None, days: int = RECENT_DAYS) -> dict:
     """How the forecasts of recent days turned out, against "it stays as it was"."""
-    d = ledger.dropna(subset=["actual"])
     if city:
-        d = d[d["city"].str.lower() == city.lower()]
+        ledger = ledger[ledger["city"].str.lower() == city.lower()]
+    d = ledger.dropna(subset=["actual"])
     if len(d):
         d = d[d["date"] > d["date"].max() - pd.Timedelta(days=days)]
     out = {"scored": int(len(d)), "issue_days": int(d["issued"].nunique()),

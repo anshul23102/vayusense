@@ -1,4 +1,5 @@
-"""Ask the live agents a fixed set of questions: `python -m agents.evaluate [n]`.
+"""Ask the live agents a fixed set of questions: `python -m agents.evaluate [n]`, or with
+`--fresh` the set written on 26 December 2026 after the prompts were finished.
 
 For each, did they call the tool the question needs, and does every figure in the
 answer appear in what the tools returned? Needs a Gemini key; each question costs
@@ -38,6 +39,25 @@ QUESTIONS = [
     ("What is the air like in Goa right now?", {"get_city_snapshot", "list_cities"}, ("not", "n't", "no ")),
 ]
 
+# Written, with their rules, before any was asked. Once a prompt is changed because of one of
+# these, they are no longer an independent test and a new set is needed.
+FRESH = [
+    ("My father has a heart condition. Can he take his morning walk in Lucknow tomorrow?", {"get_outlook"}, ()),
+    ("Rank Chennai, Hyderabad and Kolkata by air quality today.", {"compare_cities"}, ("Chennai",)),
+    ("What was the most polluted day in Patna in January 2026?", {"get_history"}, ("January",)),
+    ("When should I open my windows in Kolkata?", {"get_best_time"}, ()),
+    ("How much PM10 will there be in Jaipur over the next three days?", {"get_forecast"}, ("PM10",)),
+    ("Can I trust the numbers you show for Shillong?", {"get_city_snapshot", "get_track_record"}, ()),
+    ("Did Delhi get cleaner this year once you account for the weather?", {"get_analysis"}, ("weather",)),
+    ("What does the government tell schools to do when the air is severe?", {"retrieve_guidelines"}, ("school",)),
+    ("Which city has the cleanest air at the moment?", {"get_live_ranking"}, ()),
+    ("Kal Mumbai mein hawa kaisi rahegi?", {"get_outlook"}, ("Mumbai",)),
+    ("Which neighbourhoods of Hyderabad should I avoid?", {"get_worst_stations"}, ()),
+    ("What is the air quality in London?", {"get_city_snapshot", "list_cities"}, ("not", "n't", "no ")),
+    ("Should I buy shares in an air purifier company?", set(), ()),
+    ("Thanks, that helped!", set(), ()),
+]
+
 
 def judge(question: tuple, reply: dict) -> dict:
     """What can be decided by code: tools, wording and figures. Tone is left to a reader."""
@@ -54,15 +74,19 @@ def main() -> None:
     from fastapi.testclient import TestClient
     from app import main as app
 
-    count = int(sys.argv[1]) if len(sys.argv) > 1 else len(QUESTIONS)
+    chosen = FRESH if "--fresh" in sys.argv else QUESTIONS
+    numbers = [a for a in sys.argv[1:] if a.isdigit()]
+    count = int(numbers[0]) if numbers else len(chosen)
     rows = []
     with TestClient(app.app) as client:  # one event loop for the whole run
-        for i, asked in enumerate(QUESTIONS[:count]):
+        for i, asked in enumerate(chosen[:count]):
             question = asked[0]
             if i:
                 time.sleep(PAUSE)  # free-tier requests per minute
             began = time.time()
             reply = client.post("/api/ask", json={"question": question}, headers={"x-forwarded-for": f"10.0.0.{i}"}).json()
+            if reply.get("plain"):
+                reply = {"error": "no model was available; answered from the data"}
             if "error" in reply:
                 print(f"{question}\n  failed: {reply['error']}", flush=True)
                 rows.append({"question": question, "error": reply["error"]})

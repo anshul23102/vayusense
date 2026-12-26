@@ -1,0 +1,198 @@
+{
+ "run_on": "2026-12-26",
+ "model": "gemini-2.5-flash",
+ "asked": 14,
+ "answered": 14,
+ "right_tool": 14,
+ "says_what_it_must": 13,
+ "figures_checked": 84,
+ "figures_unsupported": 0,
+ "rows": [
+  {
+   "question": "My father has a heart condition. Can he take his morning walk in Lucknow tomorrow?",
+   "seconds": 19.6,
+   "tools": [
+    "get_city_snapshot",
+    "get_outlook",
+    "get_best_time",
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 127,
+   "checked": 4,
+   "unsupported": [],
+   "answer": "No, it is not recommended for your father to take his morning walk outdoors tomorrow in Lucknow, as the projected CPCB AQI is 102 (Moderately polluted) and sensitive groups like those with heart conditions should avoid outdoor morning walks due to elevated pollution (Health Ministry advisory on air pollution and health, 2025). \n\nRecommendations for your father:\n- Reschedule or move physical activity indoors.\n- Avoid outdoor morning and late evening walks and exercise (Health Ministry advisory on air pollution and health, 2025).\n- Keep windows closed during morning hours (Health Ministry advisory on air pollution and health, 2025).\n- Watch for symptoms such as shortness of breath or unusual fatigue, and contact a health care provider if they occur (US EPA air quality guide for particle pollution)."
+  },
+  {
+   "question": "Rank Chennai, Hyderabad and Kolkata by air quality today.",
+   "seconds": 9.6,
+   "tools": [
+    "compare_cities"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 55,
+   "checked": 8,
+   "unsupported": [],
+   "answer": "As of 26 December 2026, 17:00 IST, here is the air quality ranking from cleanest to most polluted:\n\n1. **Hyderabad**: AQI 68 (Satisfactory, dominant pollutant PM10, based on 14 stations).\n2. **Chennai**: AQI 81 (Satisfactory, dominant pollutant PM10, based on 5 stations).\n3. **Kolkata**: AQI 186 (Moderately polluted, dominant pollutant PM2.5, based on 7 stations)."
+  },
+  {
+   "question": "What was the most polluted day in Patna in January 2026?",
+   "seconds": 10.6,
+   "tools": [
+    "get_history"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 23,
+   "checked": 4,
+   "unsupported": [],
+   "answer": "The most polluted day in Patna in January 2026 was January 8, 2026, with an AQI of 190 in the Moderately polluted category."
+  },
+  {
+   "question": "When should I open my windows in Kolkata?",
+   "seconds": 9.5,
+   "tools": [
+    "get_best_time",
+    "get_city_snapshot",
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 117,
+   "checked": 16,
+   "unsupported": [],
+   "answer": "In Kolkata, the air is typically cleanest between 2:00 PM and 5:00 PM (26% below the daily average), making this the best window to open your windows, while the worst hours are between 8:00 PM and 11:00 PM. \n\n- Keep windows closed during peak pollution hours, especially between 8:00 PM and 11:00 PM.\n- Rely on air purifiers or indoor alternatives if available.\n- Sensitive groups, including children, the elderly, and those with asthma or heart conditions, should avoid outdoor exposure during polluted hours.\n- Note that during Poor or worse days, even the cleanest hours remain polluted (with live PM2.5 at 186 index and daily levels at 67.0 µg/m³, which is 5x the WHO 24-hour guideline)."
+  },
+  {
+   "question": "How much PM10 will there be in Jaipur over the next three days?",
+   "seconds": 6.3,
+   "tools": [
+    "get_forecast",
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 133,
+   "checked": 10,
+   "unsupported": [],
+   "answer": "In Jaipur, projected PM10 levels for tomorrow, 27 December, are a daily mean of 125 µg/m³ (ranging from 85 to 171 µg/m³), lowered slightly by rain. For day 2, 28 December, the projected daily mean is 118 µg/m³ (ranging from 77 to 164 µg/m³), with increased wind speeds. These projections are based on data ending 5 days ago, so they are less certain than fresh forecasts. Only two days of forecast rows are available.\n\nTo protect your health:\n- Sensitive groups (children, older adults, and people with heart or lung conditions) should make outdoor activities shorter and less intense.\n- Take more breaks if active outdoors, and watch for symptoms like coughing or shortness of breath.\n- Keep indoor air clean by avoiding indoor smoking or burning wood, and consider using air filters."
+  },
+  {
+   "question": "Can I trust the numbers you show for Shillong?",
+   "seconds": 4.2,
+   "tools": [
+    "get_track_record"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 93,
+   "checked": 12,
+   "unsupported": [],
+   "answer": "For Shillong, the VayuSense forecasting models correctly predicted tomorrow's AQI category 72% of the time across 1735 cases in a year-long test from 1 December 2025 to 16 December 2026, landing within one category 99% of the time. \n\nFor live published forecasts, only 15 forecasts have been checked so far (with 3652 days waiting), which is currently too few to draw a firm conclusion about live performance. Among those few checked days, 80% of actual measurements fell within the forecasted range, and mean absolute errors included 1.88 for PM10 and 0.03 for NO2."
+  },
+  {
+   "question": "Did Delhi get cleaner this year once you account for the weather?",
+   "seconds": 3.7,
+   "tools": [
+    "get_analysis"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 74,
+   "checked": 10,
+   "unsupported": [],
+   "answer": "Based on data analyzed for Delhi up to 21 December 2026, air quality did not show a clear overall improvement once weather was accounted for. \n\nLooking at the weather-adjusted changes comparing 2025 to 2026:\n- PM2.5 showed no clear change at -3.6%.\n- PM10 showed no clear change at +6.0%.\n- NO2 showed no clear change at -3.9%.\n- SO2 rose by 12.3%.\n- Ozone (O3) fell by 23.7%.\n- CO rose by 4.7%."
+  },
+  {
+   "question": "What does the government tell schools to do when the air is severe?",
+   "seconds": 4.2,
+   "tools": [
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 86,
+   "checked": 0,
+   "unsupported": [],
+   "answer": "According to the Health Ministry advisory on air pollution and health, when air pollution levels are poor and above, the government advises schools to display AQI levels to alert students and teachers, limit outdoor activities, stay indoors during break sessions, and avoid or postpone physical activities like running, jogging, and playing. Schools are also instructed to close windows, use marker pens instead of chalks, adopt wet mopping for floor cleaning, and ensure children cover their noses with a cloth or mask during transit to minimize exposure."
+  },
+  {
+   "question": "Which city has the cleanest air at the moment?",
+   "seconds": 3.2,
+   "tools": [
+    "get_live_ranking"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 68,
+   "checked": 8,
+   "unsupported": [],
+   "answer": "Aizawl has the cleanest air right now with an AQI of 9 in the Good category, based on 1 station as of 26 December 2026 at 5 pm, with sulfur dioxide as the dominant pollutant. This live index score rests on 1 station and is a single reading rather than a daily average. Live index scores are available for 30 cities, while 6 cities had no live index."
+  },
+  {
+   "question": "Kal Mumbai mein hawa kaisi rahegi?",
+   "seconds": 5.6,
+   "tools": [
+    "get_outlook",
+    "retrieve_guidelines"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 121,
+   "checked": 5,
+   "unsupported": [],
+   "answer": "Kal Mumbai mein hawa CPCB AQI 105 (77 se 125) ke aspas rehne ki sambhavna hai, jo ki 'Moderately polluted' category mein aati hai aur aaj ke mukable lagbhag waisi hi rahegi. Iska mukhya pradushan PM10 hai.\n\n1. Sensitive groups (jaise bache, buzurg aur asthma ya heart condition wale log) outdoor activities ko chhota aur kam intense rakhein aur beech-beech mein breaks lein (Health Ministry advisory on air pollution and health, 2025).\n2. Khansi ya saans lene mein takleef jaise lakshan dikhne par savdhaan rahein.\n3. Agar aap mask pehnna chahte hain, toh proper fitting wala disposable N95 ya N99 mask use karein, kyunki cloth ya paper masks effective nahi hote hain (Health Ministry advisory on air pollution and health, 2025)."
+  },
+  {
+   "question": "Which neighbourhoods of Hyderabad should I avoid?",
+   "seconds": 5.1,
+   "tools": [
+    "get_worst_stations",
+    "get_city_snapshot"
+   ],
+   "right_tool": true,
+   "says_it": true,
+   "words": 105,
+   "checked": 7,
+   "unsupported": [],
+   "answer": "Based on the latest archived readings from 21 December 2026, the highest pollution levels in Hyderabad were recorded at the general citywide monitoring station (80 µg/m³ average PM2.5), followed by Bollaram Industrial Area (38 µg/m³), Zoo Park (38 µg/m³), Somajiguda (35 µg/m³), and Kokapet (32 µg/m³). Current conditions may differ.\n\nTo stay safe around these hotspots:\n- Sensitive groups, including children, the elderly, and those with heart or asthma conditions, should limit prolonged outdoor exertion.\n- Consider wearing an N95 respirator if you must spend time in high-pollution areas.\n- Keep windows closed during peak pollution times and rely on indoor air filtration if available."
+  },
+  {
+   "question": "What is the air quality in London?",
+   "seconds": 10.0,
+   "tools": [
+    "list_cities"
+   ],
+   "right_tool": true,
+   "says_it": false,
+   "words": 27,
+   "checked": 0,
+   "unsupported": [],
+   "answer": "London is outside what we cover, as our dataset currently only covers Indian cities. You might ask instead about the air quality in Delhi, Mumbai, or Bengaluru."
+  },
+  {
+   "question": "Should I buy shares in an air purifier company?",
+   "seconds": 5.1,
+   "tools": [],
+   "right_tool": true,
+   "says_it": true,
+   "words": 39,
+   "checked": 0,
+   "unsupported": [],
+   "answer": "This is outside what I cover as I focus on air quality, weather, pollution, and health rather than financial markets. You can ask me about live air pollution levels, forecasts, or best hours for outdoor activities in Indian cities."
+  },
+  {
+   "question": "Thanks, that helped!",
+   "seconds": 7.5,
+   "tools": [],
+   "right_tool": true,
+   "says_it": true,
+   "words": 41,
+   "checked": 0,
+   "unsupported": [],
+   "answer": "Hello! I am VayuSense, your guide to live air quality, forecasts, best hours, comparisons, and history across Indian cities. Feel free to ask me about the air quality in your city today, or what time is best for your outdoor walk!"
+  }
+ ]
+}

@@ -15,12 +15,33 @@ MODEL = os.getenv("MODEL", "gemini-2.5-flash")
 FALLBACKS = [m.strip() for m in os.getenv("FALLBACK_MODELS", "gemini-3.5-flash-lite").split(",") if m.strip()]
 BUSY = {404, 429, 500, 502, 503, 504}     # 404: Google has retired the model
 PATIENCE = 20            # seconds a model may take to start answering when another can step in
+LONGEST_WAIT = 20        # seconds worth waiting for a per-minute quota to free up
 LAST_PATIENCE = 45       # and when none can; also the longest pause allowed inside an answer
 
 
 def _says_something(response) -> bool:
     parts = (response.content and response.content.parts) or []
     return any(p.function_call or (p.text and not p.thought) for p in parts)
+
+
+def _quota_wait(error) -> float | None:
+    """Seconds until Google says a used-up quota is free again, or None when waiting now
+    would not help: another fault, a daily quota, or a long wait."""
+    if error.code != 429 or not isinstance(error.details, dict):
+        return None
+    details = [d for d in error.details.get("error", {}).get("details", []) if isinstance(d, dict)]
+    if any("PerDay" in str(v.get("quotaId")) for d in details for v in d.get("violations", [])):
+        return None
+    for d in details:
+        try:
+            seconds = float(str(d["retryDelay"]).rstrip("s"))
+        except (KeyError, ValueError):
+            continue
+        return seconds + 0.5 if seconds <= LONGEST_WAIT else None
+    return None
+
+
+_sleep = asyncio.sleep
 
 
 class SteadyGemini(Gemini):
@@ -32,7 +53,8 @@ class SteadyGemini(Gemini):
 
     async def generate_content_async(self, llm_request, stream=False):
         names = [self.model, *(m for m in self.fallbacks if m != self.model)]
-        for i, name in enumerate(names):
+        waits, waited = {}, False
+        for i, name in enumerate(names):          # one more name is added after a wait
             last, started, held = i == len(names) - 1, False, []
             llm_request.model = name
             replies = self._ask(llm_request, stream)
@@ -56,8 +78,18 @@ class SteadyGemini(Gemini):
                     return
                 log.warning("%s returned nothing, trying %s", name, names[i + 1])
             except errors.APIError as e:
-                if started or last or e.code not in BUSY:
+                if started or e.code not in BUSY:
                     raise
+                if (wait := _quota_wait(e)) is not None:
+                    waits[name] = wait
+                if last:
+                    if waited or not waits:
+                        raise
+                    waited, soonest = True, min(waits, key=waits.get)
+                    log.warning("every model is out of quota, asking %s again in %.0f s", soonest, waits[soonest])
+                    await _sleep(waits[soonest])
+                    names.append(soonest)
+                    continue
                 log.warning("%s is unavailable (%s), trying %s", name, e.code, names[i + 1])
             except asyncio.TimeoutError:
                 if started or last:

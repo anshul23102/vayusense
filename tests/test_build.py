@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from vayudata.build import FeedChanged, build
+from vayudata.build import FeedChanged, build, station_league
 
 
 def _registry(n):
@@ -68,3 +68,25 @@ def test_a_month_of_impossible_co_is_left_out_without_stopping_the_build(tmp_pat
     assert city.date.dt.month.tolist() == [2, 4] and city["mean"].max() < 1
     hours = pd.read_parquet(tmp_path / "hourly" / "Delhi.parquet")
     assert hours[hours.hour.dt.month == 3].impossible.all()
+
+
+def _station_days(name, first, last, value):
+    days = pd.date_range(first, last)
+    winter = days.month.isin([11, 12, 1, 2])
+    return pd.DataFrame({"city": "Delhi", "location": name, "date": days, "parameter": "pm25", "is_reference": True,
+                         "mean": value * (1 + 3 * winter)})
+
+
+def test_stations_are_ranked_on_the_days_they_share():
+    stations = pd.concat([
+        _station_days("dirty", "2026-01-01", "2026-12-20", 40), _station_days("middle", "2026-01-01", "2026-12-20", 30),
+        _station_days("clean", "2026-01-01", "2026-12-20", 20),
+        _station_days("winter only", "2026-10-15", "2026-12-20", 25),      # its plain average is the highest
+        _station_days("silent", "2026-01-01", "2026-04-05", 50), _station_days("new", "2026-12-01", "2026-12-20", 90)])
+    league = station_league(stations)
+    assert league["location"].tolist() == ["dirty", "middle", "winter only", "clean"]
+    assert list(league.columns) == ["city", "location", "value"]
+
+
+def test_a_city_with_only_short_records_still_has_its_stations():
+    assert station_league(_station_days("only", "2026-12-01", "2026-12-20", 30))["location"].tolist() == ["only"]

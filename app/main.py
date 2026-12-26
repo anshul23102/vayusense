@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import asyncio
 import json
 import logging
 import os
@@ -34,6 +35,7 @@ from pydantic import BaseModel, Field
 from agents.alerts import get_active_alerts
 from agents import checker
 from agents.agent import root_agent
+from agents.model import BUSY
 from agents import tools as data_tools
 from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
@@ -714,6 +716,17 @@ def _validate_ask(body: AskBody, request: Request) -> str | None:
     return None
 
 
+def _without_ai(e: Exception, question: str, body: AskBody) -> tuple[str, dict | None] | None:
+    """An answer written from the data when no model is available; other faults stay faults."""
+    if not (isinstance(e, asyncio.TimeoutError) or getattr(e, "code", None) in BUSY):
+        return None
+    try:
+        return chat.plain_answer(question, body.city, body.profile)
+    except Exception:
+        log.exception("no plain answer either")
+        return None
+
+
 async def _check_figures(session_id: str, question: str, answer: str, run_events: list) -> dict:
     """Which figures in the answer no tool returned, over the whole conversation."""
     session = await runner.session_service.get_session(app_name="vayusense", user_id="web", session_id=session_id)
@@ -761,6 +774,10 @@ async def ask(body: AskBody, request: Request):
                 "check": await _check_figures(session.id, question, answer or analysis, run_events)}
     except Exception as e:
         log.exception("ask() failed for question=%r", question)
+        plain = await asyncio.to_thread(_without_ai, e, question, body)
+        if plain:
+            return {"answer": plain[0], "analysis": "", "session_id": session.id, "trace": [],
+                    "extras": [plain[1]] if plain[1] else [], "plain": True}
         return JSONResponse({"error": _friendly_llm_error(e)}, status_code=503)
 
 
@@ -833,6 +850,14 @@ async def ask_stream(body: AskBody, request: Request):
             yield sse({"type": "done"})
         except Exception as e:
             log.exception("ask_stream() failed for question=%r", question)
+            plain = await asyncio.to_thread(_without_ai, e, question, body)
+            if plain:
+                yield sse({"type": "revise"})        # clears a half-written answer
+                yield sse({"type": "delta", "text": plain[0], "partial": False})
+                if plain[1]:
+                    yield sse(plain[1])
+                yield sse({"type": "done"})
+                return
             yield sse({"type": "error", "error": _friendly_llm_error(e)})
 
     return StreamingResponse(gen(), media_type="text/event-stream",
