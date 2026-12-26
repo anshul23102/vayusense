@@ -527,6 +527,8 @@ Air quality data courtesy of the [OpenAQ](https://openaq.org) project · Weather
 
 <div align="center">
 
+The code is under the [MIT License](LICENSE). It does not cover the air quality and weather data or the official documents, which stay under their providers' terms.
+
 **[Run it locally](#-running-locally) · [GPU benchmark results](benchmark/benchmark_results.json) · [Deployment notes](deploy/nightly-refresh.md)**
 
 </div>
