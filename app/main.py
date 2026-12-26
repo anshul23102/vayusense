@@ -5,34 +5,31 @@ import io
 import json
 import logging
 import os
+import threading
 import time
 import uuid
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
+from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from functools import lru_cache
+from html import escape
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-# Python's root logger defaults to WARNING with no handler configured, so
-# every log.info() call across this codebase's own loggers (all namespaced
-# "vayusense.*" -- app/live.py, app/weather.py,
-# this module) was silently invisible in Cloud Run's log stream, including
-# the GCS data-sync success confirmation. Scoped to "vayusense" specifically,
-# not the root logger, so this doesn't also crank up verbose INFO-level
-# chatter from every third-party dependency (httpx, google-genai, etc.).
+# Show this app's own info messages in the host's log, and only warnings from its libraries.
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 logging.getLogger("vayusense").setLevel(logging.INFO)
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import InMemoryRunner
 from google.genai import types
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from agents.alerts import get_active_alerts
 from agents import checker
@@ -50,7 +47,23 @@ ROOT = Path(__file__).resolve().parent.parent
 # frontend -- so the interactive docs/schema (/docs, /redoc, /openapi.json)
 # have no legitimate audience and only hand a would-be attacker a free map
 # of every endpoint, parameter, and internal model shape.
-app = FastAPI(title="VayuSense", docs_url=None, redoc_url=None, openapi_url=None)
+def _warm_up() -> None:
+    """Do the slow first-time work before a visitor asks for it: the host sleeps when idle, and
+    the feed's first download and the archive's index are what the first page waits for."""
+    for step in (cpcb_feed.get_city, lambda _c: data_tools._daily_index(), lambda _c: get_active_alerts()):
+        try:
+            step("Delhi")
+        except Exception as e:
+            log.warning("warm-up step failed (%s)", type(e).__name__)
+
+
+@asynccontextmanager
+async def _lifespan(_app):
+    threading.Thread(target=_warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="VayuSense", lifespan=_lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "app" / "static"), name="static")
 
 runner = InMemoryRunner(agent=root_agent, app_name="vayusense")
@@ -119,7 +132,26 @@ async def security_headers(request: Request, call_next):
 
 class AskBody(BaseModel):
     question: str
-    session_id: str | None = None
+    session_id: str | None = Field(default=None, max_length=64)
+
+
+# Conversations live in memory, so forget the least recently used ones, and start a
+# long one afresh: each turn sends the whole conversation to the model again.
+MAX_SESSIONS, MAX_TURNS = 200, 20
+_turns: OrderedDict[str, int] = OrderedDict()
+
+
+async def _open_session(session_id: str | None):
+    service = runner.session_service
+    who = {"app_name": "vayusense", "user_id": "web"}
+    session = await service.get_session(**who, session_id=session_id) if session_id else None
+    if session is None or _turns.get(session.id, 0) >= MAX_TURNS:
+        session = await service.create_session(**who, session_id=str(uuid.uuid4()))
+    _turns[session.id] = _turns.pop(session.id, 0) + 1
+    while len(_turns) > MAX_SESSIONS:
+        oldest, _ = _turns.popitem(last=False)
+        await service.delete_session(**who, session_id=oldest)
+    return session
 
 
 # In-process sliding-window rate limit for endpoints that trigger a real,
@@ -129,8 +161,7 @@ ASK_RATE_LIMIT = 8          # max requests
 ASK_RATE_WINDOW = 60        # per this many seconds, per client IP
 _ask_hits: dict[str, deque] = defaultdict(deque)
 
-# Number of trusted reverse proxies in front of the app. On Cloud Run's default
-# URL there is one (Google's front end), which APPENDS the connecting client's
+# Number of trusted reverse proxies in front of the app, off Render. A proxy APPENDS the connecting client's
 # address to X-Forwarded-For. Everything to the left of that entry is whatever
 # the client chose to send, so it must never be used as an identity: a caller
 # could rotate a fake value per request and never hit the rate limit on the
@@ -143,6 +174,10 @@ def _client_id(request: Request) -> str:
     is the proxy, so every caller would share one bucket. The address a TRUSTED
     proxy appended is the one to use: the TRUSTED_PROXY_HOPS-th entry counted
     from the right of X-Forwarded-For, never the left-most (client-controlled)."""
+    # Render sits behind Cloudflare, which sets this header itself and discards a caller's
+    # own. Render adds more proxies to X-Forwarded-For, so its last entry is not the visitor.
+    if os.environ.get("RENDER") and request.headers.get("cf-connecting-ip"):
+        return request.headers["cf-connecting-ip"].strip()
     parts = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
     if parts:
         return parts[-TRUSTED_PROXY_HOPS] if len(parts) >= TRUSTED_PROXY_HOPS else parts[0]
@@ -168,6 +203,32 @@ def _rate_limited(client_id: str, hits_by_client: dict[str, deque] = None,
     return False
 
 
+@app.api_route("/healthz", methods=["GET", "HEAD"])
+def healthz():
+    """For the host's health check: the app is up and its data can be read."""
+    return {"ok": True, "data_until": str(data_tools._daily()["date"].max().date())}
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots():
+    return "User-agent: *\nDisallow: /api/\n"
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(ROOT / "app" / "static" / "logo-mark.png")
+
+
+def _city_not_found(slug: str) -> HTMLResponse:
+    return HTMLResponse(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1"><title>City not found | VayuSense</title>'
+        '<body style="background:#0b0f1f;color:#e8ecf8;font:17px/1.6 system-ui,sans-serif;padding:15vh 24px;max-width:560px;margin:auto">'
+        f'<h1 style="font-size:28px">No data for {escape(slug[:60])}</h1>'
+        '<p>VayuSense covers 36 Indian cities, and this is not one of them.</p>'
+        '<p><a style="color:#8fb4ff" href="/dashboard">See all the cities</a></p></body></html>', status_code=404)
+
+
 @app.get("/", response_class=HTMLResponse)
 def landing():
     return (ROOT / "app" / "templates" / "landing.html").read_text()
@@ -183,7 +244,7 @@ def city_page(slug: str):
     cities = json.loads(data_tools.list_cities())
     match = next((c for c in cities if c.lower() == slug.lower()), None)
     if match is None:
-        return JSONResponse({"error": f"unknown city '{slug}'"}, status_code=404)
+        return _city_not_found(slug)
     html = (ROOT / "app" / "templates" / "index.html").read_text()
     html = html.replace("let CITY='Delhi';", f"let CITY='{match}';")
     html = html.replace(
@@ -194,7 +255,7 @@ def city_page(slug: str):
     if row is not None:
         title = f"{match} air quality: {row['aqi']} AQI ({row['category']['label']}) | VayuSense"
         desc = (f"{match}'s AQI is {row['aqi']} ({row['category']['label']}), driven by "
-                f"{aqi_pollutant_label(row['dominant'])}. Air quality intelligence from real OpenAQ sensor data.")
+                f"{aqi_pollutant_label(row['dominant'])}. Measured by CPCB and OpenAQ monitoring stations.")
         meta = (
             f'<meta property="og:title" content="{title}">'
             f'<meta property="og:description" content="{desc}">'
@@ -237,11 +298,11 @@ def snapshot(city: str = "Delhi"):
     # archive-fallback discipline as _city_aqi(), so this KPI strip never
     # shows a stale winter-archive reading next to a live hero AQI for the
     # same city.
-    lv = live.get_live_city(city)
-    # only when the headline index rests on them too: one or two live readings
+    # Only when the headline index rests on them too: one or two live readings
     # must not replace daily means under an archive figure
-    if lv and (_city_aqi(city, allow_fetch=True) or {}).get("provider") != "openaq":
-        lv = None
+    city = snap.get("city", city)
+    head = _city_aqi(city, allow_fetch=True) or {}
+    lv = live.get_live_city(city) if head.get("provider") == "openaq" else None
     if "pollutants" in snap:
         for entry in snap["pollutants"].values():
             entry["source"] = "archive"
@@ -278,7 +339,7 @@ def snapshot(city: str = "Delhi"):
 
 @app.get("/api/weather")
 def weather_api(city: str = "Delhi"):
-    w = weather.get_weather(city)
+    w = weather.get_weather(data_tools.city_name(city) or city)
     if w is None:
         return JSONResponse({"error": f"no weather data for city '{city}'"}, status_code=404)
     return w
@@ -398,7 +459,24 @@ def forecast_bench(city: str = "Delhi", parameter: str = "pm25"):
 
 
 def _archive_concs(city: str) -> tuple[dict, dict, str] | None:
-    df = data_tools._daily()
+    return _archive_concs_from(_Frame(data_tools._daily()), city.lower())
+
+
+class _Frame:
+    """Lets a table be a cache key: equal only to itself."""
+    def __init__(self, df):
+        self.df = df
+
+    def __hash__(self):
+        return id(self.df)
+
+    def __eq__(self, other):
+        return self.df is other.df
+
+
+@lru_cache(maxsize=64)  # must exceed the 36 cities
+def _archive_concs_from(frame: _Frame, city: str) -> tuple[dict, dict, str] | None:
+    df = frame.df
     d = df[df["city"].str.lower() == city.lower()]
     if d.empty:
         return None
@@ -481,9 +559,10 @@ def _city_aqi(city: str, allow_fetch: bool) -> dict | None:
 
 @app.get("/api/aqi")
 def city_aqi(city: str = "Delhi"):
-    main_out = _city_aqi(city, allow_fetch=True)
+    city = data_tools.city_name(city) or ""
+    main_out = _city_aqi(city, allow_fetch=True) if city else None
     if main_out is None:
-        return JSONResponse({"error": f"no data for city '{city}'"}, status_code=404)
+        return JSONResponse({"error": "no data for this city"}, status_code=404)
     # Every ranking row goes through the SAME live-preferred/archive-fallback
     # path as the hero number, so a row's "source" always matches the data
     # that actually produced its "aqi" — no city can show a live hero number
@@ -514,33 +593,18 @@ def city_aqi(city: str = "Delhi"):
     return main_out
 
 
-@lru_cache(maxsize=64)  # must exceed the 36 tracked cities, or a full sweep thrashes
-def _daily_overall_cached(city_key: str) -> tuple:
-    df = data_tools._daily()
-    d = df[df["city"].str.lower() == city_key]
-    out = []
-    for date, grp in d.groupby("date"):
-        concs = dict(zip(grp["parameter"], grp["mean"].astype(float)))
-        try:
-            aqi, _dom, _subs = overall_aqi(concs, ARCHIVE_UNITS)
-        except ValueError:
-            continue
-        out.append({"date": str(date.date()), "aqi": aqi,
-                    "key": aqi_category(aqi)["key"]})
-    out.sort(key=lambda x: x["date"])
-    return tuple(tuple(sorted(o.items())) for o in out)
-
-
 def _daily_overall(city: str) -> list[dict]:
-    return [dict(t) for t in _daily_overall_cached(city.lower())]
+    return [{"date": str(day), "aqi": aqi, "key": aqi_category(aqi)["key"]}
+            for day, aqi in data_tools.daily_index_for(city)]
 
 
 @app.get("/api/calendar")
-def calendar_api(city: str = "Delhi", year: int = 2025):
+def calendar_api(city: str = "Delhi", year: int | None = None):
     days = _daily_overall(city)
     if not days:
         return JSONResponse({"error": f"no data for city '{city}'"}, status_code=404)
     years = sorted({int(d["date"][:4]) for d in days})
+    year = year or years[-1]
     sel = [d for d in days if d["date"].startswith(f"{year}-")]
     return {"city": city, "year": year, "years_available": years,
             "basis": "CPCB-method daily AQI from the archive", "days": sel}
@@ -650,14 +714,7 @@ async def ask(body: AskBody, request: Request):
         return JSONResponse({"error": err}, status_code=status)
 
     try:
-        session_id = body.session_id or str(uuid.uuid4())
-        session = await runner.session_service.get_session(
-            app_name="vayusense", user_id="web", session_id=session_id
-        )
-        if session is None:
-            session = await runner.session_service.create_session(
-                app_name="vayusense", user_id="web", session_id=session_id
-            )
+        session = await _open_session(body.session_id)
         content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
         answer, analysis, trace, run_events = "", "", [], []
         async for event in runner.run_async(
@@ -704,14 +761,7 @@ async def ask_stream(body: AskBody, request: Request):
         def sse(payload: dict) -> str:
             return f"data: {json.dumps(payload)}\n\n"
         try:
-            session_id = body.session_id or str(uuid.uuid4())
-            session = await runner.session_service.get_session(
-                app_name="vayusense", user_id="web", session_id=session_id
-            )
-            if session is None:
-                session = await runner.session_service.create_session(
-                    app_name="vayusense", user_id="web", session_id=session_id
-                )
+            session = await _open_session(body.session_id)
             yield sse({"type": "session", "session_id": session.id})
             content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
             got_answer, final_text, run_events = False, "", []

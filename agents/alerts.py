@@ -111,7 +111,19 @@ def _anomaly_alerts(city: str) -> list[dict]:
     return out
 
 
+_last: tuple | None = None  # (data, day, alerts)
+
+
 def get_active_alerts() -> list[dict]:
+    """The alerts change only with the data or the day, so they are worked out once for each."""
+    global _last
+    data, day = _daily(), _today()
+    if _last is None or _last[0] is not data or _last[1] != day:
+        _last = (data, day, _find_alerts())
+    return list(_last[2])
+
+
+def _find_alerts() -> list[dict]:
     """Every current alert across all tracked cities, worst-first.
 
     Sort key: category breaches (ranked severe > very poor > poor >

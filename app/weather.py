@@ -129,6 +129,8 @@ def _stored(city: str) -> dict | None:
 
 
 def get_weather(city: str) -> dict | None:
+    if city not in CITY_COORDS:
+        return None
     hit = _cache.get(city)
     if hit and _now() - hit[0] < TTL_SECONDS:
         return hit[1]

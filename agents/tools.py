@@ -3,7 +3,7 @@
 All tools read the processed parquet in data/processed/, produced by the
 OpenAQ ingestion pipeline (see benchmark/). The same clean, aggregate, trend
 and anomaly logic exists as a pandas version (used by the scripts and the
-nightly job) and a cuDF version (the Colab GPU benchmark).
+nightly refresh) and a cuDF version (the Colab GPU benchmark).
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ STALE_AFTER_DAYS = 3
 # after midnight in India is told it is still yesterday.
 IST = timezone(timedelta(hours=5, minutes=30))
 
-from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, overall_aqi as _overall_aqi
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, concentration_for, daily_index, overall_aqi as _overall_aqi
 
 
 @lru_cache(maxsize=1)
@@ -66,6 +66,13 @@ def list_cities() -> str:
     return json.dumps(sorted(_daily()["city"].dropna().unique().tolist()))
 
 
+def city_name(city: str) -> str | None:
+    """The dataset's own spelling of a city, or None when it is not covered. Checked before
+    anything is fetched or cached under a name a visitor typed."""
+    wanted = str(city).strip().lower()
+    return next((c for c in json.loads(list_cities()) if c.lower() == wanted), None)
+
+
 def get_city_snapshot(city: str) -> str:
     """Get the latest air-quality snapshot for a city: most recent daily mean per
     pollutant, the 7-day rolling trend, WHO guideline comparison, anomaly flags, and a trust grade
@@ -74,16 +81,18 @@ def get_city_snapshot(city: str) -> str:
     Args:
         city: City name, e.g. "Delhi".
     """
-    out = _snapshot(city, live.get_live_city(city))
-    official = cpcb_feed.get_city(city)
+    known = city_name(city)
+    official = cpcb_feed.get_city(known) if known else None
     if official is None:
-        return out
-    data = json.loads(out)
-    if "error" in data:
-        return out
+        return _snapshot(known or city, live.get_live_city(known) if known else None)
+    # one live source: OpenAQ is not asked, a single reading there would compete with the feed
+    data = json.loads(_snapshot(known, None))
     subs = official["subs"]
     dominant = max(subs, key=subs.get)
-    data.pop("live", None)  # one live source: a single OpenAQ reading would compete with it
+    if "advice_level" in data:
+        behind = {"concs": {p: {"value": concentration_for(p, v), "unit": ARCHIVE_UNITS[p]} for p, v in subs.items()}}
+        daily = {p: v["daily_mean"] for p, v in data["pollutants"].items()}
+        data["advice_level"] = _advice(data["aqi"], daily, behind, _aqi_category(subs[dominant])["key"])
     data["live_index"] = {"aqi": subs[dominant], "category": _aqi_category(subs[dominant])["label"],
                           "dominant": dominant, "sub_index": subs, "stations": official["stations"],
                           "as_of": official["last_updated"],
@@ -100,8 +109,8 @@ def get_live_ranking(top_n: int = 5, cleanest: bool = False) -> str:
         cleanest: True to start from the cleanest city instead of the worst.
     """
     rows, missing = [], []
-    for city in json.loads(list_cities()):
-        got = cpcb_feed.get_city(city)
+    for i, city in enumerate(json.loads(list_cities())):
+        got = cpcb_feed.get_city(city, allow_fetch=i == 0)  # one download serves them all
         if got is None:
             missing.append(city)
             continue
@@ -128,7 +137,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
     d = df[df["city"].str.lower() == city.lower()]
     if d.empty:
         return json.dumps({"error": f"no data for city '{city}'", "available": json.loads(list_cities())})
-    out = {"city": city, "pollutants": {}}
+    out = {"city": str(d["city"].iloc[0]), "pollutants": {}}
     for param, grp in d.groupby("parameter"):
         grp = grp.sort_values("date").reset_index(drop=True)
         # Some stations fault into reporting a literal 0.0 for a pollutant
@@ -183,7 +192,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
     return json.dumps(out)
 
 
-def _advice(aqi_val: int, daily: dict, reading: dict | None) -> dict:
+def _advice(aqi_val: int, daily: dict, reading: dict | None, live_key: str | None = None) -> dict:
     """How careful health advice should be: the worse of daily means and live readings."""
     from .health_guidance import advice_level  # imported here: it imports this module
     key = _aqi_category(aqi_val)["key"]
@@ -191,7 +200,7 @@ def _advice(aqi_val: int, daily: dict, reading: dict | None) -> dict:
     if reading:
         concs = {p: m["value"] for p, m in reading["concs"].items()}
         units = {p: m["unit"] for p, m in reading["concs"].items()}
-        now = advice_level(key, concs, units)
+        now = advice_level(live_key or key, concs, units)
         order = [c["key"] for c in CATEGORIES]
         if order.index(now["key"]) > order.index(best["key"]):
             best = {**now, "based_on": "live readings"}
@@ -484,26 +493,16 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
     return json.dumps([{"station": r.location, "avg_pm25": round(float(r.value), 1)} for r in d.itertuples()])
 
 
-@lru_cache(maxsize=64)  # must exceed the 36 tracked cities, or a full sweep thrashes
-def _daily_overall_aqi_cached(city_key: str) -> tuple:
-    """Per-day CPCB-method overall AQI for a city, across its FULL archived
-    history (all years) -- the same aggregation calendar_api/monthly_api use
-    in app/main.py, duplicated here so it's available as an agent tool
-    without importing the web app module."""
-    df = _daily()
-    d = df[df["city"].str.lower() == city_key]
-    if d.empty:
-        return ()
-    out = []
-    for date, grp in d.groupby("date"):
-        concs = dict(zip(grp["parameter"], grp["mean"].astype(float)))
-        try:
-            aqi_val, _dom, _subs = _overall_aqi(concs, ARCHIVE_UNITS)
-        except ValueError:
-            continue
-        out.append((date.date(), aqi_val))
-    out.sort(key=lambda t: t[0])
-    return tuple(out)
+@lru_cache(maxsize=1)
+def _daily_index() -> dict[str, list[tuple[date, int]]]:
+    """Every city's index for each archived day, oldest first."""
+    table = daily_index(_daily())
+    return {str(city).lower(): list(zip(g["date"].dt.date, g["aqi"].tolist()))
+            for city, g in table.groupby("city")}
+
+
+def daily_index_for(city: str) -> list[tuple[date, int]]:
+    return _daily_index().get(city.lower(), [])
 
 
 def get_year_over_year(city: str, window_days: int = 7) -> str:
@@ -517,7 +516,7 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
     """
     import datetime as _dt
 
-    days = _daily_overall_aqi_cached(city.lower())
+    days = daily_index_for(city)
     if not days:
         return json.dumps({"error": f"no data for city '{city}'"})
     by_date = dict(days)
@@ -533,9 +532,13 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
     last_year_end = latest - _dt.timedelta(days=365)
     last_year_avg, last_year_n = _window_avg(last_year_end)
 
-    if current_avg is None or last_year_avg is None or last_year_n < max(2, window_days // 2):
+    if (_daily()["date"].max().date() - latest).days > 14:
+        return json.dumps({"error": "no index from the last two weeks of data to compare with last year",
+                           "city": city, "latest_date": str(latest)})
+    enough = max(2, window_days // 2)
+    if current_avg is None or last_year_avg is None or min(current_n, last_year_n) < enough:
         return json.dumps({
-            "error": "not enough same-period data from a year ago for this city yet",
+            "error": "not enough days with an index, now or in the same period last year, to compare",
             "city": city, "latest_date": str(latest),
         })
 
