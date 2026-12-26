@@ -83,6 +83,29 @@ def compare_cities(cities: list[str]) -> str:
                        "note": "compare like with like: index_now with index_now, daily with daily"})
 
 
+def _pm25_history(city: str, first: date, last: date) -> str | None:
+    """2023 and most of 2024 have PM2.5 alone, too little for an index but not nothing."""
+    d = tools._daily()
+    d = d[(d["city"] == city) & (d["parameter"] == "pm25") & (d["mean"] > 0)
+          & d["date"].between(str(first), str(last))]
+    if d.empty:
+        return None
+    who = tools.WHO_24H["pm25"]
+    show = lambda r: {"date": str(r["date"].date()), "pm25": round(float(r["mean"]), 1),
+                      "times_who_guideline": round(float(r["mean"]) / who, 1)}
+    asked = (last - first).days + 1
+    pm25 = {"unit": "\u00b5g/m\u00b3", "average": round(float(d["mean"].mean()), 1),
+            "average_times_who_guideline": round(float(d["mean"].mean()) / who, 1), "days_with_pm25": len(d),
+            "worst_day": show(d.loc[d["mean"].idxmax()]), "best_day": show(d.loc[d["mean"].idxmin()]),
+            "who_24h_guideline": who}
+    if asked <= 14:
+        pm25["days"] = [show(r) for _, r in d.sort_values("date").iterrows()]
+    return json.dumps({
+        "city": city, "from": str(first), "to": str(last), "days_asked": asked, "pm25_only": pm25,
+        "say_this": "there is no air quality index for this period, because only PM2.5 was recorded; "
+                    f"PM2.5 is on record for {len(d)} of {asked} days"})
+
+
 def get_history(city: str, start_date: str, end_date: str = "") -> str:
     """The daily air quality index of a city over any past period: average, best and worst day
     and days in each category, with every day listed when the period is a fortnight or less.
@@ -109,7 +132,8 @@ def get_history(city: str, start_date: str, end_date: str = "") -> str:
     days = [(d, a) for d, a in every if first <= d <= last]
     covered = {"record_starts": str(every[0][0]), "record_ends": str(every[-1][0])}
     if not days:
-        return json.dumps({"error": f"no index for {known} in that period", **covered})
+        return _pm25_history(known, first, last) or json.dumps(
+            {"error": f"no index for {known} in that period", **covered})
     worst, best = max(days, key=lambda x: x[1]), min(days, key=lambda x: x[1])
     counts: dict[str, int] = {}
     for _, a in days:

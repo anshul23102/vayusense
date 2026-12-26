@@ -68,10 +68,16 @@ def list_cities() -> str:
     return json.dumps(sorted(_daily()["city"].dropna().unique().tolist()))
 
 
+OTHER_NAMES = {"new delhi": "Delhi", "dilli": "Delhi", "bombay": "Mumbai", "bangalore": "Bengaluru", "banglore": "Bengaluru",
+               "calcutta": "Kolkata", "madras": "Chennai", "vizag": "Visakhapatnam", "baroda": "Vadodara",
+               "cochin": "Kochi", "poona": "Pune", "gauhati": "Guwahati"}
+
+
 def city_name(city: str) -> str | None:
     """The dataset's own spelling of a city, or None when it is not covered. Checked before
     anything is fetched or cached under a name a visitor typed."""
     wanted = str(city).strip().lower()
+    wanted = OTHER_NAMES.get(wanted, wanted).lower()
     return next((c for c in json.loads(list_cities()) if c.lower() == wanted), None)
 
 
@@ -140,6 +146,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
     if d.empty:
         return json.dumps({"error": f"no data for city '{city}'", "available": json.loads(list_cities())})
     out = {"city": str(d["city"].iloc[0]), "pollutants": {}}
+    concs = {}      # unrounded: rounding twice can move the index by one
     for param, grp in d.groupby("parameter"):
         grp = grp.sort_values("date").reset_index(drop=True)
         # Some stations fault into reporting a literal 0.0 for a pollutant
@@ -150,6 +157,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
         nonzero = grp[grp["mean"] > 0]
         last = nonzero.iloc[-1] if not nonzero.empty else grp.iloc[-1]
         last_idx = int(last.name)
+        concs[param] = float(last["mean"])
         prev7 = grp["roll7"].iloc[last_idx - 7] if last_idx >= 7 else None
         who = WHO_24H.get(param)
         out["pollutants"][param] = {
@@ -174,7 +182,6 @@ def _snapshot(city: str, reading: dict | None) -> str:
     out["data_as_of"] = as_of
     out["data_age_days"] = max(age_days, 0)
     out["data_is_stale"] = age_days > STALE_AFTER_DAYS
-    concs = {p: v["daily_mean"] for p, v in out["pollutants"].items()}
     try:
         aqi_val, dominant, _subs = _overall_aqi(concs, ARCHIVE_UNITS)
         out["aqi"] = aqi_val

@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(mes
 logging.getLogger("vayusense").setLevel(logging.INFO)
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.adk.runners import InMemoryRunner
@@ -233,21 +233,23 @@ def _city_not_found(slug: str) -> HTMLResponse:
         '<p><a style="color:#8fb4ff" href="/dashboard">See all the cities</a></p></body></html>', status_code=404)
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def landing():
     return (ROOT / "app" / "templates" / "landing.html").read_text()
 
 
-@app.get("/dashboard", response_class=HTMLResponse)
+@app.api_route("/dashboard", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def dashboard():
     return (ROOT / "app" / "templates" / "summary.html").read_text()
 
 
-@app.get("/city/{slug}", response_class=HTMLResponse)
+@app.api_route("/city/{slug}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def city_page(slug: str):
     cities = json.loads(data_tools.list_cities())
     match = next((c for c in cities if c.lower() == slug.lower()), None)
     if match is None:
+        if known := data_tools.city_name(slug.replace("-", " ")):
+            return RedirectResponse(f"/city/{known.lower()}")
         return _city_not_found(slug)
     html = (ROOT / "app" / "templates" / "index.html").read_text()
     html = html.replace("let CITY='Delhi';", f"let CITY='{match}';")
@@ -661,8 +663,10 @@ def alerts_api(city: str | None = None):
     """Every current alert across all tracked cities -- category-threshold
     breaches, WHO 24-hour guideline exceedances, and statistically detected
     pollutant spikes -- worst-first. See agents/alerts.py. Pass ?city= to
-    filter to one city; an unknown or clean city correctly returns an empty
-    list rather than an error, since "no alerts" is a normal, valid state."""
+    filter to one city. A clean city gives an empty list; one that is not covered is
+    an error, because "no alerts" would read as clean air."""
+    if city and not (city := data_tools.city_name(city)):
+        return JSONResponse({"error": "no data for this city"}, status_code=404)
     alerts = get_active_alerts()
     if city:
         alerts = [a for a in alerts if a["city"].lower() == city.lower()]

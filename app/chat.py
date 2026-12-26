@@ -38,6 +38,8 @@ def plain_answer(question: str, city: str | None, profile: str | None) -> tuple[
     """What the data says for the cities in the question, else the city on the page, written by
     code and not by a model: (text, forecast card). None when there is no city or no data."""
     asked = question.lower()
+    for other, name in data_tools.OTHER_NAMES.items():
+        asked = re.sub(rf"\b{other}\b", name.lower(), asked)
     found = {c: re.search(rf"\b{re.escape(c.lower())}\b", asked) for c in json.loads(data_tools.list_cities())}
     cities = sorted((c for c, at in found.items() if at), key=lambda c: found[c].start())[:3]
     page = data_tools.city_name(city) if city else None
@@ -116,6 +118,6 @@ def extras(event) -> list[dict]:
                 data = json.loads(text)
             except (TypeError, ValueError):
                 continue
-            if "error" not in data:
+            if "error" not in data and "pm25_only" not in data:      # that card draws an index
                 out.append({"type": "card", "kind": CARDS[name], "data": data})
     return out
