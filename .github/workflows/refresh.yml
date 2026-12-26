@@ -70,7 +70,9 @@ jobs:
       - name: Report staleness
         if: steps.new.outputs.refresh == 'true'
         continue-on-error: true
-        run: python -m ml.freshness | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          python -m vayucast.ledger | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m ml.freshness | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Save downloaded files
         if: always()

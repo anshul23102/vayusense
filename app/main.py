@@ -39,7 +39,7 @@ from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_catego
                         pollutant_label as aqi_pollutant_label)
 from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level,
                                     citation as health_citation)
-from app import cpcb_feed, live, weather
+from app import chat, cpcb_feed, live, weather
 
 log = logging.getLogger("vayusense.main")
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +133,8 @@ async def security_headers(request: Request, call_next):
 class AskBody(BaseModel):
     question: str
     session_id: str | None = Field(default=None, max_length=64)
+    city: str | None = Field(default=None, max_length=60)        # the page the question was asked on
+    profile: str | None = Field(default=None, max_length=20)     # a key of chat.PROFILES
 
 
 # Conversations live in memory, so forget the least recently used ones, and start a
@@ -453,6 +455,20 @@ def forecast(city: str = "Delhi", parameter: str = "pm25", days: int = 3):
     return _tool_response(data_tools.get_forecast_for_chart(city, parameter, days))
 
 
+@app.get("/api/outlook")
+def outlook(city: str = "Delhi", days: int = 3):
+    """The index forecast for the coming days, with its range and reasons."""
+    return _tool_response(data_tools.get_outlook(city, days))
+
+
+@app.get("/api/track_record")
+def track_record(city: str = ""):
+    """How forecasts already published turned out."""
+    if city and data_tools.city_name(city) is None:
+        return JSONResponse({"error": "no data for this city"}, status_code=404)
+    return _tool_response(data_tools.get_track_record(city))
+
+
 @app.get("/api/forecast_bench")
 def forecast_bench(city: str = "Delhi", parameter: str = "pm25"):
     return _tool_response(data_tools.get_forecast_bench(city, parameter))
@@ -716,9 +732,10 @@ async def ask(body: AskBody, request: Request):
     try:
         session = await _open_session(body.session_id)
         content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
-        answer, analysis, trace, run_events = "", "", [], []
+        answer, analysis, trace, extras, run_events = "", "", [], [], []
         async for event in runner.run_async(
-            user_id="web", session_id=session.id, new_message=content
+            user_id="web", session_id=session.id, new_message=content,
+            state_delta=chat.state_for(body.profile, body.city),
         ):
             # Every tool call the agents actually make, in call order -- this is
             # what "explainable AI" means here in concrete terms: not a claim
@@ -726,19 +743,21 @@ async def ask(body: AskBody, request: Request):
             # calls (name + args) that produced it, so a user can see this
             # wasn't free-form generation over the question alone.
             run_events.append(event)
-            for call in event.get_function_calls():
+            for call in chat.real_calls(event):
                 trace.append({"agent": event.author, "tool": call.name, "args": dict(call.args or {})})
-            if event.content and event.content.parts and event.content.parts[0].text:
-                if event.author == "data_analyst":
-                    analysis = event.content.parts[0].text
-                else:
-                    answer = event.content.parts[0].text
+            extras += chat.extras(event)
+            text = chat.said(event)
+            if text and event.author == "data_analyst":
+                analysis = text
+            elif text:
+                answer = text
         if not (answer or analysis):
             return JSONResponse(
                 {"error": "The agent didn't return an answer. Please try rephrasing your question."},
                 status_code=502,
             )
         return {"answer": answer or analysis, "analysis": analysis, "session_id": session.id, "trace": trace,
+                "extras": extras,
                 "check": await _check_figures(session.id, question, answer or analysis, run_events)}
     except Exception as e:
         log.exception("ask() failed for question=%r", question)
@@ -764,7 +783,8 @@ async def ask_stream(body: AskBody, request: Request):
             session = await _open_session(body.session_id)
             yield sse({"type": "session", "session_id": session.id})
             content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
-            got_answer, final_text, run_events = False, "", []
+            got_answer, final_text, run_events, speaker = False, "", [], None
+            seen_extras = set()
             # Under StreamingMode.SSE, ADK's aggregator re-emits the same
             # accumulated event as a turn assembles (the same mechanism that
             # sends a text delta as partial=True chunks then one final
@@ -778,24 +798,32 @@ async def ask_stream(body: AskBody, request: Request):
             async for event in runner.run_async(
                 user_id="web", session_id=session.id, new_message=content,
                 run_config=RunConfig(streaming_mode=StreamingMode.SSE),
+                state_delta=chat.state_for(body.profile, body.city),
             ):
                 run_events.append(event)
-                for call in event.get_function_calls():
+                for call in chat.real_calls(event):
                     args = dict(call.args or {})
                     key = (event.author, call.name, json.dumps(args, sort_keys=True, default=str))
                     if key in seen_calls:
                         continue
                     seen_calls.add(key)
                     yield sse({"type": "tool", "agent": event.author, "tool": call.name, "args": args})
+                for extra in chat.extras(event):
+                    key = json.dumps(extra, sort_keys=True)
+                    if key not in seen_extras:
+                        seen_extras.add(key)
+                        yield sse(extra)
                 # data_analyst's output is internal context for health_advisor,
                 # never shown to the user (same rule as /api/ask) -- only
                 # stream the final agent's text deltas.
-                if event.author != "data_analyst" and event.content and event.content.parts \
-                        and event.content.parts[0].text:
-                    got_answer = True
-                    part = event.content.parts[0].text
+                part = chat.said(event)
+                if part and event.author != "data_analyst":
+                    if got_answer and speaker != event.author:
+                        final_text = ""          # the fact checker is writing the answer again
+                        yield sse({"type": "revise"})
+                    got_answer, speaker = True, event.author
                     final_text = final_text + part if event.partial else part
-                    yield sse({"type": "delta", "text": event.content.parts[0].text,
+                    yield sse({"type": "delta", "text": part,
                                "partial": bool(event.partial)})
             if not got_answer:
                 yield sse({"type": "error",

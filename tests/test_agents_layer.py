@@ -11,8 +11,8 @@ from vayurag import store, tables
 
 # ---- ADK wiring --------------------------------------------------------------
 
-def test_pipeline_is_two_stage_analyst_then_advisor():
-    assert [a.name for a in agent.root_agent.sub_agents] == ["data_analyst", "health_advisor"]
+def test_pipeline_is_analyst_then_advisor_then_fact_checker():
+    assert [a.name for a in agent.root_agent.sub_agents] == ["data_analyst", "health_advisor", "fact_checker"]
 
 
 def test_analyst_has_exactly_the_data_tools_and_hands_off_via_state():
@@ -20,7 +20,7 @@ def test_analyst_has_exactly_the_data_tools_and_hands_off_via_state():
     assert {t.__name__ for t in analyst.tools} == {
         "get_city_snapshot", "get_trend", "get_worst_stations", 
         "get_forecast", "get_year_over_year", "list_cities", "get_active_alerts_tool", "get_analysis",
-        "get_live_ranking"}
+        "get_live_ranking", "get_outlook", "get_best_time", "compare_cities", "get_history", "get_track_record"}
     assert analyst.output_key == "analysis"
     assert "Do NOT give lifestyle advice" in analyst.instruction
 
@@ -29,7 +29,7 @@ def test_advisor_reads_the_analysis_and_only_has_retrieval():
     advisor = agent.health_advisor_agent
     assert "{analysis}" in advisor.instruction
     assert [t.__name__ for t in advisor.tools] == ["retrieve_guidelines"]
-    assert "Using ONLY these facts" in advisor.instruction
+    assert "using ONLY these facts" in advisor.instruction
 
 
 def test_agent_text_matches_what_is_served():

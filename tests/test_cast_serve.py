@@ -43,3 +43,10 @@ def test_a_series_whose_scored_days_are_old_gets_no_score():
     daily = pd.concat([_daily(), _daily(end="2026-08-01", city="Imphal")])
     out = serve.build(daily, _weather())
     assert ("Imphal", "pm25") not in out["scores"]
+
+
+def test_each_reason_says_which_data_it_was_made_from():
+    daily = _daily()
+    drivers = serve.build(daily, _weather())["drivers"]
+    assert drivers and {d["made_from"] for d in drivers} == {str(pd.to_datetime(daily["date"]).max().date())}
+    assert all(d["date"] > d["made_from"] for d in drivers)

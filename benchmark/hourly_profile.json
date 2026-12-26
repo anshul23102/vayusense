@@ -1,0 +1,9 @@
+{
+ "learned_on": "2025",
+ "tested_on": "2026",
+ "city_months": 204,
+ "window_hours": 3,
+ "best_window_vs_day_pct": -16,
+ "evening_vs_day_pct": 15,
+ "share_below_day_mean_pct": 92
+}
