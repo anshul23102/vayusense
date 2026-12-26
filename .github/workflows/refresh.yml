@@ -7,6 +7,8 @@ name: daily data refresh
 on:
   schedule:
     - cron: "30 20 * * *"   # 20:30 UTC, 02:00 in India
+    # a second chance the same morning: it ends after a few minutes when the first one published
+    - cron: "30 2 * * *"    # 02:30 UTC, 08:00 in India
   workflow_dispatch:
     inputs:
       force:
@@ -30,18 +32,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: ml/requirements-ml.lock
       - name: Install pinned dependencies
-        run: pip install -r requirements.txt -r ml/requirements-ml.txt
+        run: pip install -r ml/requirements-ml.lock
 
       # Downloads are kept between runs. They are saved even when a run fails, so
       # a first run that hits a time or rate limit carries on the next time.
       - name: Restore downloaded files
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             data/raw
@@ -76,7 +79,7 @@ jobs:
 
       - name: Save downloaded files
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             data/raw
@@ -87,7 +90,7 @@ jobs:
         if: steps.new.outputs.refresh == 'true'
         run: |
           python -m vayudata.published check
-          python -m pytest -q
+          python -m vayudata.smoke
 
       - name: Publish the new data
         if: steps.new.outputs.refresh == 'true'

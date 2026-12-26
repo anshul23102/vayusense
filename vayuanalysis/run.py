@@ -20,7 +20,15 @@ OUT = Path("benchmark/analysis.json")
 STATIONS = Path("data/processed/daily_station.parquet")
 SELECT = ("2025-06-01", "2025-11-30")
 TEST_START = "2025-12-01"
+MOST_OF_A_YEAR = 245     # day of the year (early September): both years then have enough days
 PARAMETERS = ("pm25", "pm10", "no2", "so2", "o3", "co")
+
+
+def trend_years(latest: pd.Timestamp) -> tuple[int, int]:
+    """The two years to compare: this one against the last, or, until most of this year has been
+    measured, the last two. Without this the comparison would be empty every January."""
+    year = latest.year if latest.dayofyear >= MOST_OF_A_YEAR else latest.year - 1
+    return year - 1, year
 
 
 def trend_table(stations: pd.DataFrame, observed: pd.DataFrame, year_a: int, year_b: int) -> list:
@@ -74,7 +82,7 @@ def main() -> None:
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "data_until": str(latest.date()),
-        "trends": trend_table(stations, observed, latest.year - 1, latest.year),
+        "trends": trend_table(stations, observed, *trend_years(latest)),
         "episodes": {"threshold_pm25": episodes.VERY_POOR_PM25, "list": found},
         "warnings": warnings_report(daily, cast.load_weather(),
                                     log=lambda m: print(m, flush=True)),

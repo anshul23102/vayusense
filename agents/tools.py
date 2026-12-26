@@ -690,8 +690,8 @@ ANALYSIS_PATH = Path(__file__).resolve().parents[1] / "benchmark" / "analysis.js
 
 
 def get_analysis(city: str) -> str:
-    """What changed and what may be coming for a city: the change since last year
-    after allowing for weather (with the change as measured), very poor PM2.5
+    """What changed and what may be coming for a city: the change between the two
+    years in `years` (say which) after allowing for weather (with the change as measured), very poor PM2.5
     warnings one to three days ahead with their track record, and recent spells.
 
     Args:

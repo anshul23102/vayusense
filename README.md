@@ -482,7 +482,21 @@ VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user,
 - Render deploys each push to `main`. Add `[skip render]` to the commit message to push without deploying.
 - Set `GOOGLE_API_KEY` (Gemini) and, for live readings, `DATA_GOV_IN_API_KEY` and `OPENAQ_API_KEY` in the service's environment on Render. Neither is stored in this repository.
 - The server installs `requirements.txt` only. Training and tests also need `ml/requirements-ml.txt`.
-- Live readings update by themselves. The archive and forecasts are rebuilt every night on GitHub and published when the checks and tests pass: see `deploy/nightly-refresh.md`.
+- Live readings update by themselves. The archive and forecasts are rebuilt every night on GitHub and published when the checks pass: see `deploy/nightly-refresh.md`.
+
+### Runs by itself
+
+- **Every night** the data and forecasts are rebuilt, opened in the app for all 36 cities, and published only if everything works. A second run the same morning covers a failed first one. Until a run succeeds, the site keeps the last good data.
+- **Every day** a separate check asks the public site for its data, a live reading and one chat answer. If something is wrong, the run fails and GitHub emails the owner.
+- **Versions are locked** in `requirements.lock` and `ml/requirements-ml.lock`, including indirect packages, so a new release elsewhere cannot change a nightly build. To update them:
+
+```bash
+uv pip compile requirements.txt --python-version 3.11 --python-platform x86_64-manylinux_2_28 --no-header --no-annotate -o requirements.lock
+uv pip compile requirements.txt ml/requirements-ml.txt -c requirements.lock --torch-backend cpu --python-version 3.11 --python-platform x86_64-manylinux_2_28 --no-header --no-annotate -o ml/requirements-ml.lock
+```
+
+Then put the comments and the PyTorch `--extra-index-url` line back at the top of the files.
+- **If a Gemini model is retired** the next one answers, ending with a name Google keeps pointed at a current model. If none answers, the chat replies from the data.
 - The data in `main` is a snapshot. `python -m vayudata.published fetch` replaces it with the copy the live site uses.
 
 An earlier deployment ran on Google Cloud Run until its free-trial credit ended. The GPU benchmark runs separately, offline, on a Colab T4.
