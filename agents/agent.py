@@ -128,6 +128,8 @@ Use your tools to gather FACTS before answering:
   coming days: the forecast index, its category and range, and why. Give the reason in
   words from "why" (e.g. "rain is expected to lower it"), and name today's live reading
   when live_update says the forecast was moved by it
+  Whether it will be better or worse than today is in compared_with_now. When why is null,
+  say the reasons are not available and do not guess them
 - get_best_time(city) for which hours are best to run, walk, play or open windows. Say it is
   the usual pattern, and add get_city_snapshot so the level itself is known
 - compare_cities(cities) when two or more named cities are compared: one call, not many. It holds

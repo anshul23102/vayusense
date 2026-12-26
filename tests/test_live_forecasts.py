@@ -145,3 +145,12 @@ def test_reasons_made_from_older_data_are_not_shown_with_a_newer_forecast(four_d
     old = [{**r, "made_from": "2026-01-01"} for r in tools._drivers()]
     monkeypatch.setattr(tools, "_drivers", lambda: old)
     assert all("why" not in r for r in json.loads(tools.get_forecast("Delhi", "pm25", 3))["forecast"])
+
+
+@pytest.mark.parametrize("now,said", [(500, "better"), (1, "worse")])
+def test_the_outlook_compares_index_with_index_and_hands_over_no_bare_levels(four_days_late, monkeypatch, now, said):
+    snapshot = {"live_index": {"aqi": now, "category": "x", "dominant": "pm25", "as_of": "t", "stations": 9}}
+    monkeypatch.setattr(tools, "get_city_snapshot", lambda city: json.dumps(snapshot))
+    out = json.loads(tools.get_outlook("Delhi", 1))
+    assert out["index_now"]["aqi"] == now and out["outlook"][0]["compared_with_now"] == said
+    assert "now_24h_estimate" not in json.dumps(out) and "forecast_had_expected" not in json.dumps(out)
