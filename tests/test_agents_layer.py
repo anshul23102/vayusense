@@ -1,7 +1,6 @@
 """Agent layer: ADK wiring, RAG retrieval
 generator. Gemini is never called; embeddings and the genai client are faked."""
 import json
-from types import SimpleNamespace
 
 import pytest
 
@@ -138,9 +137,9 @@ def test_every_series_is_served_by_the_blend_or_else_its_best_stored_method():
         assert "error" not in out, (s["city"], s["parameter"])
         assert out["method"] in stored
         usable = [m for m in s["mae"] if m in stored]
-        expected = "blend" if "blend" in usable else min(usable, key=lambda m: s["mae"][m])
+        expected = "blend" if "blend" in stored else min(usable, key=lambda m: s["mae"][m])
         assert out["method"] == expected
-        assert out["backtest_mae"] == s["mae"][expected]
+        assert out["backtest_mae"] == s["mae"].get(expected)
         assert not out.get("fallback")
         assert out["scoreboard_winner"] == s["winner"]
 

@@ -508,7 +508,7 @@
 <section class="section reveal" id="overview" style="border-top:none;padding-top:0">
 <div class="grid">
   <div class="s12">
-      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">Delhi</span><span class="tag" id="aqiSource">…</span></div>
+      <div class="eyebrow">Air quality index <span class="tag" id="scoreCity">…</span><span class="tag" id="aqiSource">…</span></div>
       <div class="scoreWrap" id="scoreWrap">
         <div class="ring" id="scoreRing">
           <svg width="150" height="150" viewBox="0 0 150 150">
@@ -814,7 +814,7 @@ addEventListener('popstate', ()=>{
   if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); }
 });
 const HEALTH_ICON={general:'ic-lungs',children:'ic-child',elderly:'ic-elder',asthma:'ic-asthma',heart:'ic-heart',outdoor_workers:'ic-worker'};
-let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory', ADVICE={key:'satisfactory',raised_by:null};
+let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory', ADVICE=null;
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Six waypoints, not
 // every section -- sections between chapters just keep the most recent
@@ -836,11 +836,12 @@ async function loadHealthGuidance(){
   try{ HEALTH_DATA=await (await fetch('/api/health_guidance')).json(); renderHealthPanel(); }catch(e){}
 }
 function selectHealthTab(c){ ACTIVE_CONDITION=c; renderHealthPanel(); }
-function renderHealthPanel(){
+function renderHealthPanel(waiting='Waiting for the latest reading…'){
   if(!HEALTH_DATA)return;
   $('healthTabs').innerHTML=HEALTH_DATA.conditions.map(c=>
     `<button type="button" class="healthTab ${c===ACTIVE_CONDITION?'on':''}" onclick="selectHealthTab('${c}')">
       <svg><use href="#${HEALTH_ICON[c]||'ic-lungs'}"/></svg>${HEALTH_DATA.labels[c]}</button>`).join('');
+  if(!ADVICE){ $('healthPanel').innerHTML=`<p class="scoreTxt">${waiting}</p>`; return; }   // no advice without a reading
   const cell=HEALTH_DATA.guidance[ACTIVE_CONDITION][ADVICE.key];
   const bandColor=RAMP[ADVICE.key]||'var(--blueSolid)';
   const r=ADVICE.raised_by;
@@ -1070,18 +1071,12 @@ function renderMomentum(series,pollLabel){
 }
 let refreshToken=0;
 let LAST_TRANSITIONED_CITY=null;
-async function refresh(){
-  const myToken=++refreshToken;
-  const p=$('paramSel').value;
-  let AQI_SNAPSHOT=null;
-  $('scoreLive').classList.add('loading');
-  // Only the whole-hero dip marks an actual city change -- not a mere
-  // pollutant-dropdown switch, which re-fetches the same city and doesn't
-  // read as "going somewhere new."
-  const cityChanging=!reduceMotion && CITY!==LAST_TRANSITIONED_CITY;
-  if(cityChanging) $('scoreWrap').classList.add('heroFade');
-  const t=await (await fetch(`/api/trend?city=${CITY}&parameter=${p}&days=90`)).json();
+// The chart comes from an outside library and the slowest requests, so it is drawn on its own:
+// the reading above it must appear with or without it.
+async function renderTrend(myToken,p,asked){
+  const t=await asked.trend;
   if(myToken!==refreshToken)return;
+  if(t.series)renderMomentum(t.series, pollutantLabel(p));
   if(t.series){
     const traces=[
       {x:t.series.map(d=>d.date),y:t.series.map(d=>d.mean),name:'daily mean',mode:'lines',line:{color:'#7fb0ff',width:1.3},fill:'tozeroy',fillcolor:'rgba(157,193,255,.06)',hovertemplate:'%{x}<br>%{y:.1f} µg/m³<extra></extra>'},
@@ -1089,7 +1084,7 @@ async function refresh(){
     ];
     let forecastMethod='';
     try{
-      const f=await (await fetch(`/api/forecast?city=${CITY}&parameter=${p}&days=3`)).json();
+      const f=await asked.forecast;
       if(f.forecast&&t.series.length){
         forecastMethod=f.methodology||'';
         const last=t.series[t.series.length-1];
@@ -1123,7 +1118,7 @@ async function refresh(){
       $('forecastMethod').textContent=forecastMethod;
     }else note.style.display='none';
     try{
-      const fb=await (await fetch(`/api/forecast_bench?city=${CITY}&parameter=${p}`)).json();
+      const fb=await asked.bench;
       if(myToken!==refreshToken)return;
       const bc=$('bench');
       if(fb.series){
@@ -1142,19 +1137,39 @@ async function refresh(){
             <div style="height:4px;border-radius:99px;background:rgba(255,255,255,.06);margin-top:8px;overflow:hidden">
               <div style="height:100%;border-radius:99px;width:${Math.max(4,v/maxMae*100)}%;background:${m===served?'var(--blueSolid)':'rgba(169,180,208,.4)'};transition:width .6s cubic-bezier(.2,.8,.2,1)"></div>
             </div></div>`).join('');
-        $('benchFoldNote').textContent=`Every method scored on the same ${fb.fold_scheme.n_folds} held-out ${fb.fold_scheme.horizon_days}-day windows of real measured data. ${served==='blend'?'The app serves the blend because it had the lowest error in a year-long test; these few days are too short to pick a winner for one city.':'The app serves the best-scoring method that has stored forecasts for this city and pollutant.'}`;
+        $('benchFoldNote').textContent=`Every method scored on the same ${fb.fold_scheme.n_folds} held-out ${fb.fold_scheme.horizon_days}-day windows of real measured data. ${served==='blend'?'The app serves the blend because it had the lowest error in a year-long test; these few days are too short to pick a winner for one city.'+(fb.series.mae.blend==null?' It has no score of its own here: this city has too few recent days to test it on.':''):'The app serves the best-scoring method that has stored forecasts for this city and pollutant.'}`;
         const hd=$('benchTitle'); if(hd) hd.textContent=(['No','One','Two','Three','Four','Five','Six'][ranked.length]||ranked.length)+(ranked.length===1?' model':' models')+' compete on held-out data';
       }else bc.style.display='none';
     }catch(e){$('bench').style.display='none'}
   }
-  const s=await (await fetch(`/api/snapshot?city=${CITY}`)).json();
+}
+
+async function refresh(){
+  const myToken=++refreshToken;
+  const p=$('paramSel').value;
+  let AQI_SNAPSHOT=null;
+  const get=u=>fetch(u).then(r=>r.json()), city=`city=${CITY}`;
+  const asked={aqi:get(`/api/aqi?${city}`),snapshot:get(`/api/snapshot?${city}`),
+    trend:get(`/api/trend?${city}&parameter=${p}&days=90`),
+    forecast:get(`/api/forecast?${city}&parameter=${p}&days=3`),
+    bench:get(`/api/forecast_bench?${city}&parameter=${p}`)};
+  Object.values(asked).forEach(a=>a.catch(()=>{}));   // each is dealt with where it is used
+  if($('scoreCity').textContent!==CITY){ ADVICE=null; renderHealthPanel(); }
+  $('scoreCity').textContent=CITY;
+  $('scoreLive').classList.add('loading');
+  // Only the whole-hero dip marks an actual city change -- not a mere
+  // pollutant-dropdown switch, which re-fetches the same city and doesn't
+  // read as "going somewhere new."
+  const cityChanging=!reduceMotion && CITY!==LAST_TRANSITIONED_CITY;
+  if(cityChanging) $('scoreWrap').classList.add('heroFade');
+  renderTrend(myToken,p,asked).catch(()=>{});
+  const s=await asked.snapshot.catch(()=>({}));
   if(myToken!==refreshToken)return;
   if(s.pollutants){
-    $('scoreCity').textContent=CITY;
     $('exportLink').href=`/api/export?city=${encodeURIComponent(CITY)}&format=csv`;
     $('exportLinkJson').href=`/api/export?city=${encodeURIComponent(CITY)}&format=json`;
     try{
-      const a=await (await fetch(`/api/aqi?city=${CITY}`)).json();
+      const a=await asked.aqi;
       if(myToken!==refreshToken)return;
       AQI_SNAPSHOT=a;
       if(a.aqi!==undefined){
@@ -1174,7 +1189,6 @@ async function refresh(){
         if(lp) $('livePartial').innerHTML='<span class="livePulse"></span> Live: '
           +lp.readings.map(r=>`<b>${pollutantLabel(r.parameter)} ${r.value} ${unitLabel(r.unit)}</b>`).join(', ')
           +` from ${lp.stations} station${lp.stations===1?'':'s'}, ${new Date(lp.oldest_reading_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. Too few pollutants for an index, so this is not part of the index above.`;
-        renderMomentum(t.series, pollutantLabel(p));
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
         CURRENT_CATEGORY_KEY=a.category.key; ADVICE={...a.advice,live:a.source==='live'}; renderHealthPanel();
@@ -1194,6 +1208,11 @@ async function refresh(){
           </button></div>`}).join('');
       }
     }catch(e){}
+  }
+  if(!AQI_SNAPSHOT||AQI_SNAPSHOT.aqi===undefined){
+    $('verdict').textContent='No reading'; $('aqiSource').textContent='…'; $('aqiVal').textContent='–';
+    $('scoreTxt').textContent='The latest reading could not be loaded. Please reload the page.'; $('aqiMeta').textContent='';
+    ADVICE=null; renderHealthPanel('There is no reading to base advice on.');
   }
   $('scoreLive').classList.remove('loading');
   if(cityChanging){ $('scoreWrap').classList.remove('heroFade'); LAST_TRANSITIONED_CITY=CITY; }
@@ -1249,7 +1268,7 @@ async function renderTrust(){
     const rows=f?f.rows.map(r=>`${r.date}: ${r.value} (${r.low} to ${r.high})`).join('; '):'';
     $('trustForecast').textContent=!f?'No forecast for this pollutant.'
       :`${pollutantLabel(f.parameter)} forecast by ${f.method}${rows?': '+rows:': none of its days are still ahead'}. `
-        +`${f.range_note[0].toUpperCase()+f.range_note.slice(1)}. Its past typical miss: ${f.typical_error} µg/m³.`
+        +`${f.range_note[0].toUpperCase()+f.range_note.slice(1)}. ${f.typical_error==null?'There were too few recent days to measure its past miss here.':`Its past typical miss: ${f.typical_error} µg/m³.`}`
         +(f.stale?' It starts from old data, so it cannot speak for tomorrow.':'');
   }catch(e){ box.style.display='none'; }
 }

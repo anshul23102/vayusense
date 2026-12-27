@@ -117,3 +117,13 @@ jobs:
             sleep 10
           done
           exit 1
+
+  # Whatever became of the refresh, ask the public site whether it works. Its own daily
+  # schedule can be skipped by GitHub, and a problem nobody is told about stays.
+  site:
+    needs: refresh
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/site-check.yml

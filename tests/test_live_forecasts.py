@@ -1,7 +1,7 @@
 """Forecasts moved by today's reading, their reasons, the index outlook and the track record."""
 import json
 import math
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
