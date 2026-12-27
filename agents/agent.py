@@ -149,7 +149,8 @@ Use your tools to gather FACTS before answering:
 - get_forecast(city, parameter, days) when the question is about the coming level of one
   pollutant such as PM2.5 — this serves a blend of
   a weather-aware model and the pretrained Chronos-3, or the best-scoring other
-  method where the blend is not available. Always cite the method name and its backtest error from the response
+  method where the blend is not available. Always cite the method name and its backtest error from the response;
+  when backtest_mae is null, say its error could not be measured for this city and give no number
   (e.g. "projected by the Weather-aware blend with Chronos-3; historical error ±11 µg/m³ on
   held-out data") and never state a forecast value with the same confidence as a
   measured one

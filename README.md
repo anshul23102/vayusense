@@ -61,7 +61,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
 | 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
-| 📈 **Forecasts that compete in public** | Six forecasting methods, backtested identically. The app serves the blend that did best over a year, or the best-scoring other method where the blend could not be scored |
+| 📈 **Forecasts that compete in public** | Six forecasting methods, backtested identically. The app serves the blend that did best over a year, or the best-scoring other method where no blend is stored |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
 
@@ -174,7 +174,7 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 | 5 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 21 |
 | 6 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 10 |
 
-The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the blend** wherever it could be scored (181 series) and the best-scoring stored method for the other 32, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. On the 181 series recent enough to score it, the blend has a mean error of 6.89 and the weather-aware model 7.28, against 8.27 for naive persistence.
+The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the blend** wherever it is stored, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. In 32 series, gaps in the latest days leave it without a score of its own, and the app says so rather than quote one: for the 19 of them the year-long test covers, its error averaged 7% below "no change" and its range held 83% of the time. On the 181 series recent enough to score it, the blend has a mean error of 6.89 and the weather-aware model 7.28, against 8.27 for naive persistence.
 
 ### Brought up to date by today's reading
 
@@ -487,7 +487,7 @@ VayuSense runs as a single Docker container (`deploy/Dockerfile`, non-root user,
 ### Runs by itself
 
 - **Every night** the data and forecasts are rebuilt, opened in the app for all 36 cities, and published only if everything works. A second run the same morning covers a failed first one. Until a run succeeds, the site keeps the last good data.
-- **Every day** a separate check asks the public site for its data, a live reading and one chat answer. If something is wrong, the run fails and GitHub emails the owner.
+- **Every day**, and after each nightly run, a separate check asks the public site for its data, a live reading and one chat answer. If something is wrong, the run fails and GitHub emails the owner.
 - **Versions are locked** in `requirements.lock` and `ml/requirements-ml.lock`, including indirect packages, so a new release elsewhere cannot change a nightly build. To update them:
 
 ```bash

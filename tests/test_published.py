@@ -1,5 +1,4 @@
 """The daily refresh publishes a pinned copy of the data; the image downloads exactly that copy."""
-import json
 from pathlib import Path
 
 import pandas as pd

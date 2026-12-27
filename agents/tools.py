@@ -303,7 +303,7 @@ def range_note(method: str) -> str:
     return "low to high is a rough spread from past errors, not a confidence interval with a known probability"
 
 
-# Served wherever it is stored and scored. The bench's 24 days are too few to pick a winner per
+# Served wherever it is stored, also where gaps in the latest days left it without a score. The bench's 24 days are too few to pick a winner per
 # series: over a year this blend removed more error (17%) than picking winners did (13%).
 PREFERRED_METHOD = "blend"
 
@@ -314,14 +314,18 @@ def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
     for a series; serving the best one that exists, and saying so, beats silently
     substituting a generic fallback that has no measured error."""
     available = set(series_rows["method"])
-    candidates = {m: v for m, v in mae.items() if m in available}
-    if PREFERRED_METHOD in candidates:
+    if PREFERRED_METHOD in available:
         return PREFERRED_METHOD
+    candidates = {m: v for m, v in mae.items() if m in available}
     return min(candidates, key=candidates.get) if candidates else None
 
 
 def _why_served(served: str, winner: str, entry: dict, bench: dict) -> str:
-    label, mae = bench["methods"][served], entry["mae"][served]
+    label, mae = bench["methods"].get(served, served), entry["mae"].get(served)
+    if served == PREFERRED_METHOD and mae is None:
+        return (f"Served by {label}, chosen because it had the lowest error of the methods compared "
+                "in a year-long test across all cities and pollutants. This series has too few recent "
+                "days to measure its error here, so none is given. ")
     if served == PREFERRED_METHOD:
         text = (f"Served by {label}, chosen because it had the lowest error of the methods compared "
                 f"in a year-long test across all cities and pollutants. On this series' latest "
@@ -359,8 +363,8 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
         if served is None:
             raise LookupError("no stored forecast rows for this series")
         rows = series_rows[series_rows["method"] == served].sort_values("date").head(days)
-        label = bench["methods"][served]
-        mae_val = entry["mae"][served]
+        label = bench["methods"].get(served, served)
+        mae_val = entry["mae"].get(served)
         # Same sensor-fault guard as get_city_snapshot(): don't present a
         # dead-channel zero reading as "where things stand now".
         d_nonzero = d[d["mean"] > 0]
@@ -372,7 +376,7 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
             "last_daily_mean": round(float(last_row["mean"]), 1),
             "method": served, "method_label": label,
             "scoreboard_winner": winner,
-            "backtest_mae": float(mae_val),
+            "backtest_mae": None if mae_val is None else float(mae_val),
             "methods_compared": len(entry["mae"]),
             "forecast": [
                 {"date": r.date, "value": float(r.value), "low": float(r.low), "high": float(r.high)}
@@ -450,7 +454,7 @@ def get_forecast(city: str, parameter: str, days: int = 3) -> str:
     """Project the next few days of a pollutant's daily mean. Serves a blend of
     a weather-aware model and the pretrained Chronos-3, the best of the methods in a year-long
     test, or the best-scoring other method where the blend is not available, and cites that
-    method's measured historical error. A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
+    method's measured historical error (backtest_mae, null when recent days were too few to measure it). A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
 
     Rows are counted from TODAY: days=1 is tomorrow. Every row has days_from_today.
     If forecast_is_stale is true the projection starts from old data and CANNOT answer a
@@ -500,12 +504,14 @@ def get_outlook(city: str, days: int = 3) -> str:
         return json.dumps({"error": f"no data for city '{city}'"})
     days = max(1, min(int(days), 7))
     by_date: dict[str, dict[str, dict]] = {}
+    methods: dict[str, str] = {}
     updated = None
     for parameter in OUTLOOK_PARAMETERS:
         got = json.loads(get_forecast(known, parameter, days))
         if "error" in got or got.get("forecast_is_stale"):
             continue
         updated = updated or got.get("live_update")
+        methods[parameter] = got["method"]
         for row in got["forecast"]:
             by_date.setdefault(row["date"], {})[parameter] = row
     out = []
@@ -530,11 +536,12 @@ def get_outlook(city: str, days: int = 3) -> str:
         for day in out:
             gap = day["aqi"] - now["aqi"]
             day["compared_with_now"] = "about the same" if abs(gap) < 10 else "better" if gap < 0 else "worse"
+    tested_range = all(methods[d["main_pollutant"]] == PREFERRED_METHOD for d in out)
     return json.dumps({
         "city": known, "today": str(_today()), "index_now": now, "outlook": out,
         "live_update": updated, "track_record_in_test": tested,
-        "note": "a projection of the daily index. aqi_low to aqi_high follows the main pollutant's range, which should "
-                "hold about 4 times in 5"})
+        "note": "a projection of the daily index. aqi_low to aqi_high follows the main pollutant's range, "
+                + ("which should hold about 4 times in 5" if tested_range else "a rough spread from past errors")})
 
 
 @lru_cache(maxsize=1)

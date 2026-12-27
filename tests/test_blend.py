@@ -60,8 +60,8 @@ def test_the_bench_stores_the_blend_beside_the_others():
 def test_the_app_serves_the_blend_even_when_another_method_won_the_short_test():
     stored = pd.DataFrame({"method": ["naive", "gbt", "blend"]})
     assert tools._served_method(stored, {"naive": 1.0, "gbt": 2.0, "blend": 3.0}) == "blend"
-    # stored but never scored: its error could not be cited, so it is not served
-    assert tools._served_method(stored, {"naive": 1.0, "gbt": 2.0}) == "naive"
+    # stored but not scored on the latest days: the year-long test still speaks for it
+    assert tools._served_method(stored, {"naive": 1.0, "gbt": 2.0}) == "blend"
 
 
 @pytest.fixture
