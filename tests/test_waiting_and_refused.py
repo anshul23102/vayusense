@@ -136,3 +136,10 @@ def test_general_advice_that_was_put_off_loads_when_the_typed_request_fails(tmp_
       type('I have asthma');window.loadAdvice();sent[0].fail();await rest();sent[1].answer('General');await rest();
       out.push(see(),els.advOut.innerHTML.includes('Your words could not be read'))""")
     assert shown == ["General", False] and says_so is True
+
+
+def test_general_advice_cut_off_by_typing_loads_again_when_the_typed_request_fails(tmp_path):
+    shown, asked = page(tmp_path, """
+      window.loadAdvice();type('I have asthma');sent[1].fail();await rest();sent[0].answer('Late');await rest();
+      if(sent[2])sent[2].answer('General');await rest();out.push(see(),sent.length)""")
+    assert shown == ["General", False] and asked == 3
