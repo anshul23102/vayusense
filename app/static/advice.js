@@ -6,7 +6,8 @@ const PICK={who:[],doing:'walk',day:'now',other:null};
 const LIMIT=45000;      // the server gives up on the AI after 20 seconds, so this is a lost connection
 let turn=0,options=null,drawn=false;
 let typedFor=null;      // the city whose typed request is being read or whose answer is on screen
-let reading=false,putOff=false;   // a typed request is under way; general advice was asked for meanwhile
+let reading=false,putOff=false;   // a typed request is under way; general advice is still owed after it
+let general=false;                // general advice was asked for and has not arrived
 const el=id=>document.getElementById(id);
 const safe=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const source=s=>{
@@ -54,7 +55,7 @@ function draw(d,typed,lost){
 async function load(text,lost){
   const mine=++turn,out=el('advOut'),go=el('advGo'),city=CITY;
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),LIMIT);
-  typedFor=text?city:null;reading=!!text;putOff=false;
+  typedFor=text?city:null;reading=!!text;putOff=!!text&&(putOff||general);general=!text;
   if(text&&!drawn)say('Reading your situation. This can take about 20 seconds.');
   let failed='';
   out.classList.add('busy');go.disabled=!!text;go.textContent=text?'Reading':'Get advice';
@@ -72,9 +73,9 @@ async function load(text,lost){
   }finally{
     clearTimeout(timer);
     if(mine===turn){
-      const general=putOff;
-      reading=putOff=false;ready();
-      if(failed){typedFor=null;say(failed);if(general)load('',true);}
+      const owed=putOff;
+      reading=putOff=general=false;ready();
+      if(failed){typedFor=null;say(failed);if(owed)load('',true);}
     }
   }
 }
@@ -90,5 +91,5 @@ el('advForm').addEventListener('submit',e=>{e.preventDefault();const t=el('advTe
 // A new reading or another pollutant asks for general advice again. It must not replace what
 // someone typed for this city: that request waits for its own answer, and the answer stays.
 window.loadAdvice=()=>{if(typedFor===CITY){putOff=reading;return;}load();};
-window.adviceWaiting=(words='Waiting for the latest reading\u2026')=>{if(typedFor===CITY)return;turn++;typedFor=null;reading=putOff=false;say(words);ready();};
+window.adviceWaiting=(words='Waiting for the latest reading\u2026')=>{if(typedFor===CITY)return;turn++;typedFor=null;reading=putOff=general=false;say(words);ready();};
 })();
