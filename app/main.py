@@ -32,7 +32,7 @@ from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from agents.alerts import get_active_alerts
+from agents.alerts import get_active_alerts, too_old
 from agents import checker
 from agents.agent import root_agent
 from agents.model import BUSY, key_refused
@@ -40,7 +40,7 @@ from agents import more_tools, personal_advice, situation
 from agents import tools as data_tools
 from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
-from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level,
+from agents.health_guidance import (CONDITIONS, CONDITION_LABELS, GUIDANCE, advice_level, forecast_advice,
                                     citation as health_citation)
 from app import chat, cpcb_feed, live, weather
 
@@ -277,7 +277,7 @@ def city_page(slug: str):
     if row is not None:
         title = f"{match} air quality: {row['aqi']} AQI ({row['category']['label']}) | VayuSense"
         desc = (f"{match}'s AQI is {row['aqi']} ({row['category']['label']}), driven by "
-                f"{aqi_pollutant_label(row['dominant'])}. Measured by CPCB and OpenAQ monitoring stations.")
+                f"{aqi_pollutant_label(row['dominant'])}. Data: CPCB's hourly feed and the OpenAQ archive.")
         meta = (
             f'<meta property="og:title" content="{title}">'
             f'<meta property="og:description" content="{desc}">'
@@ -389,6 +389,9 @@ def stations(city: str = "Delhi"):
 def trust(city: str = "Delhi", parameter: str = "pm25"):
     """How far each number can be trusted: the age and station backing of every
     level, and what the forecast's range and past error are."""
+    city, parameter = data_tools.city_name(city) or city, data_tools.pollutant_code(parameter)
+    if parameter not in ARCHIVE_UNITS:
+        return JSONResponse({"error": "unknown pollutant; use pm25, pm10, no2, o3, so2 or co"}, status_code=404)
     snap = json.loads(data_tools.get_city_snapshot(city))
     if "error" in snap:
         return JSONResponse(snap, status_code=404)
@@ -422,7 +425,7 @@ def analysis(city: str = "Delhi"):
     """What changed since last year after allowing for weather, the city's bad spells, and
     early warnings. Precomputed by `python -m vayuanalysis.run`."""
     path = ROOT / "benchmark" / "analysis.json"
-    match = next((c for c in json.loads(data_tools.list_cities()) if c.lower() == city.lower()), None)
+    match = data_tools.city_name(city)
     if match is None or not path.exists():
         return JSONResponse({"error": f"no analysis for '{city}'"}, status_code=404)
     report = json.loads(path.read_text())
@@ -442,7 +445,7 @@ def yoy(city: str = "Delhi", window: int = 7):
     return _tool_response(data_tools.get_year_over_year(city, window))
 
 
-@lru_cache(maxsize=8)
+@data_tools.once(maxsize=8)
 def _yoy_ranking_cached(window: int) -> tuple:
     cities = json.loads(data_tools.list_cities())
     rows = []
@@ -524,7 +527,7 @@ def _archive_concs_from(frame: _Frame, city: str) -> tuple[dict, dict, str] | No
     d = df[df["city"].str.lower() == city.lower()]
     if d.empty:
         return None
-    concs, latest = {}, None
+    levels = {}
     for param, grp in d.groupby("parameter"):
         grp = grp.sort_values("date")
         # Some stations fault into reporting a literal 0.0 for every
@@ -536,9 +539,8 @@ def _archive_concs_from(frame: _Frame, city: str) -> tuple[dict, dict, str] | No
         # zero row if a parameter has literally never had a real reading.
         nonzero = grp[grp["mean"] > 0]
         row = nonzero.iloc[-1] if not nonzero.empty else grp.iloc[-1]
-        concs[param] = float(row["mean"])
-        latest = row["date"] if latest is None or row["date"] > latest else latest
-    return concs, dict(ARCHIVE_UNITS), str(latest.date())
+        levels[param] = (float(row["mean"]), row["date"].date())
+    return data_tools.together(levels), dict(ARCHIVE_UNITS), str(max(day for _, day in levels.values()))
 
 
 def _feed_aqi(city: str, allow_fetch: bool) -> dict | None:
@@ -644,6 +646,7 @@ def _daily_overall(city: str) -> list[dict]:
 
 @app.get("/api/calendar")
 def calendar_api(city: str = "Delhi", year: int | None = None):
+    city = data_tools.city_name(city) or city
     days = _daily_overall(city)
     if not days:
         return JSONResponse({"error": f"no data for city '{city}'"}, status_code=404)
@@ -660,8 +663,8 @@ def export_data(city: str = "Delhi", format: str = "csv"):
     # asking for XML got a CSV file and no hint that XML is unsupported.
     if format not in ("csv", "json"):
         return JSONResponse({"error": f"unsupported format '{format}'; use csv or json"}, status_code=400)
-    df = data_tools._daily()
-    d = df[df["city"].str.lower() == city.lower()][
+    city = data_tools.city_name(city) or city
+    d = data_tools.city_rows(city)[
         ["date", "parameter", "mean", "max", "count", "roll7", "anomaly"]
     ].sort_values(["parameter", "date"])
     if d.empty:
@@ -691,10 +694,13 @@ def alerts_api(city: str | None = None):
     an error, because "no alerts" would read as clean air."""
     if city and not (city := data_tools.city_name(city)):
         return JSONResponse({"error": "no data for this city"}, status_code=404)
-    alerts = get_active_alerts()
+    alerts, about = get_active_alerts(), {}
     if city:
         alerts = [a for a in alerts if a["city"].lower() == city.lower()]
-    return {"count": len(alerts), "alerts": alerts,
+        # an old archive raises no alert, which must not be read as clean air
+        as_of = json.loads(data_tools.get_archive_snapshot(city))["data_as_of"]
+        about = {"data_as_of": as_of, "data_too_old": too_old(as_of)}
+    return {"count": len(alerts), "alerts": alerts, **about,
             "generated_at": datetime.now(timezone.utc).isoformat()}
 
 
@@ -711,12 +717,9 @@ def _air_for_advice(city: str) -> dict[str, dict]:
         out["now"] = {k: now[k] for k in ("aqi", "category", "advice", "dominant", "source")}
     ahead = json.loads(data_tools.get_outlook(city, 3)).get("outlook", [])
     if day := next((d for d in ahead if d["days_from_today"] == 1), None):
-        main = day["main_pollutant"]
-        kind = aqi_category(day["aqi"])
-        out["tomorrow"] = {"aqi": day["aqi"], "category": kind, "dominant": main, "source": "forecast",
+        out["tomorrow"] = {"aqi": day["aqi"], "category": aqi_category(day["aqi"]), "dominant": day["main_pollutant"], "source": "forecast",
                            "range": [day["aqi_low"], day["aqi_high"]],
-                           "advice": advice_level(kind["key"], {main: concentration_for(main, day["aqi"])},
-                                                  {main: "mgm3" if main == "co" else "ugm3"})}
+                           "advice": forecast_advice(day)}
     return out
 
 
@@ -833,6 +836,7 @@ async def ask(body: AskBody, request: Request):
         status = 429 if "faster than" in err else 400
         return JSONResponse({"error": err}, status_code=status)
 
+    session = None
     try:
         session = await _open_session(body.session_id)
         content = types.Content(role="user", parts=[types.Part.from_text(text=question)])
@@ -867,7 +871,7 @@ async def ask(body: AskBody, request: Request):
         log.exception("ask() failed for question=%r", question)
         plain = await asyncio.to_thread(_without_ai, e, question, body)
         if plain:
-            return {"answer": plain[0], "analysis": "", "session_id": session.id, "trace": [],
+            return {"answer": plain[0], "analysis": "", "session_id": session.id if session else None, "trace": [],
                     "extras": [plain[1]] if plain[1] else [], "plain": True}
         return JSONResponse({"error": _friendly_llm_error(e)}, status_code=503)
 

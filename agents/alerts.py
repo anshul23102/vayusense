@@ -5,18 +5,18 @@ and "identify patterns, trends, and anomalies".
 
 Deliberately built on statistics the pipeline already computes and already
 trusts elsewhere: category() and times_who_limit are exactly what
-get_archive_snapshot() already returns per pollutant; the rolling z-score is
-the same column the ingestion pipeline uses to silently drop sensor-fault
-city-days (see benchmark/extend_2026.py's run_pipeline docstring). This
+get_archive_snapshot() already returns per pollutant, and the rolling z-score
+is a column of the same daily table. This
 module adds no new statistics, only a new lens on ones already tested.
 """
 from __future__ import annotations
 
 import json
 from datetime import date
+from threading import Lock
 
 from .aqi import CATEGORIES, category, pollutant_label
-from .tools import _daily, _today, get_archive_snapshot, list_cities
+from .tools import _daily, _today, city_rows, get_archive_snapshot, list_cities
 
 CATEGORY_BREACH = {"moderate", "poor", "very_poor", "severe"}  # AQI 101 and up
 WHO_BREACH_MULTIPLE = 2.0
@@ -30,6 +30,10 @@ ANOMALY_ZSCORE_MIN = 1.5
 ALERT_MAX_AGE_DAYS = 14
 
 _CATEGORY_RANK = {c["key"]: i for i, c in enumerate(CATEGORIES)}
+
+
+def too_old(day: str) -> bool:
+    return not _recent(day)
 
 
 def _recent(day: str) -> bool:
@@ -85,8 +89,7 @@ def _isnan(v) -> bool:
 
 
 def _anomaly_alerts(city: str) -> list[dict]:
-    df = _daily()
-    d = df[df["city"] == city]
+    d = city_rows(city)
     if d.empty:
         return []
     out = []
@@ -112,22 +115,24 @@ def _anomaly_alerts(city: str) -> list[dict]:
 
 
 _last: tuple | None = None  # (data, day, alerts)
+_working = Lock()
 
 
 def get_active_alerts() -> list[dict]:
     """The alerts change only with the data or the day, so they are worked out once for each."""
     global _last
     data, day = _daily(), _today()
-    if _last is None or _last[0] is not data or _last[1] != day:
-        _last = (data, day, _find_alerts())
-    return list(_last[2])
+    with _working:      # visitors who arrive together wait for one answer
+        if _last is None or _last[0] is not data or _last[1] != day:
+            _last = (data, day, _find_alerts())
+        return list(_last[2])
 
 
 def _find_alerts() -> list[dict]:
     """Every current alert across all tracked cities, worst-first.
 
     Sort key: category breaches (ranked severe > very poor > poor >
-    poor) come first for a given city, then WHO breaches by descending
+    moderate) come first for a given city, then WHO breaches by descending
     multiple, then anomalies by descending z-score. Across cities, category
     breaches as a group sort before WHO breaches as a group, which sort
     before anomalies as a group, so the most actionable signal always leads.

@@ -325,7 +325,7 @@
 
 <section class="section reveal" id="yoyRanking">
   <div class="sectionHead"><div class="kicker">Year over year</div><h2>Who's actually improving?</h2>
-    <p class="scoreTxt">Trailing 7-day average AQI vs the same calendar week last year, across all 36 cities, from the real archive: not a live snapshot.</p></div>
+    <p class="scoreTxt">Trailing 7-day average AQI vs the same calendar week last year, for <span id="yoyCount">the</span> cities with enough days in both years, from the archive: not a live snapshot.</p></div>
   <div class="yoyRankGrid" id="yoyRankGrid"></div>
 </section>
 
@@ -626,6 +626,7 @@ async function renderYoyRanking(){
       return `<div class="yoyRow"><div class="cityIconBadge" style="width:34px;height:34px;background:${color}22"><svg style="width:20px;height:20px;color:${color}"><use href="#${cityIcon(r.city)}"/></svg></div>
         <div class="city">${r.city}</div><div class="pctSmall" style="color:${color}">${sign}${r.pct_change}%</div></div>`;
     };
+    $('yoyCount').textContent=`the ${y.cities_compared}`;
     $('yoyRankGrid').innerHTML=`
       <div class="yoyCol"><h3>Most improved</h3>${y.most_improved.map(row).join('')}</div>
       <div class="yoyCol"><h3>Most worsened</h3>${y.most_worsened.map(row).join('')}</div>`;

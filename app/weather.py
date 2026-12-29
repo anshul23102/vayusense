@@ -36,7 +36,7 @@ HOURLY = ("temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_1
           "wind_gusts_10m,uv_index,precipitation,precipitation_probability,weather_code")
 
 # Same city-center coordinates already used for OpenAQ station discovery
-# (ingest/discover_live_locations.py, benchmark/expand_cities.py).
+# (ingest/discover_live_locations.py).
 CITY_COORDS = {
     "Delhi": (28.6139, 77.2090),
     "Mumbai": (19.0760, 72.8777),

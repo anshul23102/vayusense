@@ -8,9 +8,8 @@ from datetime import date, datetime
 
 from agents import tools as data_tools
 from agents.agent import TOOLS
-from agents.aqi import category
-from agents.health_guidance import GUIDANCE
-from agents.weather_tools import get_hourly_weather, get_pollutant_levels, get_week_weather
+from agents.health_guidance import GUIDANCE, forecast_advice
+from agents.weather_tools import MAX_HOURS, get_hourly_weather, get_pollutant_levels, get_week_weather
 
 # Chosen from a list and never typed, so nothing personal is sent or can carry instructions.
 PROFILES = {
@@ -83,7 +82,7 @@ def plain_answer(question: str, city: str | None, profile: str | None) -> tuple[
             card = weather_card or {"type": "card", "kind": "outlook", "data": ahead}
         level = (now.get("advice_level") or {}).get("key")
         if tomorrow and ahead.get("outlook"):       # advice for the day asked about, not for now
-            level = category(ahead["outlook"][0]["aqi"])["key"]
+            level = forecast_advice(ahead["outlook"][0])["key"]
         advice = GUIDANCE[CONDITION_FOR.get(profile or "", "general")].get(level)
     if not lines:
         return None
@@ -116,12 +115,13 @@ def _plain_weather(name: str, asked: str) -> tuple[str, dict] | None:
     """The rain in the hours asked about, or tomorrow's or today's weather."""
     span = NEXT_HOURS.search(asked)
     if span:
-        got = json.loads(get_hourly_weather(name, int(span[1] or 1)))
+        hours = max(1, min(int(span[1] or 1), MAX_HOURS))      # say only what was looked at
+        got = json.loads(get_hourly_weather(name, hours))
         if "error" in got:
             return None
         rain = next(v for k, v in reversed(got.items()) if k.startswith("rain_in_the_next"))
         chance = rain["highest_hourly_chance_pct"]
-        ahead = f"next {span[1]} hours" if span[1] and int(span[1]) > 1 else "next hour"
+        ahead = f"next {hours} hours" if hours > 1 else "next hour"
         text = (f"{name}, {ahead}: {rain['verdict']}"
                 + (f", with a highest hourly chance of {chance}%" if chance is not None else "")
                 + (f" and about {rain['total_mm']} mm in all, most of it around {rain['wettest_hour']}"

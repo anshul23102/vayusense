@@ -249,7 +249,7 @@
     <a class="btn ghost" href="#why">What can you trust?</a>
   </div>
   <div class="searchWrap reveal d4">
-    <input class="searchInput" id="citySearch" type="text" autocomplete="off"
+    <input class="searchInput" id="citySearch" aria-label="Search for a city" type="text" autocomplete="off"
       placeholder="Search one of 36 tracked Indian cities…"
       oninput="filterSearch(this.value)" onfocus="filterSearch(this.value)"
       onkeydown="searchKeydown(event)" role="combobox" aria-expanded="false" aria-autocomplete="list"
@@ -311,7 +311,7 @@
 </section>
 
 <footer>
-  Data: OpenAQ archive (AWS Open Data) · Agents: Google ADK + Gemini<br><br>
+  Data: CPCB's hourly feed, OpenAQ archive (AWS Open Data) · Weather: Open-Meteo · Agents: Google ADK + Gemini<br><br>
   Built solo by <b>Anshul Jain</b> · Team BloodWyrm · Gen AI Academy APAC 2026
 </footer>
 </div>
@@ -512,18 +512,17 @@ function renderShowcase(){
       on identical folds and the loser is shown too.</p></div>`);
   }
   tiles.push(`<div class="showTile reveal d1"><div class="ic"><svg><use href="#ic-signal"/></svg></div>
-    <h3>Air quality calendar</h3><p>Every archived day, for every tracked city, colored by its band on India's
-    CPCB index. Real measured history you can actually scan for patterns, not just a today-snapshot.</p></div>`);
+    <h3>Air quality calendar</h3><p>Every archived day with enough pollutants for an index, colored by its band on India's
+    CPCB scale. Measured history you can scan for patterns, not only today.</p></div>`);
   if(top){
     tiles.push(`<div class="showTile reveal d2"><div class="ic"><svg><use href="#${cityIcon(top.city)}"/></svg></div>
       <h3>${top.city} ranks worst</h3><p>Ranked #1 of ${LANDING_DATA.cities.length} tracked cities in the latest data, at
-      <b style="color:var(--txt)">${top.aqi} AQI (${top.category})</b>, on the same honest basis for every city.
-      Every city is on the dashboard.</p></div>`);
+      <b style="color:var(--txt)">${top.aqi} AQI (${top.category})</b>, by each city's live
+      index where there is one and its latest archived day otherwise. Every city is on the dashboard.</p></div>`);
   }
   tiles.push(`<div class="showTile reveal d3"><div class="ic"><svg><use href="#ic-heart"/></svg></div>
-    <h3>Guidance by condition</h3><p>Instant, rule-based advice for six groups: children, elderly, asthma,
-    heart conditions, outdoor workers, and general, matched to India's AQI categories. Zero added latency: no
-    model call per click.</p></div>`);
+    <h3>Advice for your situation</h3><p>Say who it is for and what you plan, such as a child with asthma cycling to
+    school. Fixed rules decide the advice from the air now or tomorrow. AI is used only to read words you type.</p></div>`);
   grid.innerHTML=tiles.join('');
   document.querySelectorAll('#showcaseGrid .reveal').forEach(el=>io.observe(el));
 }

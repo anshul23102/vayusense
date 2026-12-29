@@ -747,7 +747,7 @@
     <div class="card" id="askCard">
       <div class="eyebrow"><svg class="ic-i"><use href="#ic-chip"/></svg> Ask VayuSense <span class="tag">ADK multi-agent</span><span class="tag">analyst → advisor → checker</span><button type="button" id="newChatBtn" onclick="resetChat()" style="margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:4px 12px;font-size:11px;cursor:pointer;font-family:inherit">New chat</button></div>
       <div id="chat" role="log" aria-live="polite" aria-label="Conversation">
-        <div class="msg bot">Namaste! I analyze millions of readings before I answer. Try a suggestion below, or ask anything.</div>
+        <div class="msg bot">Namaste! Ask me anything about the air or the weather in 36 Indian cities.</div>
       </div>
       <div class="sugg" id="askSugg">
         <button type="button" onclick="preset(this)">Will it rain in Delhi in the next 10 hours?</button>
@@ -774,7 +774,7 @@
 </section>
 
 <div class="foot">
-  Data: OpenAQ archive (AWS Open Data) · GPU: NVIDIA cuDF/RAPIDS · Agents: Google ADK + Gemini ·
+  Data: CPCB's hourly feed, OpenAQ archive (AWS Open Data) · Weather: Open-Meteo · Agents: Google ADK + Gemini ·
   Built solo by <b>Anshul Jain</b> · Team BloodWyrm
 </div>
 </div>
@@ -1093,7 +1093,7 @@ let LAST_TRANSITIONED_CITY=null;
 // The chart comes from an outside library and the slowest requests, so it is drawn on its own:
 // the reading above it must appear with or without it.
 async function renderTrend(myToken,p,asked){
-  const [t,air]=await Promise.all([asked.trend,asked.aqi.catch(()=>({}))]);
+  const [t,air]=await Promise.all([asked.trend,asked.aqi.catch(()=>({}))]),unit=POLL_UNITS[p]||'µg/m³';
   if(myToken!==refreshToken)return;
   // the trend line takes the page's accent; the daily line behind it stays neutral
   const accent=air.aqi===undefined?accentCss(null):accentCss(air.aqi,severityColor(air.aqi));
@@ -1101,8 +1101,8 @@ async function renderTrend(myToken,p,asked){
   if(t.series)renderMomentum(t.series, pollutantLabel(p));
   if(t.series){
     const traces=[
-      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.mean),name:'daily mean',mode:'lines',line:{color:'#a9b4d0',width:1.3},fill:'tozeroy',fillcolor:'rgba(169,180,208,.06)',hovertemplate:'%{x}<br>%{y:.1f} µg/m³<extra></extra>'},
-      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.roll7),name:'7-day trend',mode:'lines',line:{color:accent,width:3},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (7d avg)<extra></extra>'},
+      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.mean),name:'daily mean',mode:'lines',line:{color:'#a9b4d0',width:1.3},fill:'tozeroy',fillcolor:'rgba(169,180,208,.06)',hovertemplate:'%{x}<br>%{y:.1f} '+unit+'<extra></extra>'},
+      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.roll7),name:'7-day trend',mode:'lines',line:{color:accent,width:3},hovertemplate:'%{x}<br>%{y:.1f} '+unit+' (7d avg)<extra></extra>'},
     ];
     let forecastMethod='';
     try{
@@ -1117,7 +1117,7 @@ async function renderTrend(myToken,p,asked){
         traces.push(
           {x:fx,y:fhigh,mode:'lines',line:{width:0},showlegend:false,hoverinfo:'skip'},
           {x:fx,y:flow,mode:'lines',line:{width:0},fill:'tonexty',fillcolor:faded(.12),showlegend:false,hoverinfo:'skip'},
-          {x:fx,y:fy,name:`projected · ${f.method_label||'damped trend'}`,mode:'lines',line:{color:accent,width:2,dash:'dot'},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (projected)<extra></extra>'}
+          {x:fx,y:fy,name:`projected · ${f.method_label||'damped trend'}`,mode:'lines',line:{color:accent,width:2,dash:'dot'},hovertemplate:'%{x}<br>%{y:.1f} '+unit+' (projected)<extra></extra>'}
         );
       }
     }catch(e){}
@@ -1127,7 +1127,7 @@ async function renderTrend(myToken,p,asked){
       margin:narrowChart?{t:6,r:10,b:76,l:38}:{t:6,r:10,b:36,l:42},
       legend:narrowChart?{orientation:'h',y:-0.32,x:0,font:{size:10.5}}:{orientation:'h',y:1.12},
       xaxis:{gridcolor:'rgba(255,255,255,.04)',showspikes:true,spikemode:'across',spikethickness:1,spikecolor:faded(.4),spikedash:'dot'},
-      yaxis:{gridcolor:'rgba(255,255,255,.04)',title:'µg/m³'},
+      yaxis:{gridcolor:'rgba(255,255,255,.04)',title:unit},
       hovermode:'x unified',
       hoverlabel:{bgcolor:'#1c2540',bordercolor:'rgba(255,255,255,.15)',font:{color:'#f3f6fd',family:'Onest',size:12}},
       transition:{duration:250,easing:'cubic-in-out'}},
@@ -1155,7 +1155,7 @@ async function renderTrend(myToken,p,asked){
           `<div class="objCard cardIn" style="flex:1;min-width:150px;animation-delay:${i*40}ms;${m===served?'border-color:color-mix(in srgb,var(--blueSolid) 55%,transparent)':''}">
             <div class="l" style="color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px">${fb.methods[m]}</div>
             <div class="v num" style="font-size:22px;font-weight:650;margin:3px 0">${v}</div>
-            <div class="who ${m===served?'ok':''}" style="font-size:11px;font-weight:600">${m===served?'serving · ':''}MAE µg/m³</div>
+            <div class="who ${m===served?'ok':''}" style="font-size:11px;font-weight:600">${m===served?'serving · ':''}MAE ${POLL_UNITS[p]||'µg/m³'}</div>
             <div style="height:4px;border-radius:99px;background:rgba(255,255,255,.06);margin-top:8px;overflow:hidden">
               <div style="height:100%;border-radius:99px;width:${Math.max(4,v/maxMae*100)}%;background:${m===served?'var(--blueSolid)':'rgba(169,180,208,.4)'};transition:width .6s cubic-bezier(.2,.8,.2,1)"></div>
             </div></div>`).join('');
@@ -1292,7 +1292,7 @@ async function renderTrust(){
     const rows=f?f.rows.map(r=>`${r.date}: ${r.value} (${r.low} to ${r.high})`).join('; '):'';
     $('trustForecast').textContent=!f?'No forecast for this pollutant.'
       :`${pollutantLabel(f.parameter)} forecast by ${f.method}${rows?': '+rows:': none of its days are still ahead'}. `
-        +`${f.range_note[0].toUpperCase()+f.range_note.slice(1)}. ${f.typical_error==null?'There were too few recent days to measure its past miss here.':`Its past typical miss: ${f.typical_error} µg/m³.`}`
+        +`${f.range_note[0].toUpperCase()+f.range_note.slice(1)}. ${f.typical_error==null?'There were too few recent days to measure its past miss here.':`Its past typical miss: ${f.typical_error} ${POLL_UNITS[f.parameter]||'µg/m³'}.`}`
         +(f.stale?' It starts from old data, so it cannot speak for tomorrow.':'');
   }catch(e){ box.style.display='none'; }
 }
@@ -1534,7 +1534,7 @@ function renderAskSuggestions(){
   sugg.innerHTML=computeInitialSuggestions().map(q=>
     `<button type="button" onclick="preset(this)">${esc(q)}</button>`).join('');
 }
-const CHAT_HELLO='<div class="msg bot">Namaste! Ask me anything about the air or the weather in 36 Indian cities: rain in the next hour, tomorrow, one pollutant, a plan for the weekend, or any day since 2018. I show the data behind each answer.</div>';
+const CHAT_HELLO='<div class="msg bot">Namaste! Ask me anything about the air or the weather in 36 Indian cities: rain in the next hour, tomorrow, one pollutant, a plan for the weekend, or a past day. For some cities the days go back to 2018. I show the data behind each answer.</div>';
 function resetChat(){
   if(askBusy)return;
   SESSION_ID=crypto.randomUUID();CHAT_LOG=[];saveChat();
@@ -1662,7 +1662,9 @@ async function renderAlerts(){
     const r=await (await fetch(`/api/alerts?city=${encodeURIComponent(CITY)}`)).json();
     if(myToken!==refreshToken)return;
     if(!r.alerts||!r.alerts.length){
-      list.innerHTML=`<div class="alertEmpty">No active alerts for ${esc(CITY)} right now: AQI is within normal bounds, no WHO guideline breaches, no statistically unusual spikes.</div>`;
+      list.innerHTML=`<div class="alertEmpty">${r.error?'The alerts could not be loaded. Please try again.':r.data_too_old
+        ?`${esc(CITY)}'s latest full day of data is ${r.data_as_of}, too old to raise an alert. This does not mean the air is clean.`
+        :`No alerts for ${esc(CITY)} on its latest archived day: the index was 100 or below, nothing reached twice WHO's guideline, and nothing jumped unusually.`}</div>`;
       return;
     }
     const cat=r.alerts.find(a=>a.type==='category_breach');

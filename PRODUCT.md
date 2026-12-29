@@ -10,19 +10,19 @@ web
 
 ## Users
 
-Two audiences carry equal weight this round. The first is real end users in Indian and APAC cities: parents deciding whether outdoor sports practice is safe this week, school administrators, clinic staff bracing for respiratory admissions, and city or ward officials drafting public advisories. Their context is a rushed moment, often on a phone, needing a straight answer rather than a chart to interpret. The second audience is hackathon judges evaluating the Top 101 refinement submission: they arrive cold, spend a few minutes with the live app, and need the value and the engineering depth (GPU acceleration, grounded multi agent reasoning) to be legible almost immediately.
+People in Indian cities who have to decide something today: parents, schools, clinic staff, anyone who works or exercises outdoors. They are often in a hurry and on a phone, and need a straight answer more than a chart. A second audience reads the project itself: reviewers and interviewers who want to see how a figure was made and how it was tested.
 
 ## Product Purpose
 
-VayuSense turns millions of raw air quality sensor readings into one decision ready answer. It is not another AQI dashboard; it is a decision intelligence layer that converts pollutant data into a plain language safety verdict, a human impact estimate (cigarette equivalent exposure, life expectancy impact), and a grounded, tool using AI recommendation. Success looks like a user closing the app knowing exactly what to do today, and a judge understanding within two minutes why the underlying engineering (NVIDIA RAPIDS acceleration, a Google ADK multi agent pipeline) is not a cosmetic add-on but the thing that makes the decision timely.
+VayuSense turns raw sensor readings into one answer a person can act on: how the air is now, how it is likely to be over the coming week, and what that means for the person asking. Each figure shows its date, how many stations stand behind it and, for a forecast, how far it has missed before. It covers 36 Indian cities. Success is a user leaving with a decision and knowing how sure they can be of it.
 
 ## Positioning
 
-VayuSense is the only air quality tool that proves its own speed and translates pollution into human stakes: a reproducible 37.5x GPU benchmark stands behind every "fresh" data claim, and cigarette equivalent exposure and life expectancy impact stand behind every "this matters" claim. Nothing else in the category shows its receipts on both counts.
+Many sites show an air quality index. VayuSense shows what the index rests on: the age and grade of each reading, the range and past error of each forecast, methods compared in the open including the ones that lost, and an AI chat whose figures are looked up in the data. It does not claim to be the only one or the most accurate. The GPU benchmark in the repository (48.39 times faster than pandas on one snapshot) is a separate experiment: the site does not use a GPU.
 
 ## Brand Personality
 
-Clinical, trustworthy, calm. This is closer to a medical instrument than a consumer app: authority comes from precision and restraint, not urgency theatrics. Severity is communicated through clear data and honest numbers, never through aggressive color, blinking states, or alarmist copy. Calm does not mean soft: a hazardous reading should still land hard, but through the weight of the number itself, not through visual noise.
+Clinical, trustworthy, calm. This is closer to a medical instrument than a consumer app: authority comes from precision and restraint, not urgency theatrics. Severity is communicated through clear data and honest numbers, never through aggressive color, blinking states, or alarmist copy. Calm does not mean soft: a severe reading should still land hard, but through the weight of the number itself, not through visual noise.
 
 ## Anti-references
 
@@ -32,14 +32,14 @@ Explicitly not a generic SaaS dashboard. No hero metric card cliche (big number,
 
 Facts before advice, in the interface as much as in the agent architecture: every screen should let a person see the underlying numbers before it hands them an interpretation, mirroring the Data Analyst then Health Advisor pipeline.
 
-Show the receipts. The GPU benchmark and the grounded agent responses are the project's actual proof points; the design should keep evidence (methodology notes, real timings, real citations to WHO guidelines) visible rather than hiding it behind a polished but unverifiable claim.
+Show the receipts. The trust grades, the published forecast errors and the checked chat answers are the project's proof points; the design should keep evidence (dates, station counts, method notes, citations to official documents) visible rather than hiding it behind a polished but unverifiable claim.
 
 One straight answer over a wall of charts. The product's own pitch is "a straight answer, not a spreadsheet." Resist the pull toward becoming a conventional BI dashboard with charts for their own sake.
 
 Clinical calm over alarmist noise. Severity is conveyed through honest data and typographic weight, not through red flashing UI or aggressive motion.
 
-Serve both audiences without pandering to either. Every surface must read as genuinely useful in a rushed daily moment and be immediately legible and impressive to a judge seeing it cold for the first time.
+Serve both audiences without pandering to either. Every surface must be useful in a rushed daily moment and clear to someone seeing it for the first time.
 
 ## Accessibility & Inclusion
 
-Target beyond baseline WCAG AA toward AAA where feasible: verified color contrast (including the hazardous/safe status colors, which must not rely on hue alone), full keyboard navigation, and screen reader tested markup for the dashboard's data (safety score, human impact figures, trend chart, chat). Every animation needs a `prefers-reduced-motion` alternative. Given the subject matter (health guidance for children, the elderly, and people with respiratory conditions), accessibility here is not a checkbox but part of the product's credibility.
+The target is WCAG AA: readable contrast at every colour the page can take, status never shown by hue alone, full keyboard use, names on every control, and a `prefers-reduced-motion` alternative for every animation. Contrast and control names are checked by script. The site has not been tested by people who use screen readers, so it should not be described as if it had.
