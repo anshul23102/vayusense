@@ -25,14 +25,12 @@ Gen AI Academy APAC 2026, Cohort 2: *"AI for Better Living and Smarter Communiti
 
 - [The problem](#-the-problem)
 - [What VayuSense actually does](#-what-vayusense-actually-does)
-- [Tour: every page, every feature](#-tour-every-page-every-feature)
-  - [Landing page](#1-landing-page-)
-  - [Live dashboard](#2-live-dashboard-dashboard)
-  - [City instrument panel](#3-city-instrument-panel-cityslug)
-  - [Ask VayuSense](#4-ask-vayusense-the-multi-agent-chat)
-- [Architecture](#-architecture)
+- [The three pages](#%EF%B8%8F-the-three-pages)
+- [Architecture](#%EF%B8%8F-architecture)
 - [Multi-agent design (Google ADK + Gemini)](#-multi-agent-design-google-adk--gemini)
+- [How far to trust a number](#-how-far-to-trust-a-number)
 - [The Forecast Bench](#-the-forecast-bench)
+- [Analysis: what changed, and what is coming](#-analysis-what-changed-and-what-is-coming)
 - [GPU benchmark (offline)](#-gpu-benchmark-offline)
 - [The immersive design system](#-the-immersive-design-system)
 - [Technology stack](#-technology-stack)
@@ -40,8 +38,9 @@ Gen AI Academy APAC 2026, Cohort 2: *"AI for Better Living and Smarter Communiti
 - [API reference](#-api-reference)
 - [Testing](#-testing)
 - [Running locally](#-running-locally)
-- [Deployment](#-deployment)
-- [Roadmap](#-roadmap)
+- [Deployment](#%EF%B8%8F-deployment)
+- [Design decisions and known limitations](#%EF%B8%8F-design-decisions-and-known-limitations)
+- [Roadmap](#%EF%B8%8F-roadmap)
 - [Credits](#-credits)
 
 ---
@@ -58,9 +57,9 @@ The raw data to answer these questions already exists in public sensor networks,
 
 | | |
 |---|---|
-| 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
+| 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants. Live readings where a feed has them (34 of the 36 cities on 29 December 2026), otherwise the latest archived day, shown with its date |
 | **Advice for your situation** | Any mix of age, health conditions and plan, for now or tomorrow. Rules decide the verdict and every step links to the Health Ministry or US EPA page behind it. Typed descriptions are read by Gemini, which may add a short checked note but cannot soften the verdict. Emergency words skip the AI and show 112 |
-| 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
+| 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation. Every figure is looked up in the data used, and any that is not found there is named |
 | 📈 **Forecasts that compete in public** | Six forecasting methods, backtested identically. The app serves the blend that did best over a year, or the best-scoring other method where no blend is stored |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
 | 🚨 **Early-warning system** | Category breaches, WHO-guideline exceedances, and statistically detected anomalies surfaced across all 36 cities, worst-first |
@@ -72,7 +71,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | Page | What is on it |
 |---|---|
 | `/` | What the project answers, with Delhi's latest figure, its age, its station count and the forecast's past error, all read from the live endpoints |
-| `/dashboard` | The worst city right now, active alerts, all 36 cities ranked, and year over year |
+| `/dashboard` | The worst city in the latest data, all 36 cities by category, unusual jumps, and the cities that improved or worsened most since last year |
 | `/city/<slug>` | The current index with what it rests on, a trust panel (date, grade, stations, forecast range), alerts, hotspots, pollutants, health guidance, trend and forecast, calendar, forecast bench, analysis and the chat |
 
 The headline index is an estimate from the single latest readings when a city has live data, and is labelled as one: the index itself is defined on 24-hour averages. When there is no live data the page uses the latest archived daily means and gives their date.
@@ -109,7 +108,7 @@ sequenceDiagram
 
     U->>DA: "Is it safe for outdoor sports in Delhi?"
     DA->>T: get_city_snapshot / get_trend / get_forecast / ...
-    T-->>DA: real numbers only, no invented data
+    T-->>DA: figures from the data
     DA-->>DA: writes a facts-only analysis (no advice yet)
     DA->>HA: analysis (via ADK session state, output_key="analysis")
     HA->>FC: draft answer
@@ -168,14 +167,16 @@ Most projects bolt on an ML forecast; VayuSense makes its forecasters **compete 
 
 | # | Method | How it works | Series won |
 |---|---|---|---|
-| 1 | **Weather-aware blend with Chronos-3** | The average of the weather-aware model below and [Chronos-3 mini](https://huggingface.co/amazon/chronos-3-mini), a pretrained forecasting model given the last 180 days and the same weather forecast | **84** |
-| 2 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | 46 |
-| 3 | **Weather-aware gradient boosting** | One model for all cities and pollutants. Predicts the change from today from recent history, the season and the weather forecast for the target day, with a calibrated 80% range | 24 |
-| 4 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 28 |
-| 5 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 21 |
-| 6 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 10 |
+| 1 | **Weather-aware blend with Chronos-3** | The average of the weather-aware model below and [Chronos-3 mini](https://huggingface.co/amazon/chronos-3-mini), a pretrained forecasting model given the last 180 days and the same weather forecast | **77** |
+| 2 | **Naive persistence** | Tomorrow equals today: the baseline every honest evaluation needs | 51 |
+| 3 | **Weather-aware gradient boosting** | One model for all cities and pollutants. Predicts the change from today from recent history, the season and the weather forecast for the target day, with a calibrated 80% range | 26 |
+| 4 | **Transformer (global)** | One 2-layer Transformer encoder (d_model 64, 4 heads, 60-day context) shared across all 36 cities and 6 pollutants, trained offline in PyTorch with a 45-day leakage margin | 25 |
+| 5 | **Damped trend** | Holt's damped-trend (φ=0.85) on the 7-day rolling average, clamped to historical range | 23 |
+| 6 | **Gradient boosting** | scikit-learn `HistGradientBoosting` on lag/rolling-mean/seasonality features, one model per series | 11 |
 
-The local methods are scored on identical held-out days (8 windows of 3 days over the archive's latest 24 days, 27 November to 20 December 2026, the smog season). The app **serves the blend** wherever it is stored, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. In 32 series, gaps in the latest days leave it without a score of its own, and the app says so rather than quote one: for the 19 of them the year-long test covers, its error averaged 7% below "no change" and its range held 83% of the time. On the 181 series recent enough to score it, the blend has a mean error of 6.89 and the weather-aware model 7.28, against 8.27 for naive persistence.
+These are the live site's figures on 29 December 2026. They are worked out again every night, so they move a little; the snapshot in `main` is older and differs.
+
+The methods are scored on identical held-out days: 8 windows of 3 days over the archive's latest 24 days, which at the moment are in the smog season. The app **serves the blend** wherever it is stored, and cites it in the scoreboard (`/api/forecast_bench`), the trend chart and the chat answers. In 39 series, gaps in the latest days leave it without a score of its own, and the app says so rather than quote one. On the 174 series recent enough to score it, the blend has a mean error of 7.14 and the weather-aware model 7.52, against 8.37 for naive persistence. That mean mixes pollutants, so read it as a comparison of methods and not as a typical miss.
 
 ### Brought up to date by today's reading
 
@@ -183,7 +184,7 @@ The archive runs about four days late, so "tomorrow" is really a forecast about 
 
 On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 67% for assuming no change. The full table is in `benchmark/live_correction.json`.
 
-Knowing today also makes tomorrow less uncertain, so the range is narrowed by a width learned on June to November 2025 and scored on the year after. Four days behind, tomorrow's PM2.5 range is 21% narrower and held the actual value 79% of the time, PM10 20% narrower and 79%; the index's own range held 81%. It is not equally good everywhere: across the 228 combinations of pollutant, delay and day ahead, the lowest was 73%.
+Knowing today also makes tomorrow less uncertain, so the range is narrowed by a width learned on June to November 2025 and scored on the year after. Four days behind, tomorrow's PM2.5 range is 21% narrower and held the actual value 79% of the time, PM10 19% narrower and 79%; the index's own range held 81%. It is not equally good everywhere: across the 228 combinations of pollutant, delay and day ahead, the lowest was 73%.
 
 ### Seven days from today
 
@@ -253,15 +254,15 @@ Longer comparisons are not possible fairly: only one station reported in both 20
 
 **Very poor spells.** At least two days with city PM2.5 above 120 µg/m³, allowing one cleaner day between: 294 since 2018.
 
-**Early warning.** A classifier gives the chance of a very poor day one to three days ahead. Its cut-off was chosen on June to November 2025 and tested on December 2025 to December 2026:
+**Early warning.** A classifier gives the chance of a very poor day one to three days ahead. Its cut-off was chosen on June to November 2025 and tested on December 2025 to December 2026. As the live site showed it on 29 December 2026:
 
 | Days ahead | Warnings that came true | Very poor days warned of | First day of a spell warned of |
 |---|---|---|---|
-| 1 | 67% | 71% | 33% |
-| 2 | 63% | 69% | 34% |
-| 3 | 61% | 68% | 33% |
+| 1 | 70% | 66% | 27% |
+| 2 | 65% | 62% | 27% |
+| 3 | 63% | 62% | 27% |
 
-"Very poor today, so very poor tomorrow" does almost as well one day ahead (68% and 68%) but never catches a first day. The warning is better than that rule mainly on first days and further ahead.
+"Very poor today, so very poor tomorrow" does about as well one day ahead (68% and 67%) but never catches a first day. The warning's gain is on first days, of which it still misses nearly three in four, and a little further ahead.
 
 ## ⚡ GPU benchmark (offline)
 
@@ -281,20 +282,18 @@ Every screen shares one language: **the air's actual severity drives the interfa
 
 | Feature | What it does |
 |---|---|
-| 🌈 **Severity color ramp** | Six anchor colors (good → severe) computed once and reused everywhere: ring strokes, alert badges, rail dots, the page's own colours |
+| 🌈 **Severity color ramp** | Six anchor colors (good → severe) computed once and reused everywhere: ring strokes, alert badges, the page's own colours |
 | 🌫️ **Living Atmosphere** | A soft background glow that tints toward the current city's severity color and deepens with scroll depth |
 | 🫁 **Breathing Motion** | The logo and AQI ring pulse faster but *shallower* as air gets worse: labored breathing as a metaphor, not decoration |
 | 🌆 **Smog Vignette** | Screen edges darken with severity: visibility itself as the metaphor, distinct from color or motion |
-| 🧭 **Scroll-driven storytelling** | A chapter rail tracks scroll position through every section (11 stops on the city page, 4 on the dashboard), with header parallax and a scroll-linked atmosphere boost; a mobile chapter pill carries the same orientation below 900px where the rail has no room |
 | 💓 **Live data pulse** | The AQI ring and stat cards glow once, in the current severity color, the instant fresh data actually lands |
 | 🔄 **Smooth city-switch transition** | The whole hero dips and restores on an actual city change, never on a mere pollutant switch |
 | **Page follows the AQI** | Background, panels, buttons, links and the trend line take their colour from the city's index, from a clear green-blue night to a heavy red one, and are checked for readable contrast at every level |
 | 🚨 **Early-warning alerts** | Category breaches, WHO exceedances, and z-score anomalies computed across all 36 cities and surfaced worst-first |
-| 🎯 **Rank-centered ranking window** | The per-city Compare section centers on *that city's* actual rank: comparable neighbors, not an arbitrary top-5 |
-| 🗺️ **Curated landing grid** | The landing page shows the real worst-8 cities right now, not all 36 (that's the dashboard's job), with a clear path to "see all" |
+| 🗺️ **Curated landing grid** | The landing page shows the eight worst cities in the latest data and links to the dashboard for all 36 |
 | 💬 **Live Reasoning Trace** | Ask VayuSense's tool calls render as they actually happen, not batched after the fact |
 
-Every one of these was built from a real, measured signal (AQI, wind, time, rank, scroll position); nothing here is animation for its own sake.
+Every one of these was built from a real, measured signal (AQI, weather, time, scroll position); nothing here is animation for its own sake.
 
 ---
 
@@ -304,7 +303,7 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 <tr><td valign="top">
 
 **Google**
-- Gemini 2.5 Flash: both agents
+- Gemini 2.5 Flash: the analyst and the advisor, and the fact checker when a figure has no source
 - Google ADK: sequential multi-agent orchestration + session memory
 
 </td><td valign="top">
@@ -325,16 +324,17 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 
 **Application layer**
 - FastAPI: backend API + server-rendered pages
-- Jinja2 + vanilla JS + Plotly-style charts: no heavy frontend framework
-- Space Grotesk (headlines/numerals) + IBM Plex Sans (body)
+- Plain HTML, CSS and JavaScript, with Plotly for the trend chart: no frontend framework
+- Onest, one typeface throughout
 - pandas + PyArrow: local data access
-- httpx: request-time OpenAQ live layer, TTL-cached
+- Live readings fetched on request and cached: CPCB's hourly feed first, OpenAQ second
 - Docker: containerized deployment
 
 </td><td valign="top">
 
 **Live context**
-- Open-Meteo: real-time weather + wind per city
+- Open-Meteo: current weather and the week ahead per city
+- CPCB's hourly feed from [data.gov.in](https://www.data.gov.in): the live index
 
 </td><td valign="top">
 
@@ -350,11 +350,15 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 ingest/           Station list for live readings
 benchmark/        cuDF vs pandas GPU benchmark notebook, results, forecast bench
 agents/           ADK agent definitions (analyst, advisor, fact checker), tools, alerts
-app/              FastAPI application: routes, Jinja2 templates, static assets
+app/              FastAPI application: routes, pages, static assets
 data/             Processed datasets (parquet)
 deploy/           Dockerfile and data refresh notes
 docs/             Design specs and README assets
-ml/               Forecast training and backtesting
+ml/               Local forecasters, the Transformer and the bench
+vayudata/         Data build: units, stations, quality flags, daily tables
+vayucast/         Weather-aware model, blend with Chronos-3, live correction, track record
+vayuanalysis/     Weather-adjusted change, very poor spells, early warning
+vayurag/          Official documents and passage search
 tests/            pytest suite (run in CI by .github/workflows/tests.yml)
 render.yaml       Render blueprint for the web service
 ```
@@ -385,11 +389,13 @@ vayusense/
 │   ├── bench.py            # local forecaster training + backtest
 │   └── backtest.py         # rolling-origin backtest harness
 ├── vayudata/               # data build: units, stations, quality flags, fault detector
+├── vayucast/               # weather-aware model, blend, live correction, track record
+├── vayuanalysis/           # weather-adjusted change, spells, early warning
+├── vayurag/                # official documents and passage search
 ├── ingest/                 # station list for live readings
 ├── benchmark/              # GPU benchmark notebook + recorded results
 ├── docs/
-│   ├── deck/                # hackathon submission deck
-│   ├── superpowers/specs/   # every feature's design spec, written before code
+│   ├── superpowers/specs/   # design specs of the larger features
 │   └── readme/              # README banner + assets
 ├── tests/                  # pytest suite
 ├── deploy/Dockerfile
@@ -406,7 +412,7 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/` | GET | Public landing page |
-| `/dashboard` | GET | Main interactive dashboard |
+| `/dashboard` | GET | All cities at a glance |
 | `/city/<slug>` | GET | Dedicated, shareable per-city instrument panel; URL and tab title stay in sync with in-page city switches |
 
 </details>
@@ -420,12 +426,12 @@ vayusense/
 | `/api/aqi?city=` | GET | CPCB AQI (live-preferred, archive fallback), category, sub-AQIs, full national ranking |
 | `/api/snapshot?city=` | GET | Latest pollutant levels, trend, WHO comparison, CPCB AQI |
 | `/api/trust?city=&parameter=` | GET | Date, grade and station count behind each level; forecast range and past error |
-| `/api/calendar?city=&year=` | GET | Per-day AQI for every archived day of a year |
+| `/api/calendar?city=&year=` | GET | AQI for each archived day of a year that has enough pollutants |
 | `/api/yoy?city=` / `/api/yoy_ranking` | GET | Trailing 7-day AQI vs the same week last year, per city and nationally |
 | `/api/trend?city=&parameter=&days=` | GET | Daily + 7-day rolling series for one pollutant |
 | `/api/stations?city=` | GET | Worst pollution hotspots by monitoring station |
 | `/api/alerts?city=` | GET | Early-warning alerts: category breaches, WHO exceedances, anomalies |
-| `/api/export?city=&format=` | GET | Raw archive export, CSV or JSON |
+| `/api/export?city=&format=` | GET | Daily archive export, CSV or JSON |
 
 </details>
 
@@ -451,8 +457,8 @@ vayusense/
 | `/api/health_guidance` | GET | Full rule-based guidance table (6 conditions × 6 categories) |
 | `/api/advice` | POST | Advice for one situation: `city`, `who` (list), `doing`, `day`, and optional `text`. Typed text is not logged |
 | `/api/weather?city=` | GET | Real-time temperature, humidity, wind speed/direction, UV |
-| `/api/wind-grid` | GET | Live wind vector grid for the dashboard's map |
-| `/api/city-coords` | GET | Lat/lon for every tracked city |
+| `/api/weather/forecast?city=` | GET | Weather by the hour and by the day for a week |
+| `/healthz` | GET | Whether the server is up |
 
 </details>
 
@@ -526,7 +532,7 @@ Stated up front because they are the first things worth asking about.
 
 - **The index is India's CPCB National AQI** (Good, Satisfactory, Moderately polluted, Poor, Very poor, Severe), with the breakpoints from the government's [launch release](https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654). It is applied to daily averages, or to single live readings, while CPCB defines it on 24-hour values (8-hour for ozone and carbon monoxide). As CPCB requires, there is no index without three pollutants, one of them PM2.5 or PM10. The 2023 and 2024 archive holds PM2.5 alone, so those years have no index.
 - **Health advice is stricter than the index where WHO's guidelines call for it.** It steps up when a pollutant passes 1, 2, 3.5, 8 or 15 times its WHO 24-hour guideline, and is never milder than the CPCB category.
-- **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). OpenAQ allows 60 requests a minute, so the other cities in the ranking are read in the background and fill in over a few minutes. The archive lags real time by several days.
+- **Live versus archive.** CPCB's hourly feed is asked first. Where it has nothing for a city, a reading from OpenAQ from the last 24 hours is used, and after that the archive (`source` says which). In the archive, a pollutant more than three days older than the city's newest one is left out of the index. OpenAQ allows 60 requests a minute, so the other cities in the ranking are read in the background and fill in over a few minutes. The archive lags real time by several days.
 - **The forecasts are short-horizon statistical projections** (up to 7 days from today). Only the weather-aware model and the blend use weather, and they are only as good as the weather forecast they are given.
 - **The bench has an honest limit.** The error shown for one series comes from its latest 24 days, a small sample. Where the blend is not available, picking the best method on the same folds it was scored on makes that error slightly optimistic.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
@@ -542,7 +548,7 @@ Stated up front because they are the first things worth asking about.
 ## 🙏 Credits
 
 Built solo for the Gen AI Academy APAC Cohort 2 Hackathon by **Anshul Jain** (Team BloodWyrm), IIIT Delhi.
-Air quality data courtesy of the [OpenAQ](https://openaq.org) project · Weather data courtesy of [Open-Meteo](https://open-meteo.com) · State boundaries via [geoBoundaries](https://www.geoboundaries.org) (CC BY 2.5 India).
+Air quality data courtesy of the [OpenAQ](https://openaq.org) project · Weather data courtesy of [Open-Meteo](https://open-meteo.com) · Live index from the Central Pollution Control Board through [data.gov.in](https://www.data.gov.in).
 
 <div align="center">
 

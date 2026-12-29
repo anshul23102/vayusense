@@ -6,7 +6,7 @@ Category keys match agents/aqi.py's CATEGORIES exactly. Each cell is a summary
 line plus concrete Do's and Don'ts, scaled to severity."""
 from __future__ import annotations
 
-from .aqi import CATEGORIES, to_cpcb_unit
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category, concentration_for, to_cpcb_unit
 from .tools import WHO_24H
 
 CONDITIONS = ["general", "children", "elderly", "asthma", "heart", "outdoor_workers"]
@@ -242,6 +242,13 @@ def advice_level(category_key: str, concs: dict[str, float], units: dict[str, st
     raised = level > _KEYS.index(category_key)
     return {"key": _KEYS[level], "label": CATEGORIES[level]["label"],
             "raised_by": {"pollutant": worst, "times_who": times} if raised else None}
+
+
+def forecast_advice(day: dict) -> dict:
+    """The advice level for a day of get_outlook, by the same rule as for the air now."""
+    main = day["main_pollutant"]
+    return advice_level(category(day["aqi"])["key"], {main: concentration_for(main, day["aqi"])},
+                        {main: ARCHIVE_UNITS[main]})
 
 
 def citation() -> str:

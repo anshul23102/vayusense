@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import json
 from datetime import date, datetime, timedelta, timezone
-from functools import lru_cache
+from functools import lru_cache, wraps
 from pathlib import Path
+from threading import RLock
 
 import pandas as pd
 
@@ -37,27 +38,42 @@ STALE_AFTER_DAYS = 3
 IST = timezone(timedelta(hours=5, minutes=30))
 
 from . import nowcast
-from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, concentration_for, daily_index, overall_aqi as _overall_aqi, pollutant_aqi
+from .aqi import ARCHIVE_UNITS, CATEGORIES, category as _aqi_category, concentration_for, daily_index, overall_aqi as _overall_aqi, pollutant_aqi, unit_label
 
 
-@lru_cache(maxsize=1)
+def once(maxsize: int = 1):
+    """lru_cache that also makes callers who arrive together wait for one answer. On its own
+    lru_cache lets each of them do the whole work, which a small server cannot afford."""
+    def wrap(fn):
+        cached, lock = lru_cache(maxsize=maxsize)(fn), RLock()
+
+        @wraps(fn)
+        def call(*args):
+            with lock:
+                return cached(*args)
+        call.cache_clear = cached.cache_clear
+        return call
+    return wrap
+
+
+@once()
 def _daily() -> pd.DataFrame:
     df = pd.read_parquet(DATA_DIR / "daily_city.parquet")
     df["date"] = pd.to_datetime(df["date"])
     return df
 
 
-@lru_cache(maxsize=1)
+@once()
 def _league() -> pd.DataFrame:
     return pd.read_parquet(DATA_DIR / "station_league.parquet")
 
 
-@lru_cache(maxsize=1)
+@once()
 def _forecasts() -> pd.DataFrame:
     return pd.read_parquet(DATA_DIR / "forecasts.parquet")
 
 
-@lru_cache(maxsize=1)
+@once()
 def _bench() -> dict:
     path = Path(__file__).resolve().parent.parent / "benchmark" / "forecast_bench.json"
     return json.loads(path.read_text())
@@ -79,6 +95,39 @@ def city_name(city: str) -> str | None:
     wanted = str(city).strip().lower()
     wanted = OTHER_NAMES.get(wanted, wanted).lower()
     return next((c for c in json.loads(list_cities()) if c.lower() == wanted), None)
+
+
+_CODES = {"ozone": "o3", "carbonmonoxide": "co", "nitrogendioxide": "no2", "sulphurdioxide": "so2",
+          "sulfurdioxide": "so2"}
+
+
+def pollutant_code(name: str) -> str:
+    """The dataset's code for a pollutant however it is written: "PM2.5" and "pm 2.5" are pm25."""
+    plain = str(name).lower().translate(str.maketrans("\u2082\u2083\u2085", "235", " ._-"))
+    return _CODES.get(plain, plain)
+
+
+_places: tuple | None = None  # (data, city in small letters -> its row numbers)
+
+
+def city_rows(city: str) -> pd.DataFrame:
+    """A city's rows of the daily table, without searching the whole table each time."""
+    global _places
+    df, places = _daily(), _places
+    if places is None or places[0] is not df:
+        found = df.groupby("city", observed=True).indices
+        places = _places = (df, {str(c).lower(): rows for c, rows in found.items()})
+    return df.take(places[1].get(city.lower(), []))
+
+
+INDEX_SPREAD_DAYS = 3
+
+
+def together(levels: dict[str, tuple[float, date]]) -> dict[str, float]:
+    """The levels that may share one index: those within a few days of the newest. A pollutant
+    whose monitors went silent months ago says nothing about the day the index is dated."""
+    newest = max(day for v, day in levels.values() if v > 0 or not any(x for x, _ in levels.values()))
+    return {p: v for p, (v, day) in levels.items() if (newest - day).days <= INDEX_SPREAD_DAYS}
 
 
 def get_city_snapshot(city: str) -> str:
@@ -141,12 +190,11 @@ def get_archive_snapshot(city: str) -> str:
 
 
 def _snapshot(city: str, reading: dict | None) -> str:
-    df = _daily()
-    d = df[df["city"].str.lower() == city.lower()]
+    d = city_rows(city)
     if d.empty:
         return json.dumps({"error": f"no data for city '{city}'", "available": json.loads(list_cities())})
     out = {"city": str(d["city"].iloc[0]), "pollutants": {}}
-    concs = {}      # unrounded: rounding twice can move the index by one
+    levels = {}     # unrounded: rounding twice can move the index by one
     for param, grp in d.groupby("parameter"):
         grp = grp.sort_values("date").reset_index(drop=True)
         # Some stations fault into reporting a literal 0.0 for a pollutant
@@ -157,7 +205,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
         nonzero = grp[grp["mean"] > 0]
         last = nonzero.iloc[-1] if not nonzero.empty else grp.iloc[-1]
         last_idx = int(last.name)
-        concs[param] = float(last["mean"])
+        levels[param] = (float(last["mean"]), last["date"].date())
         prev7 = grp["roll7"].iloc[last_idx - 7] if last_idx >= 7 else None
         who = WHO_24H.get(param)
         out["pollutants"][param] = {
@@ -176,6 +224,7 @@ def _snapshot(city: str, reading: dict | None) -> str:
             out["pollutants"][param].update(
                 trust=str(last["trust"]), stations=int(last["n_stations"]),
                 stations_available=int(last["n_available"]))
+    concs = together(levels)
     as_of = max(v["latest_date"] for v in out["pollutants"].values())
     age_days = (_today() - date.fromisoformat(as_of)).days
     out["today"] = str(_today())
@@ -224,11 +273,12 @@ def get_trend(city: str, parameter: str, days: int = 30) -> str:
         parameter: Pollutant code: pm25, pm10, no2, o3, so2, co.
         days: Number of trailing days to return (default 30).
     """
-    df = _daily()
+    city, parameter = city_name(city) or city, pollutant_code(parameter)
     # Clamp before .tail(): a negative value makes pandas drop the first N rows
     # and return the whole remaining history instead of a trailing window.
     days = max(1, min(int(days), 3650))
-    d = df[(df["city"].str.lower() == city.lower()) & (df["parameter"] == parameter)].sort_values("date").tail(days)
+    d = city_rows(city)
+    d = d[d["parameter"] == parameter].sort_values("date").tail(days)
     if d.empty:
         return json.dumps({"error": f"no {parameter} data for {city}"})
     series = [
@@ -236,7 +286,11 @@ def get_trend(city: str, parameter: str, days: int = 30) -> str:
          "roll7": round(float(row["roll7"]), 1)}
         for _, row in d.iterrows()
     ]
-    return json.dumps({"city": city, "parameter": parameter, "series": series})
+    return json.dumps({"city": city, "parameter": parameter, "unit": unit_of(parameter), "series": series})
+
+
+def unit_of(parameter: str) -> str:
+    return unit_label(ARCHIVE_UNITS.get(parameter, "ugm3"))
 
 
 def _damped_fallback(city: str, parameter: str, days: int, d: pd.DataFrame) -> str:
@@ -323,6 +377,7 @@ def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
 
 def _why_served(served: str, winner: str, entry: dict, bench: dict) -> str:
     label, mae = bench["methods"].get(served, served), entry["mae"].get(served)
+    unit = unit_of(entry["parameter"])
     if served == PREFERRED_METHOD and mae is None:
         return (f"Served by {label}, chosen because it had the lowest error of the methods compared "
                 "in a year-long test across all cities and pollutants. This series has too few recent "
@@ -330,25 +385,25 @@ def _why_served(served: str, winner: str, entry: dict, bench: dict) -> str:
     if served == PREFERRED_METHOD:
         text = (f"Served by {label}, chosen because it had the lowest error of the methods compared "
                 f"in a year-long test across all cities and pollutants. On this series' latest "
-                f"held-out days its MAE was {mae} ug/m3 ({bench['fold_scheme']['note']}). ")
+                f"held-out days its MAE was {mae} {unit} ({bench['fold_scheme']['note']}). ")
         if served != winner:
             text += (f"{bench['methods'][winner]} scored lower on those few days "
-                     f"(MAE {entry['mae'][winner]} ug/m3), too few to prefer it. ")
+                     f"(MAE {entry['mae'][winner]} {unit}), too few to prefer it. ")
         return text
     if served == winner:
         return (f"Served by {label}, which beat {len(entry['mae']) - 1} competing methods "
-                f"on held-out backtests of real data (MAE {mae} ug/m3; "
+                f"on held-out backtests of real data (MAE {mae} {unit}; "
                 f"{bench['fold_scheme']['note']}). ")
     return (f"Served by {label}, the best-scoring method with stored forecasts "
-            f"(MAE {mae} ug/m3). {bench['methods'][winner]} scored lower, but no "
+            f"(MAE {mae} {unit}). {bench['methods'][winner]} scored lower, but no "
             "forecast from it is stored for this series. ")
 
 
 def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
     """The stored forecast rows for a series, counted from the last day of DATA (not from today)."""
     days = max(1, min(int(days), REACH))
-    df = _daily()
-    d = df[(df["city"].str.lower() == city.lower()) & (df["parameter"] == parameter)].sort_values("date")
+    d = city_rows(city)
+    d = d[d["parameter"] == parameter].sort_values("date")
     if d.empty:
         return json.dumps({"error": f"no {parameter} data for {city}"})
     if len(d) < 14:
@@ -433,10 +488,12 @@ def _annotate_forecast(payload: dict, days: int | None, upcoming_only: bool) -> 
 def _live_forecast(city: str, parameter: str) -> dict:
     """The stored days, moved by today's government reading where there is one, and no further
     from today than the test found worth showing."""
+    parameter = pollutant_code(parameter)
     raw = json.loads(_get_forecast_unanchored(city, parameter, REACH))
     if raw.get("method") == PREFERRED_METHOD:
         raw["live_update"] = nowcast.bring_up_to_date(raw["city"], parameter, raw["forecast"], raw["last_daily_mean"])
     if "forecast" in raw:
+        raw["unit"] = unit_of(parameter)
         behind = (_today() - date.fromisoformat(raw["last_date"])).days
         last = str(_today() + timedelta(days=nowcast.shown_days(behind)))
         raw["forecast"] = [r for r in raw["forecast"] if r["date"] <= last]
@@ -483,7 +540,7 @@ def get_forecast(city: str, parameter: str, days: int = 3) -> str:
                                       "forecast_had_expected is what the older data led us to expect for now")
     if out["method"] == PREFERRED_METHOD:
         reasons = {r["date"]: r for r in _drivers()
-                   if (r["city"], r["parameter"], r["made_from"]) == (out["city"], parameter, raw["last_date"])}
+                   if (r["city"], r["parameter"], r["made_from"]) == (out["city"], out["parameter"], raw["last_date"])}
         for row in out["forecast"]:
             if row["date"] in reasons:
                 row["why"] = {k: v for k, v in reasons[row["date"]].items() if k not in ("city", "parameter", "date", "made_from")}
@@ -562,7 +619,7 @@ def get_outlook(city: str, days: int = 3) -> str:
                 + ("which should hold about 4 times in 5" if tested_range else "a rough spread from past errors")})
 
 
-@lru_cache(maxsize=1)
+@once()
 def _drivers() -> list[dict]:
     path = Path(__file__).resolve().parents[1] / "benchmark" / "forecast_drivers.json"
     return json.loads(path.read_text()) if path.exists() else []
@@ -593,7 +650,7 @@ def get_track_record(city: str = "") -> str:
     return json.dumps({"year_long_test": tested, "published": out})
 
 
-@lru_cache(maxsize=1)
+@once()
 def _ledger() -> pd.DataFrame:
     return pd.read_parquet(DATA_DIR / "forecast_ledger.parquet")
 
@@ -606,6 +663,7 @@ def get_forecast_bench(city: str, parameter: str) -> str:
         city: City name, e.g. "Delhi".
         parameter: Pollutant code: pm25, pm10, no2, o3, so2, co.
     """
+    city, parameter = city_name(city) or city, pollutant_code(parameter)
     try:
         bench = _bench()
         entry = next((s for s in bench["series"]
@@ -619,7 +677,7 @@ def get_forecast_bench(city: str, parameter: str) -> str:
         except Exception:
             served = None
         return json.dumps({
-            "city": entry["city"], "parameter": parameter,
+            "city": entry["city"], "parameter": parameter, "unit": unit_of(parameter),
             "series": {"winner": entry["winner"], "served": served or entry["winner"], "mae": entry["mae"]},
             "methods": bench["methods"], "fold_scheme": bench["fold_scheme"],
         })
@@ -635,7 +693,7 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
         city: City name.
         top_n: How many stations to return.
     """
-    lg = _league()
+    lg, city = _league(), city_name(city) or city
     # Reachable as an agent tool, so the argument is model-chosen: a negative
     # value would make .head() return everything but the last N rows.
     top_n = max(1, min(int(top_n), 50))
@@ -648,7 +706,7 @@ def get_worst_stations(city: str, top_n: int = 5) -> str:
     return json.dumps([{"station": name(r), "avg_pm25": round(float(r.value), 1)} for r in d.itertuples()])
 
 
-@lru_cache(maxsize=1)
+@once()
 def _daily_index() -> dict[str, list[tuple[date, int]]]:
     """Every city's index for each archived day, oldest first."""
     table = daily_index(_daily())
@@ -671,6 +729,7 @@ def get_year_over_year(city: str, window_days: int = 7) -> str:
     """
     import datetime as _dt
 
+    city = city_name(city) or city
     days = daily_index_for(city)
     if not days:
         return json.dumps({"error": f"no data for city '{city}'"})
@@ -731,6 +790,7 @@ def get_analysis(city: str) -> str:
     """
     if not ANALYSIS_PATH.exists():
         return json.dumps({"error": "analysis not built"})
+    city = city_name(city) or city
     report = json.loads(ANALYSIS_PATH.read_text())
     mine = lambda rows: [r for r in rows if r["city"].lower() == city.lower()]
     changes, warnings = mine(report["trends"]), mine(report["warnings"]["ahead"])

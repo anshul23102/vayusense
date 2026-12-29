@@ -75,7 +75,7 @@ def test_with_no_model_tomorrow_comes_first_and_advice_is_not_repeated(monkeypat
         "aqi": 313, "category": "Very poor", "stations": 57, "as_of": "2026-12-26T17:00:00+05:30"},
         "advice_level": {"key": "very_poor"}}))
     monkeypatch.setattr(chat.data_tools, "get_outlook", lambda c, d: json.dumps({"outlook": [
-        {"date": "2026-12-27", "aqi": 80, "category": "Satisfactory", "aqi_low": 60, "aqi_high": 110}]}))
+        {"date": "2026-12-27", "aqi": 80, "category": "Satisfactory", "main_pollutant": "pm25", "aqi_low": 60, "aqi_high": 110}]}))
     said, _ = chat.plain_answer("Is it safe to run tomorrow?", "Delhi", None)
     assert said.index("80 (Satisfactory)") < said.index("313") and "purifier" not in said
     said, _ = chat.plain_answer("Is it safe to run now?", "Delhi", None)
