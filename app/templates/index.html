@@ -81,18 +81,20 @@
   .navLinks a{color:var(--dim);font-size:12.5px;text-decoration:none;font-family:'Onest';flex:none;transition:color .15s}
   .navLinks a{padding:6px 0}
   .navLinks a:hover{color:var(--txt)}
+  /* Phones and narrow windows keep the desktop bar's two rows. The logo drops its word
+     (still read aloud) so the search and both selects fit beside it. */
   @media(max-width:680px){
-    .navTop{flex-wrap:wrap;row-gap:10px;justify-content:center}
-    nav .right{width:100%;margin-left:0;flex-wrap:wrap}
-    .navSearchWrap{flex:1 1 100%}
-    .navSearchInput{width:100%;box-sizing:border-box}
-    #citySel,#paramSel{flex:1;min-width:0}
-    /* .navTop wraps onto two lines here (search+selects below the logo),
-       making the whole floating nav noticeably taller -- confirmed live,
-       the desktop .shell padding-top left the nav overlapping content
-       below it at this width. */
-    .shell{padding-top:242px}
+    nav{padding:10px 14px}
+    .navTop{gap:10px}
+    .logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    nav .right{flex:1;min-width:0;margin-left:0}
+    .navSearchWrap{flex:1 1 0;min-width:0}
+    nav .navSearchInput{width:100%;box-sizing:border-box}
+    #citySel{flex:1 1 0;min-width:0}
+    #paramSel{flex:none}
   }
+  /* no room for the search: the city list beside it holds the same cities */
+  @media(max-width:480px){.navSearchWrap{display:none}}
   html{scroll-behavior:smooth}
   nav .right{margin-left:auto;display:flex;gap:10px;align-items:center}
   select{background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);border-radius:12px;
@@ -119,7 +121,6 @@
 
   .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
   .section{border-top:1px solid var(--line);padding:36px 0 6px;margin-top:10px;scroll-margin-top:135px}
-  @media(max-width:680px){.section{scroll-margin-top:225px}}
   .objCard{position:relative;padding:16px;border-radius:14px;background:rgba(255,255,255,.035);
     border:1px solid var(--line);transition:background .2s,transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
     transform-style:preserve-3d;will-change:transform;appearance:none}
@@ -415,7 +416,7 @@
   .advChip[aria-pressed="true"]{color:var(--txt);font-weight:600;border-color:var(--blueSolid);
     background:color-mix(in srgb,var(--blueSolid) 18%,transparent)}
   .advChip:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
-  .advOut{min-height:320px;scroll-margin-top:245px;transition:opacity .18s}
+  .advOut{min-height:320px;scroll-margin-top:150px;transition:opacity .18s}
   .advOut.busy{opacity:.5}
   .advOut h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance;margin:0 0 8px}
   .advOut h4{font-size:13px;font-weight:600;margin:22px 0 4px}
