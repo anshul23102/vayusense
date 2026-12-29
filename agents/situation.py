@@ -10,12 +10,13 @@ import re
 from functools import lru_cache
 
 from .checker import check
-from .model import FALLBACKS, MODEL
+from .model import FALLBACKS, MODEL, key_refused
 from .personal_advice import LEVELS, PEOPLE, PLANS, verdict_for
 
 log = logging.getLogger("vayusense.situation")
 MAX_TEXT = 300
 PATIENCE = 12            # seconds for each model; the rules' advice is ready without it
+LONGEST = 20             # and for all of them together, since someone is waiting
 
 SCHEMA = {
     "type": "OBJECT",
@@ -85,10 +86,14 @@ def _client():
 async def _generate(prompt: str) -> dict:
     from google.genai import errors, types
     config = types.GenerateContentConfig(temperature=0.2, response_mime_type="application/json", response_schema=SCHEMA)
-    problem = None
+    problem, clock = None, asyncio.get_running_loop().time
+    end = clock() + LONGEST
     for name in dict.fromkeys([MODEL, *FALLBACKS]):
+        left = end - clock()
+        if problem and left < 0.01:
+            break
         try:
-            got = await asyncio.wait_for(_client().aio.models.generate_content(model=name, contents=prompt, config=config), PATIENCE)
+            got = await asyncio.wait_for(_client().aio.models.generate_content(model=name, contents=prompt, config=config), min(PATIENCE, left))
             out = json.loads(got.text or "")
             if isinstance(out, dict):
                 return out
@@ -96,6 +101,8 @@ async def _generate(prompt: str) -> dict:
         except (errors.APIError, asyncio.TimeoutError, ValueError) as e:
             problem = e
             log.warning("%s could not read a situation (%s)", name, type(e).__name__)     # never the text itself
+            if key_refused(e):
+                break
     raise problem
 
 

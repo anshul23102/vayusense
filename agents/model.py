@@ -20,6 +20,13 @@ LONGEST_WAIT = 20        # seconds worth waiting for a per-minute quota to free 
 LAST_PATIENCE = 45       # and when none can; also the longest pause allowed inside an answer
 
 
+def key_refused(error: Exception) -> bool:
+    """Google turned the API key down, or there is none. No other model would answer either."""
+    if isinstance(error, errors.APIError):
+        return error.code in (401, 403) or (error.code == 400 and "api key" in str(error).lower())
+    return isinstance(error, ValueError) and "no api key" in str(error).lower()
+
+
 def _says_something(response) -> bool:
     parts = (response.content and response.content.parts) or []
     return any(p.function_call or (p.text and not p.thought) for p in parts)
