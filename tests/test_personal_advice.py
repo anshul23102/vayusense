@@ -95,6 +95,43 @@ def test_plain_words_are_understood_without_a_model(text, who, doing):
     assert (set(got["who"]), got["doing"]) == (who, doing)
 
 
+AGES = {"under5", "child", "older"}
+
+
+@pytest.mark.parametrize("text, age", [
+    ("My mother is 68 and has asthma. She wants to walk to the market.", "older"), ("I'm 72", "older"), ("I am 65, want to jog", "older"),
+    ("My dad, 70, has COPD", "older"), ("my father (81) wants to walk", "older"), ("mother 68 asthma", "older"),
+    ("She does not smoke and is 68", "older"), ("he's almost 75 now", "older"), ("Ramesh is 70", "older"), ("aged 66", "older"),
+    ("age: 63, diabetic", "older"), ("she is sixty eight", "older"), ("my uncle just turned sixty", "older"), ("she is in her late 70s", "older"),
+    ("someone over 60", "older"), ("65-year-old man", "older"), ("80 years, heart patient", "older"), ("meri maa 68 saal ki hai", "older"),
+    ("papa ki umar 70 hai", "older"), ("her blood pressure is high and she is 68", "older"), ("My aunt is 60", "older"),
+    ("Priya is 9 and wants to play", "child"), ("he is 17", "child"), ("ten year old playing football", "child"), ("beta 8 saal ka hai", "child"),
+    ("Aarav is 3", "under5"), ("two year old at the park", "under5"), ("18 months old", "under5"),
+    ("he will be 70 soon", "older"), ("my 7yo has a football match", "child"), ("he is 2.5 years old", "under5")])
+def test_an_age_is_understood_however_it_is_written(text, age):
+    assert set(advice.read_words(text)["who"]) & AGES == {age}
+
+
+@pytest.mark.parametrize("text", [
+    "The AQI in Delhi is 68, can I walk?", "PM2.5 is 68", "it is 68 today", "the temperature is 9", "she is 68 kg", "my wife is 5 months pregnant",
+    "the market is 10 km away", "my office is 10 minutes away", "her oxygen is 92", "his weight is 70", "I am 35 and healthy", "I am 59",
+    "my wife is 30", "we are 4 friends", "run at 6 pm", "I have lived here for 8 years", "she is one of the runners", "his BP is 90", "my father 10 km walk",
+    "I walk 70 minutes", "a 5 km run", "is 100% humidity bad", "she is 18", "the meeting is at 7",
+    "The risk is 3 out of 5?", "is 65 a safe index?", "my bus is 5 stops away", "the ride is 15 rupees"])
+def test_other_numbers_are_not_taken_for_ages(text):
+    assert not set(advice.read_words(text)["who"]) & AGES
+
+
+def test_two_ages_are_both_understood():
+    assert set(advice.read_words("my kids are 3 and 7")["who"]) == {"under5", "child"}
+
+
+def test_a_missed_age_no_longer_softens_the_advice_without_a_model(monkeypatch):
+    _busy(monkeypatch)
+    got = client.post("/api/advice", json={"city": "Delhi", "text": "My mother is 68 and has asthma. She wants to walk to the market."}).json()
+    assert got["who"] == ["older", "asthma"] and got["read_by"] == "words" and got["headline"] == "Stay indoors"
+
+
 @pytest.mark.parametrize("text, urgent", [
     ("my dad has chest pain", True), ("I can\u2019t breathe", True), ("her lips are turning blue", True),
     ("he fainted", True), ("no chest pain, just a cough", False), ("I want to walk", False)])

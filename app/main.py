@@ -35,7 +35,7 @@ from pydantic import BaseModel, Field
 from agents.alerts import get_active_alerts
 from agents import checker
 from agents.agent import root_agent
-from agents.model import BUSY
+from agents.model import BUSY, key_refused
 from agents import more_tools, personal_advice, situation
 from agents import tools as data_tools
 from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_category, overall_aqi,
@@ -788,6 +788,8 @@ def _friendly_llm_error(e: Exception) -> str:
     msg = str(e)
     if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
         return "VayuSense is getting a lot of questions right now (API rate limit). Please wait a few seconds and try again."
+    if key_refused(e):
+        return "The AI is not available right now. Name one of the 36 cities and you will get an answer from the data."
     return "Something went wrong answering that question. Please try again in a moment."
 
 
@@ -807,7 +809,7 @@ def _validate_ask(body: AskBody, request: Request) -> str | None:
 
 def _without_ai(e: Exception, question: str, body: AskBody) -> tuple[str, dict | None] | None:
     """An answer written from the data when no model is available; other faults stay faults."""
-    if not (isinstance(e, asyncio.TimeoutError) or getattr(e, "code", None) in BUSY):
+    if not (isinstance(e, asyncio.TimeoutError) or getattr(e, "code", None) in BUSY or key_refused(e)):
         return None
     try:
         return chat.plain_answer(question, body.city, body.profile)

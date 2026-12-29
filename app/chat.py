@@ -91,7 +91,7 @@ def plain_answer(question: str, city: str | None, profile: str | None) -> tuple[
         card = advice = None       # one city's chart or advice would look like the whole answer
     if advice:
         lines.append(". ".join(advice["dos"] + advice["donts"]) + ".")    # the summary repeats these
-    return "\n\n".join(["The AI model is busy, so this is the data itself, without the AI.", *lines]), card
+    return "\n\n".join(["The AI model is not available right now, so this is the data itself, without the AI.", *lines]), card
 
 
 def _plain_levels(name: str, wanted: list[str]) -> tuple[str, dict] | None:

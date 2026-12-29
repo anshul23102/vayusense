@@ -118,11 +118,11 @@ SIGNS = [
 EMERGENCY = "Severe trouble breathing, chest pain, fainting or sudden weakness on one side: call 112 at once."
 MOST_STEPS = 7
 
-# The words people use, in English and Hindi written in English letters
+# The words people use, in English and Hindi written in English letters. Ages: _ages below
 WORDS = {
-    "under5": r"bab(?:y|ies)|infants?|newborns?|toddlers?|bachcha|[0-4][ -]?(?:years?|yrs?|yr|y/?o)[ -]?olds?|\d{1,2}[ -]?months?[ -]?olds?",
-    "child": r"child(?:ren)?|kids?|son|daughter|teen(?:ager)?s?|students?|pupils?|bachche|(?:[5-9]|1[0-7])[ -]?(?:years?|yrs?|yr|y/?o)[ -]?olds?",
-    "older": r"elderly|senior citizens?|old age|grand(?:mother|father|parents?|ma|pa)|dad[ai]|nan[ai]|(?:[6-9]\d|10\d)[ -]?(?:years?|yrs?|yr|y/?o)(?:[ -]?olds?)?",
+    "under5": r"bab(?:y|ies)|infants?|newborns?|toddlers?|bachcha|\d{1,2}[ -]?months?[ -]?olds?",
+    "child": r"child(?:ren)?|kids?|son|daughter|teen(?:ager)?s?|students?|pupils?|bachche",
+    "older": r"elderly|senior citizens?|old age|grand(?:mother|father|parents?|ma|pa)|dad[ai]|nan[ai]",
     "pregnant": r"pregnan\w*|expecting a baby|garbhvati",
     "asthma": r"asthma\w*|inhaler|dama",
     "lung": r"copd|bronchitis|emphysema|tb|tuberculosis|lung (?:disease|problem|condition|fibrosis|cancer)|fibrosis|bronchiectasis|sleep apn\w+",
@@ -157,10 +157,51 @@ def _said(words: str, text: str) -> bool:
     return any(not NOT.search(re.split(r"[,.;]|\bbut\b", text[:m.start()])[-1]) for m in re.finditer(rf"\b(?:{words})\b", text))
 
 
+ONES = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+NUMBER = re.compile(rf"\b(?:({'|'.join(TENS)})(?:[ -]({'|'.join(ONES[:9])}))?|({'|'.join(ONES)}))\b")
+YEARS = r"(?:years?|yrs?|y/?o)"
+PERSON = (r"mothers?|mom|mum|mummy|maa|fathers?|dad|papa|parents?|wife|husband|sons?|daughters?|beta|beti|child|children|kids?|boys?|girls?|"
+          r"brothers?|sisters?|uncles?|aunt(?:y|ie)?s?|friends?|neighbou?rs?|man|woman|lady|patients?|people|person|someone|adults?|in-law")
+ABOUT = r"(?:(?:now|only|just|about|around|almost|nearly|already|over|above|past) ){0,2}"
+# a number followed by one of these counts something else
+NOT_AGE = (r"(?![\d%\u00b0/:]|\.\d|,\d{3}|-\d| ?(?:km|kms|k|m|metres?|meters?|miles?|min|mins|minutes?|hours?|hrs?|days?|weeks?|months?|degrees?|"
+           r"celsius|kg|kgs|kilos?|lbs?|cm|ft|feet|am|pm|o'?clock|times|people|persons|friends|of|of us|percent|aqi|ug|mg|steps|rounds|laps|stops?|stations?|rupees|rs|out of|to \d+)\b)")
+AGE = [re.compile(p) for p in (
+    rf"\bage(?:d| is| of)?:? {ABOUT}(\d{{1,3}})\b{NOT_AGE}",
+    r"\bum(?:a)?r (?:hai )?(\d{1,3})\b",
+    r"\b(\d{1,3}) ?(?:saal|sal|baras|varsh) (?:ki|ka|ke|hai)\b",
+    rf"\b(?:{PERSON})(?: is| are)?,? ?\(?{ABOUT}(\d{{1,3}})\b{NOT_AGE}(?:(?: and| &|,) (\d{{1,3}})\b{NOT_AGE})?")]
+IS_AGE = re.compile(rf"(?:\b(?:is|are|am|was|will be|turn(?:s|ed|ing)?|im)|'(?:s|m|re)) {ABOUT}(\d{{1,3}})\b{NOT_AGE}(?:(?: and| &|,) (\d{{1,3}})\b{NOT_AGE})?")
+MEASURED = re.compile(r"\b(?:aqi|air|index|pm ?\d*|temperature|temp|humidity|oxygen|spo2|saturation|reading|ozone|speed)\b|"
+                      r"(?:\b(?:it|that|this|there|we|today|time|bp|pressure|sugar|level|weight|height|pulse|rate|score|limit|number|risk|chance|cost|price|distance)|\d) ?$")
+
+
+def _ages(text: str) -> set[str]:
+    """The age groups in a sentence: "is 68", "aged 68", "my father, 68", "68 saal ki". A number
+    that measures something else (an index, a weight, a distance) is left alone."""
+    def digits(m):
+        tens, ones, small = m.groups()
+        return str((TENS.index(tens) + 2) * 10 + (ONES.index(ones) + 1 if ones else 0) if tens else ONES.index(small) + 1)
+    text = NUMBER.sub(digits, text)
+    found = [n for p in AGE for m in p.finditer(text) for n in m.groups() if n]
+    for m in IS_AGE.finditer(text):
+        if m.start() and not MEASURED.search(re.split(r"[,;]|\.\s|\b(?:and|but|who)\b", text[:m.start()])[-1]):
+            found += [n for n in m.groups() if n]
+    groups = {"under5" if int(n) < 5 else "child" if int(n) < 18 else "older" for n in found if int(n) < 18 or 60 <= int(n) <= 110}
+    for group, number in (("under5", r"[0-4](?:\.\d)?"), ("child", r"(?<!\d\.)(?:[5-9]|1[0-7])")):
+        if _said(rf"{number}[ -]?(?:{YEARS}[ -]?olds?|y/?o)", text):
+            groups.add(group)
+    if _said(rf"(?:[6-9]\d|10\d)[ -]?{YEARS}(?:[ -]?olds?)?|in (?:his|her|their|my) (?:early |mid |late |mid-)?(?:[6-9]0'?s|sixties|seventies|eighties|nineties)", text):
+        groups.add("older")
+    return groups
+
+
 def read_words(text: str) -> dict:
     """The people, plan and day in a sentence, found by plain word matching."""
     said = text.lower().replace("\u2019", "'")
-    who = [k for k, words in WORDS.items() if _said(words, said)]
+    ages = _ages(said)
+    who = [k for k, words in WORDS.items() if k in ages or _said(words, said)]
     doing = next((k for k, words in DOING.items() if _said(words, said)), None)
     return {"who": who, "doing": doing, "day": "tomorrow" if re.search(r"\btomorrow|\bkal\b", said) else None}
 
