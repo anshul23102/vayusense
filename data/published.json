@@ -1,13 +1,14 @@
 {
- "commit": "32a4042575d9b6a4174f82f500c5bd142e1e7c27",
+ "commit": "5788c86db0f04360e03f6250ad4777cc79907518",
  "files": {
   "data/processed/daily_city.parquet": "03dbbbf138553d1f8aab61c12c6fb93175b7f6b842d162d50d52489885062491",
   "data/processed/station_league.parquet": "303081ebc79fdc74fb09657d2f059731f7e45b96e2e332177511caeaf68a3342",
-  "data/processed/forecasts.parquet": "0c41093ec5a34c2ffb598948efd0b215fb3f89937c70eb257bfcd4b9e8bee12e",
-  "data/processed/weather_days.parquet": "b1cc674b4df8b9a3f11148b9d09dc76a737299123b9fe9e21098d3589fd8a96c",
-  "benchmark/forecast_bench.json": "f343088b2fadb1d3bb7f8a832c8d1f50838b53c98f9866215d8bcc3f46935c18",
-  "benchmark/analysis.json": "6e765c69b640f68ca0f2c8a81364b3e0541e7d6f5c5301c62bd5c1e14674d279",
-  "benchmark/forecast_drivers.json": "99bdf06dda322b23960ccdfcaecc24c5f4e02e66f552e4e6489473651317880c",
-  "data/processed/forecast_ledger.parquet": "115d149666e1c1d2a06d15b5649db33a4d6c7203d47583939f6cdc853e439bb7"
+  "data/processed/forecasts.parquet": "3defafe66313e33bd45f681d6eb130ce1505b3ad83069cf4806b06376e89cf5e",
+  "data/processed/weather_days.parquet": "d6953555bee8937b69203c5b1f42cc17d2399c462e1e6f9e9dcf73b98bd67d3e",
+  "benchmark/forecast_bench.json": "eda3050145d7b359ae97feb352921aea6e87007e67aba1e5e979dbc0a5f4dbe4",
+  "benchmark/analysis.json": "57d460e4967a4014f630071ac1e4c33d8972de9b711a711c624fab63c6331d86",
+  "benchmark/forecast_drivers.json": "93b51ffc3607d896327ad827cce130f8ce9df1191e41f6fab8e0f9b89e497dcd",
+  "data/processed/forecast_ledger.parquet": "0221ab9bbfe6bd839ef802c8bdd263143559fca7665902cdfbb1f0739cba42fd",
+  "data/processed/weather_hours.parquet": "d4fa2ae83d4a5d1ec2a7da4126d128a323024ad5fc2f046182898440c327eede"
  }
 }
