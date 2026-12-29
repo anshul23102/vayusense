@@ -228,6 +228,7 @@
   .askrow{display:flex;gap:10px;margin-top:14px}
   .askrow .askMic{background:transparent;border:1px solid var(--line);color:var(--dim);box-shadow:none;font-weight:500}
   .askrow .askMic.on{color:var(--txt);border-color:var(--blueSolid)}
+  .micNote{font-size:12px;color:var(--dim);margin-top:8px} .micNote:empty{margin:0}
   .askrow input{min-width:0}
   @media(max-width:620px){#ask .askrow{flex-wrap:wrap}#ask .askrow input{flex:1 0 100%}#ask .askrow button{flex:1;min-height:44px}#chat .msg{max-width:94%}}
   .askFor{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;font-size:12px;color:var(--dim)}
@@ -758,6 +759,7 @@
         <button type="button" class="askMic" id="askMic" onclick="toggleMic()" aria-pressed="false" hidden>Speak</button>
         <button type="button" id="askBtn" onclick="askBusy?stopAsk():ask()">Ask →</button>
       </div>
+      <p class="micNote" id="micNote" role="status"></p>
       <div class="askFor"><label for="askProfile">Advice for</label>
         <select id="askProfile" onchange="saveChat()">
           <option value="">anyone</option><option value="me">a healthy adult</option><option value="child">a child</option>
@@ -1676,22 +1678,41 @@ async function renderAlerts(){
 }
 let ASK_ABORT=null;
 function stopAsk(){if(ASK_ABORT)ASK_ABORT.abort()}
-// Speech is turned into text by the browser itself; nothing is recorded here.
+// The browser turns speech into text; this site never receives the sound. The words land in the
+// question box to be read first, and are only sent with Ask.
 let MIC=null;
+const MIC_HINT='Listening. Your browser turns speech into text, and some browsers send the sound to their maker to do it.';
+const MIC_ERRORS={'not-allowed':'The microphone is blocked. Allow it for this site in your browser, then press Speak again.',
+  'service-not-allowed':'This browser does not allow speech here. Please type your question.',
+  'audio-capture':'No microphone was found. Please type your question.',
+  'no-speech':'Nothing was heard. Press Speak to try again.',
+  'network':'Speech needs a connection and could not reach its service. Please type your question.',
+  'language-not-supported':'Speech is not available in your browser\'s language. Please type your question.'};
+function micNote(text){$('micNote').textContent=text}
+function dropMic(){   // stop listening and ignore anything still to come
+  const mic=MIC;MIC=null;
+  const b=$('askMic');b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='Speak';micNote('');
+  if(mic)mic.abort();
+}
 function toggleMic(){
   if(MIC){MIC.stop();return}
   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-  MIC=new Speech();MIC.lang=navigator.language||'en-IN';MIC.interimResults=true;
-  const b=$('askMic');const off=()=>{MIC=null;b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='Speak'};
-  MIC.onresult=e=>{$('q').value=[...e.results].map(r=>r[0].transcript).join('')};
-  MIC.onend=()=>{off();$('q').focus()};MIC.onerror=off;
-  b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent='Listening';MIC.start();
+  const mic=MIC=new Speech(),b=$('askMic'),typed=$('q').value.trim();
+  let trouble='';
+  mic.lang=navigator.language||'en-IN';mic.interimResults=true;
+  mic.onresult=e=>{if(MIC!==mic)return;
+    $('q').value=[typed,[...e.results].map(r=>r[0].transcript).join('').trim()].filter(Boolean).join(' ').slice(0,$('q').maxLength)};
+  mic.onerror=e=>{if(e.error!=='aborted')trouble=MIC_ERRORS[e.error]||'Speech did not work this time. Please type your question.'};
+  mic.onend=()=>{if(MIC!==mic)return;MIC=null;dropMic();micNote(trouble);if(!trouble)$('q').focus()};
+  b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent='Listening';micNote(MIC_HINT);
+  try{mic.start()}catch(e){dropMic();micNote('Speech did not work this time. Please type your question.')}
 }
 if(window.SpeechRecognition||window.webkitSpeechRecognition)$('askMic').hidden=false;
 function msgTool(label,run){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>run(b);return b}
 async function ask(){
   if(askBusy)return;
   const q=$('q').value.trim();if(!q)return;
+  if(MIC)dropMic();
   askBusy=true;
   $('q').value='';$('askBtn').textContent='Stop';ASK_ABORT=new AbortController();
   const extras=[];
