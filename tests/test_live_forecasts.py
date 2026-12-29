@@ -159,6 +159,40 @@ def test_the_outlook_gives_the_index_for_each_day_ahead(four_days_late):
         assert set(d["why"]["effect_pct"]) == set(drivers.GROUPS)
 
 
+def test_all_seven_days_are_shown_with_how_each_did_in_the_test(four_days_late):
+    days = json.loads(tools.get_outlook("Delhi", 7))["outlook"]
+    assert [d["days_from_today"] for d in days] == list(range(1, 8))
+    assert all(d["tested"]["right_category_pct"] > d["tested"]["same_as_today_pct"] for d in days)
+
+
+def test_a_day_that_did_not_pass_the_test_is_never_shown(four_days_late, monkeypatch):
+    monkeypatch.setattr(nowcast, "shown_days", lambda behind=0: 2)
+    assert [d["days_from_today"] for d in json.loads(tools.get_outlook("Delhi", 7))["outlook"]] == [1, 2]
+
+
+@pytest.mark.parametrize("behind,reach", [(5, 7), (7, 6), (9, 4), (10, 0)])
+def test_a_later_archive_reaches_less_far_and_an_untested_one_not_past_today(monkeypatch, behind, reach):
+    end = date.fromisoformat(json.loads(tools._get_forecast_unanchored("Delhi", "pm25", 13))["last_date"])
+    monkeypatch.setattr(tools, "_today", lambda: end + timedelta(days=behind))
+    last = max(r["date"] for r in tools._live_forecast("Delhi", "pm25")["forecast"])
+    assert last == str(end + timedelta(days=behind + reach))
+
+
+def test_no_index_is_given_past_the_day_the_particle_forecast_ends(four_days_late, monkeypatch):
+    whole = tools._live_forecast
+
+    def shorter(city, parameter):
+        raw = whole(city, parameter)
+        return {**raw, "forecast": raw["forecast"][:-3]} if parameter == "pm25" else raw
+    monkeypatch.setattr(tools, "_live_forecast", shorter)
+    assert len(json.loads(tools.get_outlook("Delhi", 7))["outlook"]) == 4
+
+
+def test_the_correction_covers_seven_days_however_late_the_archive():
+    got = json.loads(lc.TABLE.read_text())
+    assert all(f"{g}-{g + n}" in got["shares"]["pm25"] for g in range(1, lc.MAX_GAP + 1) for n in range(1, 8) if g + n <= 13)
+
+
 def test_the_outlook_refuses_an_unknown_city_and_a_forecast_that_has_run_out(monkeypatch):
     assert "error" in json.loads(tools.get_outlook("Atlantis"))
     end = tools._daily()["date"].max().date()

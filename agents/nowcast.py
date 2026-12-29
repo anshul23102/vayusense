@@ -43,7 +43,7 @@ def bring_up_to_date(city: str, parameter: str, rows: list[dict], last_value: fl
     if now <= 0 or abs(miss) > LIMIT:
         return None
     for h, row in enumerate(rows, 1):
-        if h > gap:
+        if h > gap and f"{gap}-{h}" in shares:       # further than that was never tested
             offset, share = shares[f"{gap}-{h}"]
             for key in ("value", "low", "high"):
                 row[key] = round(float(correct(row[key], offset, share, miss)), 1)
@@ -60,6 +60,31 @@ def _cut(parameter: str, gap: int) -> int | None:
     found = next((r for r in _table().get("test", []) if r["parameter"] == parameter
                   and r["gap"] == gap and r["days_after_today"] == 1), None)
     return round(100 * (1 - found["mae_corrected"] / found["mae_forecast"])) if found else None
+
+
+WEEK = TABLE.with_name("week_ahead.json")
+
+
+@lru_cache(maxsize=1)
+def _week() -> dict:
+    return json.loads(WEEK.read_text()) if WEEK.exists() else {}
+
+
+def _tested(days_behind: int) -> dict:
+    """The test for an archive that many days behind; up to five is the ordinary case."""
+    return _week() if days_behind <= 5 else _week().get("late", {}).get(str(days_behind), {"shown_days": 0})
+
+
+def shown_days(days_behind: int = 0) -> int:
+    """How many days from today passed the test (benchmark/week_ahead_score.py), so may be shown."""
+    return _tested(days_behind).get("shown_days", 3)
+
+
+def day_accuracy(days_from_today: int, days_behind: int = 0) -> dict | None:
+    """How the index forecast for that many days ahead did over the test year."""
+    row = next((r for r in _tested(days_behind).get("days", []) if r["days_from_today"] == days_from_today), None)
+    return row and {k: row[k] for k in ("right_category_pct", "within_one_category_pct", "same_as_today_pct",
+                                        "typical_error", "range_held_pct", "poor_or_worse_days_foreseen_pct")}
 
 
 def index_test() -> dict | None:

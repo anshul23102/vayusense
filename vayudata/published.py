@@ -26,8 +26,9 @@ RAW = "https://raw.githubusercontent.com/anshul23102/vayusense"
 FILES = ["data/processed/daily_city.parquet", "data/processed/station_league.parquet",
          "data/processed/forecasts.parquet", "data/processed/weather_days.parquet",
          "benchmark/forecast_bench.json", "benchmark/analysis.json",
-         "benchmark/forecast_drivers.json", "data/processed/forecast_ledger.parquet"]
-HORIZON = 7
+         "benchmark/forecast_drivers.json", "data/processed/forecast_ledger.parquet",
+         "data/processed/weather_hours.parquet"]
+HORIZON = 13             # days the blend must reach past the archive (vayucast/panel.py)
 MIN_SERIES, MIN_BLENDED = 190, 0.6
 
 

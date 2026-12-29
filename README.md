@@ -59,7 +59,7 @@ The raw data to answer these questions already exists in public sensor networks,
 | | |
 |---|---|
 | 🗺️ **36 cities, live** | Every major Indian state except Goa (verified zero OpenAQ stations there before deciding not to fake a data point), 6 pollutants each, ranked nationally every request |
-| 🩺 **Health guidance, instantly** | Six-condition, six-category rule-based guidance table: zero LLM latency, because a parent asking "is it safe for my child" shouldn't wait on a model |
+| **Advice for your situation** | Any mix of age, health conditions and plan, for now or tomorrow. Rules decide the verdict and every step links to the Health Ministry or US EPA page behind it. Typed descriptions are read by Gemini, which may add a short checked note but cannot soften the verdict. Emergency words skip the AI and show 112 |
 | 🤖 **A grounded AI analyst + advisor** | Ask a plain-language question, get a numbers-first analysis and a safety-first recommendation, never a hallucinated statistic |
 | 📈 **Forecasts that compete in public** | Six forecasting methods, backtested identically. The app serves the blend that did best over a year, or the best-scoring other method where no blend is stored |
 | 🔍 **Trust on show** | Each daily figure carries its date, a grade and the number of stations behind it; each forecast carries a range and its past error |
@@ -180,9 +180,27 @@ The local methods are scored on identical held-out days (8 windows of 3 days ove
 
 The archive runs about four days late, so "tomorrow" is really a forecast about five days ahead. The government's hourly feed knows today. `vayucast/live_correction.py` learns how much of today's miss carries over to the coming days and moves the stored forecast by that share. Learned on June to November 2025 and tested on December 2025 to December 2026, with the feed rebuilt from station hours, it cut tomorrow's error by 13% for PM2.5, 13% for PM10, 10% for NO2, 5% for SO2 when the archive is four days behind.
 
-On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 68% for assuming no change. The full table is in `benchmark/live_correction.json`.
+On the same test, the forecast index put tomorrow in the right one of six categories 72% of the time and within one category 99%, against 67% for assuming no change. The full table is in `benchmark/live_correction.json`.
 
-Knowing today also makes tomorrow less uncertain, so the range is narrowed by a width learned on June to November 2025 and scored on the year after. Four days behind, tomorrow's PM2.5 range is 20% narrower and held the actual value 79.5% of the time, PM10 18% narrower and 80%; for the index itself, 18% narrower and 79% (it had been 86%, wider than the 80% it claims). It is not equally good everywhere: across the 84 combinations of pollutant, delay and day ahead, the lowest was 74%.
+Knowing today also makes tomorrow less uncertain, so the range is narrowed by a width learned on June to November 2025 and scored on the year after. Four days behind, tomorrow's PM2.5 range is 21% narrower and held the actual value 79% of the time, PM10 20% narrower and 79%; the index's own range held 81%. It is not equally good everywhere: across the 228 combinations of pollutant, delay and day ahead, the lowest was 73%.
+
+### Seven days from today
+
+Because the archive runs late, seven days from today can be thirteen days from its end. The first seven days from the archive use the model above; later ones come from a second model taught on all thirteen, because one shared model made the near days worse. Each day had to earn its place under a rule written before the results were seen (`benchmark/week_ahead_score.py`): name the right category more often than both simple guesses, by more than chance, and hold the actual index in its 80% range at least 75% of the time. All seven passed, over about 3,000 cases each from December 2025 to December 2026, with the archive four or five days behind and only weather forecasts that existed on the day:
+
+| Days from today | Right category | "Same as today" | "Last week's average" | Within one category | Range held | Poor or worse days foreseen |
+|---|---|---|---|---|---|---|
+| 1 | 72% | 68% | 62% | 99% | 81% | 54% |
+| 2 | 68% | 62% | 62% | 99% | 82% | 53% |
+| 3 | 69% | 60% | 62% | 98% | 79% | 50% |
+| 4 | 67% | 58% | 60% | 99% | 79% | 48% |
+| 5 | 67% | 58% | 60% | 98% | 79% | 48% |
+| 6 | 67% | 56% | 60% | 98% | 81% | 51% |
+| 7 | 66% | 57% | 60% | 98% | 82% | 48% |
+
+Where a city's archive runs later still, fewer days are left: six at seven days behind, five at eight, four at nine. Those passed the same rule. Beyond that no forecast is shown.
+
+Two weak spots: it foresees only about half of the days that turn out Poor or worse, and in Visakhapatnam day seven was no better than assuming no change. The app reads the number of days it may show from `benchmark/week_ahead.json`, so a day that fails the test is not shown. To repeat it: `python -m benchmark.week_ahead --work DIR --part weather`, then `--part chronos`, `python -m vayucast.live_correction --work DIR` and `python -m benchmark.week_ahead_score --work DIR`.
 
 **Why it says so.** Each blended forecast carries exact Shapley values of its weather model for wind, rain, temperature and humidity, and recent levels, measured against usual weather for that city and season (`vayucast/drivers.py`). They explain the weather-aware half of the blend, not Chronos-3, and they describe the model, not proven causes.
 
@@ -262,15 +280,14 @@ Every screen shares one language: **the air's actual severity drives the interfa
 
 | Feature | What it does |
 |---|---|
-| 🌈 **Severity color ramp** | Six anchor colors (good → severe) computed once and reused everywhere: ring strokes, alert badges, rail dots, particle tint |
+| 🌈 **Severity color ramp** | Six anchor colors (good → severe) computed once and reused everywhere: ring strokes, alert badges, rail dots, the page's own colours |
 | 🌫️ **Living Atmosphere** | A soft background glow that tints toward the current city's severity color and deepens with scroll depth |
 | 🫁 **Breathing Motion** | The logo and AQI ring pulse faster but *shallower* as air gets worse: labored breathing as a metaphor, not decoration |
 | 🌆 **Smog Vignette** | Screen edges darken with severity: visibility itself as the metaphor, distinct from color or motion |
 | 🧭 **Scroll-driven storytelling** | A chapter rail tracks scroll position through every section (11 stops on the city page, 4 on the dashboard), with header parallax and a scroll-linked atmosphere boost; a mobile chapter pill carries the same orientation below 900px where the rail has no room |
 | 💓 **Live data pulse** | The AQI ring and stat cards glow once, in the current severity color, the instant fresh data actually lands |
 | 🔄 **Smooth city-switch transition** | The whole hero dips and restores on an actual city change, never on a mere pollutant switch |
-| 🌬️ **Wind-driven particles** | Background haze particles drift with the *real* reported wind direction and speed for the current city, not just a generic animation |
-| 🌗 **Day/night ambient density** | Particle density/brightness follows real IST time-of-day, recomputed every 5 minutes |
+| **Page follows the AQI** | Background, panels, buttons, links and the trend line take their colour from the city's index, from a clear green-blue night to a heavy red one, and are checked for readable contrast at every level |
 | 🚨 **Early-warning alerts** | Category breaches, WHO exceedances, and z-score anomalies computed across all 36 cities and surfaced worst-first |
 | 🎯 **Rank-centered ranking window** | The per-city Compare section centers on *that city's* actual rank: comparable neighbors, not an arbitrary top-5 |
 | 🗺️ **Curated landing grid** | The landing page shows the real worst-8 cities right now, not all 36 (that's the dashboard's job), with a clear path to "see all" |
@@ -431,6 +448,7 @@ vayusense/
 | Route | Method | Description |
 |---|---|---|
 | `/api/health_guidance` | GET | Full rule-based guidance table (6 conditions × 6 categories) |
+| `/api/advice` | POST | Advice for one situation: `city`, `who` (list), `doing`, `day`, and optional `text`. Typed text is not logged |
 | `/api/weather?city=` | GET | Real-time temperature, humidity, wind speed/direction, UV |
 | `/api/wind-grid` | GET | Live wind vector grid for the dashboard's map |
 | `/api/city-coords` | GET | Lat/lon for every tracked city |
@@ -508,7 +526,7 @@ Stated up front because they are the first things worth asking about.
 - **The index is India's CPCB National AQI** (Good, Satisfactory, Moderately polluted, Poor, Very poor, Severe), with the breakpoints from the government's [launch release](https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654). It is applied to daily averages, or to single live readings, while CPCB defines it on 24-hour values (8-hour for ozone and carbon monoxide). As CPCB requires, there is no index without three pollutants, one of them PM2.5 or PM10. The 2023 and 2024 archive holds PM2.5 alone, so those years have no index.
 - **Health advice is stricter than the index where WHO's guidelines call for it.** It steps up when a pollutant passes 1, 2, 3.5, 8 or 15 times its WHO 24-hour guideline, and is never milder than the CPCB category.
 - **Live versus archive.** When OpenAQ has a reading from the last 24 hours the app uses it; otherwise it falls back to the archive and says so (`source` is returned with every figure). OpenAQ allows 60 requests a minute, so the other cities in the ranking are read in the background and fill in over a few minutes. The archive lags real time by several days.
-- **The forecasts are short-horizon statistical projections** (up to 7 days). Only the weather-aware model and the blend use weather, and they are only as good as the weather forecast they are given.
+- **The forecasts are short-horizon statistical projections** (up to 7 days from today). Only the weather-aware model and the blend use weather, and they are only as good as the weather forecast they are given.
 - **The bench has an honest limit.** The error shown for one series comes from its latest 24 days, a small sample. Where the blend is not available, picking the best method on the same folds it was scored on makes that error slightly optimistic.
 - **Chat sessions and rate limits live in process memory.** Fine for the single small instance this runs on; with several instances, conversation memory and the per-IP limit would need a shared store such as Redis.
 - **Hosting is a free instance.** It sleeps when idle, so the first visit after a quiet spell is slow.

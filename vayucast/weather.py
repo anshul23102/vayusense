@@ -28,6 +28,9 @@ VARIABLES = ["wind_speed_10m", "wind_direction_10m", "precipitation", "temperatu
              "relative_humidity_2m"]
 CAMS_VARIABLES = {"pm2_5": "pm25", "pm10": "pm10", "nitrogen_dioxide": "no2",
                   "sulphur_dioxide": "so2", "ozone": "o3", "carbon_monoxide": "co"}
+# asked for as well when looking ahead: what a person wants to know, and the model does not use
+AHEAD_VARIABLES = ["precipitation_probability", "weather_code", "apparent_temperature",
+                   "uv_index", "wind_gusts_10m"]
 LEADS = (1, 3, 7)
 MIN_HOURS = 18
 TIMEZONE = "Asia/Kolkata"
@@ -149,6 +152,32 @@ def _jobs(store: Path, end: date):
 
 
 DAYS_FILE = Path("data/processed/weather_days.parquet")
+HOURS_FILE = Path("data/processed/weather_hours.parquet")
+
+
+def hour_table(hourly: dict) -> pd.DataFrame:
+    """One row per hour, named by the time it STARTS. Open-Meteo stamps rain, its chance and the
+    weather code with the hour's end (15:00 is the rain from 14:00 to 15:00) and the rest with
+    the moment itself, so those three move back by one row and the last row, which has none, goes."""
+    column = lambda name: pd.to_numeric(pd.Series(hourly.get(name) or [None] * len(hourly["time"])), errors="coerce")
+    t = pd.DataFrame({
+        "time": pd.to_datetime(pd.Series(hourly["time"])),
+        "temp": column("temperature_2m"), "feels": column("apparent_temperature"),
+        "rh": column("relative_humidity_2m"), "wind": column("wind_speed_10m"),
+        "wind_deg": column("wind_direction_10m"), "gusts": column("wind_gusts_10m"), "uv": column("uv_index"),
+        "rain": column("precipitation").shift(-1), "rain_chance": column("precipitation_probability").shift(-1),
+        "code": column("weather_code").shift(-1)})
+    return t.iloc[:-1].dropna(subset=["temp", "rain"]).reset_index(drop=True)
+
+
+def write_hours(payloads: dict[str, dict], hours_file: Path, now: pd.Timestamp | None = None) -> None:
+    """The hours ahead for every city: the app's stand-in for rain and hourly questions."""
+    now = now or pd.Timestamp.now(tz=TIMEZONE).tz_localize(None)
+    frames = []
+    for city, payload in payloads.items():
+        t = hour_table(payload["hourly"])
+        frames.append(t[t["time"] >= now.normalize()].assign(city=city, issued=now.floor("min")))
+    pd.concat(frames, ignore_index=True).to_parquet(hours_file, index=False)
 
 
 def write_days(store: Path = STORE, days_file: Path = DAYS_FILE) -> None:
@@ -157,15 +186,18 @@ def write_days(store: Path = STORE, days_file: Path = DAYS_FILE) -> None:
     pd.concat(frames, ignore_index=True).drop(columns=["lead", "rain"]).to_parquet(days_file, index=False)
 
 
-def fetch_latest(store: Path = STORE, get=get_json, log=print, days_file: Path = DAYS_FILE) -> None:
+def fetch_latest(store: Path = STORE, get=get_json, log=print, days_file: Path = DAYS_FILE,
+                 hours_file: Path | None = None) -> None:
     """The newest forecast for each city, marked lead -1. It fills the days ahead of us."""
+    payloads = {}
     for city in sorted(CITY_QUERIES):
-        payload = get(FORECAST, {**_where(city), "hourly": ",".join(VARIABLES),
-                                 "past_days": 10, "forecast_days": 10})
+        payload = payloads[city] = get(FORECAST, {
+            **_where(city), "hourly": ",".join(VARIABLES + AHEAD_VARIABLES), "past_days": 10, "forecast_days": 14})
         path = store / "forecast_latest" / f"{city}.parquet"
         path.parent.mkdir(parents=True, exist_ok=True)
         to_daily(payload, city, (-1,)).to_parquet(path, index=False)
     write_days(store, days_file)
+    write_hours(payloads, hours_file or Path(days_file).with_name(HOURS_FILE.name))
     log("latest forecasts fetched")
 
 

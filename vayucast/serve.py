@@ -1,6 +1,6 @@
 """What the Forecast Bench needs from the weather-aware model, alone and blended.
 
-A score on the same held-out days as every other method, and seven days ahead with a range.
+A score on the same held-out days as every other method, and the days ahead with a range.
 """
 from __future__ import annotations
 
@@ -26,15 +26,17 @@ def _series(daily: pd.DataFrame):
 
 
 def build(daily: pd.DataFrame, weather: pd.DataFrame, fit=model.fit, second=None) -> dict:
-    """`second` maps (daily, weather, rows, keys) to {key: 7 days by (low, mid, high)}; with it,
+    """`second` maps (daily, weather, rows, keys) to {key: 13 days by (low, mid, high)}; with it,
     "blend" holds the scores and forecasts of the two models averaged."""
     daily = daily.assign(date=pd.to_datetime(daily["date"]))
     rows = panel.build(daily, weather)
     rows = rows.set_index(["city", "parameter", "date", "h"], drop=False).sort_index()
     cutoff = daily["date"].max() - pd.Timedelta(days=RECENT_DAYS)
     # one model for the scored days, taught nothing later than the cutoff
-    held_out = fit(rows[rows["target_date"] < cutoff], FEATURES)
-    full = fit(rows, FEATURES)
+    week = rows["h"].isin(panel.WEEK)
+    held_out = fit(rows[week & (rows["target_date"] < cutoff)], FEATURES)
+    # one model for all thirteen days made the first ones worse, so the first week keeps its own
+    parts = [(panel.WEEK, fit(rows[week], FEATURES)), (panel.HORIZONS[len(panel.WEEK):], fit(rows, FEATURES))]
 
     folds, ahead = {}, {}
     for (city, parameter), g in _series(daily):
@@ -47,13 +49,15 @@ def build(daily: pd.DataFrame, weather: pd.DataFrame, fit=model.fit, second=None
         if all(k in rows.index for k in keys):
             found = rows.loc[keys]
             ahead[(city, parameter, last)] = (
-                found["target_date"], full.predict(found)[["low", "mid", "high"]].to_numpy())
+                found["target_date"],
+                np.concatenate([fitted.predict(found[found["h"].isin(some)])[["low", "mid", "high"]].to_numpy()
+                                for some, fitted in parts]))
 
     out = {"scores": {s: float(np.mean([mae(p, actual) for _, _, p, actual in tested]))
                       for s, tested in folds.items()},
            "forecasts": _table(METHOD, ahead), "blend": None,
-           "drivers": drivers.table(full, rows, rows.loc[[(*k, h) for k in ahead for h in panel.HORIZONS]])
-           if ahead and hasattr(full, "models") else []}
+           "drivers": [r for some, fitted in parts if ahead and hasattr(fitted, "models")
+                       for r in drivers.table(fitted, rows, rows.loc[[(*k, h) for k in ahead for h in some]])]}
     if second is None:
         return out
 

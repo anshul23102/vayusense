@@ -20,10 +20,11 @@ import numpy as np
 import pandas as pd
 
 from vayucast import backtest, panel, pretrained, run
-from vayucast.pretrained import HORIZON, SERIES_FROM
+from vayucast.pretrained import SERIES_FROM
 
 KEYS = ["city", "parameter", "date", "h"]
 NEAR_KM = 300
+HORIZON = panel.WEEK[-1]          # counted from the archive's last day
 
 
 # ---------- shared pieces ----------
@@ -131,14 +132,14 @@ def per_series_gbt(daily, keys) -> pd.DataFrame:
     return pd.DataFrame(out, columns=KEYS + ["series_gbt"])
 
 
-def chronos(pipeline, daily, weather, rows, keys, name, log, use_weather, say=print):
+def chronos(pipeline, daily, weather, rows, keys, name, log, use_weather, say=print, horizon=HORIZON):
     flat = [(c, p, d) for (c, p), days in keys.items() for d in days]
     predicted = pretrained.predict(pipeline, daily, weather, rows, flat, log, use_weather,
-                                   say=lambda m: say(f"{name}: {m}"))
+                                   say=lambda m: say(f"{name}: {m}"), horizon=horizon)
     values = np.stack([predicted[k] for k in flat])
-    base = pd.DataFrame(flat, columns=KEYS[:3]).loc[lambda f: f.index.repeat(HORIZON)]
+    base = pd.DataFrame(flat, columns=KEYS[:3]).loc[lambda f: f.index.repeat(horizon)]
     return base.assign(**{
-        "h": np.tile(np.arange(1, HORIZON + 1), len(flat)), name: values[..., 1].ravel(),
+        "h": np.tile(np.arange(1, horizon + 1), len(flat)), name: values[..., 1].ravel(),
         f"{name}_low": values[..., 0].ravel(), f"{name}_high": values[..., 2].ravel()})
 
 
@@ -191,7 +192,7 @@ def main() -> None:
         print(message, flush=True)
 
     daily, weather = run.load_daily(), run.load_weather()
-    rows = panel.build(daily, weather)
+    rows = panel.build(daily, weather, horizons=panel.WEEK)
     near_rows = add_neighbours(rows, nearby())
     end = rows.loc[rows["target"].notna(), "date"].max()
     periods = {"select": run.SELECT, "test": (run.TEST_START, str(end.date()))}

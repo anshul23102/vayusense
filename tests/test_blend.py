@@ -17,7 +17,7 @@ def _flat(value):
 
     def second(daily, weather, rows, keys):
         asked.extend(keys)
-        return {k: np.tile([value - 10, value, value + 10], (7, 1)).astype(float) for k in keys}
+        return {k: np.tile([value - 10, value, value + 10], (13, 1)).astype(float) for k in keys}
     return second, asked
 
 
@@ -26,7 +26,7 @@ def test_the_blend_is_the_average_of_both_models_and_their_ranges():
     second, _ = _flat(90.0)
     out = serve.build(_daily(), _weather(), second=second)
     blend = out["blend"]["forecasts"]
-    assert set(blend["method"]) == {"blend"} and len(blend) == 7
+    assert set(blend["method"]) == {"blend"} and len(blend) == 13
     np.testing.assert_allclose(blend["value"], (alone["value"] + 90) / 2, atol=0.11)
     np.testing.assert_allclose(blend["low"], (alone["low"] + 80) / 2, atol=0.11)
     np.testing.assert_allclose(blend["high"], (alone["high"] + 100) / 2, atol=0.11)

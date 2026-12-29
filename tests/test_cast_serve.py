@@ -22,7 +22,7 @@ def test_it_returns_a_score_and_seven_days_with_a_range_for_each_series():
     out = serve.build(_daily(), _weather())
     assert out["scores"][("Delhi", "pm25")] > 0
     f = out["forecasts"]
-    assert list(f["date"])[0] == "2026-12-21" and len(f) == 7
+    assert list(f["date"])[0] == "2026-12-21" and len(f) == 13
     assert set(f["method"]) == {"weather_model"}
     assert (f["low"] <= f["value"]).all() and (f["value"] <= f["high"]).all()
 

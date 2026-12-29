@@ -26,7 +26,8 @@ TABLE = Path(__file__).resolve().parents[1] / "benchmark" / "live_correction.jso
 PARAMETERS = ("pm25", "pm10", "no2", "so2")     # the feed's score is a 24-hour mean for these
 HOURS = (0, 6, 12, 18)                           # times of day the test looks at the feed
 MIN_HOURS = 16
-MAX_GAP = 6
+MAX_GAP = 9          # some cities' archives run later than the usual three to five days
+DAYS_AFTER = 7       # further than this, the weather used in the test did not exist yet on the day
 KEYS = ["parameter", "gap", "h"]
 
 
@@ -75,7 +76,7 @@ def cases(predicted: pd.DataFrame, feed: pd.DataFrame, column: str = "blend") ->
         known = known.merge(feed, on=["city", "parameter", "day"])
         known["miss_now"] = np.log1p(known["seen"]) - expected_now(
             [known[n] if n in known else None for n in range(gap + 1)], gap, known["hour"])
-        after = p[p["h"] > gap][series + ["h", "actual", column] + [c for c in _ends(column) if c in p]]
+        after = p[(p["h"] > gap) & (p["h"] <= gap + DAYS_AFTER)][series + ["h", "actual", column] + [c for c in _ends(column) if c in p]]
         frames.append(known[series + ["hour", "seen", "miss_now"]].merge(after, on=series).assign(gap=gap))
     out = pd.concat(frames, ignore_index=True)
     out["miss"] = np.log1p(out["actual"]) - np.log1p(out[column])
@@ -177,13 +178,13 @@ def index_score(everything: pd.DataFrame, rows: pd.DataFrame, corrected: np.ndar
     wide = lambda column: everything.pivot_table(index=keys, columns="parameter", values=column)
     plain, actual = wide("blend"), _indices(wide("actual"))
     out = []
-    for gap in (1, 4):
+    for gap in (1, 4, 5):
         some = rows.assign(corrected=corrected)[(rows["gap"] == gap) & (rows["hour"] == hour)]
         better = some.pivot_table(index=keys, columns="parameter", values="corrected")
         ours = _indices(better.combine_first(plain).reindex(better.index))
         # what a visitor would know at that hour: the feed's own index
         now = _indices(some.pivot_table(index=["city", "date"], columns="parameter", values="seen"))
-        for after in (1, 2, 3):
+        for after in range(1, DAYS_AFTER + 1):
             o = ours[ours.index.get_level_values("h") == gap + after]
             d = pd.DataFrame({"ours": o, "actual": actual.reindex(o.index)})
             d["now"] = now.reindex(d.index.droplevel("h")).to_numpy()
@@ -215,8 +216,11 @@ def main() -> None:
     feed = pd.concat([feed_history(pd.read_parquet(f, columns=["station_id", "parameter", "hour", "value"]),
                                    "2025-06-01").assign(city=f.stem)
                       for f in sorted(Path("data/hourly").glob("*.parquet"))], ignore_index=True)
+    feed.to_parquet(work / "feed.parquet", index=False)
     held_out = predictions(work, "test")
     select, test = cases(predictions(work, "select"), feed), cases(held_out, feed)
+    # what is learned may not come from days that are scored
+    select = select[select["date"] + pd.to_timedelta(select["h"], unit="D") < held_out["date"].min()]
     table = fit(select)
     corrected = apply(test, table)
     widths = fit_width(select, apply(select, table))

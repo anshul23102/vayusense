@@ -98,7 +98,7 @@ def test_out_of_range_numbers_are_clamped_not_crashing():
     big = client.get("/api/trend?city=Delhi&parameter=pm25&days=999999999").json()
     assert len(big["series"]) <= 3650
     fc = client.get("/api/forecast?city=Delhi&parameter=pm25&days=100").json()
-    assert len(fc["forecast"]) <= 7
+    assert max(r["days_from_today"] for r in fc["forecast"]) <= 7     # the rows start where the archive ends
 
 
 # ---- export ----------------------------------------------------------------

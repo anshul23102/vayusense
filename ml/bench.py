@@ -138,10 +138,14 @@ def _weather_model(archive: pd.DataFrame) -> dict | None:
 
 def _record(archive: pd.DataFrame, forecasts: pd.DataFrame) -> None:
     """Adds these forecasts to the track record and fills in the days measured since."""
+    from agents import nowcast
     from vayucast import ledger
 
     path = ROOT / ledger.LEDGER
     before = pd.read_parquet(path) if path.exists() else None
+    # the last stored days are spare, for when the archive runs later still: nobody is shown them
+    forecasts = forecasts[pd.to_datetime(forecasts["date"]) <= pd.Timestamp.now("Asia/Kolkata").tz_localize(None)
+                          + pd.Timedelta(days=nowcast.shown_days())]
     ledger.update(before, forecasts, archive).to_parquet(path, index=False)
 
 

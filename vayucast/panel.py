@@ -9,7 +9,11 @@ import pandas as pd
 
 from vayucast.weather import LEADS
 
-HORIZONS = tuple(range(1, 8))
+WEEK = tuple(range(1, 8))
+# The archive runs up to six days late, so seven days from today is up to thirteen from its end.
+# Weather for a day is known at most seven days before it, so a day counted from the archive as
+# eight or more is only fair to use, or to score, when it is within seven days of today.
+HORIZONS = tuple(range(1, 14))
 WEATHER = ["wind", "wind_u", "wind_v", "rain", "temp", "rh"]
 FIRES = ["fires", "fire_frp", "fire_frp_west", "fire_frp_north"]
 HISTORY = ["today", "lag1", "lag2", "lag3", "lag7", "week", "month"]

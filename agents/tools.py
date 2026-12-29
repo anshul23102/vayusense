@@ -306,6 +306,7 @@ def range_note(method: str) -> str:
 # Served wherever it is stored, also where gaps in the latest days left it without a score. The bench's 24 days are too few to pick a winner per
 # series: over a year this blend removed more error (17%) than picking winners did (13%).
 PREFERRED_METHOD = "blend"
+REACH = 13          # days stored past the archive's end, so that a late archive still leaves a week
 
 
 def _served_method(series_rows: pd.DataFrame, mae: dict) -> str | None:
@@ -345,7 +346,7 @@ def _why_served(served: str, winner: str, entry: dict, bench: dict) -> str:
 
 def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
     """The stored forecast rows for a series, counted from the last day of DATA (not from today)."""
-    days = max(1, min(int(days), 7))
+    days = max(1, min(int(days), REACH))
     df = _daily()
     d = df[(df["city"].str.lower() == city.lower()) & (df["parameter"] == parameter)].sort_values("date")
     if d.empty:
@@ -389,7 +390,7 @@ def _get_forecast_unanchored(city: str, parameter: str, days: int) -> str:
             ),
         })
     except Exception:
-        return _damped_fallback(city, parameter, days, d)
+        return _damped_fallback(city, parameter, min(days, 7), d)
 
 
 def _today() -> date:
@@ -430,10 +431,15 @@ def _annotate_forecast(payload: dict, days: int | None, upcoming_only: bool) -> 
 
 
 def _live_forecast(city: str, parameter: str) -> dict:
-    """The stored seven days, moved by today's government reading where there is one."""
-    raw = json.loads(_get_forecast_unanchored(city, parameter, 7))
+    """The stored days, moved by today's government reading where there is one, and no further
+    from today than the test found worth showing."""
+    raw = json.loads(_get_forecast_unanchored(city, parameter, REACH))
     if raw.get("method") == PREFERRED_METHOD:
         raw["live_update"] = nowcast.bring_up_to_date(raw["city"], parameter, raw["forecast"], raw["last_daily_mean"])
+    if "forecast" in raw:
+        behind = (_today() - date.fromisoformat(raw["last_date"])).days
+        last = str(_today() + timedelta(days=nowcast.shown_days(behind)))
+        raw["forecast"] = [r for r in raw["forecast"] if r["date"] <= last]
     return raw
 
 
@@ -454,7 +460,7 @@ def get_forecast(city: str, parameter: str, days: int = 3) -> str:
     """Project the next few days of a pollutant's daily mean. Serves a blend of
     a weather-aware model and the pretrained Chronos-3, the best of the methods in a year-long
     test, or the best-scoring other method where the blend is not available, and cites that
-    method's measured historical error (backtest_mae, null when recent days were too few to measure it). A short-term statistical projection of pollution levels; accuracy degrades beyond 3-5 days.
+    method's measured historical error (backtest_mae, null when recent days were too few to measure it). A statistical projection of pollution levels; later days are less certain.
 
     Rows are counted from TODAY: days=1 is tomorrow. Every row has days_from_today.
     If forecast_is_stale is true the projection starts from old data and CANNOT answer a
@@ -505,6 +511,7 @@ def get_outlook(city: str, days: int = 3) -> str:
     days = max(1, min(int(days), 7))
     by_date: dict[str, dict[str, dict]] = {}
     methods: dict[str, str] = {}
+    behind: dict[str, int] = {}
     updated = None
     for parameter in OUTLOOK_PARAMETERS:
         got = json.loads(get_forecast(known, parameter, days))
@@ -512,10 +519,15 @@ def get_outlook(city: str, days: int = 3) -> str:
             continue
         updated = updated or got.get("live_update")
         methods[parameter] = got["method"]
+        behind[parameter] = (_today() - date.fromisoformat(got["last_date"])).days
         for row in got["forecast"]:
             by_date.setdefault(row["date"], {})[parameter] = row
     out = []
+    # particles usually set the index: past the day their forecast ends it would look falsely clean
+    particles = {"pm25", "pm10"} & set(methods)
     for day, rows in sorted(by_date.items())[:days]:
+        if not particles or not particles <= set(rows):
+            break
         try:
             aqi, dominant, _ = _overall_aqi({p: r["value"] for p, r in rows.items()}, ARCHIVE_UNITS)
         except ValueError:
@@ -524,7 +536,9 @@ def get_outlook(city: str, days: int = 3) -> str:
         ends = [pollutant_aqi(dominant, lead[k], ARCHIVE_UNITS[dominant]) for k in ("low", "high")]
         out.append({"date": day, "days_from_today": lead["days_from_today"], "aqi": aqi,
                     "category": _aqi_category(aqi)["label"], "main_pollutant": dominant,
-                    "aqi_low": ends[0], "aqi_high": ends[1], "why": lead.get("why")})
+                    "aqi_low": ends[0], "aqi_high": ends[1], "why": lead.get("why"),
+                    "tested": nowcast.day_accuracy(lead["days_from_today"], behind[dominant])
+                    if methods[dominant] == PREFERRED_METHOD else None})
     if not out:
         return json.dumps({"error": f"no forecast that reaches past today for {known}"})
     tested = nowcast.index_test()
@@ -540,6 +554,10 @@ def get_outlook(city: str, days: int = 3) -> str:
     return json.dumps({
         "city": known, "today": str(_today()), "index_now": now, "outlook": out,
         "live_update": updated, "track_record_in_test": tested,
+        "tested_note": "tested: how forecasts this many days ahead did over a year. Say that later days are less "
+                       "certain, and quote right_category_pct when asked how sure a day is. Only about "
+                       "poor_or_worse_days_foreseen_pct of days that turned out Poor or worse were forecast as "
+                       "such, so never promise that a day will stay below Poor",
         "note": "a projection of the daily index. aqi_low to aqi_high follows the main pollutant's range, "
                 + ("which should hold about 4 times in 5" if tested_range else "a rough spread from past errors")})
 
