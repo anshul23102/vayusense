@@ -767,12 +767,11 @@ async def advice_api(body: AdviceBody, request: Request):
 
 
 @lru_cache(maxsize=1)
-def _archive_reading_total() -> int:
-    """Total raw sensor readings behind the whole archive, summed from each
-    daily aggregate's own observation count. Computed rather than hardcoded:
-    the landing page previously stated two different, unsourced totals that
-    contradicted each other and both understated the real figure."""
-    return int(data_tools._daily()["count"].sum())
+def _archive_size() -> dict:
+    """The raw readings behind the archive, counted from the raw files (vayudata/count.py), and
+    the clean hourly values made from them, which is what the averages rest on."""
+    size = json.loads((ROOT / "benchmark" / "archive_size.json").read_text())
+    return size | {"clean_hours": int(data_tools._daily()["count"].sum())}
 
 
 @app.get("/api/benchmark")
@@ -780,7 +779,7 @@ def benchmark():
     f = ROOT / "benchmark" / "benchmark_results.json"
     if f.exists():
         payload = json.loads(f.read_text())
-        payload["archive_readings"] = _archive_reading_total()
+        payload["archive"] = _archive_size()
         return payload
     return JSONResponse({"error": "benchmark not yet generated"}, status_code=404)
 

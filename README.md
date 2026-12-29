@@ -52,7 +52,7 @@ Delhi NCR, and most of urban India, breathes some of the most dangerous air of a
 
 The raw data to answer these questions already exists in public sensor networks, but it's fragmented across stations, buried in raw CSVs, and unreadable to anyone who isn't a data analyst.
 
-**VayuSense closes that gap.** It takes tens of millions of raw sensor readings, flags the faulty ones, reasons over them with a grounded two-agent AI pipeline, and turns all of it into one direct, human answer to the question *"is it safe right now?"*, wrapped in an interface designed to feel like a living instrument, not a spreadsheet.
+**VayuSense closes that gap.** It takes more than 86 million raw sensor readings, flags the faulty ones, reasons over them with a grounded three-agent AI pipeline, and turns all of it into one direct, human answer to the question *"is it safe right now?"*, wrapped in an interface designed to feel like a living instrument, not a spreadsheet.
 
 ## 🎯 What VayuSense actually does
 
@@ -85,7 +85,7 @@ The chat shows what it is reading as it works, draws cards from the tools' own r
 
 ```mermaid
 flowchart TD
-    A["OpenAQ public archive (AWS S3)\n57.1M+ raw sensor readings, 36 cities, 6 pollutants"] --> B
+    A["OpenAQ public archive (AWS S3)\n86M+ raw sensor readings, 36 cities, 6 pollutants"] --> B
     B["Ingestion pipeline: clean → resample daily → 7-day trend → anomaly flag\n(pandas on CPU; an earlier version of these steps was benchmarked\nwith cuDF/RAPIDS on a T4, 48.39× faster, mean of 8 runs)"] --> C
     C["Processed parquet datasets\ndaily_city.parquet · station_league.parquet · forecasts.parquet"] --> D
     C --> E
@@ -117,7 +117,7 @@ sequenceDiagram
     FC-->>U: the draft as it is, or a corrected one if a figure had no source
 ```
 
-1. **`data_analyst_agent`** gathers facts before saying anything, using fourteen tools, choosing by what the question needs: `get_city_snapshot`, `get_outlook` (the index for the coming days and why), `get_best_time` (which hours are usually cleanest), `compare_cities`, `get_history` (any past day or period), `get_track_record`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool`, `get_live_ranking` (cities ranked by CPCB's hourly feed) and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
+1. **`data_analyst_agent`** gathers facts before saying anything, using seventeen tools, choosing by what the question needs: `get_city_snapshot`, `get_outlook` (the index for the coming days and why), `get_best_time` (which hours are usually cleanest), `compare_cities`, `get_history` (any past day or period), `get_track_record`, `get_trend`, `get_worst_stations`, `get_forecast`, `get_year_over_year`, `list_cities`, `get_active_alerts_tool`, `get_live_ranking` (cities ranked by CPCB's hourly feed), `get_hourly_weather` and `get_week_weather` (rain, heat and wind by the hour and by the day), `get_pollutant_levels` (each pollutant's concentration) and `get_analysis` (the change since last year after allowing for weather, very poor warnings and spells). It compares pollutant levels to WHO 24-hour guidelines as a multiple ("6.2× the WHO limit"), reports the 7-day trend, anomaly days, hotspots, year-over-year change, and a hedged forecast, and is explicitly instructed **not** to give advice, only facts.
 2. **`health_advisor_agent`** receives that report, and the tools' own results as JSON, through ADK session state and turns it into a one-line verdict plus 2–4 concrete recommendations (timing, N95 masks, indoor alternatives, extra caution for children/elderly/respiratory-or-heart conditions), while staying strictly grounded in the analyst's numbers. It can also call `retrieve_guidelines(query)` to quote an official document on what to do, on rules and action plans, or on why a threshold is what it is.
 
 This facts-first, advice-second separation keeps every recommendation auditable.
@@ -150,12 +150,13 @@ Fourteen new questions, written with their rules after the prompts were finished
 
 **Hotspots.** Stations are compared on the days they share with the rest of their city. A plain yearly average had put a station that stopped reporting in April at the top of Hyderabad's list, because its record was mostly winter.
 
-Each browser session keeps a stable `session_id` shared by both agents across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
+Each browser session keeps a stable `session_id` shared by the analyst and the advisor across turns, so follow-ups like *"what about Mumbai?"* or *"and tomorrow?"* resolve against the most recently discussed city/pollutant/timeframe, no need to repeat context. A **New chat** control lets a user deliberately start fresh.
 
 ## 🧪 How far to trust a number
 
 The data is built by `vayudata/` from the public OpenAQ archive, 2018 onwards (2023 and 2024 are nearly empty at the source):
 
+- **86,015,010 raw readings** up to 20 December 2026, one value from one sensor at one time, with no repeats (`python -m vayudata.count`). Averaged by the hour, with faulty ones left out, they become about 24 million clean hourly values, which every daily figure rests on.
 - **One unit everywhere:** CO in mg/m³, everything else in µg/m³. Government feeds labelled CO, NO2 and SO2 as "ppb" until 7 December 2026 when the values were already in mg/m³ or µg/m³.
 - **Faults are flagged before averaging:** impossible values, frozen readings, isolated spikes and all-zero hours are left out; readings at an instrument's limit, PM2.5 above PM10 and disagreement with neighbouring stations are marked.
 - **City value:** the median of station daily values, with a trust grade (A, B or C) from how many stations reported and how much they agreed.
@@ -348,7 +349,7 @@ Every one of these was built from a real, measured signal (AQI, wind, time, rank
 ```
 ingest/           Station list for live readings
 benchmark/        cuDF vs pandas GPU benchmark notebook, results, forecast bench
-agents/           ADK agent definitions (analyst, advisor), tools, alerts
+agents/           ADK agent definitions (analyst, advisor, fact checker), tools, alerts
 app/              FastAPI application: routes, Jinja2 templates, static assets
 data/             Processed datasets (parquet)
 deploy/           Dockerfile and data refresh notes
@@ -460,7 +461,7 @@ vayusense/
 
 | Route | Method | Description |
 |---|---|---|
-| `/api/ask` | POST | Ask a question, get the full analyst → advisor answer (non-streaming) |
+| `/api/ask` | POST | Ask a question, get the full answer, checked against the data (non-streaming) |
 | `/api/ask/stream` | POST | Same pipeline, streamed via SSE, powers the Live Reasoning Trace |
 
 </details>

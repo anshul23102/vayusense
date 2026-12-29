@@ -239,7 +239,7 @@
 
 <div class="hero">
   <div class="kicker reveal on" style="text-align:center">VAYUSENSE</div>
-  <div class="chip reveal on"><span class="pulse"></span><span class="chipSeg">Trust grades · Forecast ranges</span><b class="chipSeg"><span class="js-archive-readings">57.1M</span> real sensor readings</b></div>
+  <div class="chip reveal on"><span class="pulse"></span><span class="chipSeg">Trust grades · Forecast ranges</span><b class="chipSeg"><span class="js-archive-readings">86M</span> raw sensor readings</b></div>
   <h1><span class="soft reveal d1">Know when the</span><br><span class="blue reveal d2">air is safe.</span></h1>
   <p class="sub reveal d3">An air quality number is only useful if you know how much stands behind it.
     VayuSense shows each reading with its age and its monitoring stations, and each forecast with its
@@ -257,9 +257,9 @@
     <div class="searchDrop" id="searchDrop" role="listbox"></div>
   </div>
   <div class="statRow reveal d4">
-    <div class="stat"><svg class="ic-i"><use href="#ic-signal"/></svg> <b class="js-archive-readings-full">57,116,820</b> readings analyzed</div>
+    <div class="stat"><svg class="ic-i"><use href="#ic-signal"/></svg> <b class="js-archive-readings-full">86,015,010</b> raw readings</div>
     <div class="stat"><svg class="ic-i"><use href="#ic-city"/></svg> <b>36</b> cities · <b>6</b> pollutants</div>
-    <div class="stat"><svg class="ic-i"><use href="#ic-chip"/></svg> <b>2</b> reasoning agents</div>
+    <div class="stat"><svg class="ic-i"><use href="#ic-chip"/></svg> <b>3</b> AI agents</div>
   </div>
   <div class="scroll">SCROLL</div>
 </div>
@@ -303,7 +303,7 @@
     <div class="card tilt reveal d1"><div class="ic"><svg><use href="#ic-chart"/></svg></div><h3>Forecasts are tested on held-out days</h3>
       <p>Several methods, from "same as yesterday" upward, are scored on days they did not train on. The errors are published, including the losers'.</p></div>
     <div class="card tilt reveal d2"><div class="ic"><svg><use href="#ic-chip"/></svg></div><h3>Answers are checked</h3>
-      <p>Two AI agents answer questions: one fetches the figures, one explains them. The app then checks the figures in the answer against the data used.</p></div>
+      <p>Three AI agents answer questions: one fetches the figures, one explains them, and one corrects the answer if a figure in it is not found in the data used.</p></div>
   </div>
   <div class="heroBtns reveal d3" style="justify-content:flex-start">
     <a class="btn primary" href="/dashboard">Open the live dashboard →</a>
@@ -490,12 +490,12 @@ function renderTrust(){
   if(t.forecast&&t.forecast.typical_error!=null)
     document.getElementById('trustError').textContent=`Typical miss ${t.forecast.typical_error} µg/m³`;
 }
-// the archive total is computed by the server from the daily aggregates
+// counted from the raw files by vayudata/count.py
 function renderTotals(){
-  const n=LANDING_DATA.totals&&LANDING_DATA.totals.archive_readings;
+  const n=LANDING_DATA.totals&&LANDING_DATA.totals.archive&&LANDING_DATA.totals.archive.raw_readings;
   if(typeof n!=='number')return;
-  document.querySelectorAll('.js-archive-readings-full').forEach(el=>el.textContent=n.toLocaleString());
-  document.querySelectorAll('.js-archive-readings').forEach(el=>el.textContent=`${(n/1e6).toFixed(1)}M`);
+  document.querySelectorAll('.js-archive-readings-full').forEach(el=>el.textContent=n.toLocaleString('en-US'));
+  document.querySelectorAll('.js-archive-readings').forEach(el=>el.textContent=`${Math.floor(n/1e6)}M`);
 }
 function renderShowcase(){
   const grid=document.getElementById('showcaseGrid');
