@@ -271,6 +271,11 @@
   .fcStage::after{content:'';position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(90deg,rgba(9,14,30,.66),rgba(9,14,30,.24) 46%,rgba(9,14,30,.5)),linear-gradient(0deg,rgba(9,14,30,.62),transparent 46%)}
   .fcOver{position:absolute;inset:0;z-index:1;padding:26px 28px;display:flex;justify-content:space-between;gap:24px;text-shadow:0 1px 10px rgba(6,10,25,.6)}
+  /* waiting: the space is kept, so nothing below jumps when the forecast arrives */
+  #forecast[data-state=wait] :is(.fcScrub,.fcDays,.fcTools){visibility:hidden} #forecast[data-state=wait] .fcDays{min-height:167px}
+  #forecast[aria-busy] #fcWeek{min-height:23px} #forecast[aria-busy] #fcNote{min-height:17px}
+  @media(max-width:680px){#forecast[data-state=wait] .fcDays{min-height:182px} #forecast[aria-busy] #fcWeek{min-height:93px} #forecast[aria-busy] #fcNote{min-height:66px}}
+  #forecast[data-state=off] :is(.fcStage,.fcScrub,.fcDays,.fcTools,#fcWeek,#fcNote){display:none}
   .fcMain{display:flex;flex-direction:column;align-items:flex-start}
   #fcWhen{font-size:14px;font-weight:600}
   #fcTemp{font-size:clamp(64px,9vw,104px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -621,12 +626,12 @@
 </div>
 </section>
 
-<section class="section reveal" id="forecast" style="display:none">
+<section class="section reveal" id="forecast" data-state="wait" aria-busy="true">
   <div class="sectionHead"><div class="kicker">Seven days</div><h2>The week ahead in <span id="fcCity">this city</span></h2>
-    <p>Drag along the line to move through the week, or choose a day.</p></div>
+    <p id="fcHint">Drag along the line to move through the week, or choose a day.</p></div>
   <div class="fcStage" id="fcStage">
     <div class="fcOver">
-      <div class="fcMain"><div id="fcWhen"></div><div id="fcTemp"></div><div id="fcSky"></div><div id="fcAir"></div></div>
+      <div class="fcMain"><div id="fcWhen">Loading the week ahead…</div><div id="fcTemp"></div><div id="fcSky"></div><div id="fcAir"></div></div>
       <dl id="fcFacts"></dl>
     </div>
   </div>
@@ -772,7 +777,7 @@
 </div>
 </div>
 
-<script src="/static/forecast.js?v=2"></script>
+<script src="/static/forecast.js?v=3"></script>
 <script src="/static/advice.js?v=2"></script>
 <script src="/static/aqi-theme.js?v=3"></script>
 <script>
@@ -1031,6 +1036,20 @@ function PLOT_HOVER_HOOK(divId){
   el.on('plotly_unhover',()=>el.classList.remove('hovering'));
 }
 
+// Asked for once and shared by every part of the page that shows it. Kept for a minute, so a
+// later refresh asks again.
+const SHARED={};
+function shared(url){
+  const had=SHARED[url];
+  if(had&&Date.now()-had.at<60000)return had.answer;
+  const answer=fetch(url).then(r=>r.json());
+  SHARED[url]={at:Date.now(),answer};
+  answer.catch(()=>{delete SHARED[url]});
+  return answer;
+}
+const weatherWeek=()=>shared(`/api/weather/forecast?city=${encodeURIComponent(CITY)}`);
+const airWeek=()=>shared(`/api/outlook?city=${encodeURIComponent(CITY)}&days=7`);
+
 async function loadCities(){
   const cities=await (await fetch('/api/cities')).json();
   $('citySel').innerHTML=cities.map(c=>`<option ${c===CITY?'selected':''}>${c}</option>`).join('');
@@ -1155,6 +1174,7 @@ async function refresh(){
     forecast:get(`/api/forecast?${city}&parameter=${p}&days=7`),
     bench:get(`/api/forecast_bench?${city}&parameter=${p}`)};
   Object.values(asked).forEach(a=>a.catch(()=>{}));   // each is dealt with where it is used
+  renderForecast(asked.aqi);
   if($('scoreCity').textContent!==CITY){ adviceWaiting(); }
   $('scoreCity').textContent=CITY;
   $('scoreLive').classList.add('loading');
@@ -1239,7 +1259,6 @@ async function refresh(){
   }else{
     $('synthesisBox').style.display='none';
   }
-  renderForecast(AQI_SNAPSHOT);
   renderHotspots();
   renderWeather();
   renderTrust();
@@ -1617,14 +1636,15 @@ function publishedLine(p){
 async function renderOutlook(){
   const box=$('outlook'),mine=refreshToken;
   try{
-    const [o,kept]=await Promise.all([fetch(`/api/outlook?city=${encodeURIComponent(CITY)}&days=7`).then(r=>r.json()),
-      fetch('/api/track_record').then(r=>r.json()).catch(()=>({}))]);
+    const record=fetch('/api/track_record').then(r=>r.json()).catch(()=>({})),o=await airWeek();
     if(mine!==refreshToken)return;
     if(o.error){box.style.display='none';return}
     const t=o.track_record_in_test,u=o.live_update;
     box.innerHTML=`<div class="eyebrow">Coming days: air quality index</div>${outlookHtml(o)}
-      <p class="impactNote">${u?`Moved by today's reading from ${u.stations} government station${u.stations===1?'':'s'}, because the archive runs ${u.days_since_archive} day${u.days_since_archive>1?'s':''} behind. `:''}${t?`In a test over ${t.cases.toLocaleString()} past cases, tomorrow's category was right ${t.tomorrow_right_category_pct}% of the time and within one category ${t.tomorrow_within_one_category_pct}%; assuming no change was right ${t.assuming_no_change_right_category_pct}%.`:''}${o.outlook.some(d=>d.tested)?' "Right in tests" is how often a forecast made that many days ahead named the right category over a year.':''}${missed(o)}${publishedLine(kept.published)} The causes show how far each one moves the day's main pollutant, compared with usual weather for the season.</p>`;
+      <p class="impactNote">${u?`Moved by today's reading from ${u.stations} government station${u.stations===1?'':'s'}, because the archive runs ${u.days_since_archive} day${u.days_since_archive>1?'s':''} behind. `:''}${t?`In a test over ${t.cases.toLocaleString()} past cases, tomorrow's category was right ${t.tomorrow_right_category_pct}% of the time and within one category ${t.tomorrow_within_one_category_pct}%; assuming no change was right ${t.assuming_no_change_right_category_pct}%.`:''}${o.outlook.some(d=>d.tested)?' "Right in tests" is how often a forecast made that many days ahead named the right category over a year.':''}${missed(o)}<span id="outlookRecord"></span> The causes show how far each one moves the day's main pollutant, compared with usual weather for the season.</p>`;
     box.style.display='';
+    const kept=await record;   // one extra sentence: the boxes do not wait for it
+    if(mine===refreshToken&&$('outlookRecord'))$('outlookRecord').textContent=publishedLine(kept.published);
   }catch(e){box.style.display='none'}
 }
 function alertBadgeColor(a){
@@ -1789,6 +1809,7 @@ function again(q){if(askBusy)return;$('q').value=q;ask()}
 
 setupForecast();
 restoreChat();
+weatherWeek().catch(()=>{});   // not a load on the server, so it need not wait its turn
 loadCities().then(()=>{refresh();renderCalendar()});
 </script>
 </body>
