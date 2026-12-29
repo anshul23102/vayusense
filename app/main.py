@@ -115,11 +115,13 @@ async def security_headers(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    # Nothing in this app uses the camera, microphone, geolocation, or
-    # payment APIs -- explicitly deny them rather than leaving the
-    # browser's own (often permissive) default in effect.
+    # Nothing in this app uses the camera, geolocation, or payment APIs --
+    # explicitly deny them rather than leaving the browser's own (often
+    # permissive) default in effect. Only the city pages have the chat's Speak
+    # button, so only they may ask for the microphone.
+    mic = "(self)" if request.url.path.startswith("/city/") else "()"
     response.headers["Permissions-Policy"] = (
-        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), "
+        f"camera=(), microphone={mic}, geolocation=(), payment=(), usb=(), "
         "accelerometer=(), gyroscope=(), magnetometer=()"
     )
     # HTML carries the app's markup, CSS and JS inline, so a stale copy pins a
