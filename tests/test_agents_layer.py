@@ -19,7 +19,8 @@ def test_analyst_has_exactly_the_data_tools_and_hands_off_via_state():
     assert {t.__name__ for t in analyst.tools} == {
         "get_city_snapshot", "get_trend", "get_worst_stations", 
         "get_forecast", "get_year_over_year", "list_cities", "get_active_alerts_tool", "get_analysis",
-        "get_live_ranking", "get_outlook", "get_best_time", "compare_cities", "get_history", "get_track_record"}
+        "get_live_ranking", "get_outlook", "get_best_time", "compare_cities", "get_history", "get_track_record",
+        "get_hourly_weather", "get_week_weather", "get_pollutant_levels"}
     assert analyst.output_key == "analysis"
     assert "Do NOT give lifestyle advice" in analyst.instruction
 

@@ -8,7 +8,9 @@ from datetime import date, datetime
 
 from agents import tools as data_tools
 from agents.agent import TOOLS
+from agents.aqi import category
 from agents.health_guidance import GUIDANCE
+from agents.weather_tools import get_hourly_weather, get_pollutant_levels, get_week_weather
 
 # Chosen from a list and never typed, so nothing personal is sent or can carry instructions.
 PROFILES = {
@@ -25,7 +27,18 @@ PROFILES = {
 CONDITION_FOR = {"child": "children", "school": "children", "older": "elderly", "asthma": "asthma",
                  "heart": "heart", "runner": "outdoor_workers"}
 CARDS = {"get_outlook": "outlook", "compare_cities": "compare", "get_best_time": "best_time",
-         "get_history": "history", "get_forecast": "forecast"}
+         "get_history": "history", "get_forecast": "forecast", "get_hourly_weather": "hourly_weather",
+         "get_week_weather": "week_weather", "get_pollutant_levels": "pollutants"}
+ABOUT_WEATHER = re.compile(r"\b(rain\w*|weather|umbrella|drizzl\w*|shower\w*|storm\w*|thunder\w*|fog\w*|temperature|hot|heat|"
+                           r"cold|warm|wind\w*|humid\w*|sunny|cloud\w*|uv|barish|baarish|mausam)\b")
+# plans and open questions about a day: the weather and the air both answer these
+ABOUT_A_DAY = re.compile(r"\b(be like|is it like|clothes|laundry|wear|picnic|match|cricket|trek\w*|hike|wedding|weekend|"
+                         r"travel\w*|trip|drive|driving|go out|outing)\b")
+WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
+POLLUTANTS = {"pm25": r"pm\s?2[.,]?5", "pm10": r"pm\s?10", "o3": r"ozone|o3", "no2": r"no2|nitrogen dioxide",
+              "so2": r"so2|sulphur dioxide|sulfur dioxide", "co": r"carbon monoxide"}
+SHOWN = {"pm25": "PM2.5", "pm10": "PM10", "o3": "Ozone", "no2": "NO2", "so2": "SO2", "co": "Carbon monoxide"}
+NEXT_HOURS = re.compile(r"next\s+(?:(\d{1,2})\s+)?(?:hours?|hrs?)\b")
 SOURCE = re.compile(r"\(source: (.+?)(?:, page (\d+))?\)$", re.M)
 
 
@@ -45,25 +58,89 @@ def plain_answer(question: str, city: str | None, profile: str | None) -> tuple[
     page = data_tools.city_name(city) if city else None
     cities = cities or ([page] if page else [])
     lines, card, advice = [], None, None
+    weather_asked, day_asked = bool(ABOUT_WEATHER.search(asked)), bool(ABOUT_A_DAY.search(asked))
+    tomorrow = "tomorrow" in asked
+    pollutants = [p for p, words in POLLUTANTS.items() if re.search(rf"\b(?:{words})\b", asked)]
+    if re.search(r"\bpollutants?\b|\bconcentrations?\b", asked):
+        pollutants = pollutants or list(POLLUTANTS)
+    weather_card = None
     for name in cities:
+        if pollutants and not tomorrow and (told := _plain_levels(name, pollutants)):
+            lines.append(told[0])
+            card = told[1]
+            continue
+        if (weather_asked or day_asked) and (told := _plain_weather(name, asked)):
+            lines.append(told[0])
+            card = weather_card = told[1]
+            if not day_asked:
+                continue
         now = json.loads(data_tools.get_city_snapshot(name))
         if "error" in now:
             continue
         ahead = json.loads(data_tools.get_outlook(name, 3))
-        lines.append(_plain_city(name, now, ahead))
+        lines.append(_plain_city(name, now, ahead, tomorrow))
         if ahead.get("outlook"):
-            card = {"type": "card", "kind": "outlook", "data": ahead}
-        advice = GUIDANCE[CONDITION_FOR.get(profile or "", "general")].get((now.get("advice_level") or {}).get("key"))
+            card = weather_card or {"type": "card", "kind": "outlook", "data": ahead}
+        level = (now.get("advice_level") or {}).get("key")
+        if tomorrow and ahead.get("outlook"):       # advice for the day asked about, not for now
+            level = category(ahead["outlook"][0]["aqi"])["key"]
+        advice = GUIDANCE[CONDITION_FOR.get(profile or "", "general")].get(level)
     if not lines:
         return None
     if len(cities) > 1:
         card = advice = None       # one city's chart or advice would look like the whole answer
     if advice:
-        lines.append(advice["summary"] + " " + ". ".join(advice["dos"]) + ".")
+        lines.append(". ".join(advice["dos"] + advice["donts"]) + ".")    # the summary repeats these
     return "\n\n".join(["The AI model is busy, so this is the data itself, without the AI.", *lines]), card
 
 
-def _plain_city(name: str, now: dict, ahead: dict) -> str:
+def _plain_levels(name: str, wanted: list[str]) -> tuple[str, dict] | None:
+    got = json.loads(get_pollutant_levels(name))
+    now = got.get("now")
+    rows = [r for r in (now["levels"] if now else got.get("latest_full_day", {}).get("levels", []))
+            if r["pollutant"] in wanted]
+    if not rows:
+        return None
+    if now:
+        said = [f"{SHOWN[r['pollutant']]} about {r['average_level']} {r['unit']} averaged over {r['averaged_over']}, "
+                f"{r['times_who_guideline']} times WHO's guideline" for r in rows]
+        at = datetime.fromisoformat(now["as_of"])
+        return (f"{name}, up to {at:%H:%M} on {at.day} {at:%B}: " + "; ".join(said) + ".",
+                {"type": "card", "kind": "pollutants", "data": got})
+    said = [f"{SHOWN[r['pollutant']]} {r['daily_mean']} {r['unit']}" for r in rows]
+    return (f"{name} on {got['latest_full_day']['date']}, the latest full day (no live reading now): " + "; ".join(said) + ".",
+            {"type": "card", "kind": "pollutants", "data": got})
+
+
+def _plain_weather(name: str, asked: str) -> tuple[str, dict] | None:
+    """The rain in the hours asked about, or tomorrow's or today's weather."""
+    span = NEXT_HOURS.search(asked)
+    if span:
+        got = json.loads(get_hourly_weather(name, int(span[1] or 1)))
+        if "error" in got:
+            return None
+        rain = next(v for k, v in reversed(got.items()) if k.startswith("rain_in_the_next"))
+        chance = rain["highest_hourly_chance_pct"]
+        ahead = f"next {span[1]} hours" if span[1] and int(span[1]) > 1 else "next hour"
+        text = (f"{name}, {ahead}: {rain['verdict']}"
+                + (f", with a highest hourly chance of {chance}%" if chance is not None else "")
+                + (f" and about {rain['total_mm']} mm in all, most of it around {rain['wettest_hour']}"
+                   if rain["wettest_hour"] else "") + ".")
+        return text, {"type": "card", "kind": "hourly_weather", "data": got}
+    got = json.loads(get_week_weather(name))
+    if "error" in got:
+        return None
+    named = "tomorrow" if "tomorrow" in asked else next(
+        (w for w in WEEKDAYS if re.search(rf"\b{w}\b", asked)), "saturday" if "weekend" in asked else "today")
+    day = next((d for d in got["days"] if named in (d["day"].lower(), WEEKDAYS[date.fromisoformat(d["date"]).weekday()])),
+               got["days"][0])
+    text = (f"{name} {day['day']}: {day['sky']}, {day['temp_min_c']} to {day['temp_max_c']} \u00b0C, "
+            f"{day['rain_mm']} mm of rain expected"
+            + (f" with a highest hourly chance of {day['rain_chance_pct']}%" if "rain_chance_pct" in day else "") + ".")
+    return text, {"type": "card", "kind": "week_weather", "data": got}
+
+
+def _plain_city(name: str, now: dict, ahead: dict, tomorrow: bool = False) -> str:
     live = now.get("live_index")
     if live:
         at = datetime.fromisoformat(live["as_of"])
@@ -79,8 +156,9 @@ def _plain_city(name: str, now: dict, ahead: dict) -> str:
         change = {"better": ", better than now", "worse": ", worse than now",
                   "about the same": ", about the same as now"}.get(day.get("compared_with_now"), "")
         on = date.fromisoformat(day["date"])
-        text += (f"\n\nForecast for {on.day} {on:%B}: {day['aqi']} ({day['category']}){change}. "
-                 f"Likely range {day['aqi_low']} to {day['aqi_high']}.")
+        coming = (f"Forecast for {on.day} {on:%B}: {day['aqi']} ({day['category']}){change}. "
+                  f"Likely range {day['aqi_low']} to {day['aqi_high']}.")
+        text = f"{name}. {coming}\n\n{text}" if tomorrow else f"{text}\n\n{coming}"
     return text
 
 

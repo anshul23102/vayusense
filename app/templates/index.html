@@ -9,6 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" integrity="sha384-7TVmlZWH60iKX5Uk7lSvQhjtcgw2tkFjuwLcXoRSR4zXTyWFJRm9aPAguMh7CIra" crossorigin="anonymous"></script>
 <style>
+  /* set from the AQI by static/aqi-theme.js; registered so that they fade and do not jump */
+  @property --bg{syntax:'<color>';inherits:true;initial-value:#131b30}
+  @property --panel{syntax:'<color>';inherits:true;initial-value:#18203a}
+  @property --nav{syntax:'<color>';inherits:true;initial-value:#0f1528}
+  @property --blueSolid{syntax:'<color>';inherits:true;initial-value:#7fb0ff}
+  @property --blue{syntax:'<color>';inherits:true;initial-value:#cfe0ff}
+  :root{transition:--bg .9s ease,--panel .9s ease,--nav .9s ease,--blueSolid .9s ease,--blue .9s ease}
+  @media(prefers-reduced-motion:reduce){:root{transition:none}}
   :root{
     --bg:#131b30; --txt:#f3f6fd; --dim:#a9b4d0; --line:rgba(255,255,255,.11);
     --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.1);
@@ -23,11 +31,10 @@
   h1,h2,h3,.sectionHead h1,.sectionHead h2{font-family:var(--disp)}
   .num{font-family:var(--disp);font-variant-numeric:tabular-nums}
   .ring .val b,.kpi .v,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
-  canvas#haze{position:fixed;inset:0;z-index:0;pointer-events:none}
   #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(95px);opacity:.4;
     background:
-      radial-gradient(38% 30% at var(--mx,30%) var(--my,20%), rgba(157,193,255,.3), transparent 60%),
-      radial-gradient(30% 26% at calc(100% - var(--mx,30%)) 75%, rgba(185,168,251,.22), transparent 60%)}
+      radial-gradient(38% 30% at var(--mx,30%) var(--my,20%), color-mix(in srgb,var(--blueSolid) 30%,transparent), transparent 60%),
+      radial-gradient(30% 26% at calc(100% - var(--mx,30%)) 75%, color-mix(in srgb,var(--blueSolid) 18%,transparent), transparent 60%)}
   /* Living Atmosphere: a third, severity-tinted glow, additive to #aurora
      above, not a replacement -- fades in/out via opacity only, since
      background-image is not natively animatable and cross-fading two
@@ -57,7 +64,7 @@
      hard, visible scrollbar. */
   nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;width:min(1320px,94vw);
     display:flex;flex-direction:column;gap:10px;padding:12px 18px;border-radius:18px;
-    background:rgba(15,21,40,.62);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    background:color-mix(in srgb,var(--nav) 66%,transparent);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .navTop{display:flex;align-items:center;gap:20px;width:100%}
   .logo{font-weight:700;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;flex:none}
   .logo .dot{width:40px;height:40px;flex:none;object-fit:contain}
@@ -90,16 +97,16 @@
   nav .right{margin-left:auto;display:flex;gap:10px;align-items:center}
   select{background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);border-radius:12px;
     padding:8px 13px;font-size:13.5px;font-family:inherit;backdrop-filter:blur(8px)}
-  select option{background:#141b31}
+  select option{background:var(--panel)}
   .navSearchWrap{position:relative}
   .navSearchInput{width:170px;background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);
     border-radius:12px;padding:8px 13px;font-size:13.5px;font-family:inherit;outline:none;backdrop-filter:blur(8px)}
-  .navSearchInput:focus{border-color:rgba(157,193,255,.5)}
-  .navSearchDrop{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#141b31;border:1px solid var(--line);
+  .navSearchInput:focus{border-color:color-mix(in srgb,var(--blueSolid) 50%,transparent)}
+  .navSearchDrop{position:absolute;top:calc(100% + 6px);right:0;left:0;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;z-index:30;display:none;max-height:260px;overflow-y:auto}
   .navSearchDrop.on{display:block}
   .navSearchItem{padding:9px 14px;font-size:13px;cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:9px}
-  .navSearchItem:hover,.navSearchItem.hi{background:rgba(157,193,255,.1);color:var(--txt)}
+  .navSearchItem:hover,.navSearchItem.hi{background:color-mix(in srgb,var(--blueSolid) 10%,transparent);color:var(--txt)}
   .navSearchItem svg{width:14px;height:14px}
 
   .sectionHead{margin:52px 0 20px}
@@ -116,7 +123,7 @@
   .objCard{position:relative;padding:16px;border-radius:14px;background:rgba(255,255,255,.035);
     border:1px solid var(--line);transition:background .2s,transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
     transform-style:preserve-3d;will-change:transform;appearance:none}
-  .objCard:hover{background:rgba(255,255,255,.07);border-color:rgba(157,193,255,.55)}
+  .objCard:hover{background:rgba(255,255,255,.07);border-color:color-mix(in srgb,var(--blueSolid) 55%,transparent)}
   .cardIcon{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
   .objCard:hover .cardIcon{transform:scale(1.08) translateY(-2px)}
   .alertRow{border-left:3px solid var(--line);padding:14px 16px;border-radius:12px;
@@ -146,7 +153,7 @@
   /* Press feedback: hover alone never fires on touch, so every clickable
      control here also gets a distinct :active state -- the only tactile
      signal a tap gets on mobile before the action actually resolves. */
-  #shareBtn:active,#newChatBtn:active,.yearChip:active,.healthTab:active,
+  #shareBtn:active,#newChatBtn:active,.yearChip:active,.advChip:active,
   .cityRow:active,.askrow button:active,.sugg button:active,.navSearchItem:active{
     transform:scale(.96);transition-duration:.08s}
 
@@ -160,9 +167,9 @@
     .scoreWrap{flex-wrap:wrap}
   }
   .chartGlow{transition:filter .35s}
-  .chartGlow.hovering{filter:drop-shadow(0 0 20px rgba(127,176,255,.16))}
+  .chartGlow.hovering{filter:drop-shadow(0 0 20px color-mix(in srgb,var(--blueSolid) 16%,transparent))}
   .ring{position:relative;width:150px;height:150px;flex:none;transition:filter .3s}
-  .ring:hover{filter:drop-shadow(0 0 22px var(--ringGlow,rgba(127,176,255,.35)))}
+  .ring:hover{filter:drop-shadow(0 0 22px var(--ringGlow,color-mix(in srgb,var(--blueSolid) 35%,transparent)))}
   /* Breathing motion: a second physical metaphor alongside Living
      Atmosphere's color. Worse air = faster but SHALLOWER pulse (labored
      breathing), not bigger -- set via --breathDur/--breathAmp in JS,
@@ -198,7 +205,7 @@
   .msg{padding:12px 16px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:14px;line-height:1.55;
     animation:pop .35s cubic-bezier(.2,.8,.2,1)}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
-  .me{background:linear-gradient(135deg,rgba(157,193,255,.22),rgba(185,168,251,.18));border:1px solid rgba(157,193,255,.25);align-self:flex-end}
+  .me{background:linear-gradient(135deg,color-mix(in srgb,var(--blueSolid) 22%,transparent),rgba(185,168,251,.18));border:1px solid color-mix(in srgb,var(--blueSolid) 25%,transparent);align-self:flex-end}
   .bot{background:rgba(255,255,255,.045);border:1px solid var(--line);align-self:flex-start}
   .bot.thinking i{display:inline-block;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.2}}
@@ -208,12 +215,12 @@
   .traceRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .traceLabel{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);font-weight:700;margin-right:2px}
   .traceChip{font-size:10.5px;font-family:'SF Mono',ui-monospace,monospace;color:var(--blueSolid);
-    background:rgba(157,193,255,.08);border:1px solid rgba(157,193,255,.22);border-radius:6px;padding:2px 7px}
+    background:color-mix(in srgb,var(--blueSolid) 8%,transparent);border:1px solid color-mix(in srgb,var(--blueSolid) 22%,transparent);border-radius:6px;padding:2px 7px}
   /* Live reasoning trace: each chip pops in exactly once, the moment its
      real SSE tool-call event arrives -- not a batch reveal. See ask(). */
   @keyframes chipIn{from{opacity:0;transform:translateY(4px) scale(.92)}to{opacity:1;transform:none}}
   .traceChip.chipIn{animation:chipIn .3s cubic-bezier(.2,.8,.2,1) forwards}
-  @keyframes traceSettle{0%{box-shadow:0 0 0 rgba(127,176,255,0)}40%{box-shadow:0 0 16px rgba(127,176,255,.35)}100%{box-shadow:0 0 0 rgba(127,176,255,0)}}
+  @keyframes traceSettle{0%{box-shadow:0 0 0 transparent}40%{box-shadow:0 0 16px color-mix(in srgb,var(--blueSolid) 35%,transparent)}100%{box-shadow:0 0 0 transparent}}
   .traceRow.settled{animation:traceSettle .8s ease-out}
   .thinkingLine{transition:opacity .3s ease}
   .thinkingLine.done{opacity:0}
@@ -223,10 +230,11 @@
   .askrow input{min-width:0}
   @media(max-width:620px){#ask .askrow{flex-wrap:wrap}#ask .askrow input{flex:1 0 100%}#ask .askrow button{flex:1;min-height:44px}#chat .msg{max-width:94%}}
   .askFor{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;font-size:12px;color:var(--dim)}
-  .askFor select{font:inherit;color:var(--txt);background:#1c2540;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+  .askFor select{font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
   .msg .data{white-space:normal;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
   .msg .data h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--dim)}
   .dayRow{display:flex;gap:8px;flex-wrap:wrap}
+  .dayRow.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
   .dayBox{flex:1;min-width:92px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.045)}
   .dayBox .d{font-size:11.5px;color:var(--dim)} .dayBox .n{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
   .dayBox .c{font-size:11.5px} .dayBox .r{font-size:11px;color:var(--dim)}
@@ -241,19 +249,57 @@
   .msgTools button:focus-visible,.askMic:focus-visible,.askFor select:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
   .askrow input{flex:1;background:rgba(255,255,255,.055);color:var(--txt);border:1px solid var(--line);border-radius:14px;
     padding:13px 16px;font-size:14.5px;font-family:inherit;outline:none;transition:border .2s}
-  .askrow input:focus{border-color:rgba(157,193,255,.5)}
-  .askrow button{background:linear-gradient(135deg,#e3ecff,#7fb0ff);border:0;color:#0b1226;font-weight:650;
+  .askrow input:focus{border-color:color-mix(in srgb,var(--blueSolid) 50%,transparent)}
+  .askrow button{background:linear-gradient(135deg,var(--blue),var(--blueSolid));border:0;color:#0b1226;font-weight:650;
     padding:0 22px;border-radius:14px;cursor:pointer;font-size:14.5px;font-family:inherit;
-    transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(157,193,255,.3)}
-  .askrow button:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover),0 6px 20px rgba(157,193,255,.4)}
-  .askrow button:disabled{opacity:.5;transform:none;box-shadow:0 6px 20px rgba(157,193,255,.3)}
+    transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px color-mix(in srgb,var(--blueSolid) 30%,transparent)}
+  .askrow button:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover),0 6px 20px color-mix(in srgb,var(--blueSolid) 40%,transparent)}
+  .askrow button:disabled{opacity:.5;transform:none;box-shadow:0 6px 20px color-mix(in srgb,var(--blueSolid) 30%,transparent)}
   .sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .sugg button{font:inherit;font-size:12px;color:var(--dim);background:transparent;border:1px solid var(--line);
     border-radius:99px;padding:8px 14px;cursor:pointer;transition:all .2s;min-height:36px}
   .sugg button:hover{color:var(--txt);background:var(--glass2)}
   .sugg button:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
   #newChatBtn{transition:color .15s,background .15s,border-color .15s}
-  #newChatBtn:hover{color:var(--txt);background:var(--glass2);border-color:rgba(157,193,255,.4)}
+  #newChatBtn:hover{color:var(--txt);background:var(--glass2);border-color:color-mix(in srgb,var(--blueSolid) 40%,transparent)}
+
+
+  /* The week ahead (app/static/forecast.js): one scene, one timeline, seven days */
+  .fcStage{position:relative;height:clamp(380px,52vh,500px);overflow:hidden;border-radius:14px 14px 0 0;background:#131b30}
+  .fcStage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .fcStage::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(9,14,30,.66),rgba(9,14,30,.24) 46%,rgba(9,14,30,.5)),linear-gradient(0deg,rgba(9,14,30,.62),transparent 46%)}
+  .fcOver{position:absolute;inset:0;z-index:1;padding:26px 28px;display:flex;justify-content:space-between;gap:24px;text-shadow:0 1px 10px rgba(6,10,25,.6)}
+  .fcMain{display:flex;flex-direction:column;align-items:flex-start}
+  #fcWhen{font-size:14px;font-weight:600}
+  #fcTemp{font-size:clamp(64px,9vw,104px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  #fcSky{font-size:16px;font-weight:500}
+  #fcAir{margin-top:auto;font-size:20px;font-weight:700} #fcAir span{display:block} #fcAir small{display:block;font-size:12.5px;font-weight:400;color:#d5ddf0;margin-top:2px}
+  #fcFacts{display:grid;gap:12px;align-content:start;text-align:right;font-variant-numeric:tabular-nums}
+  #fcFacts dt{font-size:12px;color:#d5ddf0} #fcFacts dd{font-size:16px;font-weight:600;margin:0}
+  .fcScrub{position:relative;height:104px;background:rgba(255,255,255,.035);border-radius:0 0 14px 14px;overflow:hidden}
+  #fcLine,#fcLine svg{position:absolute;inset:0;width:100%;height:100%}
+  #fcHead{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--blueSolid)}
+  .fcScale{position:absolute;left:8px;transform:translateY(-50%);font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .fcScrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+  .fcScrub:focus-within{outline:2px solid var(--blueSolid);outline-offset:2px}
+  .fcDays{display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));overflow-x:auto;position:relative;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .fcDay{font:inherit;color:var(--txt);text-align:left;background:transparent;border:0;border-top:2px solid transparent;padding:14px 12px;cursor:pointer;
+    display:flex;flex-direction:column;gap:5px;transition:background .15s,border-color .15s}
+  .fcDay:hover{background:rgba(255,255,255,.04)} .fcDay:active{background:rgba(255,255,255,.09)}
+  .fcDay[aria-pressed=true]{border-top-color:var(--blueSolid);background:rgba(255,255,255,.055)}
+  .fcDay:focus-visible{outline:2px solid var(--blueSolid);outline-offset:-2px}
+  .fcDay .d{font-size:13px;font-weight:600} .fcDay .t{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums} .fcDay .t b{font-size:22px;color:var(--txt)}
+  .fcDay .span{position:relative;height:4px;border-radius:99px;background:rgba(255,255,255,.08)} .fcDay .span i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--blue);min-width:4px}
+  .fcDay .s{font-size:12.5px} .fcDay .r{font-size:12px;color:var(--dim)} .fcDay .a{font-size:12.5px;font-weight:600;margin-top:auto;color:var(--dim)}
+  .fcTools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+  .fcTools button{font:inherit;font-size:13px;font-weight:500;color:var(--txt);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-height:40px;cursor:pointer;transition:background .15s}
+  .fcTools button:hover{background:var(--glass2)} .fcTools button:active{transform:scale(.97)}
+  .fcTools button:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
+  #fcWeek{font-size:14.5px;line-height:1.6;margin-top:16px}
+  .hourRow{display:flex;gap:2px;align-items:flex-end;overflow-x:auto;padding-bottom:4px} .hourRow div{flex:1 0 38px;text-align:center;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .hourRow .b{display:flex;height:44px;align-items:flex-end;margin-bottom:4px} .hourRow .b i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--blueSolid);min-height:1px} .hourRow b{display:block;color:var(--txt);font-weight:600}
+  @media(max-width:680px){.fcStage{height:430px}.fcOver{padding:18px 16px;gap:10px}#fcFacts dd{font-size:14.5px}.fcDays{grid-template-columns:repeat(7,136px)}}
 
   .foot{color:var(--dim);font-size:12.5px;text-align:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
   .reveal{opacity:0;transform:translateY(22px);filter:blur(6px);
@@ -282,7 +328,7 @@
      separate places (badge, KPI trend arrows, impact card) with nothing
      tying them into one read. */
   .synthesisBox{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;
-    border-radius:12px;background:rgba(157,193,255,.06);border:1px solid rgba(157,193,255,.18)}
+    border-radius:12px;background:color-mix(in srgb,var(--blueSolid) 6%,transparent);border:1px solid color-mix(in srgb,var(--blueSolid) 18%,transparent)}
   .synthesisBox .ic-i{color:var(--blueSolid);flex:none;margin-top:2px}
   .synthesisBox p{font-size:13.5px;line-height:1.6;color:var(--txt);margin:0}
   .synthesisBox p b{color:inherit;font-weight:700}
@@ -305,7 +351,7 @@
      under reduced motion via the existing convention. */
   .cmdPalette{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding-top:14vh}
   .cmdBackdrop{position:absolute;inset:0;background:rgba(8,12,24,.6);backdrop-filter:blur(6px)}
-  .cmdBox{position:relative;width:min(560px,92vw);background:#141b31;border:1px solid var(--line);
+  .cmdBox{position:relative;width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);
     border-radius:16px;box-shadow:0 20px 60px rgba(6,10,25,.5);overflow:hidden;
     opacity:0;transform:scale(.97);animation:cmdIn .15s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes cmdIn{to{opacity:1;transform:scale(1)}}
@@ -314,7 +360,7 @@
   .cmdList{max-height:360px;overflow-y:auto}
   .cmdItem{padding:11px 18px;font-size:13.5px;cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:10px}
   .cmdItem .cmdKind{margin-left:auto;font-size:10.5px;color:var(--dim);opacity:.6;text-transform:uppercase;letter-spacing:.5px}
-  .cmdItem:hover,.cmdItem.hi{background:rgba(157,193,255,.1);color:var(--txt)}
+  .cmdItem:hover,.cmdItem.hi{background:color-mix(in srgb,var(--blueSolid) 10%,transparent);color:var(--txt)}
   .cmdEmpty{padding:18px;font-size:13px;color:var(--dim);text-align:center}
   @media(prefers-reduced-motion:reduce){.cmdBox{animation:none;opacity:1;transform:none}}
   .cityRow.current{border-left:2px solid var(--blueSolid);padding-left:12px;margin-left:-14px}
@@ -340,7 +386,7 @@
   .yearChip{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
     background:transparent;color:var(--dim);cursor:pointer;transition:color .15s,border-color .15s,background .15s,transform .15s cubic-bezier(.2,.8,.2,1)}
   .yearChip:hover{color:var(--txt);background:rgba(255,255,255,.04);transform:translateY(-1px)}
-  .yearChip.on{color:var(--txt);border-color:rgba(157,193,255,.5)}
+  .yearChip.on{color:var(--txt);border-color:color-mix(in srgb,var(--blueSolid) 50%,transparent)}
   .navBack{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);
     background:transparent;color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;gap:6px;
     transition:color .15s,border-color .15s,background .15s,transform .15s cubic-bezier(.2,.8,.2,1);flex:none;
@@ -349,16 +395,44 @@
      navBack now sits before it, so that no longer applies. Zero it explicitly
      here instead of stacking 52px on top of navBack's own margin-bottom. */
   .navBack + .sectionHead{margin-top:0}
-  .navBack:hover{color:var(--txt);background:rgba(255,255,255,.04);border-color:rgba(157,193,255,.4);transform:translateY(-1px)}
-  .healthTab{display:flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;padding:8px 14px;
-    border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;
-    transition:color .18s,border-color .18s,background .18s,transform .15s cubic-bezier(.2,.8,.2,1)}
-  .healthTab svg{width:20px;height:20px;flex:none;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
-  .healthTab:hover{color:var(--txt);background:rgba(255,255,255,.04);transform:translateY(-1px)}
-  .healthTab:hover svg{transform:scale(1.1)}
-  .healthTab.on{color:var(--txt);border-color:rgba(157,193,255,.5);background:rgba(157,193,255,.08)}
-  @keyframes panelFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .panelFade{animation:panelFadeIn .25s cubic-bezier(.2,.8,.2,1)}
+  .navBack:hover{color:var(--txt);background:rgba(255,255,255,.04);border-color:color-mix(in srgb,var(--blueSolid) 40%,transparent);transform:translateY(-1px)}
+  .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .advAsk{display:flex;gap:10px}
+  .advAsk input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--txt);background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+  .advAsk input:focus-visible{outline:2px solid var(--blueSolid);outline-offset:1px}
+  .advAsk button{font:inherit;font-weight:650;color:#0b1226;border:0;border-radius:12px;padding:0 22px;cursor:pointer;
+    background:linear-gradient(135deg,var(--blue),var(--blueSolid))}
+  .advAsk button:disabled{opacity:.6;cursor:default}
+  .advSmall{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+  .advGrid{display:grid;grid-template-columns:minmax(260px,5fr) 8fr;gap:36px;margin-top:26px;align-items:start}
+  .advPick fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+  .advPick legend{font-size:13px;font-weight:600;padding:0;margin-bottom:9px}
+  .advChips{display:flex;flex-wrap:wrap;gap:7px}
+  .advChip{font:inherit;font-size:13px;min-height:36px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);
+    background:transparent;color:var(--dim);cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+  .advChip:hover{color:var(--txt);border-color:color-mix(in srgb,var(--blueSolid) 45%,transparent)}
+  .advChip[aria-pressed="true"]{color:var(--txt);font-weight:600;border-color:var(--blueSolid);
+    background:color-mix(in srgb,var(--blueSolid) 18%,transparent)}
+  .advChip:focus-visible{outline:2px solid var(--blueSolid);outline-offset:2px}
+  .advOut{min-height:320px;scroll-margin-top:245px;transition:opacity .18s}
+  .advOut.busy{opacity:.5}
+  .advOut h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance;margin:0 0 8px}
+  .advOut h4{font-size:13px;font-weight:600;margin:22px 0 4px}
+  .advAir{font-size:14px;color:var(--dim);line-height:1.55}
+  .advAir b{font-weight:650}
+  .advSteps{list-style:none;padding:0;margin:0}
+  .advSteps li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+  .advSteps li:last-child{border-bottom:0}
+  .advSrc{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  .advSrc a{color:inherit}
+  .advWhy{font-size:13px;color:var(--dim);line-height:1.55;margin-top:6px}
+  .advNote{margin-top:20px;padding:14px 16px;border-radius:12px;background:rgba(166,136,251,.10);font-size:15px;line-height:1.55}
+  .advNote b{display:block;font-size:12px;color:var(--violet);margin-bottom:4px}
+  .advUrgent{padding:16px 18px;border-radius:12px;margin-bottom:20px;background:rgba(255,92,133,.16);font-size:16px;line-height:1.5}
+  .advUrgent a{color:var(--txt);font-weight:700}
+  @media(max-width:860px){.advGrid{grid-template-columns:1fr;gap:12px}}
+  @media(max-width:520px){.advAsk{flex-direction:column}.advAsk button{min-height:46px}}
   .livePulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dfc9e;margin-right:5px;animation:pulse 1.6s infinite}
   @keyframes puffRise{0%{transform:translate(-50%,0) scale(.4);opacity:0}
     30%{opacity:.7}100%{transform:translate(-50%,-24px) scale(1.3);opacity:0}}
@@ -381,9 +455,9 @@
      this needed the remove/reflow/add restart trick (fires on every city
      switch, not just once). */
   @keyframes dataPulse{
-    0%{box-shadow:0 0 0 0 var(--pulseColor,rgba(157,193,255,.5))}
-    70%{box-shadow:0 0 0 16px rgba(157,193,255,0)}
-    100%{box-shadow:0 0 0 0 rgba(157,193,255,0)}
+    0%{box-shadow:0 0 0 0 var(--pulseColor,color-mix(in srgb,var(--blueSolid) 50%,transparent))}
+    70%{box-shadow:0 0 0 16px transparent}
+    100%{box-shadow:0 0 0 0 transparent}
   }
   .pulseOnce{animation:dataPulse .8s cubic-bezier(.2,.8,.2,1)}
 
@@ -408,13 +482,12 @@
     .pulseOnce{animation:none}
     .aqiPointer{transition:none}
     .cardIn{animation:none !important;opacity:1 !important;transform:none !important}
-    .panelFade{animation:none !important}
     .objCard,.card,.cityIconBadge,.calDay,.ring{transition:none !important}
     html{scroll-behavior:auto}
     /* No tilt/scale here (motion is opted out of), so hover needs to read
        through color alone: a visible border brighten + stronger fill,
        snapping instantly instead of animating. */
-    .objCard:hover,.card:hover{border-color:rgba(157,193,255,.55);background:rgba(255,255,255,.09)}
+    .objCard:hover,.card:hover{border-color:color-mix(in srgb,var(--blueSolid) 55%,transparent);background:rgba(255,255,255,.09)}
   }
   .ic-i{width:15px;height:15px;vertical-align:-2.5px;flex:none}
 .kpi .trust{font-size:11px;opacity:.7;margin-top:4px}
@@ -466,7 +539,6 @@
 <div id="aurora"></div>
 <div id="atmosphere"></div>
 <div id="vignette"></div>
-<canvas id="haze"></canvas>
 <div class="grain"></div>
 
 <div class="shell">
@@ -493,7 +565,7 @@
     </div>
   </div>
   <div class="navLinks" id="navLinks">
-    <a href="#overview">Overview</a><a href="#trust">Trust</a><a href="#alerts">Alerts</a><a href="#hotspots">Hotspots</a><a href="#pollutants">Pollutants</a><a href="#health">Health</a><a href="#calendar">Calendar</a><a href="#trend">Trend</a><a href="#bench">Forecast bench</a><a href="#ask">Ask</a>
+    <a href="#overview">Overview</a><a href="#forecast">Week ahead</a><a href="#trust">Trust</a><a href="#alerts">Alerts</a><a href="#hotspots">Hotspots</a><a href="#pollutants">Pollutants</a><a href="#health">Health</a><a href="#calendar">Calendar</a><a href="#trend">Trend</a><a href="#bench">Forecast bench</a><a href="#ask">Ask</a>
   </div>
 </nav>
 
@@ -548,6 +620,22 @@
 </div>
 </section>
 
+<section class="section reveal" id="forecast" style="display:none">
+  <div class="sectionHead"><div class="kicker">Seven days</div><h2>The week ahead in <span id="fcCity">this city</span></h2>
+    <p>Drag along the line to move through the week, or choose a day.</p></div>
+  <div class="fcStage" id="fcStage">
+    <div class="fcOver">
+      <div class="fcMain"><div id="fcWhen"></div><div id="fcTemp"></div><div id="fcSky"></div><div id="fcAir"></div></div>
+      <dl id="fcFacts"></dl>
+    </div>
+  </div>
+  <div class="fcScrub"><div id="fcLine"></div><input type="range" id="fcRange" min="0" max="167" step="1" value="0" aria-label="Hour of the week"></div>
+  <div class="fcDays" id="fcDays"></div>
+  <div class="fcTools"><button type="button" id="fcPlay" aria-pressed="false">Play the week</button><button type="button" id="fcNow">Back to now</button><button type="button" id="fcAsk">Ask about this day</button></div>
+  <p id="fcWeek"></p>
+  <p class="impactNote" id="fcNote"></p>
+</section>
+
 <section class="section reveal" id="trust" style="display:none">
   <div class="sectionHead"><div class="kicker">Trust</div><h2>How far can you trust this?</h2>
     <p id="trustLive"></p></div>
@@ -575,10 +663,18 @@
 </section>
 
 <section class="section reveal" id="health">
-  <div class="sectionHead"><div class="kicker">Health</div><h2>Guidance by condition</h2>
-    <p id="healthCitation" class="scoreTxt"></p></div>
-  <div id="healthTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
-  <div class="objCard" id="healthPanel" style="min-height:70px"></div>
+  <div class="sectionHead"><div class="kicker">Health</div><h2>Advice for your situation</h2>
+    <p>Say who it is for and what you plan. Pick as many as apply, or describe it in your own words.</p></div>
+  <form class="advAsk" id="advForm">
+    <label class="srOnly" for="advText">Describe your situation</label>
+    <input id="advText" maxlength="300" autocomplete="off" placeholder="My mother is 68 with COPD and wants to walk in the park tomorrow">
+    <button type="submit" id="advGo">Get advice</button>
+  </form>
+  <p class="advSmall">Text you type here is sent to Google's Gemini to be read, so leave out names. The buttons below use no AI.</p>
+  <div class="advGrid">
+    <div class="advPick" id="advPick"></div>
+    <div class="advOut" id="advOut" aria-live="polite"></div>
+  </div>
 </section>
 
 <section class="section reveal" id="trend">
@@ -647,12 +743,12 @@
         <div class="msg bot">Namaste! I analyze millions of readings before I answer. Try a suggestion below, or ask anything.</div>
       </div>
       <div class="sugg" id="askSugg">
-        <button type="button" onclick="preset(this)">Is it safe for my kid's school to hold sports practice outdoors in Delhi this week?</button>
+        <button type="button" onclick="preset(this)">Will it rain in Delhi in the next 10 hours?</button>
         <button type="button" onclick="preset(this)">Compare Delhi vs Mumbai air quality</button>
-        <button type="button" onclick="preset(this)">Which are the worst pollution hotspots in Delhi?</button>
+        <button type="button" onclick="preset(this)">What will tomorrow be like in Delhi?</button>
       </div>
       <div class="askrow">
-        <input id="q" aria-label="Ask a question about air quality" maxlength="500" placeholder="Ask about air quality, health risk, timing…" onkeydown="if(event.key==='Enter'&&!event.isComposing)ask()">
+        <input id="q" aria-label="Ask a question about the air or the weather" maxlength="500" placeholder="Ask about rain, tomorrow, a pollutant, a plan…" onkeydown="if(event.key==='Enter'&&!event.isComposing)ask()">
         <button type="button" class="askMic" id="askMic" onclick="toggleMic()" aria-pressed="false" hidden>Speak</button>
         <button type="button" id="askBtn" onclick="askBusy?stopAsk():ask()">Ask →</button>
       </div>
@@ -675,6 +771,9 @@
 </div>
 </div>
 
+<script src="/static/forecast.js?v=2"></script>
+<script src="/static/advice.js?v=2"></script>
+<script src="/static/aqi-theme.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id);
 function pollutantLabel(code){ code=(code||'').toLowerCase(); return code==='pm25'?'PM2.5':code.toUpperCase(); }
@@ -688,43 +787,27 @@ function textSafeColor(key,color){ return key==='severe' ? '#d25c76' : (color||R
 const BANDS=[[0,50,'good','Good'],[51,100,'satisfactory','Satisfactory'],[101,200,'moderate','Moderately polluted'],[201,300,'poor','Poor'],[301,400,'very_poor','Very poor'],[401,9999,'severe','Severe']];
 function bandOf(aqi){for(const [lo,hi,k,l] of BANDS)if(aqi>=lo&&aqi<=hi)return{key:k,label:l,color:RAMP[k]};return{key:'severe',label:'Severe',color:RAMP.severe}}
 
-// Living Atmosphere: walks the SAME six RAMP anchor colors, in the same
-// order, as the AQI ramp bar already on screen -- so the ambient tint at
-// any AQI always agrees with what the category badge next to it says.
-// A naive two-stop lerp (green straight to oxblood) was tried and rejected:
-// it produces a muddy desaturated grey-green around "moderate", which reads
-// as a bug rather than a feeling.
-const SEVERITY_STOPS=[[0,[61,252,158]],[50,[61,252,158]],[100,[255,194,71]],
-  [200,[255,150,64]],[300,[255,92,133]],[400,[239,79,192]],[500,[201,58,90]]];
-function severityColor(aqi){
-  const a=Math.max(0,Math.min(500,aqi));
-  for(let i=0;i<SEVERITY_STOPS.length-1;i++){
-    const [lo,c0]=SEVERITY_STOPS[i],[hi,c1]=SEVERITY_STOPS[i+1];
-    if(a<=hi){const t=hi===lo?0:(a-lo)/(hi-lo);return c0.map((v,k)=>Math.round(v+(c1[k]-v)*t))}
-  }
-  return SEVERITY_STOPS[SEVERITY_STOPS.length-1][1];
-}
+// The page's colour is the one on the category badge, so the two always agree. How strongly it
+// tints the page still grows with the index inside a band.
+function severityColor(aqi){ const c=bandOf(aqi).color; return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); }
 let ATMOSPHERE_RGB=[157,193,255], ATMOSPHERE_SEVERITY=0;
-const ATMOSPHERE_BASE_OPACITY=.16;
-// Wind-driven particle drift (see haze tick loop below): populated by
-// renderWeather() once real wind data loads; null/0 until then, so the
-// loop's wind-force branch is simply skipped on first paint.
-let WIND_DEG=null, WIND_KMH=0;
+const ATMOSPHERE_BASE_OPACITY=1;
 function setAtmosphere(aqi){
   const [r,g,b]=severityColor(aqi);
   ATMOSPHERE_RGB=[r,g,b]; ATMOSPHERE_SEVERITY=Math.min(1,aqi/300);
+  const theme=applyAqiTheme(aqi,[r,g,b]);
   setBreathing(ATMOSPHERE_SEVERITY);
   setVignette(ATMOSPHERE_SEVERITY);
   const el=$('atmosphere');
   if(!el)return;
   if(reduceMotion){
-    el.style.background=`radial-gradient(45% 40% at 50% 15%, rgba(${r},${g},${b},.16), transparent 65%)`;
+    el.style.background=`radial-gradient(60% 45% at 50% 6%, rgba(${r},${g},${b},${theme.glowAlpha}), transparent 70%),radial-gradient(70% 40% at 50% 104%, rgba(${r},${g},${b},${theme.glowAlpha*.8}), transparent 70%)`;
     el.style.opacity=ATMOSPHERE_BASE_OPACITY;
     return;
   }
   el.style.opacity='0';
   requestAnimationFrame(()=>{
-    el.style.background=`radial-gradient(45% 40% at 50% 15%, rgba(${r},${g},${b},.22), transparent 65%)`;
+    el.style.background=`radial-gradient(60% 45% at 50% 6%, rgba(${r},${g},${b},${theme.glowAlpha}), transparent 70%),radial-gradient(70% 40% at 50% 104%, rgba(${r},${g},${b},${theme.glowAlpha*.8}), transparent 70%)`;
     requestAnimationFrame(()=>{ el.style.opacity=ATMOSPHERE_BASE_OPACITY; applyScrollAtmosphere(); });
   });
 }
@@ -813,8 +896,7 @@ addEventListener('popstate', ()=>{
   const match = opts.find(c=>c.toLowerCase()===slug);
   if(match){ CITY=match; $('citySel').value=match; document.title=`VayuSense: ${match} Air Quality`; refresh(); renderCalendar(); }
 });
-const HEALTH_ICON={general:'ic-lungs',children:'ic-child',elderly:'ic-elder',asthma:'ic-asthma',heart:'ic-heart',outdoor_workers:'ic-worker'};
-let HEALTH_DATA=null, ACTIVE_CONDITION='general', CURRENT_CATEGORY_KEY='satisfactory', ADVICE=null;
+let CURRENT_CATEGORY_KEY='satisfactory';
 // Scroll-driven storytelling: chapter rail + header parallax + a scroll
 // factor blended into the atmosphere glow's opacity. Six waypoints, not
 // every section -- sections between chapters just keep the most recent
@@ -831,43 +913,6 @@ function applyScrollAtmosphere(){
   const el=$('atmosphere');
   if(!el||reduceMotion)return;
   el.style.opacity=(ATMOSPHERE_BASE_OPACITY*(0.7+0.3*SCROLL_DEPTH)).toFixed(3);
-}
-async function loadHealthGuidance(){
-  try{ HEALTH_DATA=await (await fetch('/api/health_guidance')).json(); renderHealthPanel(); }catch(e){}
-}
-function selectHealthTab(c){ ACTIVE_CONDITION=c; renderHealthPanel(); }
-function renderHealthPanel(waiting='Waiting for the latest reading…'){
-  if(!HEALTH_DATA)return;
-  $('healthTabs').innerHTML=HEALTH_DATA.conditions.map(c=>
-    `<button type="button" class="healthTab ${c===ACTIVE_CONDITION?'on':''}" onclick="selectHealthTab('${c}')">
-      <svg><use href="#${HEALTH_ICON[c]||'ic-lungs'}"/></svg>${HEALTH_DATA.labels[c]}</button>`).join('');
-  if(!ADVICE){ $('healthPanel').innerHTML=`<p class="scoreTxt">${waiting}</p>`; return; }   // no advice without a reading
-  const cell=HEALTH_DATA.guidance[ACTIVE_CONDITION][ADVICE.key];
-  const bandColor=RAMP[ADVICE.key]||'var(--blueSolid)';
-  const r=ADVICE.raised_by;
-  const why=r?`<p class="scoreTxt" style="font-size:12px;margin-bottom:8px">Stricter than the index: the ${ADVICE.live?'latest':'daily'} ${pollutantLabel(r.pollutant)} level is ${r.times_who} times WHO's 24-hour guideline, so this is the advice for ${ADVICE.label.toLowerCase()} air.</p>`:'';
-  $('healthPanel').innerHTML=`
-    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
-      <div style="width:48px;height:48px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:${bandColor}22;color:${bandColor}">
-        <svg style="width:26px;height:26px"><use href="#${HEALTH_ICON[ACTIVE_CONDITION]||'ic-lungs'}"/></svg>
-      </div>
-      <div style="flex:1;min-width:200px">
-        ${why}<p style="font-size:15px;line-height:1.55;font-weight:500">${cell.summary}</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
-          <div>
-            <div style="color:var(--ok);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Do</div>
-            ${cell.dos.map(d=>`<div style="font-size:13px;color:var(--dim);line-height:1.6"><span style="color:var(--ok)">✓</span> ${d}</div>`).join('')}
-          </div>
-          <div>
-            <div style="color:var(--bad);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Don't</div>
-            ${cell.donts.map(d=>`<div style="font-size:13px;color:var(--dim);line-height:1.6"><span style="color:var(--bad)">✕</span> ${d}</div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>`;
-  $('healthCitation').textContent=HEALTH_DATA.citation;
-  const panel=$('healthPanel');
-  panel.classList.remove('panelFade'); void panel.offsetWidth; panel.classList.add('panelFade');
 }
 function selectCity(c){
   CITY=c;$('citySel').value=c;syncCityUrl(c);refresh();renderCalendar();
@@ -939,57 +984,9 @@ function countUp(el, target, {duration=900, decimals=0}={}){
   setTimeout(finish, duration+120);
 }
 
-// Day/night ambient density: night reads denser/brighter, day sparser --
-// recomputed every 5 min (not just once at load) so a long-open tab or a
-// session crossing a dawn/dusk boundary still drifts instead of freezing.
-function nightFactor(){
-  const now=new Date();
-  const istMin=(now.getUTCHours()*60+now.getUTCMinutes()+330)%1440; // UTC -> IST (+5:30)
-  const h=istMin/60;
-  if(h>=22||h<5) return 1.15;
-  if(h>=9&&h<17) return .55;
-  const rampStart=h<9?5:17, rampEnd=h<9?9:22;
-  const t=(h-rampStart)/(rampEnd-rampStart);
-  const from=h<9?1.15:.55, to=h<9?.55:1.15;
-  return from+(to-from)*Math.max(0,Math.min(1,t));
-}
 if(!reduceMotion){
   const aurora=$('aurora');
   addEventListener('mousemove',e=>{aurora.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');aurora.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')});
-  const cv=$('haze'),ctx=cv.getContext('2d');let W,H,parts=[],mouse={x:-999,y:-999};
-  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight} rs();addEventListener('resize',rs);
-  addEventListener('mousemove',e=>{mouse={x:e.clientX,y:e.clientY}});
-  for(let i=0;i<80;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.6,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.16,o:Math.random()*.26+.06});
-  // Living Atmosphere: worse air -> particles drift faster and tint from
-  // neutral grey-blue toward the current AQI's severity color. Both read
-  // from the module-level ATMOSPHERE_RGB/ATMOSPHERE_SEVERITY that
-  // setAtmosphere() updates on each data load, so this loop stays cheap
-  // (no per-frame allocation) and just picks up the latest values.
-  const NEUTRAL=[196,212,245];
-  let NIGHT_FACTOR=nightFactor();
-  setInterval(()=>{NIGHT_FACTOR=nightFactor()},300000);
-  (function tick(){ctx.clearRect(0,0,W,H);
-  const speedMul=1+ATMOSPHERE_SEVERITY*.4;
-  const cr=Math.round(NEUTRAL[0]+(ATMOSPHERE_RGB[0]-NEUTRAL[0])*ATMOSPHERE_SEVERITY);
-  const cg=Math.round(NEUTRAL[1]+(ATMOSPHERE_RGB[1]-NEUTRAL[1])*ATMOSPHERE_SEVERITY);
-  const cb=Math.round(NEUTRAL[2]+(ATMOSPHERE_RGB[2]-NEUTRAL[2])*ATMOSPHERE_SEVERITY);
-  // Wind-driven drift: wind_deg is the compass bearing wind blows FROM, so
-  // particles drift TOWARD the opposite bearing. A gentle constant bias,
-  // capped at 40km/h, blended with the existing cursor/severity forces
-  // below -- not a replacement for them.
-  let wdx=0,wdy=0;
-  if(WIND_DEG!=null){
-    const bearing=(WIND_DEG+180)%360*Math.PI/180;
-    const force=Math.min(WIND_KMH,40)/40*.03;
-    wdx=Math.sin(bearing)*force; wdy=-Math.cos(bearing)*force;
-  }
-  for(const p of parts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
-  if(d2<20000){const f=1-d2/20000;p.vx+=dx/Math.sqrt(d2+1)*f*.5;p.vy+=dy/Math.sqrt(d2+1)*f*.5}
-  p.vy+=ATMOSPHERE_SEVERITY*.008; // settling: worse air, particles drift down like real PM
-  p.vx+=wdx;p.vy+=wdy;
-  p.vx*=.985;p.vy*=.985;p.x+=p.vx*speedMul;p.y+=p.vy*speedMul;
-  if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(${cr},${cg},${cb},${p.o*NIGHT_FACTOR})`;ctx.fill()}requestAnimationFrame(tick)})();
 }
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
@@ -1074,13 +1071,16 @@ let LAST_TRANSITIONED_CITY=null;
 // The chart comes from an outside library and the slowest requests, so it is drawn on its own:
 // the reading above it must appear with or without it.
 async function renderTrend(myToken,p,asked){
-  const t=await asked.trend;
+  const [t,air]=await Promise.all([asked.trend,asked.aqi.catch(()=>({}))]);
   if(myToken!==refreshToken)return;
+  // the trend line takes the page's accent; the daily line behind it stays neutral
+  const accent=air.aqi===undefined?accentCss(null):accentCss(air.aqi,severityColor(air.aqi));
+  const faded=a=>accent.replace('rgb(','rgba(').replace(')',`,${a})`);
   if(t.series)renderMomentum(t.series, pollutantLabel(p));
   if(t.series){
     const traces=[
-      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.mean),name:'daily mean',mode:'lines',line:{color:'#7fb0ff',width:1.3},fill:'tozeroy',fillcolor:'rgba(157,193,255,.06)',hovertemplate:'%{x}<br>%{y:.1f} µg/m³<extra></extra>'},
-      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.roll7),name:'7-day trend',mode:'lines',line:{color:'#ffc247',width:3},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (7d avg)<extra></extra>'},
+      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.mean),name:'daily mean',mode:'lines',line:{color:'#a9b4d0',width:1.3},fill:'tozeroy',fillcolor:'rgba(169,180,208,.06)',hovertemplate:'%{x}<br>%{y:.1f} µg/m³<extra></extra>'},
+      {x:t.series.map(d=>d.date),y:t.series.map(d=>d.roll7),name:'7-day trend',mode:'lines',line:{color:accent,width:3},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (7d avg)<extra></extra>'},
     ];
     let forecastMethod='';
     try{
@@ -1094,8 +1094,8 @@ async function renderTrend(myToken,p,asked){
         const flow=[last.roll7,...f.forecast.map(d=>d.low)];
         traces.push(
           {x:fx,y:fhigh,mode:'lines',line:{width:0},showlegend:false,hoverinfo:'skip'},
-          {x:fx,y:flow,mode:'lines',line:{width:0},fill:'tonexty',fillcolor:'rgba(255,206,128,.10)',showlegend:false,hoverinfo:'skip'},
-          {x:fx,y:fy,name:`projected · ${f.method_label||'damped trend'}`,mode:'lines',line:{color:'#ffc247',width:2,dash:'dot'},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (projected)<extra></extra>'}
+          {x:fx,y:flow,mode:'lines',line:{width:0},fill:'tonexty',fillcolor:faded(.12),showlegend:false,hoverinfo:'skip'},
+          {x:fx,y:fy,name:`projected · ${f.method_label||'damped trend'}`,mode:'lines',line:{color:accent,width:2,dash:'dot'},hovertemplate:'%{x}<br>%{y:.1f} µg/m³ (projected)<extra></extra>'}
         );
       }
     }catch(e){}
@@ -1104,7 +1104,7 @@ async function renderTrend(myToken,p,asked){
     Plotly.newPlot('trendChart',traces,{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#a9b4d0',family:'Onest',size:12},
       margin:narrowChart?{t:6,r:10,b:76,l:38}:{t:6,r:10,b:36,l:42},
       legend:narrowChart?{orientation:'h',y:-0.32,x:0,font:{size:10.5}}:{orientation:'h',y:1.12},
-      xaxis:{gridcolor:'rgba(255,255,255,.04)',showspikes:true,spikemode:'across',spikethickness:1,spikecolor:'rgba(157,193,255,.4)',spikedash:'dot'},
+      xaxis:{gridcolor:'rgba(255,255,255,.04)',showspikes:true,spikemode:'across',spikethickness:1,spikecolor:faded(.4),spikedash:'dot'},
       yaxis:{gridcolor:'rgba(255,255,255,.04)',title:'µg/m³'},
       hovermode:'x unified',
       hoverlabel:{bgcolor:'#1c2540',bordercolor:'rgba(255,255,255,.15)',font:{color:'#f3f6fd',family:'Onest',size:12}},
@@ -1130,7 +1130,7 @@ async function renderTrend(myToken,p,asked){
         // makes the winning margin visually obvious in the same glance,
         // without turning this into a separate chart or changing the layout.
         $('benchGrid').innerHTML=ranked.map(([m,v],i)=>
-          `<div class="objCard cardIn" style="flex:1;min-width:150px;animation-delay:${i*40}ms;${m===served?'border-color:rgba(157,193,255,.55)':''}">
+          `<div class="objCard cardIn" style="flex:1;min-width:150px;animation-delay:${i*40}ms;${m===served?'border-color:color-mix(in srgb,var(--blueSolid) 55%,transparent)':''}">
             <div class="l" style="color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px">${fb.methods[m]}</div>
             <div class="v num" style="font-size:22px;font-weight:650;margin:3px 0">${v}</div>
             <div class="who ${m===served?'ok':''}" style="font-size:11px;font-weight:600">${m===served?'serving · ':''}MAE µg/m³</div>
@@ -1151,10 +1151,10 @@ async function refresh(){
   const get=u=>fetch(u).then(r=>r.json()), city=`city=${CITY}`;
   const asked={aqi:get(`/api/aqi?${city}`),snapshot:get(`/api/snapshot?${city}`),
     trend:get(`/api/trend?${city}&parameter=${p}&days=90`),
-    forecast:get(`/api/forecast?${city}&parameter=${p}&days=3`),
+    forecast:get(`/api/forecast?${city}&parameter=${p}&days=7`),
     bench:get(`/api/forecast_bench?${city}&parameter=${p}`)};
   Object.values(asked).forEach(a=>a.catch(()=>{}));   // each is dealt with where it is used
-  if($('scoreCity').textContent!==CITY){ ADVICE=null; renderHealthPanel(); }
+  if($('scoreCity').textContent!==CITY){ adviceWaiting(); }
   $('scoreCity').textContent=CITY;
   $('scoreLive').classList.add('loading');
   // Only the whole-hero dip marks an actual city change -- not a mere
@@ -1191,7 +1191,7 @@ async function refresh(){
           +` from ${lp.stations} station${lp.stations===1?'':'s'}, ${new Date(lp.oldest_reading_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}. Too few pollutants for an index, so this is not part of the index above.`;
         $('aqiSource').innerHTML=a.source==='live'?'<span class="livePulse"></span>LIVE':'ARCHIVE';
         $('aqiPointer').style.left=(Math.min(a.aqi,500)/500*100)+'%';
-        CURRENT_CATEGORY_KEY=a.category.key; ADVICE={...a.advice,live:a.source==='live'}; renderHealthPanel();
+        CURRENT_CATEGORY_KEY=a.category.key; loadAdvice();
         renderAskSuggestions();
         $('pollBasis').textContent=`Sub-AQI per pollutant · ${a.basis}`;
         $('pollGrid').innerHTML=Object.entries(a.sub_aqi).map(([p,sub],i)=>{
@@ -1212,7 +1212,8 @@ async function refresh(){
   if(!AQI_SNAPSHOT||AQI_SNAPSHOT.aqi===undefined){
     $('verdict').textContent='No reading'; $('aqiSource').textContent='…'; $('aqiVal').textContent='–';
     $('scoreTxt').textContent='The latest reading could not be loaded. Please reload the page.'; $('aqiMeta').textContent='';
-    ADVICE=null; renderHealthPanel('There is no reading to base advice on.');
+    applyAqiTheme(null); $('atmosphere').style.opacity='0'; $('vignette').style.opacity='0';
+    adviceWaiting('There is no reading to base advice on.');
   }
   $('scoreLive').classList.remove('loading');
   if(cityChanging){ $('scoreWrap').classList.remove('heroFade'); LAST_TRANSITIONED_CITY=CITY; }
@@ -1237,6 +1238,7 @@ async function refresh(){
   }else{
     $('synthesisBox').style.display='none';
   }
+  renderForecast(AQI_SNAPSHOT);
   renderHotspots();
   renderWeather();
   renderTrust();
@@ -1332,8 +1334,7 @@ async function renderWeather(){
   try{
     const w=await (await fetch(`/api/weather?city=${CITY}`)).json();
     if(myToken!==refreshToken)return;
-    if(w.error){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; return; }
-    WIND_DEG=w.wind_deg!=null?w.wind_deg:null; WIND_KMH=w.wind_kmh||0;
+    if(w.error){ strip.innerHTML=''; return; }
     const items=[
       w.temp_c!=null?['ic-temp',`${Math.round(w.temp_c)}°C`]:null,
       w.humidity_pct!=null?['ic-humidity',`${Math.round(w.humidity_pct)}%`]:null,
@@ -1342,7 +1343,7 @@ async function renderWeather(){
     ].filter(Boolean);
     strip.innerHTML=items.map(([ic,val])=>`<span class="wItem"><svg><use href="#${ic}"/></svg><b>${val}</b></span>`).join('')
       +(w.source==='forecast'?'<span class="wItem">forecast average for today</span>':'');
-  }catch(e){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; }
+  }catch(e){ strip.innerHTML=''; }
 }
 
 async function renderHotspots(){
@@ -1480,11 +1481,13 @@ function preset(el){if(askBusy)return;$('q').value=el.textContent;ask()}
 function computeFollowups(usedTools){
   const other=CITY==='Mumbai'?'Delhi':'Mumbai';
   const bank=[
+    {tool:'get_hourly_weather',text:`Will it rain in ${CITY} in the next 10 hours?`},
     {tool:'get_outlook',text:`What will ${CITY}'s air be like tomorrow, and why?`},
     {tool:'get_best_time',text:`What time of day is ${CITY}'s air usually cleanest?`},
     {tool:'compare_cities',text:`Compare ${CITY} with ${other}`},
     {tool:'get_history',text:`How was ${CITY}'s air last month?`},
     {tool:'get_track_record',text:'How accurate are your forecasts?'},
+    {tool:'get_pollutant_levels',text:`How much PM2.5 and ozone is in ${CITY}'s air?`},
     {tool:'get_worst_stations',text:`Which areas in ${CITY} have the worst air?`},
   ];
   return bank.filter(b=>!usedTools.has(b.tool)).map(b=>b.text).slice(0,3);
@@ -1496,9 +1499,11 @@ function computeFollowups(usedTools){
 function computeInitialSuggestions(){
   const other=CITY==='Mumbai'?'Delhi':'Mumbai';
   return [
-    `Is it safe for my kid's school to hold sports practice outdoors in ${CITY} this week?`,
+    `Will it rain in ${CITY} in the next 10 hours?`,
     `Compare ${CITY} vs ${other} air quality`,
-    `Which are the worst pollution hotspots in ${CITY}?`,
+    `What will tomorrow be like in ${CITY}?`,
+    `How much of each pollutant is in ${CITY}'s air?`,
+    `Which day this week is best for a morning run?`,
   ];
 }
 function renderAskSuggestions(){
@@ -1507,7 +1512,7 @@ function renderAskSuggestions(){
   sugg.innerHTML=computeInitialSuggestions().map(q=>
     `<button type="button" onclick="preset(this)">${esc(q)}</button>`).join('');
 }
-const CHAT_HELLO='<div class="msg bot">Namaste! Ask me about the air now, the coming days, the best hours to go out, or any day since 2018. I show the data behind each answer.</div>';
+const CHAT_HELLO='<div class="msg bot">Namaste! Ask me anything about the air or the weather in 36 Indian cities: rain in the next hour, tomorrow, one pollutant, a plan for the weekend, or any day since 2018. I show the data behind each answer.</div>';
 function resetChat(){
   if(askBusy)return;
   SESSION_ID=crypto.randomUUID();CHAT_LOG=[];saveChat();
@@ -1540,11 +1545,12 @@ function mdToHtml(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>
 const TOOL_WORDS={get_city_snapshot:'latest readings',get_outlook:'forecast for the coming days',get_forecast:'pollutant forecast',
   get_best_time:'hours of the day',compare_cities:'cities side by side',get_history:'archive',get_trend:'recent trend',
   get_worst_stations:'monitoring stations',get_year_over_year:'same week last year',get_live_ranking:'live city ranking',
+  get_hourly_weather:'weather by the hour',get_week_weather:'weather this week',get_pollutant_levels:'pollutant levels',
   get_active_alerts_tool:'active alerts',get_analysis:'weather-adjusted change',get_track_record:'forecast track record',
   retrieve_guidelines:'official health documents',list_cities:'list of cities'};
 const toolWords=t=>TOOL_WORDS[t]||t.replace(/_/g,' ');
-const dayName=d=>{   // the year only when it is not this one
-  const day=new Date(d+'T00:00'),old=day.getFullYear()!==new Date().getFullYear();
+const dayName=d=>{   // the year only for a past one
+  const day=new Date(d+'T00:00'),old=day.getFullYear()<new Date().getFullYear();
   return day.toLocaleDateString('en-IN',old?{day:'numeric',month:'short',year:'numeric'}:{weekday:'short',day:'numeric',month:'short'});
 };
 const whyWords=w=>{   // the one or two strongest reasons, only when they are worth mentioning
@@ -1554,9 +1560,9 @@ const whyWords=w=>{   // the one or two strongest reasons, only when they are wo
 };
 const catStyle=n=>{const b=bandOf(n);return `color:${textSafeColor(b.key,b.color)}`};
 function outlookHtml(o){
-  return `<div class="dayRow">${o.outlook.map(d=>`<div class="dayBox"><div class="d">${dayName(d.date)}</div>
+  return `<div class="dayRow week">${o.outlook.map(d=>`<div class="dayBox"><div class="d">${dayName(d.date)}</div>
     <div class="n" style="${catStyle(d.aqi)}">${d.aqi}</div><div class="c">${esc(d.category)}</div>
-    <div class="r">likely ${d.aqi_low} to ${d.aqi_high}</div>${whyWords(d.why)?`<div class="r">${esc(whyWords(d.why))}</div>`:''}</div>`).join('')}</div>`;
+    <div class="r">likely ${d.aqi_low} to ${d.aqi_high}</div>${d.tested?`<div class="r">${Math.round(d.tested.right_category_pct)}% right in tests</div>`:''}${whyWords(d.why)?`<div class="r">${esc(whyWords(d.why))}</div>`:''}</div>`).join('')}</div>`;
 }
 // What a tool returned, drawn from its own data and not from the model's words.
 function renderExtra(x){
@@ -1578,9 +1584,29 @@ function renderExtra(x){
       const total=d.days_with_index;
       body=(d.days&&d.days.length>1?`<div class="bars" role="img" aria-label="Daily index">${d.days.map(v=>`<i style="height:${Math.max(4,v.aqi/5)}%;background:${bandOf(v.aqi).color}" title="${one(v)}"></i>`).join('')}</div>`:'')
         +`<div class="r">Average ${d.average_aqi} over ${total} day${total>1?'s':''}${total>1?`. Worst ${one(d.worst_day)}. Best ${one(d.best_day)}`:''}.</div>`;
+    }else if(x.kind==='hourly_weather'){
+      const some=d.hours.slice(0,24),chance=v=>v.rain_chance_pct??(v.rain_mm>=.1?100:0);
+      title=`Chance of rain by the hour in ${d.city}`;
+      body=`<div class="hourRow">${some.map(h=>`<div><span class="b"><i style="height:${chance(h)}%"></i></span><b>${chance(h)}%</b>${esc(h.hour.split(' ').slice(-2).join(' '))}<br>${h.temp_c}°</div>`).join('')}</div>`;
+    }else if(x.kind==='week_weather'){
+      title=`The week in ${d.city}`;
+      body=`<div class="dayRow">${d.days.map(v=>`<div class="dayBox"><div class="d">${dayName(v.date)}</div><div class="n">${v.temp_max_c}° <span style="font-size:13px;color:var(--dim)">${v.temp_min_c}°</span></div>
+        <div class="c">${esc(v.sky)}</div><div class="r">${v.rain_mm>=.1?`${v.rain_mm} mm rain`:'no rain expected'}</div></div>`).join('')}</div>`;
+    }else if(x.kind==='pollutants'){
+      const now=d.now,rows=now?now.levels:d.latest_full_day.levels;
+      title=now?`In ${d.city}'s air now`:`In ${d.city}'s air on ${dayName(d.latest_full_day.date)}`;
+      body=`<div class="cmpWrap"><table class="cmpTable"><tr><th>Pollutant</th><th>Level</th><th>Averaged over</th><th>Against WHO</th></tr>${rows.map(r=>
+        `<tr><td>${pollutantLabel(r.pollutant)}</td><td>${r.average_level??r.daily_mean} ${esc(r.unit)}</td><td>${esc(r.averaged_over||'the day')}</td><td>${r.times_who_guideline} times</td></tr>`).join('')}</table></div>`;
+    }else if(x.kind==='forecast'){
+      title=`${pollutantLabel(d.parameter)} forecast for ${d.city}`;
+      body=`<div class="dayRow">${d.forecast.map(v=>`<div class="dayBox"><div class="d">${dayName(v.date)}</div><div class="n">${v.value}</div><div class="r">likely ${v.low} to ${v.high} ${unitLabel(d.unit||POLL_UNITS[d.parameter]||'µg/m³')}</div></div>`).join('')}</div>`;
     }else return '';
     return `<div class="data"><h4>${esc(title)}</h4>${body}</div>`;
   }catch(e){return ''}
+}
+function missed(o){   // the test's weak spot, said where the forecast is shown
+  const v=o.outlook.map(d=>d.tested&&d.tested.poor_or_worse_days_foreseen_pct).filter(Boolean);
+  return v.length?` It is weaker on bad days: of days that turned out Poor or worse, it had said so for ${Math.round(Math.min(...v))} to ${Math.round(Math.max(...v))} in 100, so check again the day before.`:'';
 }
 function publishedLine(p){
   if(!p||!p.scored)return '';
@@ -1590,13 +1616,13 @@ function publishedLine(p){
 async function renderOutlook(){
   const box=$('outlook'),mine=refreshToken;
   try{
-    const [o,kept]=await Promise.all([fetch(`/api/outlook?city=${encodeURIComponent(CITY)}&days=3`).then(r=>r.json()),
+    const [o,kept]=await Promise.all([fetch(`/api/outlook?city=${encodeURIComponent(CITY)}&days=7`).then(r=>r.json()),
       fetch('/api/track_record').then(r=>r.json()).catch(()=>({}))]);
     if(mine!==refreshToken)return;
     if(o.error){box.style.display='none';return}
     const t=o.track_record_in_test,u=o.live_update;
     box.innerHTML=`<div class="eyebrow">Coming days: air quality index</div>${outlookHtml(o)}
-      <p class="impactNote">${u?`Moved by today's reading from ${u.stations} government station${u.stations===1?'':'s'}, because the archive runs ${u.days_since_archive} day${u.days_since_archive>1?'s':''} behind. `:''}${t?`In a test over ${t.cases.toLocaleString()} past cases, tomorrow's category was right ${t.tomorrow_right_category_pct}% of the time and within one category ${t.tomorrow_within_one_category_pct}%; assuming no change was right ${t.assuming_no_change_right_category_pct}%.`:''}${publishedLine(kept.published)} The causes show how far each one moves the day's main pollutant, compared with usual weather for the season.</p>`;
+      <p class="impactNote">${u?`Moved by today's reading from ${u.stations} government station${u.stations===1?'':'s'}, because the archive runs ${u.days_since_archive} day${u.days_since_archive>1?'s':''} behind. `:''}${t?`In a test over ${t.cases.toLocaleString()} past cases, tomorrow's category was right ${t.tomorrow_right_category_pct}% of the time and within one category ${t.tomorrow_within_one_category_pct}%; assuming no change was right ${t.assuming_no_change_right_category_pct}%.`:''}${o.outlook.some(d=>d.tested)?' "Right in tests" is how often a forecast made that many days ahead named the right category over a year.':''}${missed(o)}${publishedLine(kept.published)} The causes show how far each one moves the day's main pollutant, compared with usual weather for the season.</p>`;
     box.style.display='';
   }catch(e){box.style.display='none'}
 }
@@ -1621,7 +1647,7 @@ async function renderAlerts(){
     const color=cat?alertBadgeColor(cat):'var(--blueSolid)';
     list.innerHTML=`<div class="alertRow" style="border-left-color:${color}">
       ${cat?`<div class="alertMsg" style="margin:0">${esc(cat.message)}</div>`:''}
-      <div class="alertTop" style="${cat?'margin-top:10px':''}">${rest.map(a=>`<span class="alertBadge" style="background:rgba(157,193,255,.12);color:var(--txt)" title="${esc(a.message)}">${pollutantLabel(a.pollutant)} ${a.type==='who_breach'?`${a.times_who}x WHO limit`:`unusual jump ${a.zscore}σ`}</span>`).join('')}</div>
+      <div class="alertTop" style="${cat?'margin-top:10px':''}">${rest.map(a=>`<span class="alertBadge" style="background:color-mix(in srgb,var(--blueSolid) 12%,transparent);color:var(--txt)" title="${esc(a.message)}">${pollutantLabel(a.pollutant)} ${a.type==='who_breach'?`${a.times_who}x WHO limit`:`unusual jump ${a.zscore}σ`}</span>`).join('')}</div>
     </div>`;
   }catch(e){
     list.innerHTML='<p class="scoreTxt">Something went wrong, try again.</p>';
@@ -1760,8 +1786,9 @@ async function ask(){
 }
 function again(q){if(askBusy)return;$('q').value=q;ask()}
 
+setupForecast();
 restoreChat();
-loadCities().then(()=>{refresh();renderCalendar()});loadHealthGuidance();
+loadCities().then(()=>{refresh();renderCalendar()});
 </script>
 </body>
 </html>

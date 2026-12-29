@@ -63,6 +63,6 @@ def test_both_agents_are_told_to_use_the_advice_level():
 
 
 def test_the_page_picks_guidance_by_advice_level_and_says_why():
-    html = Path("app/templates/index.html").read_text()
-    assert "guidance[ACTIVE_CONDITION][ADVICE.key]" in html
-    assert "times WHO" in html
+    server = Path("app/main.py").read_text()
+    assert 'personal_advice.advise(who, doing, then["advice"]["key"]' in server
+    assert "times WHO" in Path("app/static/advice.js").read_text()

@@ -1,0 +1,791 @@
+{
+ "built": "2026-12-29",
+ "scored_on": [
+  "2025-12-01",
+  "2026-12-16"
+ ],
+ "archive_days_behind": [
+  4,
+  5
+ ],
+ "rule": "The rule was written down before the results were seen. A day is shown when, over a year of test days and with the archive as late as it usually is (GAPS): 1. it names the right one of CPCB's six categories more often than both \"same as today\" and \"the average of the last week\", and the gain is above zero in 95% resampling by fortnight; 2. its 80% range for the index held the actual index at least 75% of the time.",
+ "days": [
+  {
+   "days_from_today": 1,
+   "n": 3401,
+   "right_category_pct": 71.6,
+   "within_one_category_pct": 99.2,
+   "same_as_today_pct": 68.0,
+   "last_week_average_pct": 62.2,
+   "right_category_in_winter_pct": 71.5,
+   "poor_or_worse_days_foreseen_pct": 54.3,
+   "typical_error": 18.0,
+   "typical_error_same_as_today": 21.6,
+   "typical_error_last_week_average": 24.5,
+   "range_held_pct": 80.7,
+   "range_width": 59.0,
+   "gain_over_same_as_today": [
+    3.6,
+    2.0,
+    5.1
+   ],
+   "gain_over_last_week_average": [
+    9.4,
+    7.3,
+    11.4
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 2,
+   "n": 3272,
+   "right_category_pct": 67.9,
+   "within_one_category_pct": 99.0,
+   "same_as_today_pct": 62.4,
+   "last_week_average_pct": 62.3,
+   "right_category_in_winter_pct": 67.9,
+   "poor_or_worse_days_foreseen_pct": 53.3,
+   "typical_error": 19.7,
+   "typical_error_same_as_today": 24.7,
+   "typical_error_last_week_average": 25.1,
+   "range_held_pct": 81.9,
+   "range_width": 64.0,
+   "gain_over_same_as_today": [
+    5.5,
+    3.8,
+    7.3
+   ],
+   "gain_over_last_week_average": [
+    5.6,
+    3.7,
+    7.2
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 3,
+   "n": 3303,
+   "right_category_pct": 68.6,
+   "within_one_category_pct": 98.5,
+   "same_as_today_pct": 60.5,
+   "last_week_average_pct": 62.3,
+   "right_category_in_winter_pct": 67.5,
+   "poor_or_worse_days_foreseen_pct": 49.5,
+   "typical_error": 20.8,
+   "typical_error_same_as_today": 26.9,
+   "typical_error_last_week_average": 26.1,
+   "range_held_pct": 79.1,
+   "range_width": 64.0,
+   "gain_over_same_as_today": [
+    8.1,
+    5.9,
+    10.3
+   ],
+   "gain_over_last_week_average": [
+    6.3,
+    4.2,
+    8.3
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 4,
+   "n": 3253,
+   "right_category_pct": 67.3,
+   "within_one_category_pct": 98.6,
+   "same_as_today_pct": 58.3,
+   "last_week_average_pct": 60.3,
+   "right_category_in_winter_pct": 65.9,
+   "poor_or_worse_days_foreseen_pct": 47.5,
+   "typical_error": 21.3,
+   "typical_error_same_as_today": 28.7,
+   "typical_error_last_week_average": 26.6,
+   "range_held_pct": 78.7,
+   "range_width": 63.0,
+   "gain_over_same_as_today": [
+    9.0,
+    6.8,
+    11.0
+   ],
+   "gain_over_last_week_average": [
+    7.0,
+    4.3,
+    9.9
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 5,
+   "n": 3140,
+   "right_category_pct": 67.1,
+   "within_one_category_pct": 98.5,
+   "same_as_today_pct": 57.5,
+   "last_week_average_pct": 60.3,
+   "right_category_in_winter_pct": 65.7,
+   "poor_or_worse_days_foreseen_pct": 48.1,
+   "typical_error": 21.2,
+   "typical_error_same_as_today": 29.1,
+   "typical_error_last_week_average": 26.5,
+   "range_held_pct": 79.3,
+   "range_width": 65.0,
+   "gain_over_same_as_today": [
+    9.6,
+    7.1,
+    12.0
+   ],
+   "gain_over_last_week_average": [
+    6.8,
+    4.6,
+    9.3
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 6,
+   "n": 3077,
+   "right_category_pct": 66.6,
+   "within_one_category_pct": 98.5,
+   "same_as_today_pct": 56.1,
+   "last_week_average_pct": 60.1,
+   "right_category_in_winter_pct": 66.3,
+   "poor_or_worse_days_foreseen_pct": 51.1,
+   "typical_error": 21.3,
+   "typical_error_same_as_today": 29.9,
+   "typical_error_last_week_average": 26.5,
+   "range_held_pct": 81.1,
+   "range_width": 69.0,
+   "gain_over_same_as_today": [
+    10.5,
+    8.7,
+    12.4
+   ],
+   "gain_over_last_week_average": [
+    6.4,
+    4.1,
+    9.1
+   ],
+   "shown": true
+  },
+  {
+   "days_from_today": 7,
+   "n": 3177,
+   "right_category_pct": 65.8,
+   "within_one_category_pct": 98.2,
+   "same_as_today_pct": 57.1,
+   "last_week_average_pct": 59.8,
+   "right_category_in_winter_pct": 65.9,
+   "poor_or_worse_days_foreseen_pct": 48.5,
+   "typical_error": 21.6,
+   "typical_error_same_as_today": 30.1,
+   "typical_error_last_week_average": 26.7,
+   "range_held_pct": 82.0,
+   "range_width": 70.0,
+   "gain_over_same_as_today": [
+    8.6,
+    6.3,
+    11.1
+   ],
+   "gain_over_last_week_average": [
+    5.9,
+    3.8,
+    8.2
+   ],
+   "shown": true
+  }
+ ],
+ "shown_days": 7,
+ "late": {
+  "6": {
+   "shown_days": 7,
+   "days": [
+    {
+     "days_from_today": 1,
+     "n": 1590,
+     "right_category_pct": 69.6,
+     "within_one_category_pct": 99.0,
+     "same_as_today_pct": 65.4,
+     "last_week_average_pct": 62.6,
+     "right_category_in_winter_pct": 68.1,
+     "poor_or_worse_days_foreseen_pct": 54.5,
+     "typical_error": 19.1,
+     "typical_error_same_as_today": 23.4,
+     "typical_error_last_week_average": 25.2,
+     "range_held_pct": 80.1,
+     "range_width": 59.0,
+     "gain_over_same_as_today": [
+      4.2,
+      2.0,
+      6.0
+     ],
+     "gain_over_last_week_average": [
+      7.0,
+      4.6,
+      9.5
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 2,
+     "n": 1614,
+     "right_category_pct": 67.5,
+     "within_one_category_pct": 98.2,
+     "same_as_today_pct": 61.7,
+     "last_week_average_pct": 59.8,
+     "right_category_in_winter_pct": 67.3,
+     "poor_or_worse_days_foreseen_pct": 46.2,
+     "typical_error": 21.4,
+     "typical_error_same_as_today": 26.9,
+     "typical_error_last_week_average": 27.3,
+     "range_held_pct": 76.8,
+     "range_width": 60.0,
+     "gain_over_same_as_today": [
+      5.8,
+      3.3,
+      8.0
+     ],
+     "gain_over_last_week_average": [
+      7.7,
+      5.1,
+      10.3
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 3,
+     "n": 1526,
+     "right_category_pct": 66.2,
+     "within_one_category_pct": 98.9,
+     "same_as_today_pct": 58.5,
+     "last_week_average_pct": 59.0,
+     "right_category_in_winter_pct": 63.9,
+     "poor_or_worse_days_foreseen_pct": 47.9,
+     "typical_error": 21.2,
+     "typical_error_same_as_today": 27.7,
+     "typical_error_last_week_average": 26.8,
+     "range_held_pct": 76.6,
+     "range_width": 61.0,
+     "gain_over_same_as_today": [
+      7.7,
+      4.8,
+      10.4
+     ],
+     "gain_over_last_week_average": [
+      7.2,
+      4.1,
+      10.3
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 4,
+     "n": 1495,
+     "right_category_pct": 66.0,
+     "within_one_category_pct": 98.3,
+     "same_as_today_pct": 56.7,
+     "last_week_average_pct": 59.7,
+     "right_category_in_winter_pct": 67.1,
+     "poor_or_worse_days_foreseen_pct": 47.4,
+     "typical_error": 21.5,
+     "typical_error_same_as_today": 29.1,
+     "typical_error_last_week_average": 27.2,
+     "range_held_pct": 81.1,
+     "range_width": 68.0,
+     "gain_over_same_as_today": [
+      9.3,
+      7.1,
+      11.5
+     ],
+     "gain_over_last_week_average": [
+      6.3,
+      3.9,
+      8.8
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 5,
+     "n": 1464,
+     "right_category_pct": 64.2,
+     "within_one_category_pct": 98.3,
+     "same_as_today_pct": 54.3,
+     "last_week_average_pct": 58.9,
+     "right_category_in_winter_pct": 63.3,
+     "poor_or_worse_days_foreseen_pct": 46.5,
+     "typical_error": 21.9,
+     "typical_error_same_as_today": 30.3,
+     "typical_error_last_week_average": 27.0,
+     "range_held_pct": 80.8,
+     "range_width": 71.0,
+     "gain_over_same_as_today": [
+      9.9,
+      7.8,
+      12.5
+     ],
+     "gain_over_last_week_average": [
+      5.3,
+      2.2,
+      8.7
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 6,
+     "n": 1562,
+     "right_category_pct": 65.6,
+     "within_one_category_pct": 98.1,
+     "same_as_today_pct": 56.5,
+     "last_week_average_pct": 59.0,
+     "right_category_in_winter_pct": 69.7,
+     "poor_or_worse_days_foreseen_pct": 44.0,
+     "typical_error": 21.6,
+     "typical_error_same_as_today": 29.6,
+     "typical_error_last_week_average": 27.1,
+     "range_held_pct": 81.7,
+     "range_width": 68.0,
+     "gain_over_same_as_today": [
+      9.2,
+      6.6,
+      11.7
+     ],
+     "gain_over_last_week_average": [
+      6.7,
+      3.9,
+      9.7
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 7,
+     "n": 1602,
+     "right_category_pct": 64.7,
+     "within_one_category_pct": 97.8,
+     "same_as_today_pct": 56.6,
+     "last_week_average_pct": 56.9,
+     "right_category_in_winter_pct": 67.0,
+     "poor_or_worse_days_foreseen_pct": 41.2,
+     "typical_error": 23.3,
+     "typical_error_same_as_today": 31.3,
+     "typical_error_last_week_average": 28.8,
+     "range_held_pct": 80.3,
+     "range_width": 69.0,
+     "gain_over_same_as_today": [
+      8.1,
+      4.7,
+      11.1
+     ],
+     "gain_over_last_week_average": [
+      7.8,
+      4.8,
+      10.9
+     ],
+     "shown": true
+    }
+   ]
+  },
+  "7": {
+   "shown_days": 6,
+   "days": [
+    {
+     "days_from_today": 1,
+     "n": 1714,
+     "right_category_pct": 69.7,
+     "within_one_category_pct": 98.4,
+     "same_as_today_pct": 66.2,
+     "last_week_average_pct": 59.7,
+     "right_category_in_winter_pct": 67.4,
+     "poor_or_worse_days_foreseen_pct": 48.2,
+     "typical_error": 20.5,
+     "typical_error_same_as_today": 24.3,
+     "typical_error_last_week_average": 27.6,
+     "range_held_pct": 76.6,
+     "range_width": 57.0,
+     "gain_over_same_as_today": [
+      3.5,
+      0.5,
+      6.4
+     ],
+     "gain_over_last_week_average": [
+      10.0,
+      6.6,
+      13.5
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 2,
+     "n": 1574,
+     "right_category_pct": 66.9,
+     "within_one_category_pct": 99.0,
+     "same_as_today_pct": 62.7,
+     "last_week_average_pct": 59.1,
+     "right_category_in_winter_pct": 65.3,
+     "poor_or_worse_days_foreseen_pct": 49.5,
+     "typical_error": 20.9,
+     "typical_error_same_as_today": 25.3,
+     "typical_error_last_week_average": 27.1,
+     "range_held_pct": 77.1,
+     "range_width": 61.0,
+     "gain_over_same_as_today": [
+      4.2,
+      1.3,
+      7.1
+     ],
+     "gain_over_last_week_average": [
+      7.8,
+      4.1,
+      11.6
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 3,
+     "n": 1552,
+     "right_category_pct": 66.2,
+     "within_one_category_pct": 98.5,
+     "same_as_today_pct": 61.1,
+     "last_week_average_pct": 59.3,
+     "right_category_in_winter_pct": 65.5,
+     "poor_or_worse_days_foreseen_pct": 49.0,
+     "typical_error": 21.5,
+     "typical_error_same_as_today": 27.5,
+     "typical_error_last_week_average": 27.7,
+     "range_held_pct": 80.0,
+     "range_width": 68.0,
+     "gain_over_same_as_today": [
+      5.2,
+      2.8,
+      7.4
+     ],
+     "gain_over_last_week_average": [
+      7.0,
+      3.9,
+      10.1
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 4,
+     "n": 1491,
+     "right_category_pct": 65.2,
+     "within_one_category_pct": 98.3,
+     "same_as_today_pct": 58.1,
+     "last_week_average_pct": 59.0,
+     "right_category_in_winter_pct": 62.8,
+     "poor_or_worse_days_foreseen_pct": 48.0,
+     "typical_error": 21.4,
+     "typical_error_same_as_today": 28.5,
+     "typical_error_last_week_average": 27.2,
+     "range_held_pct": 82.5,
+     "range_width": 74.0,
+     "gain_over_same_as_today": [
+      7.1,
+      4.9,
+      9.3
+     ],
+     "gain_over_last_week_average": [
+      6.2,
+      3.4,
+      9.3
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 5,
+     "n": 1583,
+     "right_category_pct": 66.5,
+     "within_one_category_pct": 99.1,
+     "same_as_today_pct": 58.9,
+     "last_week_average_pct": 59.0,
+     "right_category_in_winter_pct": 67.3,
+     "poor_or_worse_days_foreseen_pct": 54.4,
+     "typical_error": 20.3,
+     "typical_error_same_as_today": 27.7,
+     "typical_error_last_week_average": 26.4,
+     "range_held_pct": 83.4,
+     "range_width": 70.0,
+     "gain_over_same_as_today": [
+      7.6,
+      4.8,
+      10.4
+     ],
+     "gain_over_last_week_average": [
+      7.5,
+      4.6,
+      10.9
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 6,
+     "n": 1588,
+     "right_category_pct": 64.2,
+     "within_one_category_pct": 98.4,
+     "same_as_today_pct": 57.5,
+     "last_week_average_pct": 57.4,
+     "right_category_in_winter_pct": 64.6,
+     "poor_or_worse_days_foreseen_pct": 44.0,
+     "typical_error": 21.3,
+     "typical_error_same_as_today": 29.3,
+     "typical_error_last_week_average": 27.2,
+     "range_held_pct": 81.1,
+     "range_width": 70.0,
+     "gain_over_same_as_today": [
+      6.7,
+      3.8,
+      9.6
+     ],
+     "gain_over_last_week_average": [
+      6.8,
+      3.1,
+      10.4
+     ],
+     "shown": true
+    }
+   ]
+  },
+  "8": {
+   "shown_days": 5,
+   "days": [
+    {
+     "days_from_today": 1,
+     "n": 1734,
+     "right_category_pct": 70.0,
+     "within_one_category_pct": 99.4,
+     "same_as_today_pct": 66.9,
+     "last_week_average_pct": 60.1,
+     "right_category_in_winter_pct": 70.0,
+     "poor_or_worse_days_foreseen_pct": 48.5,
+     "typical_error": 18.6,
+     "typical_error_same_as_today": 22.8,
+     "typical_error_last_week_average": 26.3,
+     "range_held_pct": 78.2,
+     "range_width": 56.0,
+     "gain_over_same_as_today": [
+      3.1,
+      0.7,
+      6.2
+     ],
+     "gain_over_last_week_average": [
+      9.9,
+      6.4,
+      13.5
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 2,
+     "n": 1703,
+     "right_category_pct": 68.4,
+     "within_one_category_pct": 98.8,
+     "same_as_today_pct": 63.3,
+     "last_week_average_pct": 60.4,
+     "right_category_in_winter_pct": 66.5,
+     "poor_or_worse_days_foreseen_pct": 44.1,
+     "typical_error": 20.0,
+     "typical_error_same_as_today": 26.1,
+     "typical_error_last_week_average": 26.7,
+     "range_held_pct": 79.6,
+     "range_width": 62.0,
+     "gain_over_same_as_today": [
+      5.1,
+      2.2,
+      8.4
+     ],
+     "gain_over_last_week_average": [
+      8.0,
+      5.4,
+      10.7
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 3,
+     "n": 1637,
+     "right_category_pct": 68.1,
+     "within_one_category_pct": 98.4,
+     "same_as_today_pct": 60.0,
+     "last_week_average_pct": 60.1,
+     "right_category_in_winter_pct": 66.7,
+     "poor_or_worse_days_foreseen_pct": 48.1,
+     "typical_error": 20.0,
+     "typical_error_same_as_today": 28.2,
+     "typical_error_last_week_average": 26.4,
+     "range_held_pct": 82.3,
+     "range_width": 70.0,
+     "gain_over_same_as_today": [
+      8.1,
+      4.7,
+      11.6
+     ],
+     "gain_over_last_week_average": [
+      7.9,
+      5.3,
+      10.7
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 4,
+     "n": 1699,
+     "right_category_pct": 67.5,
+     "within_one_category_pct": 99.4,
+     "same_as_today_pct": 59.4,
+     "last_week_average_pct": 59.9,
+     "right_category_in_winter_pct": 68.6,
+     "poor_or_worse_days_foreseen_pct": 55.0,
+     "typical_error": 19.2,
+     "typical_error_same_as_today": 27.3,
+     "typical_error_last_week_average": 25.8,
+     "range_held_pct": 83.6,
+     "range_width": 69.0,
+     "gain_over_same_as_today": [
+      8.1,
+      5.0,
+      11.2
+     ],
+     "gain_over_last_week_average": [
+      7.6,
+      4.7,
+      10.8
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 5,
+     "n": 1705,
+     "right_category_pct": 65.7,
+     "within_one_category_pct": 98.5,
+     "same_as_today_pct": 58.2,
+     "last_week_average_pct": 58.7,
+     "right_category_in_winter_pct": 66.3,
+     "poor_or_worse_days_foreseen_pct": 45.8,
+     "typical_error": 20.3,
+     "typical_error_same_as_today": 29.3,
+     "typical_error_last_week_average": 26.4,
+     "range_held_pct": 83.5,
+     "range_width": 69.0,
+     "gain_over_same_as_today": [
+      7.5,
+      4.3,
+      11.1
+     ],
+     "gain_over_last_week_average": [
+      7.0,
+      4.0,
+      10.0
+     ],
+     "shown": true
+    }
+   ]
+  },
+  "9": {
+   "shown_days": 4,
+   "days": [
+    {
+     "days_from_today": 1,
+     "n": 1683,
+     "right_category_pct": 71.4,
+     "within_one_category_pct": 99.0,
+     "same_as_today_pct": 67.6,
+     "last_week_average_pct": 60.4,
+     "right_category_in_winter_pct": 71.9,
+     "poor_or_worse_days_foreseen_pct": 48.5,
+     "typical_error": 18.5,
+     "typical_error_same_as_today": 21.9,
+     "typical_error_last_week_average": 27.1,
+     "range_held_pct": 81.3,
+     "range_width": 60.0,
+     "gain_over_same_as_today": [
+      3.9,
+      1.0,
+      6.8
+     ],
+     "gain_over_last_week_average": [
+      11.1,
+      8.1,
+      14.4
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 2,
+     "n": 1578,
+     "right_category_pct": 67.9,
+     "within_one_category_pct": 98.8,
+     "same_as_today_pct": 60.1,
+     "last_week_average_pct": 60.1,
+     "right_category_in_winter_pct": 67.0,
+     "poor_or_worse_days_foreseen_pct": 49.1,
+     "typical_error": 20.1,
+     "typical_error_same_as_today": 25.7,
+     "typical_error_last_week_average": 27.2,
+     "range_held_pct": 82.3,
+     "range_width": 68.0,
+     "gain_over_same_as_today": [
+      7.7,
+      4.9,
+      10.7
+     ],
+     "gain_over_last_week_average": [
+      7.7,
+      4.1,
+      11.5
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 3,
+     "n": 1607,
+     "right_category_pct": 68.6,
+     "within_one_category_pct": 99.1,
+     "same_as_today_pct": 59.7,
+     "last_week_average_pct": 59.2,
+     "right_category_in_winter_pct": 69.7,
+     "poor_or_worse_days_foreseen_pct": 49.4,
+     "typical_error": 19.9,
+     "typical_error_same_as_today": 26.3,
+     "typical_error_last_week_average": 27.5,
+     "range_held_pct": 82.4,
+     "range_width": 69.0,
+     "gain_over_same_as_today": [
+      8.8,
+      6.1,
+      11.3
+     ],
+     "gain_over_last_week_average": [
+      9.3,
+      6.6,
+      12.3
+     ],
+     "shown": true
+    },
+    {
+     "days_from_today": 4,
+     "n": 1612,
+     "right_category_pct": 66.1,
+     "within_one_category_pct": 98.0,
+     "same_as_today_pct": 57.6,
+     "last_week_average_pct": 57.9,
+     "right_category_in_winter_pct": 67.5,
+     "poor_or_worse_days_foreseen_pct": 43.0,
+     "typical_error": 21.7,
+     "typical_error_same_as_today": 29.3,
+     "typical_error_last_week_average": 28.3,
+     "range_held_pct": 81.3,
+     "range_width": 68.0,
+     "gain_over_same_as_today": [
+      8.5,
+      6.2,
+      10.7
+     ],
+     "gain_over_last_week_average": [
+      8.2,
+      5.3,
+      11.2
+     ],
+     "shown": true
+    }
+   ]
+  }
+ }
+}

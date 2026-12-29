@@ -36,6 +36,7 @@ from agents.alerts import get_active_alerts
 from agents import checker
 from agents.agent import root_agent
 from agents.model import BUSY
+from agents import more_tools, personal_advice, situation
 from agents import tools as data_tools
 from agents.aqi import (concentration_for, ARCHIVE_UNITS, category as aqi_category, overall_aqi,
                         pollutant_label as aqi_pollutant_label)
@@ -171,6 +172,19 @@ _ask_hits: dict[str, deque] = defaultdict(deque)
 # could rotate a fake value per request and never hit the rate limit on the
 # billed Gemini endpoints. Behind an extra load balancer, set this to 2.
 TRUSTED_PROXY_HOPS = int(os.environ.get("VAYUSENSE_TRUSTED_PROXY_HOPS", "1"))
+
+
+class AdviceBody(BaseModel):
+    """In the body and not the address, so nobody's health ends up in a server log."""
+    city: str = Field(max_length=60)
+    who: list[str] = Field(default_factory=list, max_length=20)
+    doing: str | None = Field(default=None, max_length=20)
+    day: str = Field(default="now", max_length=10)
+    text: str = Field(default="", max_length=situation.MAX_TEXT)
+
+
+ADVICE_RATE_LIMIT = 60       # changing a button asks again, and no model is involved
+_advice_hits: dict[str, deque] = defaultdict(deque)
 
 
 def _client_id(request: Request) -> str:
@@ -348,6 +362,14 @@ def weather_api(city: str = "Delhi"):
     w = weather.get_weather(data_tools.city_name(city) or city)
     if w is None:
         return JSONResponse({"error": f"no weather data for city '{city}'"}, status_code=404)
+    return w
+
+
+@app.get("/api/weather/forecast")
+def weather_forecast_api(city: str = "Delhi"):
+    w = weather.get_forecast(data_tools.city_name(city) or city)
+    if w is None:
+        return JSONResponse({"error": f"no weather forecast for city '{city}' at the moment"}, status_code=404)
     return w
 
 
@@ -678,6 +700,68 @@ def alerts_api(city: str | None = None):
 def health_guidance_api():
     return {"conditions": CONDITIONS, "labels": CONDITION_LABELS,
             "guidance": GUIDANCE, "citation": health_citation()}
+
+
+def _air_for_advice(city: str) -> dict[str, dict]:
+    """The air now and tomorrow, with the advice level the page already uses for each."""
+    out = {}
+    if now := _city_aqi(city, allow_fetch=True):
+        out["now"] = {k: now[k] for k in ("aqi", "category", "advice", "dominant", "source")}
+    ahead = json.loads(data_tools.get_outlook(city, 3)).get("outlook", [])
+    if day := next((d for d in ahead if d["days_from_today"] == 1), None):
+        main = day["main_pollutant"]
+        kind = aqi_category(day["aqi"])
+        out["tomorrow"] = {"aqi": day["aqi"], "category": kind, "dominant": main, "source": "forecast",
+                           "range": [day["aqi_low"], day["aqi_high"]],
+                           "advice": advice_level(kind["key"], {main: concentration_for(main, day["aqi"])},
+                                                  {main: "mgm3" if main == "co" else "ugm3"})}
+    return out
+
+
+@app.post("/api/advice")
+async def advice_api(body: AdviceBody, request: Request):
+    """Advice for one situation. The rules in agents/personal_advice.py decide it; when words
+    were typed, a model reads them and may add a note. Typed words are never logged."""
+    city = data_tools.city_name(body.city)
+    if not city:
+        return JSONResponse({"error": "no data for this city"}, status_code=404)
+    text, client_id = " ".join(body.text.split()), _client_id(request)
+    if _rate_limited(client_id, _advice_hits, ADVICE_RATE_LIMIT) or (text and _rate_limited(client_id)):
+        return JSONResponse({"error": "That is a lot of requests in a minute. Please wait a moment and try again."}, status_code=429)
+    air = await asyncio.to_thread(_air_for_advice, city)
+    if not air:
+        return JSONResponse({"error": "There is no reading to base advice on."}, status_code=404)
+    who, doing, day = [w for w in body.who if w in personal_advice.PEOPLE], body.doing, body.day
+    note, evidence, other, read_by, urgent = [], [], None, None, False
+    if text:
+        found, urgent = personal_advice.read_words(text), personal_advice.is_urgent(text)
+        read_by = "words"
+        if not urgent:                       # no waiting for a model when someone may need help
+            level = lambda d: air[d]["advice"]["key"] if d in air else None
+            try:
+                got = await situation.read(text, city, level("now") or level("tomorrow"), level("tomorrow"))
+                note, evidence, other, read_by = got["note"], got["evidence"], got["other"], "ai"
+                found = {"who": [*found["who"], *got["who"]], "doing": got["doing"] or found["doing"],
+                         "day": got["day"] or found["day"]}
+            except Exception as e:
+                log.warning("no model read the situation: %s", type(e).__name__)
+        who, doing, day = [*who, *found["who"]], found["doing"] or doing, found["day"] or day
+        if not (found["who"] or found["doing"]) and not note:
+            read_by = "nothing"
+    doing = doing if doing in personal_advice.PLANS else "walk"
+    day = day if day in air else next(iter(air))
+    then = air[day]
+    best = await asyncio.to_thread(more_tools.get_best_time, city)
+    best = json.loads(best)
+    out = personal_advice.advise(who, doing, then["advice"]["key"], then["dominant"],
+                                 best if "error" not in best and then["dominant"] == "pm25" else None, other)
+    if urgent:               # advice about the air beside this could talk someone out of calling
+        out = {**out, "verdict": 3, "headline": "Get medical help now", "why": [], "steps": [], "signs": []}
+    return JSONResponse({
+        "city": city, "day": day, "days": list(air), "air": then, "doing": doing,
+        "who": [w for w in personal_advice.PEOPLE if w in who], "other": other or None,
+        **out, "note": situation.keep(note, out["verdict"], evidence), "read_by": read_by, "urgent": urgent,
+        "options": personal_advice.options()}, headers={"Cache-Control": "no-store"})
 
 
 @lru_cache(maxsize=1)

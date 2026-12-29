@@ -31,11 +31,11 @@ def _weather(after=1.0):
     return pd.concat(frames, ignore_index=True)
 
 
-def _inputs(daily, weather):
+def _inputs(daily, weather, horizon=7):
     rows = panel.build(daily, weather)
     keys = [("Delhi", "pm25", ISSUE)]
     return pretrained.inputs(daily, weather, rows, keys, log=True, use_weather=True,
-                                    context_days=30)
+                                    context_days=30, horizon=horizon)
 
 
 def test_context_ends_on_the_issue_day():
@@ -50,6 +50,13 @@ def test_future_weather_is_the_forecast_that_existed_then():
     (item,) = _inputs(_daily(), _weather())
     # one day ahead uses the lead 1 forecast, two and three lead 3, four to seven lead 7
     assert [int(v // 100) for v in item["future_covariates"]["wind"]] == [1, 3, 3, 7, 7, 7, 7]
+
+
+def test_days_past_a_week_use_weather_issued_a_week_before_them():
+    """Day 7 + n from a late archive is fair only when today is at least n days after its end:
+    its weather was issued n days after the archive's last day, never later."""
+    (item,) = _inputs(_daily(), _weather(), horizon=13)
+    assert [int(v // 100) for v in item["future_covariates"]["wind"]][7:] == [7] * 6
 
 
 def test_nothing_after_the_issue_day_reaches_the_model():

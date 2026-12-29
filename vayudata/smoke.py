@@ -14,7 +14,7 @@ CITY_ROUTES = ["/api/snapshot?city={c}", "/api/aqi?city={c}", "/api/outlook?city
                "/api/forecast?city={c}&parameter=pm25&days=3", "/api/trend?city={c}&parameter=pm25",
                "/api/stations?city={c}", "/api/trust?city={c}&parameter=pm25", "/api/analysis?city={c}",
                "/api/yoy?city={c}", "/api/calendar?city={c}", "/api/alerts?city={c}", "/api/track_record?city={c}",
-               "/api/forecast_bench?city={c}&parameter=pm25"]
+               "/api/forecast_bench?city={c}&parameter=pm25", "/api/weather/forecast?city={c}"]
 ROUTES = ["/healthz", "/", "/dashboard", "/api/cities", "/api/alerts", "/api/yoy_ranking", "/api/benchmark",
           "/api/track_record", "/api/health_guidance"]
 MUST_ANSWER = ("/api/snapshot", "/api/calendar", "/api/analysis", "/api/alerts", "/api/track_record")

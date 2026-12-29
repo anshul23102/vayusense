@@ -20,7 +20,6 @@
   body{background:var(--bg);color:var(--txt);font-family:'Onest',-apple-system,sans-serif;overflow-x:hidden}
   h1,h2,h3{font-family:'Onest',sans-serif}
   .statN,.big,b.num{font-family:'Onest',sans-serif;font-variant-numeric:tabular-nums}
-  canvas#haze{position:fixed;inset:0;z-index:0;pointer-events:none}
   #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.5;
     background:
       radial-gradient(38% 30% at var(--mx,30%) var(--my,20%), rgba(157,193,255,.35), transparent 60%),
@@ -227,7 +226,6 @@
 <div id="aurora"></div>
 <div id="atmosphere"></div>
 <div id="vignette"></div>
-<canvas id="haze"></canvas>
 <div class="grain"></div>
 
 <div class="shell">
@@ -599,50 +597,6 @@ if(!reduceMotion){
   });
 }
 
-// Day/night ambient density: night reads denser/brighter, day sparser --
-// recomputed every 5 min (not just once at load) so a long-open tab or a
-// session crossing a dawn/dusk boundary still drifts instead of freezing.
-function nightFactor(){
-  const now=new Date();
-  const istMin=(now.getUTCHours()*60+now.getUTCMinutes()+330)%1440; // UTC -> IST (+5:30)
-  const h=istMin/60;
-  if(h>=22||h<5) return 1.15;
-  if(h>=9&&h<17) return .55;
-  const rampStart=h<9?5:17, rampEnd=h<9?9:22;
-  const t=(h-rampStart)/(rampEnd-rampStart);
-  const from=h<9?1.15:.55, to=h<9?.55:1.15;
-  return from+(to-from)*Math.max(0,Math.min(1,t));
-}
-/* particulate haze — cursor acts as wind. Skipped entirely under reduced motion: no rAF loop, no drift. */
-if(!reduceMotion){
-  const cv = document.getElementById('haze'), ctx = cv.getContext('2d');
-  let W,H,parts=[],mouse={x:-999,y:-999};
-  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
-  resize(); addEventListener('resize',resize);
-  addEventListener('mousemove',e=>{mouse={x:e.clientX,y:e.clientY}});
-  for(let i=0;i<110;i++) parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    r:Math.random()*2.2+0.6,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.2,o:Math.random()*.35+.08});
-  const NEUTRAL=[160,185,235];
-  let NIGHT_FACTOR=nightFactor();
-  setInterval(()=>{NIGHT_FACTOR=nightFactor()},300000);
-  (function tick(){
-    ctx.clearRect(0,0,W,H);
-    const speedMul=1+ATMOSPHERE_SEVERITY*.4;
-    const cr=Math.round(NEUTRAL[0]+(ATMOSPHERE_RGB[0]-NEUTRAL[0])*ATMOSPHERE_SEVERITY);
-    const cg=Math.round(NEUTRAL[1]+(ATMOSPHERE_RGB[1]-NEUTRAL[1])*ATMOSPHERE_SEVERITY);
-    const cb=Math.round(NEUTRAL[2]+(ATMOSPHERE_RGB[2]-NEUTRAL[2])*ATMOSPHERE_SEVERITY);
-    for(const p of parts){
-      const dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
-      if(d2<22000){const f=1-d2/22000; p.vx+=dx/Math.sqrt(d2+1)*f*.6; p.vy+=dy/Math.sqrt(d2+1)*f*.6;}
-      p.vy+=ATMOSPHERE_SEVERITY*.008;
-      p.vx*=.985; p.vy*=.985; p.x+=p.vx*speedMul; p.y+=p.vy*speedMul;
-      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
-      ctx.fillStyle=`rgba(${cr},${cg},${cb},${p.o*NIGHT_FACTOR})`; ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  })();
-}
 
 /* emerge-from-dark reveals — always attach; CSS handles the reduced-motion timing. io itself is declared earlier so renderShowcase() can reuse it. */
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

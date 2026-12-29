@@ -47,7 +47,7 @@ def test_without_a_pin_the_repository_copy_is_used(tmp_path):
     assert published.fetch(root=tmp_path, get=None) is None
 
 
-def _tables(end="2026-12-21", series=200, blend=180, value=50.0, last="2026-12-28"):
+def _tables(end="2026-12-21", series=200, blend=180, value=50.0, last="2027-01-03"):
     daily = pd.DataFrame({"city": ["Delhi"], "date": pd.to_datetime([end])})
     bench = {"series": [{"mae": {"naive": 1.0, **({"blend": 1.0} if i < blend else {})}}
                         for i in range(series)]}
@@ -61,7 +61,7 @@ def test_complete_forecasts_are_fit_to_publish():
 
 
 @pytest.mark.parametrize("wrong", [
-    {"series": 100}, {"blend": 20}, {"last": "2026-12-25"}, {"value": float("nan")}])
+    {"series": 100}, {"blend": 20}, {"last": "2027-01-02"}, {"value": float("nan")}])
 def test_incomplete_forecasts_are_refused(wrong):
     with pytest.raises(ValueError):
         published.check(*_tables(**wrong))

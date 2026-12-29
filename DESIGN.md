@@ -93,12 +93,12 @@ components:
 
 **Creative North Star: "The Night Watch"**
 
-VayuSense is a vigilant, quiet monitoring system, not a marketing dashboard. The whole surface reads as an instrument kept on through the night: a deep navy-black field, particles drifting like slow static, a soft aurora that answers the cursor rather than announcing itself, and a single glowing ring at the center that reports one number a person can trust. Nothing here performs urgency; the interface stays still and lets the data carry the weight. When a reading is hazardous, the number itself lands hard, not the chrome around it.
+VayuSense is a vigilant, quiet monitoring system, not a marketing dashboard. The whole surface reads as an instrument kept on through the night: a deep navy-black field, a soft aurora that answers the cursor rather than announcing itself, and a single glowing ring at the center that reports one number a person can trust. Nothing here performs urgency; the interface stays still and lets the data carry the weight. When a reading is hazardous, the number itself lands hard, not the chrome around it.
 
 This system explicitly rejects the generic SaaS dashboard: no hero-metric-card cliche, no gradient text as decoration, no side-stripe accent borders, no identical card grids repeated for their own sake, no cookie-cutter admin template layout. If a screenshot of this could pass for any other analytics product with the labels swapped, it has failed The Night Watch.
 
 **Key Characteristics:**
-- Deep, near-black night backgrounds with drifting particulate haze and a cursor-reactive aurora glow
+- Deep, near-black night backgrounds with a cursor-reactive aurora glow and no drifting particles
 - One primary accent (Ice) doing the CTA/focus work, Ultraviolet reserved for AI/agent moments, Photon Green reserved for the acceleration story
 - Flat glass surfaces at rest, lifted by soft ambient shadow and a firmer glow on interaction, never shadow-heavy by default
 - A single family, Onest, with hierarchy carried entirely by size and weight — never a second family
@@ -134,6 +134,11 @@ The palette is one deep night neutral, one cool primary accent, and two narrowly
 - **Glass Deep** (#ffffff1a): the hover/active surface fill, one step up from Glass.
 
 ### Named Rules
+**The AQI Theme Rule.** On a page about one city, the background, panels and the accent (Ice Solid
+and Ice) are derived from that city's AQI by `static/aqi-theme.js`. The hexes above are the calm
+state, used on the landing page and when there is no reading. Text keeps Ink and Mist, and the
+accent is lightened until it reads at 4.5:1 or better. Layout never changes with the index.
+
 **The One Signal Rule.** Photon Green means acceleration and only acceleration. Ultraviolet means the AI is reasoning and only that. Reusing either color for an unrelated purpose breaks the vocabulary the whole product depends on.
 
 **The Status-Plus-Label Rule.** Alert Rose, Amber Caution, and Signal OK never carry meaning by hue alone; every status color ships with a text label or icon alongside it.

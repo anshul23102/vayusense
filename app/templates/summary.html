@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* set from the AQI by static/aqi-theme.js; registered so that they fade and do not jump */
+  @property --bg{syntax:'<color>';inherits:true;initial-value:#131b30}
+  @property --panel{syntax:'<color>';inherits:true;initial-value:#18203a}
+  @property --nav{syntax:'<color>';inherits:true;initial-value:#0f1528}
+  @property --blueSolid{syntax:'<color>';inherits:true;initial-value:#7fb0ff}
+  @property --blue{syntax:'<color>';inherits:true;initial-value:#cfe0ff}
+  :root{transition:--bg .9s ease,--panel .9s ease,--nav .9s ease,--blueSolid .9s ease,--blue .9s ease}
+  @media(prefers-reduced-motion:reduce){:root{transition:none}}
   :root{
     --bg:#131b30; --txt:#f3f6fd; --dim:#a9b4d0; --line:rgba(255,255,255,.11);
     --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.1);
@@ -22,11 +30,10 @@
   h1,h2,h3,.sectionHead h1,.sectionHead h2{font-family:var(--disp)}
   .num{font-family:var(--disp);font-variant-numeric:tabular-nums}
   .ring .val b,#aqiVal{font-family:var(--disp);font-variant-numeric:tabular-nums}
-  canvas#haze{position:fixed;inset:0;z-index:0;pointer-events:none}
   #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(95px);opacity:.4;
     background:
-      radial-gradient(38% 30% at var(--mx,30%) var(--my,20%), rgba(157,193,255,.3), transparent 60%),
-      radial-gradient(30% 26% at calc(100% - var(--mx,30%)) 75%, rgba(185,168,251,.22), transparent 60%)}
+      radial-gradient(38% 30% at var(--mx,30%) var(--my,20%), color-mix(in srgb,var(--blueSolid) 30%,transparent), transparent 60%),
+      radial-gradient(30% 26% at calc(100% - var(--mx,30%)) 75%, color-mix(in srgb,var(--blueSolid) 18%,transparent), transparent 60%)}
   #atmosphere{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(110px);
     opacity:0;transition:opacity .9s ease}
   #vignette{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease}
@@ -36,7 +43,7 @@
 
   nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;width:min(1320px,94vw);
     display:flex;align-items:center;gap:20px;padding:12px 18px;border-radius:18px;
-    background:rgba(15,21,40,.62);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    background:color-mix(in srgb,var(--nav) 66%,transparent);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .logo{font-weight:700;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
   .logo .dot{width:40px;height:40px;flex:none;object-fit:contain}
   .logo span{color:var(--blueSolid)}
@@ -51,13 +58,13 @@
   .navSearchWrap{position:relative}
   .navSearchInput{width:220px;background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);
     border-radius:12px;padding:8px 13px;font-size:13.5px;font-family:inherit;outline:none;backdrop-filter:blur(8px)}
-  .navSearchInput:focus{border-color:rgba(157,193,255,.5)}
-  .navSearchDrop{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#141b31;border:1px solid var(--line);
+  .navSearchInput:focus{border-color:color-mix(in srgb,var(--blueSolid) 50%,transparent)}
+  .navSearchDrop{position:absolute;top:calc(100% + 6px);right:0;left:0;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;z-index:30;display:none;max-height:260px;overflow-y:auto}
   .navSearchDrop.on{display:block}
   .navSearchItem{padding:9px 14px;font-size:13px;cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:9px}
-  .navSearchItem:hover,.navSearchItem.hi{background:rgba(157,193,255,.1);color:var(--txt)}
-  .navSearchItem:active{background:rgba(157,193,255,.16)}
+  .navSearchItem:hover,.navSearchItem.hi{background:color-mix(in srgb,var(--blueSolid) 10%,transparent);color:var(--txt)}
+  .navSearchItem:active{background:color-mix(in srgb,var(--blueSolid) 16%,transparent)}
   .navSearchItem svg{width:14px;height:14px}
 
   .sectionHead{margin:52px 0 20px}
@@ -92,7 +99,7 @@
     .scoreWrap{flex-wrap:wrap}
   }
   .ring{position:relative;width:150px;height:150px;flex:none;transition:filter .3s}
-  .ring:hover{filter:drop-shadow(0 0 22px var(--ringGlow,rgba(127,176,255,.35)))}
+  .ring:hover{filter:drop-shadow(0 0 22px var(--ringGlow,color-mix(in srgb,var(--blueSolid) 35%,transparent)))}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(var(--breathAmp,1.04))}}
   .logo .dot,#scoreRing{animation:breathe var(--breathDur,3500ms) ease-in-out infinite}
   .ring svg{transform:rotate(-90deg)}
@@ -131,7 +138,7 @@
   .cityRow{display:flex;align-items:center;gap:14px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s,padding-left .2s cubic-bezier(.2,.8,.2,1)}
   .cityRow:first-child{border-top:none}
   .cityRow:hover{background:rgba(255,255,255,.03);padding-left:10px}
-  .cityRow:active{background:rgba(157,193,255,.07)}
+  .cityRow:active{background:color-mix(in srgb,var(--blueSolid) 7%,transparent)}
   .cityRow:focus-visible{outline:2px solid var(--blueSolid);outline-offset:-2px;border-radius:8px}
   .skipLink{position:fixed;top:-60px;left:16px;z-index:2000;background:var(--blueSolid);
     color:#071023;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13.5px;
@@ -141,7 +148,7 @@
     outline:2px solid var(--blueSolid);outline-offset:2px;border-radius:4px}
   .cmdPalette{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding-top:14vh}
   .cmdBackdrop{position:absolute;inset:0;background:rgba(8,12,24,.6);backdrop-filter:blur(6px)}
-  .cmdBox{position:relative;width:min(560px,92vw);background:#141b31;border:1px solid var(--line);
+  .cmdBox{position:relative;width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);
     border-radius:16px;box-shadow:0 20px 60px rgba(6,10,25,.5);overflow:hidden;
     opacity:0;transform:scale(.97);animation:cmdIn .15s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes cmdIn{to{opacity:1;transform:scale(1)}}
@@ -150,7 +157,7 @@
   .cmdList{max-height:360px;overflow-y:auto}
   .cmdItem{padding:11px 18px;font-size:13.5px;cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:10px}
   .cmdItem .cmdKind{margin-left:auto;font-size:10.5px;color:var(--dim);opacity:.6;text-transform:uppercase;letter-spacing:.5px}
-  .cmdItem:hover,.cmdItem.hi{background:rgba(157,193,255,.1);color:var(--txt)}
+  .cmdItem:hover,.cmdItem.hi{background:color-mix(in srgb,var(--blueSolid) 10%,transparent);color:var(--txt)}
   .cmdEmpty{padding:18px;font-size:13px;color:var(--dim);text-align:center}
   @media(prefers-reduced-motion:reduce){.cmdBox{animation:none;opacity:1;transform:none}}
   .cityIconBadge{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -179,9 +186,9 @@
   /* Live data pulse: see index.html for the full rationale -- same
      mechanism, applied here to the hero ring and the two impact stats. */
   @keyframes dataPulse{
-    0%{box-shadow:0 0 0 0 var(--pulseColor,rgba(157,193,255,.5))}
-    70%{box-shadow:0 0 0 16px rgba(157,193,255,0)}
-    100%{box-shadow:0 0 0 0 rgba(157,193,255,0)}
+    0%{box-shadow:0 0 0 0 var(--pulseColor,color-mix(in srgb,var(--blueSolid) 50%,transparent))}
+    70%{box-shadow:0 0 0 16px transparent}
+    100%{box-shadow:0 0 0 0 transparent}
   }
   .pulseOnce{animation:dataPulse .8s cubic-bezier(.2,.8,.2,1)}
   .liveRegion{transition:opacity .25s ease}
@@ -209,7 +216,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
   .chip{display:inline-flex;align-items:baseline;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);
     background:rgba(255,255,255,.03);color:var(--txt);font-size:13px;text-decoration:none;transition:background .15s,border-color .15s}
-  .chip:hover{background:rgba(255,255,255,.08);border-color:rgba(157,193,255,.55)}
+  .chip:hover{background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--blueSolid) 55%,transparent)}
   .chip b{font-variant-numeric:tabular-nums}
   .chip span{color:var(--dim);font-size:11.5px}
   .more{margin-top:12px}
@@ -249,7 +256,6 @@
 <div id="aurora"></div>
 <div id="atmosphere"></div>
 <div id="vignette"></div>
-<canvas id="haze"></canvas>
 <div class="grain"></div>
 
 <div class="shell">
@@ -326,6 +332,7 @@
 <p class="foot">Pollutants, health guidance, calendar, forecasts and how far to trust each number are on each city's own page. <a href="#cityBoard">Pick a city above ↑</a></p>
 </div>
 
+<script src="/static/aqi-theme.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id);
 function pollutantLabel(code){ code=(code||'').toLowerCase(); return code==='pm25'?'PM2.5':code.toUpperCase(); }
@@ -335,40 +342,29 @@ const RAMP={good:'#3dfc9e',satisfactory:'#ffc247',moderate:'#ff9640',poor:'#ff5c
 // but fails WCAG AA as small text (3.45:1) -- lightened only at text call sites.
 function textSafeColor(key,color){ return key==='severe' ? '#d25c76' : (color||RAMP[key]); }
 
-// Living Atmosphere: see index.html for the full rationale. Same six RAMP
-// anchor colors, same order, so the ambient tint always agrees with the
-// category badge already on screen.
-const SEVERITY_STOPS=[[0,[61,252,158]],[50,[61,252,158]],[100,[255,194,71]],
-  [200,[255,150,64]],[300,[255,92,133]],[400,[239,79,192]],[500,[201,58,90]]];
+// The page's colour is the one on the category badge, as on the city page.
 function severityColor(aqi){
-  const a=Math.max(0,Math.min(500,aqi));
-  for(let i=0;i<SEVERITY_STOPS.length-1;i++){
-    const [lo,c0]=SEVERITY_STOPS[i],[hi,c1]=SEVERITY_STOPS[i+1];
-    if(a<=hi){const t=hi===lo?0:(a-lo)/(hi-lo);return c0.map((v,k)=>Math.round(v+(c1[k]-v)*t))}
-  }
-  return SEVERITY_STOPS[SEVERITY_STOPS.length-1][1];
+  const key=aqi<=50?'good':aqi<=100?'satisfactory':aqi<=200?'moderate':aqi<=300?'poor':aqi<=400?'very_poor':'severe';
+  return [1,3,5].map(i=>parseInt(RAMP[key].slice(i,i+2),16));
 }
 let ATMOSPHERE_RGB=[157,193,255], ATMOSPHERE_SEVERITY=0;
-const ATMOSPHERE_BASE_OPACITY=.16;
-// Wind-driven particle drift (see haze tick loop below): populated by
-// renderWeather() once real wind data loads; null/0 until then, so the
-// loop's wind-force branch is simply skipped on first paint.
-let WIND_DEG=null, WIND_KMH=0;
+const ATMOSPHERE_BASE_OPACITY=1;
 function setAtmosphere(aqi){
   const [r,g,b]=severityColor(aqi);
   ATMOSPHERE_RGB=[r,g,b]; ATMOSPHERE_SEVERITY=Math.min(1,aqi/300);
+  const theme=applyAqiTheme(aqi,[r,g,b]);
   setBreathing(ATMOSPHERE_SEVERITY);
   setVignette(ATMOSPHERE_SEVERITY);
   const el=$('atmosphere');
   if(!el)return;
   if(reduceMotion){
-    el.style.background=`radial-gradient(45% 40% at 50% 15%, rgba(${r},${g},${b},.16), transparent 65%)`;
+    el.style.background=`radial-gradient(60% 45% at 50% 6%, rgba(${r},${g},${b},${theme.glowAlpha}), transparent 70%),radial-gradient(70% 40% at 50% 104%, rgba(${r},${g},${b},${theme.glowAlpha*.8}), transparent 70%)`;
     el.style.opacity=ATMOSPHERE_BASE_OPACITY;
     return;
   }
   el.style.opacity='0';
   requestAnimationFrame(()=>{
-    el.style.background=`radial-gradient(45% 40% at 50% 15%, rgba(${r},${g},${b},.22), transparent 65%)`;
+    el.style.background=`radial-gradient(60% 45% at 50% 6%, rgba(${r},${g},${b},${theme.glowAlpha}), transparent 70%),radial-gradient(70% 40% at 50% 104%, rgba(${r},${g},${b},${theme.glowAlpha*.8}), transparent 70%)`;
     requestAnimationFrame(()=>{ el.style.opacity=ATMOSPHERE_BASE_OPACITY; applyScrollAtmosphere(); });
   });
 }
@@ -445,48 +441,9 @@ function countUp(el, target, {decimals=0, duration=900}={}){
   setTimeout(finish, duration+120);
 }
 
-// Day/night ambient density: night reads denser/brighter, day sparser --
-// recomputed every 5 min (not just once at load) so a long-open tab or a
-// session crossing a dawn/dusk boundary still drifts instead of freezing.
-function nightFactor(){
-  const now=new Date();
-  const istMin=(now.getUTCHours()*60+now.getUTCMinutes()+330)%1440; // UTC -> IST (+5:30)
-  const h=istMin/60;
-  if(h>=22||h<5) return 1.15;
-  if(h>=9&&h<17) return .55;
-  const rampStart=h<9?5:17, rampEnd=h<9?9:22;
-  const t=(h-rampStart)/(rampEnd-rampStart);
-  const from=h<9?1.15:.55, to=h<9?.55:1.15;
-  return from+(to-from)*Math.max(0,Math.min(1,t));
-}
 if(!reduceMotion){
   const aurora=$('aurora');
   addEventListener('mousemove',e=>{aurora.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');aurora.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')});
-  const cv=$('haze'),ctx=cv.getContext('2d');let W,H,parts=[],mouse={x:-999,y:-999};
-  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight} rs();addEventListener('resize',rs);
-  addEventListener('mousemove',e=>{mouse={x:e.clientX,y:e.clientY}});
-  for(let i=0;i<80;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.6,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.16,o:Math.random()*.26+.06});
-  const NEUTRAL=[196,212,245];
-  let NIGHT_FACTOR=nightFactor();
-  setInterval(()=>{NIGHT_FACTOR=nightFactor()},300000);
-  (function tick(){ctx.clearRect(0,0,W,H);
-  const speedMul=1+ATMOSPHERE_SEVERITY*.4;
-  const cr=Math.round(NEUTRAL[0]+(ATMOSPHERE_RGB[0]-NEUTRAL[0])*ATMOSPHERE_SEVERITY);
-  const cg=Math.round(NEUTRAL[1]+(ATMOSPHERE_RGB[1]-NEUTRAL[1])*ATMOSPHERE_SEVERITY);
-  const cb=Math.round(NEUTRAL[2]+(ATMOSPHERE_RGB[2]-NEUTRAL[2])*ATMOSPHERE_SEVERITY);
-  let wdx=0,wdy=0;
-  if(WIND_DEG!=null){
-    const bearing=(WIND_DEG+180)%360*Math.PI/180;
-    const force=Math.min(WIND_KMH,40)/40*.03;
-    wdx=Math.sin(bearing)*force; wdy=-Math.cos(bearing)*force;
-  }
-  for(const p of parts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
-  if(d2<20000){const f=1-d2/20000;p.vx+=dx/Math.sqrt(d2+1)*f*.5;p.vy+=dy/Math.sqrt(d2+1)*f*.5}
-  p.vy+=ATMOSPHERE_SEVERITY*.008;
-  p.vx+=wdx;p.vy+=wdy;
-  p.vx*=.985;p.vy*=.985;p.x+=p.vx*speedMul;p.y+=p.vy*speedMul;
-  if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(${cr},${cg},${cb},${p.o*NIGHT_FACTOR})`;ctx.fill()}requestAnimationFrame(tick)})();
 }
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
@@ -683,8 +640,7 @@ async function renderWeather(city){
   const strip=$('weatherStrip');
   try{
     const w=await (await fetch(`/api/weather?city=${city}`)).json();
-    if(w.error){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; return; }
-    WIND_DEG=w.wind_deg!=null?w.wind_deg:null; WIND_KMH=w.wind_kmh||0;
+    if(w.error){ strip.innerHTML=''; return; }
     const items=[
       w.temp_c!=null?['ic-temp',`${Math.round(w.temp_c)}°C`]:null,
       w.humidity_pct!=null?['ic-humidity',`${Math.round(w.humidity_pct)}%`]:null,
@@ -693,7 +649,7 @@ async function renderWeather(city){
     ].filter(Boolean);
     strip.innerHTML=items.map(([ic,val])=>`<span class="wItem"><svg><use href="#${ic}"/></svg><b>${val}</b></span>`).join('')
       +(w.source==='forecast'?'<span class="wItem">forecast average for today</span>':'');
-  }catch(e){ strip.innerHTML=''; WIND_DEG=null; WIND_KMH=0; }
+  }catch(e){ strip.innerHTML=''; }
 }
 
 loadCities();

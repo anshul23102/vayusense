@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:04:19.955265+00:00",
+ "generated_at": "2026-12-28T23:44:25.040067+00:00",
  "fold_scheme": {
   "n_folds": 8,
   "horizon_days": 3,
@@ -38,7 +38,7 @@
     "damped_trend": 0.21,
     "gbt": 0.44,
     "transformer": 0.2,
-    "weather_model": 0.15,
+    "weather_model": 0.16,
     "blend": 0.1
    }
   },
@@ -51,21 +51,21 @@
     "damped_trend": 1.65,
     "gbt": 1.76,
     "transformer": 2.04,
-    "weather_model": 1.6,
-    "blend": 1.44
+    "weather_model": 1.65,
+    "blend": 1.47
    }
   },
   {
    "city": "Agartala",
    "parameter": "pm10",
-   "winner": "naive",
+   "winner": "blend",
    "mae": {
     "naive": 23.61,
     "damped_trend": 36.39,
     "gbt": 38.09,
     "transformer": 60.03,
-    "weather_model": 24.82,
-    "blend": 23.71
+    "weather_model": 24.37,
+    "blend": 23.61
    }
   },
   {
@@ -82,14 +82,14 @@
   {
    "city": "Agartala",
    "parameter": "so2",
-   "winner": "weather_model",
+   "winner": "damped_trend",
    "mae": {
     "naive": 0.38,
     "damped_trend": 0.28,
     "gbt": 0.38,
     "transformer": 0.31,
-    "weather_model": 0.25,
-    "blend": 0.31
+    "weather_model": 0.29,
+    "blend": 0.32
    }
   },
   {
@@ -114,8 +114,8 @@
     "damped_trend": 9.32,
     "gbt": 6.61,
     "transformer": 7.91,
-    "weather_model": 6.14,
-    "blend": 5.7
+    "weather_model": 6.17,
+    "blend": 5.79
    }
   },
   {
@@ -127,8 +127,8 @@
     "damped_trend": 4.54,
     "gbt": 3.52,
     "transformer": 3.43,
-    "weather_model": 3.19,
-    "blend": 2.67
+    "weather_model": 3.22,
+    "blend": 2.71
    }
   },
   {
@@ -140,8 +140,8 @@
     "damped_trend": 15.12,
     "gbt": 24.88,
     "transformer": 14.38,
-    "weather_model": 13.46,
-    "blend": 13.11
+    "weather_model": 13.7,
+    "blend": 13.16
    }
   },
   {
@@ -153,8 +153,8 @@
     "damped_trend": 8.19,
     "gbt": 11.62,
     "transformer": 7.74,
-    "weather_model": 6.63,
-    "blend": 6.58
+    "weather_model": 6.93,
+    "blend": 6.67
    }
   },
   {
@@ -166,8 +166,8 @@
     "damped_trend": 3.96,
     "gbt": 4.92,
     "transformer": 5.35,
-    "weather_model": 3.83,
-    "blend": 3.59
+    "weather_model": 3.81,
+    "blend": 3.6
    }
   },
   {
@@ -208,14 +208,14 @@
   {
    "city": "Aizawl",
    "parameter": "pm10",
-   "winner": "weather_model",
+   "winner": "gbt",
    "mae": {
     "naive": 26.57,
     "damped_trend": 32.69,
     "gbt": 23.74,
     "transformer": 27.33,
-    "weather_model": 23.69,
-    "blend": 23.85
+    "weather_model": 24.09,
+    "blend": 24.49
    }
   },
   {
@@ -238,7 +238,7 @@
     "damped_trend": 0.08,
     "gbt": 0.15,
     "transformer": 0.33,
-    "weather_model": 0.12,
+    "weather_model": 0.11,
     "blend": 0.09
    }
   },
@@ -264,7 +264,7 @@
     "damped_trend": 5.35,
     "gbt": 5.88,
     "transformer": 5.6,
-    "weather_model": 4.35,
+    "weather_model": 4.24,
     "blend": 4.35
    }
   },
@@ -277,8 +277,8 @@
     "damped_trend": 7.33,
     "gbt": 8.71,
     "transformer": 6.47,
-    "weather_model": 6.63,
-    "blend": 5.59
+    "weather_model": 6.94,
+    "blend": 5.63
    }
   },
   {
@@ -290,8 +290,8 @@
     "damped_trend": 43.37,
     "gbt": 38.39,
     "transformer": 31.36,
-    "weather_model": 31.44,
-    "blend": 32.07
+    "weather_model": 31.57,
+    "blend": 32.25
    }
   },
   {
@@ -303,8 +303,8 @@
     "damped_trend": 24.6,
     "gbt": 20.86,
     "transformer": 18.14,
-    "weather_model": 19.58,
-    "blend": 20.13
+    "weather_model": 19.72,
+    "blend": 20.15
    }
   },
   {
@@ -316,8 +316,8 @@
     "damped_trend": 1.45,
     "gbt": 2.65,
     "transformer": 1.96,
-    "weather_model": 1.4,
-    "blend": 1.49
+    "weather_model": 1.37,
+    "blend": 1.48
    }
   },
   {
@@ -329,7 +329,7 @@
     "damped_trend": 0.12,
     "gbt": 0.08,
     "transformer": 0.08,
-    "weather_model": 0.08,
+    "weather_model": 0.09,
     "blend": 0.08
    }
   },
@@ -342,8 +342,8 @@
     "damped_trend": 2.53,
     "gbt": 1.94,
     "transformer": 2.61,
-    "weather_model": 1.66,
-    "blend": 1.52
+    "weather_model": 1.59,
+    "blend": 1.48
    }
   },
   {
@@ -355,8 +355,8 @@
     "damped_trend": 3.76,
     "gbt": 2.89,
     "transformer": 3.81,
-    "weather_model": 2.63,
-    "blend": 2.92
+    "weather_model": 2.57,
+    "blend": 2.85
    }
   },
   {
@@ -368,7 +368,7 @@
     "damped_trend": 17.02,
     "gbt": 13.38,
     "transformer": 14.06,
-    "weather_model": 9.31,
+    "weather_model": 8.99,
     "blend": 8.8
    }
   },
@@ -381,8 +381,8 @@
     "damped_trend": 9.48,
     "gbt": 6.39,
     "transformer": 7.03,
-    "weather_model": 5.12,
-    "blend": 4.81
+    "weather_model": 4.82,
+    "blend": 4.54
    }
   },
   {
@@ -394,8 +394,8 @@
     "damped_trend": 2.38,
     "gbt": 2.52,
     "transformer": 2.01,
-    "weather_model": 1.85,
-    "blend": 1.89
+    "weather_model": 1.86,
+    "blend": 1.88
    }
   },
   {
@@ -408,7 +408,7 @@
     "gbt": 0.17,
     "transformer": 0.22,
     "weather_model": 0.14,
-    "blend": 0.13
+    "blend": 0.14
    }
   },
   {
@@ -420,8 +420,8 @@
     "damped_trend": 8.75,
     "gbt": 7.67,
     "transformer": 5.9,
-    "weather_model": 5.76,
-    "blend": 4.8
+    "weather_model": 5.89,
+    "blend": 4.87
    }
   },
   {
@@ -433,8 +433,8 @@
     "damped_trend": 11.0,
     "gbt": 7.02,
     "transformer": 10.24,
-    "weather_model": 8.37,
-    "blend": 8.92
+    "weather_model": 8.54,
+    "blend": 9.04
    }
   },
   {
@@ -446,8 +446,8 @@
     "damped_trend": 29.35,
     "gbt": 24.75,
     "transformer": 32.58,
-    "weather_model": 24.21,
-    "blend": 23.13
+    "weather_model": 23.71,
+    "blend": 22.71
    }
   },
   {
@@ -459,21 +459,21 @@
     "damped_trend": 16.96,
     "gbt": 20.65,
     "transformer": 19.69,
-    "weather_model": 16.11,
-    "blend": 14.69
+    "weather_model": 15.15,
+    "blend": 14.44
    }
   },
   {
    "city": "Bhopal",
    "parameter": "so2",
-   "winner": "blend",
+   "winner": "weather_model",
    "mae": {
     "naive": 6.33,
     "damped_trend": 4.36,
     "gbt": 5.38,
     "transformer": 4.61,
-    "weather_model": 4.3,
-    "blend": 4.29
+    "weather_model": 4.23,
+    "blend": 4.25
    }
   },
   {
@@ -498,8 +498,8 @@
     "damped_trend": 8.33,
     "gbt": 10.94,
     "transformer": 8.78,
-    "weather_model": 6.94,
-    "blend": 6.04
+    "weather_model": 6.97,
+    "blend": 5.96
    }
   },
   {
@@ -511,8 +511,8 @@
     "damped_trend": 10.01,
     "gbt": 8.97,
     "transformer": 7.89,
-    "weather_model": 7.38,
-    "blend": 7.15
+    "weather_model": 7.52,
+    "blend": 7.13
    }
   },
   {
@@ -524,7 +524,7 @@
     "damped_trend": 28.21,
     "gbt": 31.57,
     "transformer": 30.3,
-    "weather_model": 19.02,
+    "weather_model": 18.99,
     "blend": 18.71
    }
   },
@@ -537,8 +537,8 @@
     "damped_trend": 19.97,
     "gbt": 20.46,
     "transformer": 20.25,
-    "weather_model": 11.86,
-    "blend": 12.04
+    "weather_model": 12.09,
+    "blend": 12.24
    }
   },
   {
@@ -550,7 +550,7 @@
     "damped_trend": 4.86,
     "gbt": 4.07,
     "transformer": 4.26,
-    "weather_model": 3.68,
+    "weather_model": 3.66,
     "blend": 3.52
    }
   },
@@ -576,8 +576,8 @@
     "damped_trend": 0.12,
     "gbt": 0.39,
     "transformer": 0.09,
-    "weather_model": 0.23,
-    "blend": 0.14
+    "weather_model": 0.27,
+    "blend": 0.15
    }
   },
   {
@@ -589,8 +589,8 @@
     "damped_trend": 4.54,
     "gbt": 5.41,
     "transformer": 3.94,
-    "weather_model": 5.76,
-    "blend": 5.52
+    "weather_model": 5.69,
+    "blend": 5.46
    }
   },
   {
@@ -602,8 +602,8 @@
     "damped_trend": 35.69,
     "gbt": 24.22,
     "transformer": 25.59,
-    "weather_model": 22.67,
-    "blend": 22.75
+    "weather_model": 22.5,
+    "blend": 22.95
    }
   },
   {
@@ -615,8 +615,8 @@
     "damped_trend": 19.87,
     "gbt": 15.37,
     "transformer": 10.97,
-    "weather_model": 12.96,
-    "blend": 13.04
+    "weather_model": 13.2,
+    "blend": 13.17
    }
   },
   {
@@ -628,8 +628,8 @@
     "damped_trend": 0.8,
     "gbt": 0.56,
     "transformer": 0.58,
-    "weather_model": 0.62,
-    "blend": 0.65
+    "weather_model": 0.64,
+    "blend": 0.66
    }
   },
   {
@@ -720,8 +720,8 @@
     "damped_trend": 3.36,
     "gbt": 3.18,
     "transformer": 9.68,
-    "weather_model": 2.92,
-    "blend": 2.98
+    "weather_model": 2.93,
+    "blend": 3.02
    }
   },
   {
@@ -733,8 +733,8 @@
     "damped_trend": 4.3,
     "gbt": 4.51,
     "transformer": 3.43,
-    "weather_model": 3.04,
-    "blend": 2.95
+    "weather_model": 3.1,
+    "blend": 2.99
    }
   },
   {
@@ -746,8 +746,8 @@
     "damped_trend": 23.52,
     "gbt": 18.27,
     "transformer": 19.44,
-    "weather_model": 17.67,
-    "blend": 16.56
+    "weather_model": 17.73,
+    "blend": 16.92
    }
   },
   {
@@ -759,8 +759,8 @@
     "damped_trend": 17.21,
     "gbt": 14.83,
     "transformer": 15.78,
-    "weather_model": 15.13,
-    "blend": 14.56
+    "weather_model": 15.27,
+    "blend": 14.59
    }
   },
   {
@@ -773,7 +773,7 @@
     "gbt": 0.54,
     "transformer": 0.71,
     "weather_model": 0.54,
-    "blend": 0.54
+    "blend": 0.55
    }
   },
   {
@@ -786,7 +786,7 @@
     "gbt": 0.38,
     "transformer": 0.51,
     "weather_model": 0.44,
-    "blend": 0.39
+    "blend": 0.4
    }
   },
   {
@@ -798,8 +798,8 @@
     "damped_trend": 6.75,
     "gbt": 9.88,
     "transformer": 6.62,
-    "weather_model": 7.88,
-    "blend": 7.23
+    "weather_model": 7.96,
+    "blend": 7.1
    }
   },
   {
@@ -824,21 +824,21 @@
     "damped_trend": 51.38,
     "gbt": 67.86,
     "transformer": 61.01,
-    "weather_model": 53.44,
-    "blend": 50.71
+    "weather_model": 53.85,
+    "blend": 50.66
    }
   },
   {
    "city": "Delhi",
    "parameter": "pm25",
-   "winner": "blend",
+   "winner": "weather_model",
    "mae": {
     "naive": 50.5,
     "damped_trend": 43.99,
     "gbt": 64.48,
     "transformer": 39.23,
-    "weather_model": 38.98,
-    "blend": 38.06
+    "weather_model": 38.47,
+    "blend": 38.81
    }
   },
   {
@@ -850,8 +850,8 @@
     "damped_trend": 1.42,
     "gbt": 1.34,
     "transformer": 1.2,
-    "weather_model": 1.2,
-    "blend": 1.2
+    "weather_model": 1.23,
+    "blend": 1.19
    }
   },
   {
@@ -863,7 +863,7 @@
     "damped_trend": 0.04,
     "gbt": 0.24,
     "transformer": 0.05,
-    "weather_model": 0.04,
+    "weather_model": 0.03,
     "blend": 0.03
    }
   },
@@ -876,8 +876,8 @@
     "damped_trend": 12.46,
     "gbt": 8.03,
     "transformer": 13.3,
-    "weather_model": 9.96,
-    "blend": 8.99
+    "weather_model": 9.95,
+    "blend": 9.01
    }
   },
   {
@@ -889,8 +889,8 @@
     "damped_trend": 5.08,
     "gbt": 5.75,
     "transformer": 10.75,
-    "weather_model": 5.91,
-    "blend": 5.79
+    "weather_model": 5.79,
+    "blend": 5.72
    }
   },
   {
@@ -902,8 +902,8 @@
     "damped_trend": 23.83,
     "gbt": 34.75,
     "transformer": 24.83,
-    "weather_model": 23.23,
-    "blend": 22.89
+    "weather_model": 23.45,
+    "blend": 22.92
    }
   },
   {
@@ -915,8 +915,8 @@
     "damped_trend": 15.12,
     "gbt": 12.77,
     "transformer": 12.67,
-    "weather_model": 11.98,
-    "blend": 12.37
+    "weather_model": 11.65,
+    "blend": 12.19
    }
   },
   {
@@ -952,8 +952,8 @@
     "damped_trend": 2.58,
     "gbt": 2.93,
     "transformer": 2.61,
-    "weather_model": 2.35,
-    "blend": 2.18
+    "weather_model": 2.41,
+    "blend": 2.2
    }
   },
   {
@@ -965,8 +965,8 @@
     "damped_trend": 1.51,
     "gbt": 2.53,
     "transformer": 1.42,
-    "weather_model": 1.6,
-    "blend": 1.65
+    "weather_model": 1.58,
+    "blend": 1.64
    }
   },
   {
@@ -978,8 +978,8 @@
     "damped_trend": 28.7,
     "gbt": 48.63,
     "transformer": 47.88,
-    "weather_model": 27.74,
-    "blend": 26.34
+    "weather_model": 27.98,
+    "blend": 26.07
    }
   },
   {
@@ -991,21 +991,21 @@
     "damped_trend": 21.43,
     "gbt": 32.97,
     "transformer": 22.54,
-    "weather_model": 21.26,
-    "blend": 19.77
+    "weather_model": 22.12,
+    "blend": 20.18
    }
   },
   {
    "city": "Faridabad",
    "parameter": "so2",
-   "winner": "damped_trend",
+   "winner": "blend",
    "mae": {
     "naive": 0.86,
     "damped_trend": 0.66,
     "gbt": 0.81,
     "transformer": 0.67,
-    "weather_model": 0.67,
-    "blend": 0.67
+    "weather_model": 0.65,
+    "blend": 0.65
    }
   },
   {
@@ -1017,20 +1017,20 @@
     "damped_trend": 0.12,
     "gbt": 0.1,
     "transformer": 0.12,
-    "weather_model": 0.08,
+    "weather_model": 0.09,
     "blend": 0.08
    }
   },
   {
    "city": "Gangtok",
    "parameter": "no2",
-   "winner": "gbt",
+   "winner": "blend",
    "mae": {
     "naive": 0.04,
     "damped_trend": 0.05,
     "gbt": 0.04,
     "transformer": 0.22,
-    "weather_model": 0.05,
+    "weather_model": 0.06,
     "blend": 0.04
    }
   },
@@ -1056,8 +1056,8 @@
     "damped_trend": 22.55,
     "gbt": 19.87,
     "transformer": 17.37,
-    "weather_model": 14.61,
-    "blend": 12.1
+    "weather_model": 14.73,
+    "blend": 12.29
    }
   },
   {
@@ -1069,8 +1069,8 @@
     "damped_trend": 14.15,
     "gbt": 13.89,
     "transformer": 11.09,
-    "weather_model": 9.07,
-    "blend": 7.02
+    "weather_model": 9.15,
+    "blend": 7.08
    }
   },
   {
@@ -1108,8 +1108,8 @@
     "damped_trend": 0.79,
     "gbt": 0.86,
     "transformer": 0.9,
-    "weather_model": 0.65,
-    "blend": 0.65
+    "weather_model": 0.64,
+    "blend": 0.64
    }
   },
   {
@@ -1134,8 +1134,8 @@
     "damped_trend": 35.39,
     "gbt": 36.63,
     "transformer": 35.51,
-    "weather_model": 32.57,
-    "blend": 31.87
+    "weather_model": 32.24,
+    "blend": 31.49
    }
   },
   {
@@ -1147,8 +1147,8 @@
     "damped_trend": 20.08,
     "gbt": 16.45,
     "transformer": 16.4,
-    "weather_model": 17.3,
-    "blend": 17.9
+    "weather_model": 17.27,
+    "blend": 17.62
    }
   },
   {
@@ -1160,8 +1160,8 @@
     "damped_trend": 4.68,
     "gbt": 5.53,
     "transformer": 3.68,
-    "weather_model": 4.2,
-    "blend": 4.42
+    "weather_model": 4.16,
+    "blend": 4.23
    }
   },
   {
@@ -1186,8 +1186,8 @@
     "damped_trend": 0.75,
     "gbt": 1.01,
     "transformer": 0.82,
-    "weather_model": 0.74,
-    "blend": 0.69
+    "weather_model": 0.75,
+    "blend": 0.7
    }
   },
   {
@@ -1199,8 +1199,8 @@
     "damped_trend": 1.42,
     "gbt": 1.37,
     "transformer": 1.35,
-    "weather_model": 1.04,
-    "blend": 1.0
+    "weather_model": 1.08,
+    "blend": 1.02
    }
   },
   {
@@ -1212,8 +1212,8 @@
     "damped_trend": 5.47,
     "gbt": 4.71,
     "transformer": 9.03,
-    "weather_model": 5.35,
-    "blend": 5.22
+    "weather_model": 5.29,
+    "blend": 5.23
    }
   },
   {
@@ -1225,8 +1225,8 @@
     "damped_trend": 2.36,
     "gbt": 3.93,
     "transformer": 4.59,
-    "weather_model": 2.85,
-    "blend": 2.55
+    "weather_model": 3.08,
+    "blend": 2.65
    }
   },
   {
@@ -1239,7 +1239,7 @@
     "gbt": 1.09,
     "transformer": 0.67,
     "weather_model": 0.74,
-    "blend": 0.66
+    "blend": 0.67
    }
   },
   {
@@ -1284,7 +1284,7 @@
     "damped_trend": 0.16,
     "gbt": 0.23,
     "transformer": 0.35,
-    "weather_model": 0.16,
+    "weather_model": 0.15,
     "blend": 0.15
    }
   },
@@ -1297,8 +1297,8 @@
     "damped_trend": 2.13,
     "gbt": 2.23,
     "transformer": 1.91,
-    "weather_model": 1.74,
-    "blend": 1.66
+    "weather_model": 1.77,
+    "blend": 1.68
    }
   },
   {
@@ -1310,8 +1310,8 @@
     "damped_trend": 1.56,
     "gbt": 1.91,
     "transformer": 1.48,
-    "weather_model": 1.52,
-    "blend": 1.34
+    "weather_model": 1.55,
+    "blend": 1.33
    }
   },
   {
@@ -1323,8 +1323,8 @@
     "damped_trend": 17.92,
     "gbt": 16.86,
     "transformer": 13.58,
-    "weather_model": 13.7,
-    "blend": 13.02
+    "weather_model": 14.56,
+    "blend": 13.51
    }
   },
   {
@@ -1336,8 +1336,8 @@
     "damped_trend": 13.47,
     "gbt": 12.37,
     "transformer": 9.3,
-    "weather_model": 8.9,
-    "blend": 8.64
+    "weather_model": 8.95,
+    "blend": 8.81
    }
   },
   {
@@ -1349,8 +1349,8 @@
     "damped_trend": 1.56,
     "gbt": 1.99,
     "transformer": 1.62,
-    "weather_model": 1.51,
-    "blend": 1.56
+    "weather_model": 1.48,
+    "blend": 1.55
    }
   },
   {
@@ -1428,7 +1428,7 @@
     "damped_trend": 0.4,
     "gbt": 0.29,
     "transformer": 0.28,
-    "weather_model": 0.31,
+    "weather_model": 0.32,
     "blend": 0.3
    }
   },
@@ -1441,8 +1441,8 @@
     "damped_trend": 12.6,
     "gbt": 13.5,
     "transformer": 9.66,
-    "weather_model": 9.58,
-    "blend": 8.34
+    "weather_model": 9.52,
+    "blend": 8.31
    }
   },
   {
@@ -1454,8 +1454,8 @@
     "damped_trend": 13.08,
     "gbt": 12.15,
     "transformer": 11.61,
-    "weather_model": 9.34,
-    "blend": 8.73
+    "weather_model": 9.45,
+    "blend": 8.75
    }
   },
   {
@@ -1467,8 +1467,8 @@
     "damped_trend": 21.65,
     "gbt": 19.22,
     "transformer": 23.8,
-    "weather_model": 17.49,
-    "blend": 16.86
+    "weather_model": 16.94,
+    "blend": 16.43
    }
   },
   {
@@ -1480,8 +1480,8 @@
     "damped_trend": 9.58,
     "gbt": 11.42,
     "transformer": 10.18,
-    "weather_model": 7.52,
-    "blend": 8.28
+    "weather_model": 7.36,
+    "blend": 8.0
    }
   },
   {
@@ -1493,8 +1493,8 @@
     "damped_trend": 2.8,
     "gbt": 3.35,
     "transformer": 2.82,
-    "weather_model": 2.83,
-    "blend": 2.52
+    "weather_model": 2.75,
+    "blend": 2.46
    }
   },
   {
@@ -1506,7 +1506,7 @@
     "damped_trend": 0.12,
     "gbt": 0.12,
     "transformer": 0.11,
-    "weather_model": 0.11,
+    "weather_model": 0.12,
     "blend": 0.11
    }
   },
@@ -1519,8 +1519,8 @@
     "damped_trend": 4.3,
     "gbt": 3.66,
     "transformer": 3.74,
-    "weather_model": 3.86,
-    "blend": 3.35
+    "weather_model": 3.83,
+    "blend": 3.33
    }
   },
   {
@@ -1532,8 +1532,8 @@
     "damped_trend": 2.92,
     "gbt": 2.52,
     "transformer": 3.27,
-    "weather_model": 2.42,
-    "blend": 2.05
+    "weather_model": 2.54,
+    "blend": 2.11
    }
   },
   {
@@ -1545,8 +1545,8 @@
     "damped_trend": 42.58,
     "gbt": 36.83,
     "transformer": 43.61,
-    "weather_model": 34.66,
-    "blend": 33.63
+    "weather_model": 35.3,
+    "blend": 33.98
    }
   },
   {
@@ -1558,8 +1558,8 @@
     "damped_trend": 20.5,
     "gbt": 18.21,
     "transformer": 18.85,
-    "weather_model": 16.47,
-    "blend": 14.32
+    "weather_model": 16.38,
+    "blend": 14.38
    }
   },
   {
@@ -1571,8 +1571,8 @@
     "damped_trend": 3.89,
     "gbt": 3.83,
     "transformer": 3.37,
-    "weather_model": 3.79,
-    "blend": 3.87
+    "weather_model": 3.81,
+    "blend": 3.89
    }
   },
   {
@@ -1696,8 +1696,8 @@
     "damped_trend": 13.91,
     "gbt": 11.2,
     "transformer": 9.27,
-    "weather_model": 7.96,
-    "blend": 7.6
+    "weather_model": 7.95,
+    "blend": 7.62
    }
   },
   {
@@ -1709,8 +1709,8 @@
     "damped_trend": 1.65,
     "gbt": 1.44,
     "transformer": 2.55,
-    "weather_model": 1.1,
-    "blend": 1.1
+    "weather_model": 1.25,
+    "blend": 1.12
    }
   },
   {
@@ -1722,7 +1722,7 @@
     "damped_trend": 0.27,
     "gbt": 0.24,
     "transformer": 0.29,
-    "weather_model": 0.23,
+    "weather_model": 0.24,
     "blend": 0.23
    }
   },
@@ -1735,8 +1735,8 @@
     "damped_trend": 5.25,
     "gbt": 5.24,
     "transformer": 7.97,
-    "weather_model": 5.4,
-    "blend": 4.71
+    "weather_model": 5.46,
+    "blend": 4.79
    }
   },
   {
@@ -1749,7 +1749,7 @@
     "gbt": 5.52,
     "transformer": 3.98,
     "weather_model": 3.66,
-    "blend": 4.03
+    "blend": 4.0
    }
   },
   {
@@ -1761,8 +1761,8 @@
     "damped_trend": 28.69,
     "gbt": 21.72,
     "transformer": 28.37,
-    "weather_model": 19.19,
-    "blend": 18.28
+    "weather_model": 18.9,
+    "blend": 18.07
    }
   },
   {
@@ -1774,8 +1774,8 @@
     "damped_trend": 15.56,
     "gbt": 14.61,
     "transformer": 12.28,
-    "weather_model": 10.63,
-    "blend": 9.56
+    "weather_model": 10.48,
+    "blend": 9.54
    }
   },
   {
@@ -1794,14 +1794,14 @@
   {
    "city": "Lucknow",
    "parameter": "co",
-   "winner": "transformer",
+   "winner": "blend",
    "mae": {
     "naive": 0.15,
     "damped_trend": 0.11,
     "gbt": 0.12,
     "transformer": 0.11,
     "weather_model": 0.11,
-    "blend": 0.11
+    "blend": 0.1
    }
   },
   {
@@ -1813,8 +1813,8 @@
     "damped_trend": 4.58,
     "gbt": 2.83,
     "transformer": 8.7,
-    "weather_model": 4.21,
-    "blend": 3.6
+    "weather_model": 4.24,
+    "blend": 3.61
    }
   },
   {
@@ -1827,7 +1827,7 @@
     "gbt": 3.06,
     "transformer": 2.94,
     "weather_model": 2.77,
-    "blend": 2.85
+    "blend": 2.86
    }
   },
   {
@@ -1839,8 +1839,8 @@
     "damped_trend": 32.06,
     "gbt": 29.04,
     "transformer": 32.63,
-    "weather_model": 25.94,
-    "blend": 23.2
+    "weather_model": 26.45,
+    "blend": 23.72
    }
   },
   {
@@ -1852,8 +1852,8 @@
     "damped_trend": 20.69,
     "gbt": 20.47,
     "transformer": 19.22,
-    "weather_model": 18.94,
-    "blend": 17.89
+    "weather_model": 19.19,
+    "blend": 17.95
    }
   },
   {
@@ -1865,8 +1865,8 @@
     "damped_trend": 2.01,
     "gbt": 2.21,
     "transformer": 2.33,
-    "weather_model": 1.54,
-    "blend": 1.6
+    "weather_model": 1.49,
+    "blend": 1.58
    }
   },
   {
@@ -1878,7 +1878,7 @@
     "damped_trend": 0.17,
     "gbt": 0.13,
     "transformer": 0.11,
-    "weather_model": 0.15,
+    "weather_model": 0.14,
     "blend": 0.11
    }
   },
@@ -1891,8 +1891,8 @@
     "damped_trend": 2.66,
     "gbt": 2.46,
     "transformer": 2.28,
-    "weather_model": 1.9,
-    "blend": 1.87
+    "weather_model": 1.96,
+    "blend": 1.9
    }
   },
   {
@@ -1904,8 +1904,8 @@
     "damped_trend": 3.88,
     "gbt": 4.52,
     "transformer": 3.14,
-    "weather_model": 3.11,
-    "blend": 3.19
+    "weather_model": 3.04,
+    "blend": 3.09
    }
   },
   {
@@ -1917,8 +1917,8 @@
     "damped_trend": 26.05,
     "gbt": 31.15,
     "transformer": 30.38,
-    "weather_model": 27.25,
-    "blend": 26.52
+    "weather_model": 27.01,
+    "blend": 26.12
    }
   },
   {
@@ -1930,8 +1930,8 @@
     "damped_trend": 16.84,
     "gbt": 18.45,
     "transformer": 19.27,
-    "weather_model": 16.27,
-    "blend": 15.66
+    "weather_model": 16.6,
+    "blend": 15.68
    }
   },
   {
@@ -1943,20 +1943,20 @@
     "damped_trend": 2.24,
     "gbt": 2.5,
     "transformer": 1.53,
-    "weather_model": 1.45,
+    "weather_model": 1.5,
     "blend": 1.32
    }
   },
   {
    "city": "Mumbai",
    "parameter": "co",
-   "winner": "blend",
+   "winner": "damped_trend",
    "mae": {
     "naive": 0.13,
     "damped_trend": 0.1,
     "gbt": 0.12,
     "transformer": 0.14,
-    "weather_model": 0.1,
+    "weather_model": 0.11,
     "blend": 0.1
    }
   },
@@ -1969,8 +1969,8 @@
     "damped_trend": 3.45,
     "gbt": 3.37,
     "transformer": 5.35,
-    "weather_model": 3.07,
-    "blend": 2.81
+    "weather_model": 3.12,
+    "blend": 2.91
    }
   },
   {
@@ -1982,8 +1982,8 @@
     "damped_trend": 3.42,
     "gbt": 4.38,
     "transformer": 3.65,
-    "weather_model": 3.62,
-    "blend": 3.88
+    "weather_model": 3.68,
+    "blend": 3.86
    }
   },
   {
@@ -1995,21 +1995,21 @@
     "damped_trend": 13.47,
     "gbt": 20.31,
     "transformer": 16.36,
-    "weather_model": 12.34,
-    "blend": 14.15
+    "weather_model": 12.17,
+    "blend": 14.11
    }
   },
   {
    "city": "Mumbai",
    "parameter": "pm25",
-   "winner": "weather_model",
+   "winner": "blend",
    "mae": {
     "naive": 8.71,
     "damped_trend": 9.48,
     "gbt": 10.48,
     "transformer": 9.13,
-    "weather_model": 7.52,
-    "blend": 7.74
+    "weather_model": 7.97,
+    "blend": 7.78
    }
   },
   {
@@ -2021,8 +2021,8 @@
     "damped_trend": 1.13,
     "gbt": 1.6,
     "transformer": 1.85,
-    "weather_model": 1.13,
-    "blend": 1.16
+    "weather_model": 1.12,
+    "blend": 1.13
    }
   },
   {
@@ -2034,7 +2034,7 @@
     "damped_trend": 0.22,
     "gbt": 0.21,
     "transformer": 0.27,
-    "weather_model": 0.18,
+    "weather_model": 0.19,
     "blend": 0.16
    }
   },
@@ -2047,8 +2047,8 @@
     "damped_trend": 5.98,
     "gbt": 4.73,
     "transformer": 5.52,
-    "weather_model": 4.91,
-    "blend": 4.22
+    "weather_model": 4.97,
+    "blend": 4.29
    }
   },
   {
@@ -2060,8 +2060,8 @@
     "damped_trend": 5.83,
     "gbt": 5.33,
     "transformer": 5.32,
-    "weather_model": 4.83,
-    "blend": 4.59
+    "weather_model": 4.76,
+    "blend": 4.63
    }
   },
   {
@@ -2073,8 +2073,8 @@
     "damped_trend": 33.52,
     "gbt": 40.08,
     "transformer": 46.41,
-    "weather_model": 24.65,
-    "blend": 20.19
+    "weather_model": 23.96,
+    "blend": 20.41
    }
   },
   {
@@ -2086,8 +2086,8 @@
     "damped_trend": 20.51,
     "gbt": 21.11,
     "transformer": 30.69,
-    "weather_model": 16.33,
-    "blend": 14.06
+    "weather_model": 16.07,
+    "blend": 14.29
    }
   },
   {
@@ -2099,8 +2099,8 @@
     "damped_trend": 6.33,
     "gbt": 9.53,
     "transformer": 6.68,
-    "weather_model": 7.1,
-    "blend": 6.49
+    "weather_model": 7.16,
+    "blend": 6.51
    }
   },
   {
@@ -2112,8 +2112,8 @@
     "damped_trend": 0.14,
     "gbt": 0.13,
     "transformer": 0.23,
-    "weather_model": 0.13,
-    "blend": 0.13
+    "weather_model": 0.12,
+    "blend": 0.12
    }
   },
   {
@@ -2125,8 +2125,8 @@
     "damped_trend": 2.76,
     "gbt": 4.17,
     "transformer": 2.07,
-    "weather_model": 2.28,
-    "blend": 2.31
+    "weather_model": 2.3,
+    "blend": 2.34
    }
   },
   {
@@ -2138,7 +2138,7 @@
     "damped_trend": 7.39,
     "gbt": 8.16,
     "transformer": 6.21,
-    "weather_model": 7.34,
+    "weather_model": 7.21,
     "blend": 7.74
    }
   },
@@ -2151,8 +2151,8 @@
     "damped_trend": 20.86,
     "gbt": 13.99,
     "transformer": 16.1,
-    "weather_model": 20.17,
-    "blend": 17.76
+    "weather_model": 20.04,
+    "blend": 17.54
    }
   },
   {
@@ -2164,8 +2164,8 @@
     "damped_trend": 8.79,
     "gbt": 7.4,
     "transformer": 8.02,
-    "weather_model": 9.88,
-    "blend": 9.37
+    "weather_model": 10.17,
+    "blend": 9.56
    }
   },
   {
@@ -2177,7 +2177,7 @@
     "damped_trend": 2.34,
     "gbt": 3.46,
     "transformer": 2.31,
-    "weather_model": 1.8,
+    "weather_model": 1.83,
     "blend": 1.74
    }
   },
@@ -2203,8 +2203,8 @@
     "damped_trend": 5.51,
     "gbt": 5.66,
     "transformer": 5.12,
-    "weather_model": 5.87,
-    "blend": 5.84
+    "weather_model": 5.92,
+    "blend": 5.87
    }
   },
   {
@@ -2216,8 +2216,8 @@
     "damped_trend": 4.96,
     "gbt": 6.65,
     "transformer": 6.09,
-    "weather_model": 6.01,
-    "blend": 5.89
+    "weather_model": 5.92,
+    "blend": 5.8
    }
   },
   {
@@ -2229,8 +2229,8 @@
     "damped_trend": 28.15,
     "gbt": 30.25,
     "transformer": 25.0,
-    "weather_model": 24.9,
-    "blend": 24.54
+    "weather_model": 25.23,
+    "blend": 24.63
    }
   },
   {
@@ -2242,20 +2242,20 @@
     "damped_trend": 10.29,
     "gbt": 12.7,
     "transformer": 8.87,
-    "weather_model": 8.93,
-    "blend": 7.91
+    "weather_model": 8.82,
+    "blend": 7.95
    }
   },
   {
    "city": "Patna",
    "parameter": "so2",
-   "winner": "blend",
+   "winner": "weather_model",
    "mae": {
     "naive": 0.91,
     "damped_trend": 0.72,
     "gbt": 0.8,
     "transformer": 1.82,
-    "weather_model": 0.69,
+    "weather_model": 0.67,
     "blend": 0.68
    }
   },
@@ -2281,21 +2281,21 @@
     "damped_trend": 8.26,
     "gbt": 9.32,
     "transformer": 26.72,
-    "weather_model": 8.35,
-    "blend": 8.04
+    "weather_model": 8.62,
+    "blend": 8.13
    }
   },
   {
    "city": "Pune",
    "parameter": "o3",
-   "winner": "weather_model",
+   "winner": "transformer",
    "mae": {
     "naive": 6.9,
     "damped_trend": 5.91,
     "gbt": 5.04,
     "transformer": 4.98,
-    "weather_model": 4.96,
-    "blend": 5.05
+    "weather_model": 5.03,
+    "blend": 5.07
    }
   },
   {
@@ -2307,8 +2307,8 @@
     "damped_trend": 22.03,
     "gbt": 28.99,
     "transformer": 50.1,
-    "weather_model": 22.8,
-    "blend": 20.71
+    "weather_model": 22.69,
+    "blend": 20.99
    }
   },
   {
@@ -2320,8 +2320,8 @@
     "damped_trend": 11.95,
     "gbt": 17.79,
     "transformer": 18.33,
-    "weather_model": 11.19,
-    "blend": 10.83
+    "weather_model": 11.83,
+    "blend": 10.92
    }
   },
   {
@@ -2333,7 +2333,7 @@
     "damped_trend": 0.61,
     "gbt": 1.24,
     "transformer": 0.57,
-    "weather_model": 0.64,
+    "weather_model": 0.63,
     "blend": 0.56
    }
   },
@@ -2359,8 +2359,8 @@
     "damped_trend": 4.25,
     "gbt": 4.13,
     "transformer": 3.31,
-    "weather_model": 4.16,
-    "blend": 4.55
+    "weather_model": 4.2,
+    "blend": 4.54
    }
   },
   {
@@ -2372,8 +2372,8 @@
     "damped_trend": 1.52,
     "gbt": 1.63,
     "transformer": 1.62,
-    "weather_model": 1.4,
-    "blend": 1.41
+    "weather_model": 1.39,
+    "blend": 1.4
    }
   },
   {
@@ -2385,33 +2385,33 @@
     "damped_trend": 15.03,
     "gbt": 15.08,
     "transformer": 11.88,
-    "weather_model": 9.86,
-    "blend": 9.27
+    "weather_model": 9.85,
+    "blend": 9.37
    }
   },
   {
    "city": "Raipur",
    "parameter": "pm25",
-   "winner": "blend",
+   "winner": "transformer",
    "mae": {
     "naive": 5.37,
     "damped_trend": 6.99,
     "gbt": 6.5,
     "transformer": 4.93,
-    "weather_model": 4.89,
-    "blend": 4.78
+    "weather_model": 5.15,
+    "blend": 5.0
    }
   },
   {
    "city": "Raipur",
    "parameter": "so2",
-   "winner": "naive",
+   "winner": "blend",
    "mae": {
     "naive": 0.71,
     "damped_trend": 0.72,
     "gbt": 0.92,
     "transformer": 0.72,
-    "weather_model": 0.75,
+    "weather_model": 0.72,
     "blend": 0.71
    }
   },
@@ -2431,13 +2431,13 @@
   {
    "city": "Shillong",
    "parameter": "no2",
-   "winner": "naive",
+   "winner": "weather_model",
    "mae": {
     "naive": 0.07,
     "damped_trend": 0.08,
     "gbt": 0.65,
     "transformer": 0.27,
-    "weather_model": 0.08,
+    "weather_model": 0.07,
     "blend": 0.08
    }
   },
@@ -2450,8 +2450,8 @@
     "damped_trend": 13.21,
     "gbt": 9.64,
     "transformer": 8.07,
-    "weather_model": 7.23,
-    "blend": 6.79
+    "weather_model": 7.18,
+    "blend": 6.82
    }
   },
   {
@@ -2485,8 +2485,8 @@
     "damped_trend": 3.22,
     "gbt": 4.33,
     "transformer": 12.91,
-    "weather_model": 4.53,
-    "blend": 3.97
+    "weather_model": 4.68,
+    "blend": 4.04
    }
   },
   {
@@ -2499,7 +2499,7 @@
     "gbt": 0.3,
     "transformer": 0.34,
     "weather_model": 0.27,
-    "blend": 0.29
+    "blend": 0.28
    }
   },
   {
@@ -2511,8 +2511,8 @@
     "damped_trend": 10.06,
     "gbt": 6.18,
     "transformer": 11.05,
-    "weather_model": 7.11,
-    "blend": 7.35
+    "weather_model": 7.2,
+    "blend": 7.37
    }
   },
   {
@@ -2524,21 +2524,21 @@
     "damped_trend": 16.24,
     "gbt": 16.18,
     "transformer": 34.24,
-    "weather_model": 13.61,
-    "blend": 13.24
+    "weather_model": 13.8,
+    "blend": 13.27
    }
   },
   {
    "city": "Surat",
    "parameter": "pm10",
-   "winner": "transformer",
+   "winner": "blend",
    "mae": {
     "naive": 22.37,
     "damped_trend": 20.92,
     "gbt": 37.42,
     "transformer": 19.06,
-    "weather_model": 20.65,
-    "blend": 19.17
+    "weather_model": 20.81,
+    "blend": 18.92
    }
   },
   {
@@ -2550,8 +2550,8 @@
     "damped_trend": 12.6,
     "gbt": 16.33,
     "transformer": 15.04,
-    "weather_model": 13.31,
-    "blend": 14.21
+    "weather_model": 13.6,
+    "blend": 14.29
    }
   },
   {
@@ -2563,8 +2563,8 @@
     "damped_trend": 9.64,
     "gbt": 8.17,
     "transformer": 8.76,
-    "weather_model": 7.69,
-    "blend": 8.06
+    "weather_model": 7.63,
+    "blend": 8.11
    }
   },
   {
@@ -2589,8 +2589,8 @@
     "damped_trend": 11.12,
     "gbt": 8.18,
     "transformer": 8.01,
-    "weather_model": 7.39,
-    "blend": 6.88
+    "weather_model": 7.42,
+    "blend": 6.95
    }
   },
   {
@@ -2602,8 +2602,8 @@
     "damped_trend": 1.57,
     "gbt": 1.68,
     "transformer": 1.62,
-    "weather_model": 1.61,
-    "blend": 1.53
+    "weather_model": 1.66,
+    "blend": 1.55
    }
   },
   {
@@ -2615,7 +2615,7 @@
     "damped_trend": 17.38,
     "gbt": 15.39,
     "transformer": 28.02,
-    "weather_model": 12.17,
+    "weather_model": 12.16,
     "blend": 11.15
    }
   },
@@ -2628,8 +2628,8 @@
     "damped_trend": 11.66,
     "gbt": 15.91,
     "transformer": 14.59,
-    "weather_model": 6.98,
-    "blend": 6.34
+    "weather_model": 7.03,
+    "blend": 6.43
    }
   },
   {
@@ -2641,8 +2641,8 @@
     "damped_trend": 1.63,
     "gbt": 2.34,
     "transformer": 2.14,
-    "weather_model": 1.38,
-    "blend": 1.33
+    "weather_model": 1.41,
+    "blend": 1.35
    }
   },
   {
@@ -2667,19 +2667,21 @@
     "damped_trend": 16.57,
     "gbt": 16.16,
     "transformer": 16.42,
-    "weather_model": 12.28,
-    "blend": 12.36
+    "weather_model": 12.39,
+    "blend": 12.44
    }
   },
   {
    "city": "Visakhapatnam",
    "parameter": "o3",
-   "winner": "naive",
+   "winner": "blend",
    "mae": {
     "naive": 15.15,
     "damped_trend": 27.93,
     "gbt": 17.22,
-    "transformer": 17.41
+    "transformer": 17.41,
+    "weather_model": 16.6,
+    "blend": 14.98
    }
   },
   {
@@ -2691,8 +2693,8 @@
     "damped_trend": 46.67,
     "gbt": 39.26,
     "transformer": 37.47,
-    "weather_model": 36.64,
-    "blend": 32.32
+    "weather_model": 36.08,
+    "blend": 32.54
    }
   },
   {
@@ -2704,8 +2706,8 @@
     "damped_trend": 21.88,
     "gbt": 21.89,
     "transformer": 22.92,
-    "weather_model": 15.73,
-    "blend": 15.01
+    "weather_model": 15.21,
+    "blend": 14.79
    }
   },
   {
@@ -2717,8 +2719,8 @@
     "damped_trend": 5.15,
     "gbt": 8.03,
     "transformer": 5.59,
-    "weather_model": 5.42,
-    "blend": 4.99
+    "weather_model": 5.39,
+    "blend": 4.98
    }
   }
  ]

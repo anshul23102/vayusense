@@ -42,7 +42,7 @@ def load_weather(store: Path = weather.STORE) -> pd.DataFrame:
 
 def rows() -> pd.DataFrame:
     fire_days = fires.city_features(fires.load(), fires.centres())
-    return panel.build(load_daily(), load_weather(), fires=fire_days)
+    return panel.build(load_daily(), load_weather(), fires=fire_days, horizons=panel.WEEK)
 
 
 def with_cams(scored: pd.DataFrame, daily: pd.DataFrame, cams: pd.DataFrame) -> pd.DataFrame:
