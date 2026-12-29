@@ -2,7 +2,8 @@
    Nothing here is decoration for its own sake. Rain falls as hard as the forecast says and
    leans with the wind, the sun follows that day's sunrise and sunset, heat bends the view,
    cold frosts its edges, and the worse the air forecast, the less of the skyline you can see.
-   Uses $, esc, bandOf, textSafeColor, CITY, refreshToken and reduceMotion from the page. */
+   Uses $, esc, bandOf, textSafeColor, CITY, refreshToken, reduceMotion, weatherWeek and airWeek
+   from the page. */
 (function(){
 'use strict';
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -186,7 +187,7 @@ function draw(now){
 }
 
 /* ---- the controls ----------------------------------------------------------- */
-let DATA=null,AIR={},pos=0,shownHour=-1,shownDay=-1,playing=false,glide=null,tinted=null;
+let DATA=null,AIR={},airComing=true,pos=0,shownHour=-1,shownDay=-1,playing=false,glide=null,tinted=null;
 const dayAt=i=>DATA.days[Math.min(DATA.days.length-1,Math.floor(i/24))];
 const airAt=d=>AIR[d.date]||null;
 const clockWords=h=>`${h%12||12} ${h<12?'am':'pm'}`;
@@ -245,7 +246,8 @@ function readout(i){
     +FACT('UV index',h.uv);
   if(air){const b=bandOf(air.aqi);
     $('fcAir').innerHTML=`<span style="color:${textSafeColor(b.key,b.color)}">${air.aqi} ${esc(b.label)}</span><small>${air.live?'air quality index now':`air quality index, day forecast${air.low!=null?`, likely ${air.low} to ${air.high}`:''}`}</small>`;
-  }else $('fcAir').innerHTML='<span>Weather only</span><small>the air forecast does not reach this day yet</small>';
+  }else $('fcAir').innerHTML=airComing?'<small>Loading the air forecast…</small>'
+    :'<span>Weather only</span><small>the air forecast does not reach this day yet</small>';
   const r=$('fcRange');r.value=i;r.setAttribute('aria-valuetext',`${$('fcWhen').textContent}: ${h.temp_c} degrees, ${h.sky}, rain ${wet}`);
   if(n!==shownDay){shownDay=n;document.querySelectorAll('.fcDay').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
     const tab=$('fcDays').children[n],row=$('fcDays');
@@ -267,14 +269,27 @@ function timeline(){
 function dayTabs(){
   const hi=Math.max(...DATA.days.map(d=>d.temp_max_c)),lo=Math.min(...DATA.days.map(d=>d.temp_min_c)),span=Math.max(1,hi-lo);
   $('fcDays').innerHTML=DATA.days.map((d,i)=>{
-    const air=airAt(d),b=air&&bandOf(air.aqi);
     const chance=d.rain_chance_pct!=null?`${d.rain_chance_pct}% chance`:'';
     const rain=[d.rain_mm>=.1?`${d.rain_mm} mm rain`:'No rain',chance].filter(Boolean).join(', ');
     return `<button type="button" class="fcDay" aria-pressed="false" data-day="${i}">
       <span class="d">${dayWords(d,i)}</span><span class="t"><b>${d.temp_max_c}°</b> ${d.temp_min_c}°</span>
       <span class="span" aria-hidden="true"><i style="left:${(d.temp_min_c-lo)/span*100}%;right:${(hi-d.temp_max_c)/span*100}%"></i></span>
       <span class="s">${esc(d.sky[0].toUpperCase()+d.sky.slice(1))}</span><span class="r">${rain}</span>
-      <span class="a"${b?` style="color:${textSafeColor(b.key,b.color)}"`:''}>${b?`${air.aqi} ${esc(b.label)}`:'Weather only'}</span></button>`}).join('');
+      <span class="a"></span></button>`}).join('');
+}
+// The air forecast comes after the weather, so it is filled in without redrawing the days.
+function showAir(){
+  document.querySelectorAll('#fcDays .a').forEach((el,i)=>{
+    const air=airAt(DATA.days[i]),b=air&&bandOf(air.aqi);
+    el.style.color=b?textSafeColor(b.key,b.color):'';
+    el.textContent=b?`${air.aqi} ${b.label}`:airComing?'Air loading…':'Weather only';
+  });
+  $('fcWeek').textContent=weekWords();
+  const reach=DATA.days.filter(d=>airAt(d)&&!airAt(d).live).map(d=>d.date).pop();
+  $('fcNote').textContent=`Weather from Open-Meteo${DATA.source==='stored'?`, saved ${DATA.issued_at.replace('T',' ')} because the live service did not answer`:''}. `
+    +(airComing?'':reach?`The air forecast reaches ${shortDate(reach)}: only days that passed a year-long test against simple guesses are shown. `:'There is no air forecast for these days. ')
+    +'The haze over the skyline follows the air quality index. Later days are less certain.';
+  shownHour=-1;moved();wake();
 }
 function weekWords(){
   const days=DATA.days,name=d=>dayWords(d,days.indexOf(d)).replace(/^T/,'t');
@@ -285,28 +300,46 @@ function weekWords(){
     +(best?` Of the days the air forecast reaches, ${name(best)} looks cleanest, at ${airAt(best).aqi}.`:'');
 }
 
+const HINT='Drag along the line to move through the week, or choose a day.';
+function waiting(){
+  setPlaying(false);DATA=null;AIR={};airComing=true;ctx.clearRect(0,0,cv.width,cv.height);
+  const box=$('forecast');box.dataset.state='wait';box.setAttribute('aria-busy','true');
+  $('fcCity').textContent=CITY;$('fcHint').textContent=HINT;$('fcWhen').textContent='Loading the week ahead…';
+  for(const id of ['fcTemp','fcSky','fcAir','fcFacts','fcWeek','fcNote'])$(id).textContent='';
+}
+function unavailable(){
+  setPlaying(false);DATA=null;
+  const box=$('forecast');box.dataset.state='off';box.removeAttribute('aria-busy');
+  $('fcHint').textContent='The weather forecast could not be loaded. Please try again in a few minutes.';
+}
+// Three answers, each drawn when it comes: the weather, the index now, then the air forecast.
+// live is the page's own request for the index now; the air forecast lets it go first.
 window.renderForecast=async function(live){
-  const box=$('forecast'),mine=refreshToken,city=encodeURIComponent(CITY);
-  if(DATA&&DATA.city!==CITY){setPlaying(false);box.style.display='none'}
+  const mine=refreshToken,old=()=>mine!==refreshToken;
+  if(!DATA||DATA.city!==CITY)waiting();
+  const now=live.catch(()=>({})),air=now.then(()=>old()?{}:airWeek()).catch(()=>({}));
   try{
-    const [w,o]=await Promise.all([fetch(`/api/weather/forecast?city=${city}`).then(r=>r.json()),
-      fetch(`/api/outlook?city=${city}&days=7`).then(r=>r.json()).catch(()=>({}))]);
-    if(mine!==refreshToken)return;
-    if(w.error||!w.hours){DATA=null;box.style.display='none';return}
-    const same=DATA&&DATA.city===w.city;DATA=w;AIR={};
-    if(o.index_now)AIR[w.days[0].date]={aqi:o.index_now.aqi,live:true};
-    else if(live&&live.source==='live')AIR[w.days[0].date]={aqi:live.aqi,live:true};
-    for(const d of o.outlook||[])AIR[d.date]={aqi:d.aqi,low:d.aqi_low,high:d.aqi_high};
-    box.style.display='';$('fcCity').textContent=w.city;shownHour=shownDay=-1;
-    dayTabs();timeline();$('fcRange').max=w.hours.length-1;$('fcWeek').textContent=weekWords();
-    const reach=(o.outlook||[]).map(d=>d.date).sort().pop();
-    $('fcNote').textContent=`Weather from Open-Meteo${w.source==='stored'?`, saved ${w.issued_at.replace('T',' ')} because the live service did not answer`:''}. `
-      +(reach?`The air forecast reaches ${shortDate(reach)}: only days that passed a year-long test against simple guesses are shown. `:'There is no air forecast for these days. ')
-      +'The haze over the skyline follows the air quality index. Later days are less certain.';
+    const w=await weatherWeek();
+    if(old())return;
+    if(w.error||!w.hours){unavailable();return}
+    const same=DATA&&DATA.city===w.city;DATA=w;
+    const box=$('forecast');box.dataset.state='';
+    $('fcCity').textContent=w.city;$('fcHint').textContent=HINT;shownDay=-1;
+    dayTabs();timeline();$('fcRange').max=w.hours.length-1;
     size();if(builtFor!==w.city+W+'x'+H)build(w.city);
     if(!same)pos=nowPos();
-    aim(!same);moved();wake();
-  }catch(e){DATA=null;box.style.display='none'}
+    aim(!same);showAir();
+    const a=await now,today=a.source==='live'&&a.aqi!==undefined?{aqi:a.aqi,live:true}:null;
+    if(old())return;
+    if(today){AIR[w.days[0].date]=today;showAir()}
+    const o=await air;
+    if(old())return;
+    AIR={};airComing=false;
+    if(o.index_now)AIR[w.days[0].date]={aqi:o.index_now.aqi,live:true};
+    else if(today)AIR[w.days[0].date]=today;
+    for(const d of o.outlook||[])AIR[d.date]={aqi:d.aqi,low:d.aqi_low,high:d.aqi_high};
+    showAir();box.removeAttribute('aria-busy');   // the space kept for these words is let go
+  }catch(e){if(!old())unavailable()}
 };
 
 window.setupForecast=function(){
